@@ -2,112 +2,86 @@
 title: "Prólogo. Cuando se va la luz"
 ---
 
-Antes de escribir código hay que entender el problema: qué ha pasado, a quién afecta y qué queremos calcular exactamente. Si no, es fácil hacer un cálculo correcto que responde a otra pregunta.
+Antes de escribir código hay que entender el problema: qué pasa, a quién afecta y qué queremos calcular exactamente. Si no, es fácil hacer un cálculo correcto que responde a otra pregunta.
 
 Por eso no empezamos por QGIS, sino por lo que pasa cuando se va la luz.
 
 ## Una avería que ocurre pocas veces
 
-**28 de abril de 2025, a las 12:33.** Toda España y Portugal se quedan sin electricidad: toda la península a la vez.
 
-Se paran los trenes y el metro. Se apagan los semáforos. Dejan de funcionar los cajeros y las cajas. Por la tarde, las baterías de respaldo de las antenas empiezan a agotarse, y la cobertura móvil empieza a fallar.
+**28 de abril de 2025, 12:33.** Toda la España peninsular y Portugal se quedan sin electricidad [1].
 
-Casi un año después, ENTSO-E, la asociación de los gestores europeos de redes de transporte, publicó su análisis final. Ni un temporal, ni un incendio, ni un árbol caído: nada de eso tuvo que ver. Hubo varias causas, y la principal fue que el sistema no logró mantener la tensión. Los generadores se desconectaron uno tras otro y en cuestión de segundos la red se vino abajo[^1].
+Casi un año después, ENTSO-E, la asociación de los gestores europeos de redes de transporte, publicó su informe final. La avería no tuvo una sola causa: se juntaron varios factores, y todo empezó con una subida descontrolada de la tensión en la red, a la que siguió una cadena de desconexiones [1]. Ni un temporal, ni un incendio, ni un árbol caído: nada de eso tuvo que ver.
 
-**Una avería así es rara.** Llegó con el cielo despejado y nos afectó a todos a la vez.
+Una avería así es rara. Llegó con el cielo despejado y nos afectó a todos a la vez.
 
-**Una avería corriente funciona de otra manera.** Llega con el mal tiempo, empieza en un sitio concreto y dura más. Y para quien la sufre es más peligrosa. Este libro trata de la avería corriente.
+**Una avería corriente funciona de otra manera.** Llega con el mal tiempo, empieza en un sitio concreto y dura más. Nuestro trabajo trata de la avería corriente.
 
 ## Una avería corriente: Asturias, 2018
 
-Veamos dos partes de Asturias.
 
-**Febrero de 2018.** Temporal con nieve. Los árboles caen sobre las líneas y las laderas se deslizan. Unos 10 000 abonados se quedan sin luz:
+Ponemos uno al lado del otro dos partes de Asturias, una región del norte de España.
 
-- unos 6000 clientes de EDP en Ibias, Tineo, Somiedo, Cangas del Narcea, Quirós y Laviana;
-- unos 2500 clientes de Viesgo en Mieres, Aller y Lena;
-- varios cientos en Los Oscos y Grandas de Salime[^2].
+**Febrero de 2018.** Temporal de nieve. Por la mañana hay 10 000 personas sin electricidad en diez municipios [2]. El servicio de emergencias de la región asume la coordinación general para restablecer la luz y las comunicaciones allí donde han caído árboles y se han deslizado laderas [3].
 
-En el parte del 112 hay una frase que para nosotros es la más importante. Las compañías explican por qué la reparación va lenta: las carreteras y los puertos están cortados por la nieve, los árboles caídos y los argayos. Es decir, hay brigadas, pero no se puede llegar hasta la avería.
+En su comunicado hay una frase que para nosotros es la más importante. Las dos compañías eléctricas dicen lo mismo: lo más difícil no es reparar, sino llegar hasta la avería, porque lo impiden los árboles caídos, los argayos y los puertos y carreteras cerrados por la nieve [3].
 
-**Octubre de 2018.** Nieve húmeda. En el peor momento hay unos 15 000 hogares sin luz; por la tarde, todavía unos 13 500. Los municipios son casi los mismos: Degaña, Ibias, Somiedo, Cangas del Narcea, Quirós, Teverga, Caso, Lena, Aller, Los Oscos. Los árboles caen sobre las carreteras en 17 municipios, con 169 incidencias en total[^3].
+**Octubre de 2018.** Nieve húmeda. Unos 15 000 hogares sin luz, sobre todo en el suroeste de la región; la nieve y los árboles caídos cortan una veintena de carreteras [4]. Y las compañías vuelven a dar la misma razón: la principal dificultad es llegar hasta la avería [5].
 
-Si ponemos los dos partes uno al lado del otro, en los dos pasan dos cosas:
+En los dos partes pasan dos cosas:
 
 1. **El temporal rompe las líneas** y se va la luz.
 2. **Los árboles y la nieve cortan las carreteras** y la ayuda no puede llegar.
-
-Y pasan en los mismos municipios de montaña.
 
 **Así que en la montaña el peligro no es solo la avería, sino también cuánto se tarda en llegar hasta ella.**
 
 ## No es solo cosa de Asturias
 
-¿Será algo local? Vamos a ver qué ha pasado en otros países de Europa. Tomamos tres grandes borrascas y vemos qué se aprendió de cada una.
 
-1. **Suecia, 2005, borrasca Gudrun.** Unos 250 millones de árboles derribados. Unas 700 000 personas sin luz, algunas hasta 35 días. Después de aquello, Suecia empezó a soterrar las líneas de distribución que atravesaban bosques[^4].
-2. **Reino Unido, 2021, borrasca Arwen.** Más de un millón de abonados sin luz; unos 40 000, más de tres días, y casi 4000, más de una semana. Casi todos los daños los causaron árboles y ramas. El regulador, Ofgem, descubrió dos cosas. La primera: el dinero de poda y tala se gastaba en cumplir la normativa, no en que la red aguantara la borrasca. La segunda: las compañías no sabían de antemano dónde vivían sus clientes más vulnerables[^5].
-3. **Portugal, 2026, borrasca Kristin.** Más de un millón de abonados sin luz y más de 6000 km de red de distribución afectados. Dos semanas después, unos 30 000 abonados seguían sin electricidad. Reparar la red le costó a la distribuidora E-REDES unos 110 millones de euros. Es más o menos la quincuagésima parte del daño total, que se estimó en 5300 millones. Solo estaba asegurado el 26 %[^6].
+¿Será algo local? Vamos a ver dos grandes borrascas en otros países.
 
-La Agencia Europea de Medio Ambiente añade algo más. Unos 6 de cada 10 fallos del suministro eléctrico provocan a su vez fallos en otros sectores, sobre todo en las telecomunicaciones[^6]. Primero se va la luz y luego se queda mudo el teléfono con el que pedimos ayuda.
+1. **Reino Unido, noviembre de 2021, borrasca Arwen.** Más de un millón de clientes se quedaron sin electricidad. El regulador, Ofgem, estuvo seis meses analizando qué había fallado. Su conclusión sobre la causa: la mayoría de los daños en la red se debieron al viento fuerte y a los árboles y ramas que cayeron sobre las líneas. Casi 4000 hogares estuvieron más de una semana sin luz [6].
+2. **Portugal, enero de 2026, borrasca Kristin.** En el peor momento, más de un millón de clientes sin electricidad y más de 6000 km de red dañados. Dos semanas después se había devuelto la luz a unos 970 000 clientes, pero unos 30 000 seguían esperando [7].
 
-**Así que es un problema común: árboles, borrascas y un largo camino hasta quienes necesitan ayuda.**
-
-## Por qué no soterrar los conductores
-
-Es lo primero que se nos ocurre. Respuesta corta: bajo tierra es más caro, más complicado y la reparación tarda más. Las cifras que siguen son para líneas de transporte de 400 kV[^7].
-
-1. **Más caro.** El cable subterráneo cuesta entre 4 y 8 millones de euros por kilómetro, y más de 10 en terreno difícil. Una línea aérea cuesta entre 0,6 y 1 millón en zona rural, y entre 1,5 y 2 en montaña.
-2. **Más complicado.** Un cable largo de corriente alterna se comporta como un condensador enorme. A partir de unos 30-35 km necesita un equipo aparte, y caro, sin el que no funciona.
-3. **La reparación tarda más.** Un conductor aéreo roto se ve desde la carretera. Si se puede llegar hasta él, se repara en horas. Un cable dañado primero hay que localizarlo; luego, excavar y montar un tramo nuevo. Eso son días o semanas.
-
-Suecia demostró que una parte de la red se puede soterrar. Pero en montaña, con laderas empinadas y valles estrechos, la mayoría de las líneas seguirán sobre apoyos durante mucho tiempo.
-
-**Por eso la pregunta no es cómo librarnos de las líneas aéreas, sino cómo vivir junto a ellas y saber dónde está el riesgo.**
+**Así que el cuadro es el mismo en todas partes: la borrasca, los árboles, las líneas y miles de hogares que esperan la ayuda más que nadie.**
 
 ## Qué peligro supone una línea para quien vive cerca
 
+
 Aquí es fácil mezclar dos cosas distintas. Vamos a separarlas.
 
-1. **El peligro de la propia línea.** Un conductor que roza un árbol o que cae al suelo puede incendiar el monte. Un conductor en tensión tirado en el suelo puede matar. Las dos cosas son más peligrosas cuanto más cerca está la casa. Una casa a 20 metros de la línea y otra a un kilómetro son historias distintas. Y las consecuencias pueden salir caras. En California, los incendios causados por líneas se han convertido en el tema central de los planes de las eléctricas[^8]. En Chile, un tribunal obligó a una compañía a indemnizar a los afectados por un incendio que empezó en una línea mal mantenida[^9].
-2. **Quién se queda sin luz.** Esto no depende de la distancia a la línea. Lo decide el esquema de la red: quién está conectado «aguas abajo» del punto de la avería. Una casa justo debajo de la línea puede seguir con luz y un pueblo a tres kilómetros quedarse a oscuras.
+1. **El peligro de la propia línea.** Un conductor caído puede seguir en tensión. Después de la borrasca Kristin, la distribuidora E-REDES pidió expresamente a los vecinos que no se acercaran a las líneas caídas o dañadas y que avisaran de ellas [8]. Un conductor caído también puede prender fuego a lo que tiene debajo: una distribuidora estadounidense, al analizar el riesgo de incendio de su red, señala que la causa más frecuente de chispas son los conductores caídos, casi siempre después de tocar un árbol. La misma compañía añade que cuanto más tardan en llegar los bomberos, más tiempo tiene el fuego para extenderse [9]. Cuanto más cerca está una casa de la línea, mayor es este peligro.
+2. **Quién se queda sin luz.** Esto no depende de la distancia a la línea. Lo decide el esquema de la red: quién está conectado después del punto de la avería. Una casa justo debajo de la línea puede seguir con luz y un pueblo a tres kilómetros quedarse a oscuras.
 
-**Nosotros nos ocupamos de lo primero:** quién vive cerca de la fuente de peligro y cuánto tarda en llegar la ayuda. Para lo segundo hace falta el esquema de la red, y no es público.
+**Nosotros nos ocupamos de lo primero:** quién vive cerca de la línea y cuánto tarda en llegar la ayuda. Para lo segundo hace falta el esquema de la red, y no es público.
 
-Y una aclaración más. Cuando en España se habla de «casas junto a líneas de alta tensión», casi siempre se piensa en los campos electromagnéticos y la salud. Eso no lo tratamos aquí.
+Y una aclaración más. Cuando se habla de casas junto a líneas de alta tensión, muchas veces se piensa en los campos electromagnéticos y la salud. Eso no lo tratamos aquí.
 
-## Qué exige la norma y qué le falta
+## Qué dice la norma y qué le falta
 
-La norma española para líneas aéreas de alta tensión se llama ITC-LAT 07. Ya obliga a vigilar los árboles cercanos a los conductores. Pero la comprobación que plantea es geométrica: si el árbol alcanza el conductor o no[^10].
+
+La norma española para líneas aéreas de alta tensión se llama ITC-LAT 07. Prohíbe construir edificios en la franja que queda bajo los conductores y junto a ella, y fija la anchura de esa franja [10].
 
 La norma no dice nada sobre:
 
-- dónde vive gente cerca de la línea;
-- cuántos minutos tardan en llegar los bomberos;
-- qué tramo de la línea hay que revisar primero.
+- dónde vive gente junto a las líneas que ya están construidas;
+- cuántos minutos tarda en llegar la ayuda;
+- qué tramo de línea hay que revisar primero.
 
-**Ahí está la diferencia entre «cumplir la norma» y «gestionar el riesgo».** Una distribuidora que sabe dónde pasan sus líneas más cerca de las viviendas y adónde tarda más en llegar la ayuda puede empezar la poda y tala por esos tramos. Y puede demostrar que conoce el riesgo y que trabaja en él.
-
-La ley va en la misma dirección. En España se prepara una ley de protección y resiliencia de las entidades críticas, que traspone la directiva europea 2022/2557. Las instalaciones energéticas que se declaren críticas tendrán que evaluar sus riesgos, también los naturales, y contar con un plan de resiliencia[^11].
-
-## Qué existe ya
-
-Antes de construir lo nuestro, veamos qué han hecho ya otros.
-
-1. **Estados Unidos.** Las eléctricas calculan el riesgo como la probabilidad de avería multiplicada por sus consecuencias. Las consecuencias las modelizan según la densidad de edificación y de vegetación, en una malla con celdas de unos 200 metros. Pero son modelos cerrados, comerciales y pensados para los incendios de California[^8].
-2. **Asturias.** En 2024, Red Eléctrica y el Gobierno de Asturias acordaron tres cosas: dejar sin tensión las líneas en caso de incendio, inspeccionar los trazados en las zonas con incendios frecuentes e intercambiar el índice de riesgo de incendio[^12]. El nuevo plan de incendios forestales 2026-2030 calcula cuánto se tarda en llegar a un incendio en cada zona de Asturias. Pero lo calcula a partir de incendios pasados, no de las casas junto a las líneas[^13].
-
-Buscamos una herramienta abierta que, para cualquier municipio, respondiera a la vez a dos preguntas: qué edificios de viviendas están cerca de líneas aéreas y cuánto tarda en llegar la ayuda, de día y de noche. **No la encontramos.**
+**Ahí está la diferencia entre «cumplir la norma» y «saber dónde está el riesgo».** Una distribuidora que sabe dónde pasan sus líneas más cerca de las viviendas y adónde tarda más en llegar la ayuda puede empezar a trabajar por esos tramos.
 
 ## Qué vamos a construir
 
-Así que la construiremos nosotros: en QGIS y con Python.
 
-La herramienta recibe como entrada el nombre de un municipio. Como resultado, devuelve:
+Buscamos una herramienta abierta que, para cualquier municipio, respondiera a la vez a dos preguntas: qué edificios residenciales están cerca de líneas eléctricas aéreas y cuánto tarda en llegar la ayuda hasta ellos. **No la encontramos.**
+
+Así que la construimos nosotros: en QGIS y con Python. La herramienta se llama **LineReach**.
+
+Recibe el límite del municipio y los datos abiertos de líneas, edificios y carreteras. Como resultado, devuelve:
 
 - los edificios residenciales y la distancia de cada uno a la línea más cercana;
 - cuántas viviendas hay en esos edificios;
-- en cuántos minutos llegan los bomberos a cada edificio, de día y de noche;
+- en cuántos minutos llegan los bomberos a cada edificio;
 - los tramos de línea por los que conviene empezar la revisión;
 - un mapa de dónde podemos fiarnos de los datos abiertos sobre las líneas y dónde tienen huecos.
 
@@ -117,37 +91,37 @@ Todavía no sabemos qué cifras vamos a obtener. Solo las conoceremos cuando esc
 
 - que una casa esté cerca de una línea no es un incumplimiento de la norma, sino un sitio que conviene revisar;
 - el tiempo de viaje lo calculamos con las carreteras despejadas; en un temporal de verdad será mayor;
-- no evaluamos los campos electromagnéticos.
+- la herramienta no sabe quién se queda sin luz.
 
-Trabajaremos con el municipio de Lena como ejemplo. Aparece en los dos partes de 2018. El mismo camino se puede recorrer con cualquier municipio, en cualquier país donde haya líneas, casas y carreteras. Donde haya que poner datos propios, lo indicaremos.
+Trabajaremos con Lena como ejemplo: un municipio de montaña del sur de Asturias. El mismo camino se puede recorrer con cualquier municipio donde haya líneas, casas y carreteras. Donde haya que poner datos propios, lo indicaremos.
 
 ## Cómo vamos a aprender
 
-Conocemos QGIS, pero nunca hemos escrito código. Por eso empezaremos Python desde cero, dentro de QGIS, y aprenderemos solo lo que necesita nuestra tarea.
+
+Conocemos QGIS, pero nunca hemos escrito código. Por eso empezamos Python desde cero, dentro de QGIS, y aprendemos solo lo que necesita nuestra tarea.
 
 Cada paso del proyecto es una lección:
 
-1. primero decidimos qué queremos obtener;
+1. primero decidimos qué queremos saber;
 2. luego escribimos el código y repasamos cada línea;
 3. después vemos qué ha salido y comprobamos si podemos fiarnos de ello.
 
 También habrá errores. Sin ellos no hay aprendizaje ni trabajo de ingeniería.
 
-**Este libro no va de PyQGIS en sí, sino de cómo resolver con él un problema real.**
----
+**Este es el diario de un proyecto: cómo construir una herramienta desde cero y aprender por el camino justo lo que hace falta para ella.**
 
 ## Notas y fuentes
 
-[^1]: [ENTSO-E, informe final sobre el incidente del 28 de abril de 2025, marzo de 2026; según pv magazine, 23 de marzo de 2026](https://www.pv-magazine.com/2026/03/23/entso-e-report-finds-systemic-failures-behind-2025-iberian-blackout/).
-[^2]: [112 Asturias: coordinación del restablecimiento del suministro eléctrico y de las telecomunicaciones, febrero de 2018](https://www.112asturias.es/112-asturias-coordinara-actuaciones-para-restablecimiento-suministro-electrico-telefonico).
-[^3]: [RTPA, «Sin luz en hogares y negocios», 28 de octubre de 2018](https://www.rtpa.es/noticias-asturias:Sin-luz-en-hogares-y-negocios_111540715885.html).
-[^4]: [The Irish Times, 15 de febrero de 2025](https://www.irishtimes.com/environment/2025/02/15/ella-mcsweeney-after-storm-eowyn-ireland-must-do-what-sweden-did-20-years-ago).
-[^5]: [Ofgem, *Final report on the review into the networks' response to Storm Arwen*, junio de 2022](https://www.ofgem.gov.uk/sites/default/files/2022-06/Final%20report%20on%20the%20review%20into%20the%20networks'%20response%20to%20Storm%20Arwen.pdf).
-[^6]: [EEA, *Europe's critical infrastructure under climate stress: lessons from 2026*](https://www.eea.europa.eu/en/analysis/publications/europes-critical-infrastructure-under-climate-stress-lessons-from-2026).
-[^7]: [Comisión Europea, informe sobre soluciones de soterramiento, 2008](https://ec.europa.eu/ten/energy/coordinators/doc/2008_03_18_report_undergrounding_solutions_es.pdf).
-[^8]: [E3, *Review of PG&E's 2021 Wildfire Distribution Risk Model*](https://www.ethree.com/wp-content/uploads/2022/01/E3_Review_of_PGEs_2021_Wildfire_Distribution_Risk_Model.pdf).
-[^9]: [CNN Chile: CGE, incendio forestal de 2019](https://www.cnnchile.com/pais/cge-debera-pagar-400-millones-a-vecinos-de-navidad-por-responsabilidades-en-incendio-forestal-de-2019/).
-[^10]: [BOE: Real Decreto 223/2008, ITC-LAT 07, § 5.12.1](https://www.boe.es/buscar/pdf/2008/BOE-A-2008-5269-consolidado.pdf).
-[^11]: [ECIJA: Proyecto de Ley de Protección y Resiliencia de Entidades Críticas, abril de 2026](https://www.ecija.com/actualidad-insights/proyecto-de-ley-de-proteccion-y-resiliencia-de-entidades-criticas-transposicion-de-la-directiva-ue-2022-2557-cer/).
-[^12]: [Red Eléctrica: reunión con el Principado de Asturias, 18 de abril de 2024](https://ree.es/sites/default/files/2024-06/NP_Reuni%C3%B3n%20Principado%20Asturias_OK_18_abril_24.pdf).
-[^13]: [Principado de Asturias: EPLIFA 2026-2030](https://www.asturias.es/documents/d/guest/eplifa_2026-2030-con-anejos_03062026).
+
+Todas las fuentes son abiertas y se consultaron el 29.11.2026.
+
+1. ENTSO-E, «28 April 2025 Blackout» e informe final del grupo de expertos, 20.03.2026. <https://www.entsoe.eu/publications/blackout/28-april-2025-iberian-blackout/>
+2. RTPA, «Unos 8.000 asturianos afectaos por cortes eléctricos y de telefonía», febrero de 2018. <https://www.rtpa.es/noticias-asturias-ast:Unos--8.000-asturianos-afectaos-por-cortes-electricos-y-de-telefonia_111517900706.html>
+3. 112 Asturias, «El 112 Asturias coordinará las actuaciones para el restablecimiento del suministro eléctrico y telefónico», febrero de 2018. <https://www.112asturias.es/112-asturias-coordinara-actuaciones-para-restablecimiento-suministro-electrico-telefonico>
+4. El Independiente, «El temporal deja en España apagones, cortes de vías y trenes interrumpidos», octubre de 2018. <https://www.elindependiente.com/?p=386542>
+5. COPE, «El temporal y un tornado dejan a más de 50.000 personas sin luz», 29.10.2018. <https://www.cope.es/actualidad/espana/noticias/temporal-tornado-dejan-mas-50000-personas-sin-luz-20181029_283981>
+6. Ofgem, «Ofgem publishes full report following six-month review into networks' response to Storm Arwen», 09.06.2022. <https://ofgem.gov.uk/publications/ofgem-publishes-full-report-following-six-month-review-networks-response-storm-arwen>
+7. E-REDES, «Depression Kristin» y «Two weeks after Kristin Depression: 970,000 customers with power restored», 11.02.2026. <https://www.e-redes.pt/en/depression-kristin>
+8. RTP, «Perto de 6.500 clientes da E-Redes ainda aguardam regresso da eletricidade», 19.02.2026. <https://www.rtp.pt/noticias/pais/perto-de-6500-clientes-da-e-redes-ainda-aguardam-regresso-da-eletricidade_n1720086>
+9. Clatskanie People's Utility District, «Spatial analysis reduces wildfire risk for electric customers», publicado por Esri. <https://esri.com/en-us/lg/industry/electric-and-gas/stories/cpud-case-study>
+10. Ministerio de Industria, Comercio y Turismo, «Guía Técnica de Aplicación: ITC-LAT 07», abril de 2019, revisión 2, apartado 5.12.2.

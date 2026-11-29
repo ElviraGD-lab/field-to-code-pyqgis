@@ -1,7 +1,7 @@
 version: 1
 project:
   title: "From Field to Code: PyQGIS from Scratch"
-  subtitle: "Build a real tool and learn to think like an engineer"
+  subtitle: "We build a real tool for QGIS and learn to write code along the way"
   authors:
     - name: Elvira Gayanova
       orcid: 0009-0002-4252-311X
@@ -18,14 +18,8 @@ project:
         - file: es/00-prologue.md
         - title: "Capítulo 1. Qué construimos"
           children:
-            - file: es/01-1-specification.md
-            - file: es/01-2-calculation-and-checks.md
-        - title: "Capítulo 2. Introducción a Python y a PyQGIS"
-          children:
-            - file: es/02-1-python-values.md
-            - file: es/02-2-python-decisions.md
-            - file: es/02-3-workplace-and-map.md
-            - file: es/02-4-fields-features-geometry.md
+            - file: es/01-1-users-and-outputs.md
+            - file: es/01-2-how-we-count-and-check.md
         - file: es/solutions.md
     - title: English
       children:
@@ -34,14 +28,8 @@ project:
         - file: en/00-prologue.md
         - title: "Chapter 1: What we're building"
           children:
-            - file: en/01-1-specification.md
-            - file: en/01-2-calculation-and-checks.md
-        - title: "Chapter 2: Introduction to Python and PyQGIS"
-          children:
-            - file: en/02-1-python-values.md
-            - file: en/02-2-python-decisions.md
-            - file: en/02-3-workplace-and-map.md
-            - file: en/02-4-fields-features-geometry.md
+            - file: en/01-1-users-and-outputs.md
+            - file: en/01-2-how-we-count-and-check.md
         - file: en/solutions.md
 site:
   template: book-theme
