@@ -2,9 +2,9 @@
 title: "From Field to Code: PyQGIS from Scratch"
 ---
 
-**Del campo al código: PyQGIS desde cero** — construye una herramienta real y aprende a pensar como ingeniero.
+**Del campo al código: PyQGIS desde cero.** Construimos una herramienta de verdad para QGIS y, por el camino, aprendemos a programar desde cero.
 
-**From Field to Code: PyQGIS from Scratch** — build a real tool and learn to think like an engineer.
+**From Field to Code: PyQGIS from Scratch.** We're building a real tool for QGIS, and learning to write code along the way – from scratch.
 
 - [Leer en español](es/index.md)
 - [Read in English](en/index.md)

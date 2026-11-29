@@ -15,4 +15,4 @@ Whatever a check shows is a result of the project, including a failure.
 
 ## Changes to these rules
 
-- None yet.
+- 29 November 2026: the tool got its own repository, and the rules moved there. The version in force, with the record of every later change, is `CHECKS.md` in https://github.com/ElviraGD-lab/linereach. This file stays here unchanged above this line, because the date of its first commit (19 November 2026) is the proof that the rules came before the results.
