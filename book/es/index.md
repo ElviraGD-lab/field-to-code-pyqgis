@@ -13,9 +13,4 @@ Quien hace el camino con nosotros consigue dos cosas al final:
 - una herramienta que funciona, calculada para su propio territorio;
 - la capacidad de dividir un problema en pasos, encontrar la herramienta adecuada y comprobar el resultado.
 
-**Por dónde empezar:**
-
-1. [«Cómo leer este libro»](how-to-read.md): qué nos hará falta y cómo es cada lección.
-2. [El prólogo](00-prologue.md): cuál es el problema y por qué es real.
-
 El libro se está escribiendo ahora: las lecciones nuevas van saliendo a medida que avanza el proyecto. El código de la herramienta es abierto: <https://github.com/ElviraGD-lab/linereach>
