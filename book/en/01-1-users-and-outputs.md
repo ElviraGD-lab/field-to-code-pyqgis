@@ -181,4 +181,4 @@ We've written 'close to a line' many times. But how many metres is close? What d
 ## Notes and sources
 
 
-1. Dirección General del Catastro, INSPIRE Buildings service: buildings with their use, number of dwellings and year of construction. Navarra and País Vasco keep their own cadastres.
+1. Dirección General del Catastro, INSPIRE Buildings service: buildings with their use, number of dwellings and year of construction. Navarra and País Vasco keep their own cadastres. <https://www.catastro.hacienda.gob.es/webinspire/index.html>
