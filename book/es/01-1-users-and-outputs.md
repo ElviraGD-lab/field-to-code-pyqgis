@@ -181,4 +181,4 @@ Hemos escrito muchas veces «cerca de la línea». Pero cerca, ¿cuántos metros
 ## Notas y fuentes
 
 
-1. Dirección General del Catastro, servicio INSPIRE Buildings: edificios con su uso, su número de viviendas y su año de construcción. Navarra y País Vasco llevan sus propios catastros.
+1. Dirección General del Catastro, servicio INSPIRE Buildings: edificios con su uso, su número de viviendas y su año de construcción. Navarra y País Vasco llevan sus propios catastros. <https://www.catastro.hacienda.gob.es/webinspire/index.html>
