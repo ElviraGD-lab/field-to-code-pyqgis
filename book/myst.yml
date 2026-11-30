@@ -14,23 +14,9 @@ project:
     - title: Español
       children:
         - file: es/index.md
-        - file: es/how-to-read.md
-        - file: es/00-prologue.md
-        - title: "Capítulo 1. Qué construimos"
-          children:
-            - file: es/01-1-users-and-outputs.md
-            - file: es/01-2-how-we-count-and-check.md
-        - file: es/solutions.md
     - title: English
       children:
         - file: en/index.md
-        - file: en/how-to-read.md
-        - file: en/00-prologue.md
-        - title: "Chapter 1: What we're building"
-          children:
-            - file: en/01-1-users-and-outputs.md
-            - file: en/01-2-how-we-count-and-check.md
-        - file: en/solutions.md
 site:
   template: book-theme
   options:

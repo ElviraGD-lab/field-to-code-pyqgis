@@ -13,9 +13,4 @@ Whoever comes along with us gets two things at the end:
 - a working tool, run on their own area;
 - the ability to break a problem down into steps, find the right tool and check the result.
 
-**Where to start:**
-
-1. ['How to read this book'](how-to-read.md): what we'll need, and how each lesson works.
-2. [The prologue](00-prologue.md): what the problem is, and why it's a real one.
-
 The book is being written now: new lessons appear as the project moves forward. The tool's code is open: <https://github.com/ElviraGD-lab/linereach>

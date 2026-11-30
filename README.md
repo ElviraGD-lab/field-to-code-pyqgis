@@ -4,7 +4,7 @@ The diary of one project: we build a real QGIS tool, from the first question to 
 
 Book 1 of the *From Field to Code* series. Written in Spanish and English.
 
-> Status: work in progress (started November 2026). Published so far: the prologue and lessons 1.1 and 1.2. New lessons appear as the project moves forward.
+> Status: work in progress (started November 2026). Lessons are published as the project moves forward.
 
 - Read the book: https://elviragd-lab.github.io/field-to-code-pyqgis/
 - The whole series: https://elviragd-lab.github.io
