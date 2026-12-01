@@ -18,4 +18,5 @@ El libro se está escribiendo ahora: las lecciones nuevas van saliendo a medida 
 ## Contenido
 
 - [Prólogo. Los edificios junto a las líneas y el camino hasta ellos](00-prologue.md)
+- [Cómo trabajar con este libro](how-to-work.md)
 - [Qué construimos y para quién](01-1-what-we-build.md)

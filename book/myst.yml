@@ -15,11 +15,13 @@ project:
       children:
         - file: es/index.md
         - file: es/00-prologue.md
+        - file: es/how-to-work.md
         - file: es/01-1-what-we-build.md
     - title: English
       children:
         - file: en/index.md
         - file: en/00-prologue.md
+        - file: en/how-to-work.md
         - file: en/01-1-what-we-build.md
 site:
   template: book-theme
