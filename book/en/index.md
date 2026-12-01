@@ -18,4 +18,5 @@ The book is being written now: new lessons appear as the project moves forward. 
 ## Contents
 
 - [Prologue. Homes by the lines and the road to them](00-prologue.md)
+- [How to work with this book](how-to-work.md)
 - [What we build and for whom](01-1-what-we-build.md)
