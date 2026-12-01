@@ -14,3 +14,8 @@ Quien hace el camino con nosotros consigue dos cosas al final:
 - la capacidad de dividir un problema en pasos, encontrar la herramienta adecuada y comprobar el resultado.
 
 El libro se está escribiendo ahora: las lecciones nuevas van saliendo a medida que avanza el proyecto. El código de la herramienta es abierto: <https://github.com/ElviraGD-lab/linereach>
+
+## Contenido
+
+- [Prólogo. Los edificios junto a las líneas y el camino hasta ellos](00-prologue.md)
+- [Qué construimos y para quién](01-1-what-we-build.md)
