@@ -14,3 +14,8 @@ Whoever comes along with us gets two things at the end:
 - the ability to break a problem down into steps, find the right tool and check the result.
 
 The book is being written now: new lessons appear as the project moves forward. The tool's code is open: <https://github.com/ElviraGD-lab/linereach>
+
+## Contents
+
+- [Prologue. Homes by the lines and the road to them](00-prologue.md)
+- [What we build and for whom](01-1-what-we-build.md)
