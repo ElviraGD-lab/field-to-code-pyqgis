@@ -82,5 +82,5 @@ Cada lección trata un solo tema, desarrollado hasta el final, con código que h
 4. 112 Asturias, «El 112 Asturias coordinará las actuaciones para el restablecimiento del suministro eléctrico y telefónico», febrero de 2018. <https://www.112asturias.es/112-asturias-coordinara-actuaciones-para-restablecimiento-suministro-electrico-telefonico> (consultado el 01.12.2026).
 5. Fuente: Servicio de Emergencias del Principado de Asturias (SEPA) – 112 Asturias. Extracción de 19/11/2026. Número de incidencias por día, municipio y tipo, 15.06.2012–19.11.2026; datos obtenidos mediante solicitud. Las sumas son cálculo nuestro a partir de estos datos.
 6. Ministerio de Industria, Comercio y Turismo, «Guía Técnica de Aplicación ITC-LAT 07: Líneas aéreas con conductores desnudos», edición 2, abril de 2019: apartado 5.12.2 (págs. 66–67) y tabla 15 (pág. 49).
-7. LineReach, supuestos (`docs/ASSUMPTIONS.md`, A3) y registro de datos (`docs/DATA.md`). <https://github.com/ElviraGD-lab/linereach>
+7. LineReach, supuestos (`docs/ASSUMPTIONS.md`, A3) y registro de datos (`docs/DATA.md`). <https://github.com/ElviraGD-lab/linereach> Datos: © OpenStreetMap contributors (ODbL 1.0); BTN CC-BY 4.0 ign.es; Dirección General del Catastro, INSPIRE Buildings.
 8. LineReach, reglas de comprobación (`CHECKS.md`); primera anotación: 19.11.2026. <https://github.com/ElviraGD-lab/linereach>
