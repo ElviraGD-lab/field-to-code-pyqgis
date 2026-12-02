@@ -185,6 +185,6 @@ Para 400 kV: 3,3 + 2,80 = 6,1; es mayor que 5,0, así que `strip_m` = 6,1 m. Par
 
 1. LineReach, pliego de condiciones, versión 0.1 (`docs/SPEC.md`). <https://github.com/ElviraGD-lab/linereach/blob/main/docs/SPEC.md>
 2. Dirección General del Catastro, INSPIRE Buildings, municipio 33033 (Lena), archivo `A.ES.SDGC.BU.33033.building.gml`, versión de los datos 21.08.2026. Los números de edificios y de viviendas son recuento nuestro sobre este archivo.
-3. Ministerio de Industria, Comercio y Turismo, «Guía Técnica de Aplicación ITC-LAT 07: Líneas aéreas con conductores desnudos», edición 2, abril de 2019: apartado 5.12.2 (págs. 66–67) y tabla 15 (pág. 49).
+3. Real Decreto 223/2008, de 15 de febrero, ITC-LAT 07 «Líneas aéreas con conductores desnudos»: apartado 5.2, tabla 15, y apartado 5.12.2. BOE-A-2008-5269, texto consolidado. <https://www.boe.es/eli/es/rd/2008/02/15/223/con> (consultado el 02.12.2026). Explicaciones: «Guía Técnica de Aplicación ITC-LAT 07», Ministerio de Industria, edición 2, abril de 2019.
 4. LineReach, supuestos (`docs/ASSUMPTIONS.md`, A3). <https://github.com/ElviraGD-lab/linereach/blob/main/docs/ASSUMPTIONS.md>
 5. LineReach, reglas de comprobación, apartado «Changes to these rules», anotaciones del 29.11.2026 (`CHECKS.md`). <https://github.com/ElviraGD-lab/linereach/blob/main/CHECKS.md>
