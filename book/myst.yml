@@ -17,12 +17,18 @@ project:
         - file: es/00-prologue.md
         - file: es/how-to-work.md
         - file: es/01-1-what-we-build.md
+        - file: es/01-2-how-we-count.md
+        - file: es/02-1-install-qgis.md
+        - file: es/02-2-project-folder.md
     - title: English
       children:
         - file: en/index.md
         - file: en/00-prologue.md
         - file: en/how-to-work.md
         - file: en/01-1-what-we-build.md
+        - file: en/01-2-how-we-count.md
+        - file: en/02-1-install-qgis.md
+        - file: en/02-2-project-folder.md
 site:
   template: book-theme
   options:
