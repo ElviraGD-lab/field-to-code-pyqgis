@@ -1,0 +1,236 @@
+---
+title: "The project folder and the first file of code"
+---
+
+## Where we left off
+
+QGIS 4.4 is installed. We opened the Python Console in it and asked QGIS its first questions: what version it is, which Python is inside it and where the profile with our settings lies. We typed each line in the console, and the answer appeared at once. But everything we typed will vanish as soon as we close QGIS, and we have not yet decided where the project's data and results will live.
+
+## What we want to know
+
+In this lesson we set up the place where the whole project will live: a folder with a clear order inside, a QGIS project with the right coordinate reference system, and the first file of code, which can be saved and run again. At the same time we agree on how we will work with each lesson from now on, so that a month from now we are not hunting for where things are.
+
+By the end of the lesson we will have the folder `linereach_lena`, and in it the project file `linereach_lena.qgz` and the file `02_02_project.py`, which asks the project where it lies and which coordinate reference system it is in.
+
+## Why order matters from the first day
+
+While the project has one file, order seems unnecessary. But very soon we will have downloaded boundaries, lines from two sources, buildings from the cadastre, dozens of intermediate layers and files of code for every lesson. If all of this lies in one heap, within a week it is no longer clear which file was downloaded and which was calculated, and whether it can be deleted.
+
+So from the start we divide everything into three kinds of things, each with its own folder. Source data – what we downloaded: we never edit it, because it is the reference point we can always return to. Results – everything we calculated: these can be deleted at any moment and calculated again, as long as there is code. And the code itself – the files by which the result is obtained from the data. It is the code that is the most valuable thing in the folder: data can be downloaded again and results can be recalculated, but the way we obtained them is kept only in the code.
+
+## Folder structure
+
+```
+linereach_lena/
+├── linereach_lena.qgz
+├── data/
+├── output/
+└── scripts/
+```
+
+- `data/` – downloaded data, as they came. Read only.
+- `output/` – everything we calculated.
+- `scripts/` – files of code, one per lesson.
+- `linereach_lena.qgz` – the QGIS project: which layers are open, how they are drawn, which coordinate reference system the map is in.
+
+We write the names in English, in lower case, without spaces and without accented letters, and we join words with an underscore. It is not about looks. In code, the path to a file is text, and a space or the letter `ñ` in that text will sooner or later break a calculation somewhere, especially when the same code is run on another system.
+
+## Creating the folder
+
+The most convenient place for the folder is the user's home folder. We create it the usual way, with the mouse, and inside it three empty folders: `data`, `output`, `scripts`. Code that creates folders by itself we will write later, when we get to working with files.
+
+**macOS:** in Finder the home folder is the folder with the user's name; the path will be `/Users/<name>/linereach_lena`.
+
+**Windows:** in File Explorer the home folder is `C:\Users\<name>`; the path will be `C:\Users\<name>\linereach_lena`. In Windows the parts of a path are separated by a backslash `\`, not by `/`. (not tested on our computer)
+
+**Linux:** the home folder is `/home/<name>`; the path will be `/home/<name>/linereach_lena`. (not tested on our computer)
+
+## The QGIS project
+
+We open QGIS 4.4 and start a new project: **Project → New**.
+
+Straight away we set the project's coordinate reference system. We open **Project → Properties…**, the **CRS** tab, search for `25830` and choose **ETRS89 / UTM zone 30N**. This is the same system in which we will calculate distances. The project's coordinate reference system determines how the map is drawn on the screen; the data in the layers do not change because of it, and each layer keeps its own. But when the map on the screen is in metres rather than degrees, the measuring tool and everything we see with our own eyes agree with what we calculate.
+
+Now we save: **Project → Save As…**, choose the folder `linereach_lena` and the file name `linereach_lena`. QGIS adds the extension `.qgz` by itself.
+
+```{figure} ../images/ch02-02-project-crs.png
+:alt: The Project Properties window, CRS tab, with ETRS89 / UTM zone 30N selected (EPSG:25830)
+:width: 80%
+
+The **Project Properties** window, **CRS** tab, with **ETRS89 / UTM zone 30N** selected (EPSG:25830).
+```
+
+The project has one setting worth knowing from the very beginning: how it remembers where the layer files are. It can record the full path, from the root of the disk, or the path relative to the project folder, for example `data/boundary.gpkg`. With full paths the project breaks as soon as the folder is moved to another computer or another place. With relative ones it opens anywhere, as long as the folder moved as a whole. In QGIS 4.4 relative paths are the default; the setting is in **Project → Properties… → General**, on the **Save paths** line.
+
+## Asking the project about itself
+
+We open the Python Console (**Plugins → Python Console**) and ask the project where it lies:
+
+```python
+QgsProject.instance().fileName()
+```
+
+We go through the words. `QgsProject` is the QGIS project, the one open in the window now. The prefix `Qgs`, as always, says that this is a part of QGIS. `instance()` means "instance": in QGIS only one project is open at a time, and `instance()` returns exactly that one. The brackets, as before, mean "do it". Then comes a dot and `fileName()` – "file name": from the open project, do "give the file name".
+
+If we had asked this before saving, the answer would have been an empty string `''`: an unsaved project has no file yet. After saving, the answer is the full path to `linereach_lena.qgz`. Our project folder lies inside the folder with the book's working files, so the path is:
+
+```
+'/Users/admin/projects/field-to-code-pyqgis-ru/linereach_lena/linereach_lena.qgz'
+```
+
+Everyone's path will be different: with a different user name and wherever their folder lies.
+
+Two more questions in the same way:
+
+```python
+QgsProject.instance().homePath()
+QgsProject.instance().crs().authid()
+```
+
+`homePath()` is the project's "home path", that is, the folder in which its file lies. All relative paths are counted from it. `crs()` is the project's coordinate reference system, and `authid()` is its code in the EPSG registry. Here there are two dots in a row, and they are read in order, from left to right: from the project take the coordinate reference system, and from that the code. Our answers:
+
+```
+'/Users/admin/projects/field-to-code-pyqgis-ru/linereach_lena'
+'EPSG:25830'
+```
+
+## From the console to a file
+
+The console is good for asking a question and seeing the answer at once, but it remembers nothing after QGIS is closed. Code that has to stay we write into a file.
+
+For this QGIS has an editor. It opens with the **Show Editor** button on the Python Console toolbar and appears to the right of the console. We create a new file in it and type:
+
+```python
+# Lesson 2.2: ask the open QGIS project about itself.
+# Run it from the Python Console editor with the project linereach_lena.qgz open.
+
+print(QgsProject.instance().fileName())
+print(QgsProject.instance().homePath())
+print(QgsProject.instance().crs().authid())
+```
+
+Lines that start with a hash sign `#` are comments. Python skips them; they are written for people: what the file does and how to run it. We write them in English, like all the code of the book.
+
+And a new word, `print`. In the console the answer appeared by itself, but when a file runs, Python shows nothing until asked to. `print(...)` means "print what is in the brackets". Inside the brackets is the same question to the project as in the console, so there are two pairs of brackets here: the outer pair belongs to `print`, the inner one to the question itself.
+
+We save the file in the `scripts` folder under the name `02_02_project.py` and run it with the **Run Script** button in the editor. Three lines appear in the console. Ours are:
+
+```
+/Users/admin/projects/field-to-code-pyqgis-ru/linereach_lena/linereach_lena.qgz
+/Users/admin/projects/field-to-code-pyqgis-ru/linereach_lena
+EPSG:25830
+```
+
+The answers are the same as in the console, but without quotation marks. The console shows a value the way it is written in code, and in code text is written in quotation marks. `print` prints the text itself and needs no quotation marks.
+
+Before the answer one more long line appears in the console, starting with `exec(compile(Path(`. No person typed it: this is how QGIS itself runs our file. If the file is not saved yet (its name on the editor tab has an asterisk `*`), QGIS runs a temporary copy, and this line will contain the path to a temporary folder, not to `scripts`. It does not affect the answer, but it is better to save the file before running it: then `scripts` holds exactly the code we ran.
+
+## How we work with each lesson
+
+Now we can agree on the routine we will keep through the whole book.
+
+For each lesson with code we create one file in `scripts/`. The name starts with the number of the chapter and the number of the lesson, as in `02_02_project.py`: the first number is the chapter, the second is the lesson. Then the files line up in order by themselves, and the name shows where the code comes from.
+
+We type the code by hand, run it and compare the answer with what is shown in the lesson. If it does not match, we first look for the difference ourselves: that is the quickest way to learn to read code. And if we do not find it, the book's repository has, in the `code/` folder, the reference file of the lesson under the same name, and we can compare line by line.
+
+What we download goes into `data/` and is not touched again. What we calculate we write to `output/`. We save the project before closing QGIS.
+
+## Did you know
+
+A `.qgz` file is actually an archive, like `.zip`. If we open our `linereach_lena.qgz` with an archiver, inside there are two files: `linereach_lena.qgs`, the project itself as text in XML format, and a small database with styles. QGIS used to save projects directly as `.qgs`, and this can still be done by choosing a different file type when saving. The text `.qgs` takes more space, but it can be opened in any text editor to see what QGIS recorded about each layer.
+
+## Programmer's secrets
+
+The project folder is handy to add to the favourites of the **Browser** panel in QGIS: right-click the folder → **Add as a Favorite**. Then the data and results are always at hand, and there is no need to look for them through the file-open window every time.
+
+The rule "nothing in `data/` is edited" is worth keeping strictly, even when we badly want to fix one value by hand. If the source file is edited, a month later nobody will recall that it differs from the downloaded one, and the result cannot be repeated. An edit is always code that reads the source file and writes the corrected one to `output/`.
+
+## New terms
+
+| Term | What it is |
+|---|---|
+| project file `.qgz` | the QGIS project file: an archive holding the project description in XML and the styles |
+| `.qgs` | the same project without compression, an ordinary text file |
+| project CRS | the project's coordinate reference system: the map on the screen is drawn in it |
+| relative path | a path counted from the project folder, for example `data/boundary.gpkg` |
+| absolute path | a full path, from the root of the disk |
+| `QgsProject` | the QGIS project that is open now |
+| `instance()` | returns the one project that is open |
+| `fileName()` | the path to the project file; an empty string if the project is not saved |
+| `homePath()` | the folder in which the project file lies |
+| `crs()` | the coordinate reference system |
+| `authid()` | the code of the coordinate reference system, for example `EPSG:25830` |
+| `print()` | print a value in the console |
+| comment | a line with `#` that Python skips |
+| script | a file of code that is run as a whole |
+| editor | the code editor in QGIS, opened from the Python Console |
+
+## If something goes wrong
+
+**An empty answer `''`.** `fileName()` and `homePath()` returned an empty string, which means the project is not saved yet, or another, new project is open. We save the project or open `linereach_lena.qgz` and run again.
+
+**`AttributeError: 'builtin_function_or_method' object has no attribute 'fileName'`.** We forgot the brackets after `instance` and wrote `QgsProject.instance.fileName()`. Without brackets `instance` is not executed, and Python tries to find `fileName` on the action itself rather than on the project. Correct: `QgsProject.instance().fileName()`.
+
+**`AttributeError: 'QgsProject' object has no attribute 'filename'`.** A small `n` in `filename`. The project has only `fileName`, with a capital `N`.
+
+**The answer `'EPSG:4326'` instead of `'EPSG:25830'`.** The project's coordinate reference system is the wrong one. This means we did not change it in **Project → Properties… → CRS**, or changed it but did not save the project.
+
+**The file does not run.** If the editor asks to save the file before running it, the file is new and does not lie anywhere yet. We save it in `scripts/` and run it again.
+
+## Your data
+
+We set up the same kind of folder for our own municipality: `linereach_` followed by its name in Latin letters, in lower case, without spaces or accents. If the municipality lies in another UTM zone, the project's coordinate reference system will be different: for the western part of Spain it is EPSG:25829 (ETRS89 / UTM zone 29N), for the eastern part EPSG:25831 (zone 31N). We run the same file `02_02_project.py`. The third line should show the code of our own coordinate reference system.
+
+## Three questions to think about
+
+1. Why do we never edit the source data in `data/` by hand?
+
+:::{dropdown} Answer
+Because they are the reference point. If they are edited, the result can no longer be repeated: nobody will know that the file differs from the downloaded one. Any edit is made by code that reads the source file and writes the corrected one to `output/`; then the edit itself is recorded and repeatable.
+:::
+
+2. Why does the project need relative paths if everything works on our computer with full ones too?
+
+:::{dropdown} Answer
+So that the project opens on another computer or after the folder is moved. A full path is tied to one place on one disk. A relative one is counted from the project folder and stays correct wherever the folder is moved as a whole.
+:::
+
+3. Why is `print` needed in a file but not in the console?
+
+:::{dropdown} Answer
+The console itself shows the result of the last line we typed. When a file runs, Python executes the lines one after another and shows nothing until asked. `print` is that request.
+:::
+
+## Three exercises
+
+1. Add to the file `02_02_project.py` a line that prints not the code but the full name of the project's coordinate reference system. A hint is in the name: the English word for it is `description`.
+
+:::{dropdown} Answer
+```python
+print(QgsProject.instance().crs().description())
+```
+
+For us this line printed `ETRS89 / UTM zone 30N`. It is the same name we chose in **Project Properties**.
+:::
+
+2. Add to the same file a line that prints the QGIS version, so that the output shows which version the code was run in.
+
+:::{dropdown} Answer
+```python
+print(Qgis.version())
+```
+
+For us: `4.4.0-Auckland`. Recording the version next to the result is the same idea as in the LineReach run report: later it lets us understand why a result differs on another version.
+:::
+
+3. Why did we choose EPSG:25830 for the distances from buildings to lines, and not EPSG:4326, in which the OpenStreetMap data arrive?
+
+:::{dropdown} Answer
+In EPSG:4326 the coordinates are degrees of latitude and longitude, and a distance in it comes out in fractions of a degree; moreover, a degree of longitude and a degree of latitude are different numbers of metres. EPSG:25830 is a projection in metres for zone 30, in which Lena lies, and a distance in it is metres on the ground. So before distances are calculated, all layers are transformed to EPSG:25830.
+:::
+
+## Notes and sources
+
+1. The code answers and error messages were obtained by us on 02.12.2026 in QGIS 4.4.0 (Python from QGIS, macOS, Intel processor): the empty answers of the unsaved project; after saving, the file path, the project folder, `EPSG:25830`, `ETRS89 / UTM zone 30N`; relative paths by default; the contents of the `.qgz` archive; the texts of the two `AttributeError` messages.
+2. QGIS Python API, class `QgsProject`. <https://qgis.org/pyqgis/4.2/core/QgsProject.html>
+3. EPSG registry: EPSG:25830, ETRS89 / UTM zone 30N. <https://epsg.io/25830>

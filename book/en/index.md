@@ -20,3 +20,6 @@ The book is being written now: new lessons appear as the project moves forward. 
 - [Prologue. Homes by the lines and the road to them](00-prologue.md)
 - [How to work with this book](how-to-work.md)
 - [What we build and for whom](01-1-what-we-build.md)
+- [How we count, and how we will know the calculation can be trusted](01-2-how-we-count.md)
+- [Installing QGIS 4.4 and finding the Python inside it](02-1-install-qgis.md)
+- [The project folder and the first file of code](02-2-project-folder.md)
