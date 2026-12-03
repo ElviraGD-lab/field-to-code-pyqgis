@@ -1,5 +1,7 @@
 ---
 title: "From Field to Code: PyQGIS from Scratch"
+site:
+  hide_footer_links: true
 ---
 
 **We're building a real tool for QGIS, and learning to write code along the way – from scratch.**
