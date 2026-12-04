@@ -101,11 +101,11 @@ Nuestras reglas se escribieron el 19 de noviembre de 2026, antes de descargar ni
 | Distancias | muestra aleatoria de edificios cerca de las líneas y lejos de ellas, a ojo sobre la ortofoto del PNOA | en la ortofoto el edificio está claramente en otro intervalo que en el cálculo |
 | Sumas | viviendas por subáreas frente a viviendas por edificios | las sumas no coinciden exactamente |
 | Viviendas | viviendas del catastro frente a un recuento oficial independiente del mismo territorio | grandes discrepancias que no sabemos explicar |
-| Tiempo de viaje | varias rutas a mano y una fórmula independiente para vehículos de bomberos | un tiempo de otro orden de magnitud |
+| Tiempo de viaje | varias rutas a mano y una comparación con un motor de rutas independiente (openrouteservice) en una muestra aleatoria de pares «parque – edificio» | un tiempo de otro orden de magnitud |
 | Portabilidad | la misma herramienta en Cabrales sin cambiar el código | hay que cambiar el código |
 | Robustez | recálculo con otros límites de intervalo y otras velocidades | la lista de tramos de línea prioritarios cambia por completo |
 
-Las reglas se pueden cambiar, pero solo a la vista. El 29 de noviembre las cambiamos dos veces —pasamos de la franja de la norma a los intervalos y sustituimos «parroquias» por «subáreas»— y los dos cambios están anotados con fecha y motivo [2]. Si una regla cambia después de que hayan aparecido resultados, hay que mostrarlos con las dos versiones de la regla.
+Las reglas se pueden cambiar, pero solo a la vista. El 29 de noviembre las cambiamos dos veces —pasamos de la franja de la norma a los intervalos y sustituimos «parroquias» por «subáreas»— y los dos cambios están anotados con fecha y motivo [2]. El 4 de diciembre cambiamos una más: en lugar de una fórmula independiente de tiempos de viaje, para la que no encontramos ninguna validada en carreteras de montaña, comparamos nuestros tiempos con un motor de rutas independiente. También trabaja sobre las carreteras de OpenStreetMap, así que comprueba nuestro grafo, el algoritmo y las velocidades, pero no las propias carreteras; esto también está anotado [2]. Si una regla cambia después de que hayan aparecido resultados, hay que mostrarlos con las dos versiones de la regla.
 
 ## Dato curioso
 
@@ -191,7 +191,7 @@ La distribuidora necesita los tramos de línea: decide qué tramos inspeccionar 
 ## Notas y fuentes
 
 1. Real Decreto 223/2008, de 15 de febrero, ITC-LAT 07 «Líneas aéreas con conductores desnudos»: apartado 5.2 (Del, Dpp, Dadd; tabla 15) y apartado 5.12.2. BOE-A-2008-5269, texto consolidado. <https://www.boe.es/eli/es/rd/2008/02/15/223/con> (consultado el 02.12.2026).
-2. LineReach, reglas de comprobación (`CHECKS.md`), primera anotación 19.11.2026, cambios 29.11.2026. <https://github.com/ElviraGD-lab/linereach/blob/main/CHECKS.md>
+2. LineReach, reglas de comprobación (`CHECKS.md`), primera anotación 19.11.2026, cambios 29.11.2026 y 04.12.2026. <https://github.com/ElviraGD-lab/linereach/blob/main/CHECKS.md>
 3. LineReach, supuestos (`docs/ASSUMPTIONS.md`), A2, A3, A4; las cifras de A3 proceden del cálculo de prueba en Lena del 29.11.2026. Datos: © OpenStreetMap contributors (ODbL 1.0); BTN CC-BY 4.0 ign.es. <https://github.com/ElviraGD-lab/linereach/blob/main/docs/ASSUMPTIONS.md>
 4. LineReach, archivo de configuración `config/distance_bands.csv`. <https://github.com/ElviraGD-lab/linereach/blob/main/config/distance_bands.csv>
 5. Dirección General del Catastro, INSPIRE Buildings, Lena (33033), datos del 21.08.2026: el número de viviendas del ejercicio 3 es recuento nuestro.
