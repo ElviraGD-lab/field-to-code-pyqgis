@@ -23,3 +23,5 @@ El libro se está escribiendo ahora: las lecciones nuevas van saliendo a medida 
 - [Cómo calculamos y cómo sabremos que podemos fiarnos del cálculo](01-2-how-we-count.md)
 - [Instalamos QGIS 4.4 y encontramos Python dentro de él](02-1-install-qgis.md)
 - [La carpeta del proyecto y el primer archivo con código](02-2-project-folder.md)
+- [Calculamos el margen de la norma con nuestro propio código](03-1-strip-from-the-norm.md)
+- [En OpenStreetMap la tensión está escrita como texto](03-2-voltage-as-text.md)

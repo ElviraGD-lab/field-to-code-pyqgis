@@ -25,3 +25,5 @@ The book is being written now: new lessons appear as the project moves forward. 
 - [How we count, and how we will know the calculation can be trusted](01-2-how-we-count.md)
 - [Installing QGIS 4.4 and finding the Python inside it](02-1-install-qgis.md)
 - [The project folder and the first file of code](02-2-project-folder.md)
+- [Calculating the regulation's margin with our own code](03-1-strip-from-the-norm.md)
+- [In OpenStreetMap the voltage is written as text](03-2-voltage-as-text.md)

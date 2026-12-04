@@ -198,5 +198,5 @@ Necesitan la capa de edificios residenciales: la distancia de cada uno a la lín
 
 1. QGIS, página de descarga (Download QGIS for your platform). <https://qgis.org/download/> (consultado el 02.12.2026).
 2. QGIS, Road Map: plan de versiones. <https://qgis.org/resources/roadmap/> (consultado el 01.12.2026).
-3. QGIS Python API, clase `QgsUserProfileManager`. <https://qgis.org/pyqgis/4.2/core/QgsUserProfileManager.html> (consultado el 02.12.2026).
+3. QGIS Python API, clase `QgsUserProfileManager`. <https://qgis.org/pyqgis/4.4/core/QgsUserProfileManager.html> (consultado el 05.12.2026).
 4. Las respuestas de la consola (`'4.4.0-Auckland'`, `'3.12.11 …'`, la ruta al perfil, `40400`; para la 4.2.2, `40202`) las obtuvimos el 02.12.2026 en la ventana de QGIS 4.4.0 (Python Console) y ejecutando Python desde QGIS 4.2.2; macOS, procesador Intel.
