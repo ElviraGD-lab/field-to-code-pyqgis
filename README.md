@@ -11,7 +11,7 @@ Book 1 of the *From Field to Code* series. Written in Spanish and English.
 
 ## What you build
 
-**LineReach**, a QGIS 4 tool that answers one question for any municipality: which residential buildings stand close to overhead power lines, and how long fire crews take to reach them, by day and by night. It starts as a Processing algorithm and ends as a QGIS plugin. The worked example is Lena, in Asturias (Spain).
+**LineReach**, a QGIS tool (for QGIS 3.44 and 4.x) that answers one question for any municipality: which residential buildings stand close to overhead power lines, and how long fire crews take to reach them, by day and by night. It starts as a Processing algorithm and ends as a QGIS plugin. The worked example is Lena, in Asturias (Spain).
 
 The tool has its own repository, with the specification, the assumptions, the data register and the checks: https://github.com/ElviraGD-lab/linereach
 

@@ -101,11 +101,11 @@ Our rules were written on 19 November 2026, before any data were downloaded, and
 | Distances | a random sample of buildings near the lines and far from them, checked by eye on the PNOA orthophoto | on the orthophoto the building is clearly in a different band than in the calculation |
 | Sums | dwellings by sub-area against dwellings by building | the sums do not agree exactly |
 | Dwellings | cadastre dwellings against an independent official count for the same territory | large discrepancies that we cannot explain |
-| Travel time | several routes by hand and an independent formula for fire engines | a time of a different order |
+| Travel time | several routes by hand and a comparison with an independent routing engine (openrouteservice) on a random sample of station–building pairs | a time of a different order |
 | Portability | the same tool on Cabrales without changing the code | the code has to be changed |
 | Robustness | recalculation with other band boundaries and speeds | the list of priority line sections changes completely |
 
-The rules can be changed, but only openly. On 29 November we changed them twice – we moved from the strip in the regulation to distance bands and replaced "parishes" with "sub-areas" – and both changes are recorded with the date and the reason [2]. If a rule changes after results have appeared, the results have to be shown under both versions of the rule.
+The rules can be changed, but only openly. On 29 November we changed them twice – we moved from the strip in the regulation to distance bands and replaced "parishes" with "sub-areas" – and both changes are recorded with the date and the reason [2]. On 4 December we changed one more: instead of an independent travel-time formula, for which we found none validated on mountain roads, we compare our times with an independent routing engine. It also works on OpenStreetMap roads, so it checks our graph, algorithm and speeds, but not the roads themselves; this is recorded too [2]. If a rule changes after results have appeared, the results have to be shown under both versions of the rule.
 
 ## Did you know
 
@@ -191,7 +191,7 @@ The company needs the line sections: it decides which sections to inspect and cl
 ## Notes and sources
 
 1. Real Decreto 223/2008, de 15 de febrero, ITC-LAT 07 «Líneas aéreas con conductores desnudos»: section 5.2 (Del, Dpp, Dadd; table 15) and section 5.12.2. BOE-A-2008-5269, consolidated text. <https://www.boe.es/eli/es/rd/2008/02/15/223/con> (accessed 02.12.2026).
-2. LineReach, rules of checking (`CHECKS.md`), first entry 19.11.2026, changes 29.11.2026. <https://github.com/ElviraGD-lab/linereach/blob/main/CHECKS.md>
+2. LineReach, rules of checking (`CHECKS.md`), first entry 19.11.2026, changes 29.11.2026 and 04.12.2026. <https://github.com/ElviraGD-lab/linereach/blob/main/CHECKS.md>
 3. LineReach, assumptions (`docs/ASSUMPTIONS.md`), A2, A3, A4; the numbers in A3 are from the trial calculation for Lena of 29.11.2026. Data: © OpenStreetMap contributors (ODbL 1.0); BTN CC-BY 4.0 ign.es. <https://github.com/ElviraGD-lab/linereach/blob/main/docs/ASSUMPTIONS.md>
 4. LineReach, settings file `config/distance_bands.csv`. <https://github.com/ElviraGD-lab/linereach/blob/main/config/distance_bands.csv>
 5. Dirección General del Catastro, INSPIRE Buildings, Lena (33033), data of 21.08.2026: the number of dwellings in exercise 3 is our count.
