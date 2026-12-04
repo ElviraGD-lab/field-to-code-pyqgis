@@ -39,7 +39,7 @@ strip_m = max(3.3 + d_el, 5.0)
 
 In the regulation itself this formula is written as `Dadd + Del`. Del is the smallest distance through the air at which a live conductor still does not discharge to an earthed object. Dadd is an addition to it, so that a person or an object does not end up closer than Del to the conductor; it is 3.3 m [1, § 5.2 and 5.12.2]. In our code these will be `d_el` and the number 3.3, while `max(…, 5.0)` says that the margin is never less than five metres.
 
-Del depends on the voltage, and the regulation gives it in table 15 by the highest network voltage `Us` [1, § 5.2]:
+Del depends on the voltage, and the regulation gives it in table 15 by the highest voltage of the network `Us` [1, § 5.2]:
 
 | Line | `Us`, kV | `d_el`, m | `3.3 + d_el`, m | `strip_m`, m |
 |---|---|---|---|---|
@@ -125,7 +125,7 @@ The rules of checking, the assumptions and the settings sit in git next to the c
 | positional error | how far a feature on the map is shifted from its place on the ground |
 | Del | the smallest distance through the air from a conductor to an earthed object at which there is still no discharge; depends on the voltage |
 | Dadd | the addition to Del that keeps a person or an object from coming closer to the conductor than Del; 3.3 m |
-| Us | the highest network voltage, by which Del is chosen (24 kV for a 20 kV line) |
+| Us | the highest voltage of the network, by which Del is chosen (24 kV for a 20 kV line) |
 | servidumbre de vuelo | the strip beneath the conductors, over which the line passes |
 | bias | a systematic error: the answer is always shifted in the same direction |
 | lower bound | the real value is not less than this |

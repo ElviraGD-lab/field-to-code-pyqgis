@@ -198,5 +198,5 @@ They need the layer of residential buildings: the distance from each to a line, 
 
 1. QGIS, download page (Download QGIS for your platform). <https://qgis.org/download/> (accessed 02.12.2026).
 2. QGIS, Road Map: release schedule. <https://qgis.org/resources/roadmap/> (accessed 01.12.2026).
-3. QGIS Python API, class `QgsUserProfileManager`. <https://qgis.org/pyqgis/4.2/core/QgsUserProfileManager.html> (accessed 02.12.2026).
+3. QGIS Python API, class `QgsUserProfileManager`. <https://qgis.org/pyqgis/4.4/core/QgsUserProfileManager.html> (accessed 05.12.2026).
 4. The console answers (`'4.4.0-Auckland'`, `'3.12.11 …'`, the profile path, `40400`; for 4.2.2 – `40202`) were obtained by us on 02.12.2026 in the QGIS 4.4.0 window (Python Console) and by running Python from QGIS 4.2.2; macOS, Intel processor.
