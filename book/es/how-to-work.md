@@ -42,7 +42,7 @@ Un ordenador con macOS, Windows o Linux y conexión a internet: los datos los to
 
 Un solo programa: QGIS, versión 4.4 o posterior. Es gratuito y ya lleva Python dentro, así que no tienes que instalarlo aparte. Cómo instalar QGIS en cada uno de los tres sistemas se explica al principio del libro, antes de la primera línea de código.
 
-Más adelante, cuando el script empiece a convertirse en herramienta, harán falta otros dos programas gratuitos: un editor de código y git. También los instalamos en el momento en que hacen falta, no antes.
+Más adelante harán falta otros dos programas gratuitos: un editor de código, cuando empecemos a escribir los documentos del proyecto, y git, cuando el script empiece a convertirse en herramienta. También los instalamos en el momento en que hacen falta, no antes.
 
 Nosotros trabajamos en macOS. Donde en Windows o en Linux algo se hace de otra manera, se dice en ese mismo lugar. Si en otro sistema no hemos ejecutado la acción nosotros mismos, sino que la hemos tomado de la documentación, también queda indicado.
 
@@ -76,7 +76,7 @@ Todo está abierto y puedes usarlo todo.
 
 En el repositorio del libro, en la carpeta `code/`, está el archivo de referencia de cada lección con código: `code/chNN/NN_MM_name.py`, donde `NN` es el número del capítulo y `MM` el número de la lección. Cada uno de estos archivos lo hemos ejecutado en QGIS antes de publicarlo, y la salida que se muestra en la lección es la de esa misma ejecución. Los archivos aparecen junto con las lecciones. Sirven para cotejar cuando tu resultado no coincide con el nuestro, pero teclear el código tú mismo sigue siendo más provechoso.
 
-La herramienta tiene su propio repositorio, `linereach`. En él está la descripción de la herramienta: qué hace y qué no hace, qué simplificaciones hemos aceptado, de dónde vienen los datos y en qué condiciones se pueden usar, y cómo comprobamos el resultado. Allí están también los archivos de configuración y, a medida que avanza el trabajo, el propio código.
+La herramienta tiene su propio repositorio, `linereach`. En él están los mismos documentos y archivos de configuración que, a lo largo del libro, escribimos en nuestra carpeta de la herramienta: el pliego de condiciones, los supuestos, el registro de datos con sus licencias, las reglas de comprobación y los archivos de configuración, y, a medida que avanza el trabajo, el propio código. Igual que los archivos de referencia de las lecciones, sirven para comparar; nuestros propios documentos y configuración los escribimos nosotros.
 
 El código se publica con licencia Apache 2.0: puedes usarlo, modificarlo e incluirlo en tu propio trabajo, también comercial. El texto y las figuras, con CC BY 4.0: también puedes usarlos y transformarlos, siempre que cites la autoría. Los datos tienen sus propias licencias, anotadas en el registro de datos de la herramienta, y son las que hay que vigilar con más cuidado, sobre todo si el resultado se publica.
 

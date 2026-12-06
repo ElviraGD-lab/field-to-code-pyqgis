@@ -72,10 +72,10 @@ QgsProject.instance().fileName()
 
 We go through the words. `QgsProject` is the QGIS project, the one open in the window now. The prefix `Qgs`, as always, says that this is a part of QGIS. `instance()` means "instance": in QGIS only one project is open at a time, and `instance()` returns exactly that one. The brackets, as before, mean "do it". Then comes a dot and `fileName()` – "file name": from the open project, do "give the file name".
 
-If we had asked this before saving, the answer would have been an empty string `''`: an unsaved project has no file yet. After saving, the answer is the full path to `linereach_lena.qgz`. Our project folder lies inside the folder with the book's working files, so the path is:
+If we had asked this before saving, the answer would have been an empty string `''`: an unsaved project has no file yet. After saving, the answer is the full path to `linereach_lena.qgz`. On macOS the answer looks like this, only with the user name instead of `<name>`; on Windows and Linux the path will be as in the section "Creating the folder":
 
 ```
-'/Users/admin/projects/field-to-code-pyqgis-ru/linereach_lena/linereach_lena.qgz'
+'/Users/<name>/linereach_lena/linereach_lena.qgz'
 ```
 
 Everyone's path will be different: with a different user name and wherever their folder lies.
@@ -87,10 +87,10 @@ QgsProject.instance().homePath()
 QgsProject.instance().crs().authid()
 ```
 
-`homePath()` is the project's "home path", that is, the folder in which its file lies. All relative paths are counted from it. `crs()` is the project's coordinate reference system, and `authid()` is its code in the EPSG registry. Here there are two dots in a row, and they are read in order, from left to right: from the project take the coordinate reference system, and from that the code. Our answers:
+`homePath()` is the project's "home path", that is, the folder in which its file lies. All relative paths are counted from it. `crs()` is the project's coordinate reference system, and `authid()` is its code in the EPSG registry. Here there are two dots in a row, and they are read in order, from left to right: from the project take the coordinate reference system, and from that the code. The answers on macOS:
 
 ```
-'/Users/admin/projects/field-to-code-pyqgis-ru/linereach_lena'
+'/Users/<name>/linereach_lena'
 'EPSG:25830'
 ```
 
@@ -113,11 +113,11 @@ Lines that start with a hash sign `#` are comments. Python skips them; they are 
 
 And a new word, `print`. In the console the answer appeared by itself, but when a file runs, Python shows nothing until asked to. `print(...)` means "print what is in the brackets". Inside the brackets is the same question to the project as in the console, so there are two pairs of brackets here: the outer pair belongs to `print`, the inner one to the question itself.
 
-We save the file in the `scripts` folder under the name `02_02_project.py` and run it with the **Run Script** button in the editor. Three lines appear in the console. Ours are:
+We save the file in the `scripts` folder under the name `02_02_project.py` and run it with the **Run Script** button in the editor. Three lines appear in the console. On macOS they are:
 
 ```
-/Users/admin/projects/field-to-code-pyqgis-ru/linereach_lena/linereach_lena.qgz
-/Users/admin/projects/field-to-code-pyqgis-ru/linereach_lena
+/Users/<name>/linereach_lena/linereach_lena.qgz
+/Users/<name>/linereach_lena
 EPSG:25830
 ```
 

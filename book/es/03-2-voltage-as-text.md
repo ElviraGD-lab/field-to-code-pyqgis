@@ -1,7 +1,5 @@
 ---
 title: "En OpenStreetMap la tensión está escrita como texto"
-site:
-  hide_footer_links: true
 ---
 
 ## Dónde lo dejamos

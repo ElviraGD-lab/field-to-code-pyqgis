@@ -4,7 +4,7 @@ title: "Instalamos QGIS 4.4 y encontramos Python dentro de él"
 
 ## Dónde lo dejamos
 
-Acordamos qué construimos y lo escribimos en el pliego de condiciones de LineReach: la pregunta, tres usuarios, seis resultados. También acordamos cómo calculamos: la distancia desde la fachada del edificio hasta la línea del mapa, en metros, en el sistema de referencia de coordenadas EPSG:25830, cinco intervalos, cada uno con el límite inferior dentro del intervalo y el superior fuera. Y escribimos seis reglas de comprobación antes de calcular nada. Todo esto, de momento, solo está en papel y en el repositorio de la herramienta. Todavía no hemos instalado programas ni escrito código.
+Acordamos qué construimos: la pregunta, tres usuarios, seis resultados. También acordamos cómo calculamos: la distancia desde la fachada del edificio hasta la línea del mapa, en metros, en el sistema de referencia de coordenadas EPSG:25830, cinco intervalos, cada uno con el límite inferior dentro del intervalo y el superior fuera. Y decidimos con qué seis reglas comprobaremos el resultado antes de calcular nada. Todo esto, de momento, son solo decisiones nuestras: todavía no hemos instalado programas ni escrito código, y aún no tenemos ningún archivo del proyecto.
 
 ## Qué queremos saber
 
@@ -36,7 +36,7 @@ Todos los instaladores están en la página de descarga de QGIS [1]. Son distint
 
 ## Dos versiones en el mismo ordenador
 
-Si en el ordenador ya hay otro QGIS, no hace falta desinstalarlo. Nosotros, por ejemplo, conservamos junto a la 4.4.0 la 4.2.2, con la que se escribió antes el libro: en la carpeta **Applications** son simplemente dos aplicaciones distintas, `QGIS-final-4_2_2` y `QGIS-final-4_4_0`. En Windows, el instalador en red de OSGeo4W permite tener varias versiones una junto a otra [1].
+Si en el ordenador ya hay otro QGIS, no hace falta desinstalarlo. En macOS cada versión se instala como una aplicación aparte en la carpeta **Applications**, con el número de versión en el nombre, así que dos versiones conviven sin problema. En Windows, el instalador en red de OSGeo4W permite tener varias versiones una junto a otra [1].
 
 Eso sí, hay una cosa que conviene saber: dónde se guarda la configuración. De eso trata el apartado siguiente.
 
@@ -44,7 +44,7 @@ Eso sí, hay una cosa que conviene saber: dónde se guarda la configuración. De
 
 Todo lo que configuramos en QGIS —el idioma de la interfaz, los paneles, las conexiones a servicios web, los complementos instalados— QGIS no lo guarda dentro del programa, sino en una carpeta aparte que se llama perfil de usuario [3]. Puede haber varios perfiles: por ejemplo, uno para estudiar y otro para trabajar, cada uno con sus complementos. Si no hacemos nada, QGIS crea un perfil llamado `default`.
 
-En nuestro macOS, los perfiles están en la carpeta `~/Library/Application Support/QGIS/`, y dentro de ella hay dos carpetas: `QGIS3` para las versiones de la serie 3 y `QGIS4` para la serie 4. De aquí sale una conclusión práctica: la 3.44 y la 4.4 no comparten configuración, mientras que la 4.2.2 y la 4.4.0 trabajan con los mismos perfiles. Es cómodo, pero si algún complemento solo funciona en una de las versiones, se verá igualmente en las dos.
+En nuestro macOS, los perfiles están en la carpeta `~/Library/Application Support/QGIS/`, y dentro de ella hay dos carpetas: `QGIS3` para las versiones de la serie 3 y `QGIS4` para la serie 4. De aquí sale una conclusión práctica: la 3.44 y la 4.4 no comparten configuración, mientras que todas las versiones de la serie 4 trabajan con los mismos perfiles. Es cómodo, pero si algún complemento solo funciona en una de las versiones, se verá igualmente en las dos.
 
 No hace falta buscar esta carpeta a mano en cada sistema: QGIS mismo nos dice dónde está el perfil activo. Lo hacemos con código: será la tercera de nuestras primeras líneas.
 
@@ -93,13 +93,13 @@ La tercera línea pregunta dónde está el perfil:
 QgsApplication.qgisSettingsDirPath()
 ```
 
-`QgsApplication` es el propio programa QGIS mientras está en marcha. El prefijo `Qgs` aparece en los nombres de casi todas las partes de QGIS a las que se puede acceder desde el código. `qgisSettingsDirPath` significa en inglés «ruta a la carpeta de configuración de QGIS», y los paréntesis vuelven a decir «ejecuta». La respuesta es la ruta a la carpeta del perfil activo. La nuestra es esta:
+`QgsApplication` es el propio programa QGIS mientras está en marcha. El prefijo `Qgs` aparece en los nombres de casi todas las partes de QGIS a las que se puede acceder desde el código. `qgisSettingsDirPath` significa en inglés «ruta a la carpeta de configuración de QGIS», y los paréntesis vuelven a decir «ejecuta». La respuesta es la ruta a la carpeta del perfil activo. En macOS tiene este aspecto, solo que en lugar de `<name>` estará el nombre de usuario:
 
 ```
-'/Users/admin/Library/Application Support/QGIS/QGIS4/profiles/Elvira Gayanova/'
+'/Users/<name>/Library/Application Support/QGIS/QGIS4/profiles/default/'
 ```
 
-Al final está el nombre del perfil: en nuestro caso no es `default`, sino un perfil con nombre propio. Antes de él está la carpeta `profiles` dentro de `QGIS4`, de la que hablábamos más arriba. En cada sistema la ruta será distinta, y precisamente por eso se la preguntamos a QGIS en lugar de buscarla a mano.
+Al final está el nombre del perfil. Si no se ha creado ni renombrado ningún perfil, es `default`. Antes de él está la carpeta `profiles` dentro de `QGIS4`, de la que hablábamos más arriba. En cada sistema la ruta será distinta, y precisamente por eso se la preguntamos a QGIS en lugar de buscarla a mano.
 
 ## Dato curioso
 
@@ -109,7 +109,7 @@ La versión de QGIS no solo tiene un número y un nombre, sino también un núme
 Qgis.versionInt()
 ```
 
-A nosotros nos salió `40400`. Para la 4.2.2, lo mismo da `40202`. El número se forma con el número de versión: dos cifras por cada parte, salvo la primera. ¿Para qué sirve un número así? Comparar los textos «4.10» y «4.4» de manera que la 4.10 resulte más nueva no es tan sencillo como parece, pero comparar 41000 y 40400 lo sabe hacer cualquiera. Por eso los complementos a los que les importa en qué versión de QGIS se ejecutan comprueban precisamente este número. El nombre de la versión también se puede obtener aparte: `Qgis.releaseName()` nos devolvió `'Auckland'`.
+A nosotros nos salió `40400`. En la versión 4.2.2 este número sería `40202`. El número se forma con el número de versión: dos cifras por cada parte, salvo la primera. ¿Para qué sirve un número así? Comparar los textos «4.10» y «4.4» de manera que la 4.10 resulte más nueva no es tan sencillo como parece, pero comparar 41000 y 40400 lo sabe hacer cualquiera. Por eso los complementos a los que les importa en qué versión de QGIS se ejecutan comprueban precisamente este número. El nombre de la versión también se puede obtener aparte: `Qgis.releaseName()` nos devolvió `'Auckland'`.
 
 ## Secretos del programador
 
@@ -172,10 +172,10 @@ Porque en cada sistema y para cada usuario la ruta es distinta, y QGIS siempre s
 
 ## Tres ejercicios
 
-1. Ejecutar `Qgis.versionInt()` en la consola de QGIS. ¿Qué número nos sale y por qué para QGIS 4.2.2 es menor? ¿Qué número debería salir en la futura versión 4.6.0?
+1. Ejecutar `Qgis.versionInt()` en la consola de QGIS. ¿Qué número sale? ¿Cuál sería en la versión 4.2.2 y en la futura 4.6.0, y cuál de las tres versiones es la más nueva?
 
 :::{dropdown} Respuesta
-A nosotros, `40400`. Para la 4.2.2, `40202`: 40202 es menor que 40400, así que la 4.2.2 es más antigua. El número se forma con las partes de la versión: la primera parte se escribe tal cual, y cada una de las siguientes, con dos cifras. La 4.4.0 da 4, 04 y 00, juntos `40400`; la 4.2.2 da 4, 02 y 02, juntos `40202`. En la 4.6.0 debería salir `40600`.
+En la 4.4.0, `40400`. En la 4.2.2 sería `40202`: 40202 es menor que 40400, así que la 4.2.2 es más antigua. El número se forma con las partes de la versión: la primera parte se escribe tal cual, y cada una de las siguientes, con dos cifras. La 4.4.0 da 4, 04 y 00, juntos `40400`; la 4.2.2 da 4, 02 y 02, juntos `40202`. En la 4.6.0 debería salir `40600`, y es la más nueva de las tres.
 
 ```python
 Qgis.versionInt()
@@ -199,4 +199,4 @@ Necesitan la capa de edificios residenciales: la distancia de cada uno a la lín
 1. QGIS, página de descarga (Download QGIS for your platform). <https://qgis.org/download/> (consultado el 02.12.2026).
 2. QGIS, Road Map: plan de versiones. <https://qgis.org/resources/roadmap/> (consultado el 01.12.2026).
 3. QGIS Python API, clase `QgsUserProfileManager`. <https://qgis.org/pyqgis/4.4/core/QgsUserProfileManager.html> (consultado el 05.12.2026).
-4. Las respuestas de la consola (`'4.4.0-Auckland'`, `'3.12.11 …'`, la ruta al perfil, `40400`; para la 4.2.2, `40202`) las obtuvimos el 02.12.2026 en la ventana de QGIS 4.4.0 (Python Console) y ejecutando Python desde QGIS 4.2.2; macOS, procesador Intel.
+4. Las respuestas de la consola (`'4.4.0-Auckland'`, `'3.12.11 …'`, la ruta al perfil, `40400`) las obtuvimos el 02.12.2026 en la ventana de QGIS 4.4.0 (Python Console); macOS, procesador Intel.
