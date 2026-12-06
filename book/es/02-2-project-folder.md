@@ -72,10 +72,10 @@ QgsProject.instance().fileName()
 
 Vemos las palabras una a una. `QgsProject` es el proyecto de QGIS, el que está abierto ahora en la ventana. El prefijo `Qgs`, como siempre, indica que es una parte de QGIS. `instance()` significa en inglés «instancia»: en QGIS siempre hay un solo proyecto abierto, e `instance()` devuelve justamente ese. Los paréntesis, como antes, significan «ejecuta». Después vienen el punto y `fileName()`, «nombre de archivo»: del proyecto abierto, ejecuta «dame el nombre de archivo».
 
-Si lo hubiéramos preguntado antes de guardar, la respuesta habría sido una cadena vacía `''`: un proyecto sin guardar todavía no tiene archivo. Después de guardarlo, la respuesta es la ruta completa a `linereach_lena.qgz`. Nuestra carpeta del proyecto está dentro de la carpeta con los archivos de trabajo del libro, así que la ruta es esta:
+Si lo hubiéramos preguntado antes de guardar, la respuesta habría sido una cadena vacía `''`: un proyecto sin guardar todavía no tiene archivo. Después de guardarlo, la respuesta es la ruta completa a `linereach_lena.qgz`. En macOS la respuesta tiene este aspecto, solo que en lugar de `<name>` estará el nombre de usuario; en Windows y Linux la ruta será como en el apartado «Creamos la carpeta»:
 
 ```
-'/Users/admin/projects/field-to-code-pyqgis-ru/linereach_lena/linereach_lena.qgz'
+'/Users/<name>/linereach_lena/linereach_lena.qgz'
 ```
 
 Cada uno tendrá su propia ruta: con otro nombre de usuario y allí donde esté su carpeta.
@@ -87,10 +87,10 @@ QgsProject.instance().homePath()
 QgsProject.instance().crs().authid()
 ```
 
-`homePath()` es la «ruta de inicio» del proyecto, es decir, la carpeta en la que está su archivo. Desde ella se cuentan todas las rutas relativas. `crs()` es el sistema de referencia de coordenadas del proyecto, y `authid()`, su código en el registro EPSG. Aquí hay dos puntos seguidos, y se leen en orden, de izquierda a derecha: del proyecto, toma el sistema de referencia de coordenadas, y de este, el código. Nuestras respuestas:
+`homePath()` es la «ruta de inicio» del proyecto, es decir, la carpeta en la que está su archivo. Desde ella se cuentan todas las rutas relativas. `crs()` es el sistema de referencia de coordenadas del proyecto, y `authid()`, su código en el registro EPSG. Aquí hay dos puntos seguidos, y se leen en orden, de izquierda a derecha: del proyecto, toma el sistema de referencia de coordenadas, y de este, el código. Las respuestas en macOS:
 
 ```
-'/Users/admin/projects/field-to-code-pyqgis-ru/linereach_lena'
+'/Users/<name>/linereach_lena'
 'EPSG:25830'
 ```
 
@@ -113,11 +113,11 @@ Las líneas que empiezan por la almohadilla `#` son comentarios. Python se las s
 
 Y una palabra nueva: `print`. En la consola la respuesta aparecía sola, pero al ejecutar un archivo Python no muestra nada mientras no se le pida. `print(...)` significa «imprime lo que hay entre paréntesis». Dentro de los paréntesis está la misma pregunta al proyecto que en la consola, por eso aquí hay dos pares de paréntesis: el exterior es de `print` y el interior, de la propia pregunta.
 
-Guardamos el archivo en la carpeta `scripts` con el nombre `02_02_project.py` y lo ejecutamos con el botón **Run Script** del editor. En la consola aparecen tres líneas. Las nuestras son estas:
+Guardamos el archivo en la carpeta `scripts` con el nombre `02_02_project.py` y lo ejecutamos con el botón **Run Script** del editor. En la consola aparecen tres líneas. En macOS son estas:
 
 ```
-/Users/admin/projects/field-to-code-pyqgis-ru/linereach_lena/linereach_lena.qgz
-/Users/admin/projects/field-to-code-pyqgis-ru/linereach_lena
+/Users/<name>/linereach_lena/linereach_lena.qgz
+/Users/<name>/linereach_lena
 EPSG:25830
 ```
 

@@ -4,7 +4,7 @@ title: "Installing QGIS 4.4 and finding the Python inside it"
 
 ## Where we left off
 
-We agreed on what we are building and wrote it into the LineReach specification: the question, three users, six outputs. We also agreed on how we count: the distance from the wall of a building to the line on the map, in metres, in the coordinate reference system EPSG:25830, five distance bands, each with its lower boundary inside the band and its upper boundary outside. And we wrote down six rules of checking before we had calculated anything at all. So far all of this exists only on paper and in the tool's repository. We have not installed any programs or written any code.
+We agreed on what we are building: the question, three users, six outputs. We also agreed on how we count: the distance from the wall of a building to the line on the map, in metres, in the coordinate reference system EPSG:25830, five distance bands, each with its lower boundary inside the band and its upper boundary outside. And we decided on six rules for checking the result before we had calculated anything at all. So far all of this is only our decisions: we have not installed any programs or written any code, and we do not have a single project file yet.
 
 ## What we want to know
 
@@ -36,7 +36,7 @@ All the installers are on the QGIS download page [1]. They differ from system to
 
 ## Two versions on one computer
 
-If another QGIS is already on the computer, there is no need to remove it. We, for example, still have 4.2.2, on which the book was written earlier, next to 4.4.0: in the **Applications** folder these are simply two different applications, `QGIS-final-4_2_2` and `QGIS-final-4_4_0`. On Windows the OSGeo4W network installer makes it possible to keep several versions side by side [1].
+If another QGIS is already on the computer, there is no need to remove it. On macOS each version is installed as a separate application in the **Applications** folder, with the version number in its name, so two versions live side by side without trouble. On Windows the OSGeo4W network installer makes it possible to keep several versions side by side [1].
 
 There is one thing worth knowing here: where the settings are kept. The next section is about that.
 
@@ -44,7 +44,7 @@ There is one thing worth knowing here: where the settings are kept. The next sec
 
 Everything we set up in QGIS – the interface language, panels, connections to web services, installed plugins – QGIS keeps not inside the program but in a separate folder called the user profile [3]. There can be several profiles: for example, one for learning and one for work, each with its own plugins. If we do nothing, QGIS creates a profile named `default`.
 
-On our computer, under macOS, the profiles are in the folder `~/Library/Application Support/QGIS/`, and inside it there are two folders: `QGIS3` for the 3 series and `QGIS4` for the 4 series. Hence a practical conclusion: 3.44 and 4.4 do not share settings, while 4.2.2 and 4.4.0 work with the same profiles. This is convenient, but if some plugin works in only one of the versions, it will still be visible in both.
+On our computer, under macOS, the profiles are in the folder `~/Library/Application Support/QGIS/`, and inside it there are two folders: `QGIS3` for the 3 series and `QGIS4` for the 4 series. Hence a practical conclusion: 3.44 and 4.4 do not share settings, while all versions of the 4 series work with the same profiles. This is convenient, but if some plugin works in only one of the versions, it will still be visible in both.
 
 There is no need to search for this folder by hand on each system: QGIS itself will tell us where the active profile lies. We do it with code: it will be the third of our first lines.
 
@@ -93,13 +93,13 @@ The third line asks where the profile lies:
 QgsApplication.qgisSettingsDirPath()
 ```
 
-`QgsApplication` is the QGIS program itself, while it is running. The prefix `Qgs` stands in front of the names of almost all the parts of QGIS that can be reached from code. `qgisSettingsDirPath` means "path to the QGIS settings folder", and the brackets again say "do it". The answer is the path to the folder of the active profile. Ours is:
+`QgsApplication` is the QGIS program itself, while it is running. The prefix `Qgs` stands in front of the names of almost all the parts of QGIS that can be reached from code. `qgisSettingsDirPath` means "path to the QGIS settings folder", and the brackets again say "do it". The answer is the path to the folder of the active profile. On macOS it looks like this, only with the user name instead of `<name>`:
 
 ```
-'/Users/admin/Library/Application Support/QGIS/QGIS4/profiles/Elvira Gayanova/'
+'/Users/<name>/Library/Application Support/QGIS/QGIS4/profiles/default/'
 ```
 
-At the end is the name of the profile: ours is not `default` but a profile named after its owner. Before it comes the `profiles` folder inside `QGIS4`, mentioned above. On any system the path will be different, and that is exactly why we ask QGIS for it instead of searching by hand.
+At the end is the name of the profile. If no profile has been created or renamed, it is `default`. Before it comes the `profiles` folder inside `QGIS4`, mentioned above. On any system the path will be different, and that is exactly why we ask QGIS for it instead of searching by hand.
 
 ## Did you know
 
@@ -109,7 +109,7 @@ A QGIS version has not only a number and a name but also an integer. We ask for 
 Qgis.versionInt()
 ```
 
-We got `40400`. For 4.2.2 the same gives `40202`. The number is built from the version number: two digits for each part except the first. Why is such a number needed? Comparing the two texts "4.10" and "4.4" so that 4.10 comes out newer is not as simple as it seems, whereas anyone can compare 41000 and 40400. So plugins that care which version of QGIS they are running on check exactly this number. The name of the version can also be obtained separately: `Qgis.releaseName()` returned `'Auckland'` for us.
+We got `40400`. For version 4.2.2 this number would be `40202`. The number is built from the version number: two digits for each part except the first. Why is such a number needed? Comparing the two texts "4.10" and "4.4" so that 4.10 comes out newer is not as simple as it seems, whereas anyone can compare 41000 and 40400. So plugins that care which version of QGIS they are running on check exactly this number. The name of the version can also be obtained separately: `Qgis.releaseName()` returned `'Auckland'` for us.
 
 ## Programmer's secrets
 
@@ -172,10 +172,10 @@ Because the path is different on every system and for every user, while QGIS alw
 
 ## Three exercises
 
-1. Run `Qgis.versionInt()` in the QGIS console. What is the number for us, and why is it smaller for QGIS 4.2.2? Which number should a future version 4.6.0 give?
+1. Run `Qgis.versionInt()` in the QGIS console. What is the number? What would it be for version 4.2.2 and for a future 4.6.0, and which of the three versions is the newest?
 
 :::{dropdown} Answer
-For us it is `40400`. For 4.2.2 it is `40202`: 40202 is smaller than 40400, so 4.2.2 is older. The number is built from the parts of the version: the first part is written as it is, and each of the next ones with two digits. 4.4.0 gives 4, 04 and 00, together `40400`; 4.2.2 gives 4, 02 and 02, together `40202`. Version 4.6.0 should give `40600`.
+For 4.4.0 it is `40400`. For 4.2.2 it would be `40202`: 40202 is smaller than 40400, so 4.2.2 is older. The number is built from the parts of the version: the first part is written as it is, and each of the next ones with two digits. 4.4.0 gives 4, 04 and 00, together `40400`; 4.2.2 gives 4, 02 and 02, together `40202`. Version 4.6.0 should give `40600`, and it is the newest of the three.
 
 ```python
 Qgis.versionInt()
@@ -199,4 +199,4 @@ They need the layer of residential buildings: the distance from each to a line, 
 1. QGIS, download page (Download QGIS for your platform). <https://qgis.org/download/> (accessed 02.12.2026).
 2. QGIS, Road Map: release schedule. <https://qgis.org/resources/roadmap/> (accessed 01.12.2026).
 3. QGIS Python API, class `QgsUserProfileManager`. <https://qgis.org/pyqgis/4.4/core/QgsUserProfileManager.html> (accessed 05.12.2026).
-4. The console answers (`'4.4.0-Auckland'`, `'3.12.11 …'`, the profile path, `40400`; for 4.2.2 – `40202`) were obtained by us on 02.12.2026 in the QGIS 4.4.0 window (Python Console) and by running Python from QGIS 4.2.2; macOS, Intel processor.
+4. The console answers (`'4.4.0-Auckland'`, `'3.12.11 …'`, the profile path, `40400`) were obtained by us on 02.12.2026 in the QGIS 4.4.0 window (Python Console); macOS, Intel processor.

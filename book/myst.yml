@@ -20,8 +20,15 @@ project:
         - file: es/01-2-how-we-count.md
         - file: es/02-1-install-qgis.md
         - file: es/02-2-project-folder.md
+        - file: es/02-3-spec-in-a-file.md
+        - file: es/02-4-assumptions-and-checks.md
+        - file: es/02-5-data-register.md
+        - file: es/02-6-settings-files.md
         - file: es/03-1-strip-from-the-norm.md
         - file: es/03-2-voltage-as-text.md
+        - file: es/03-3-which-band.md
+        - file: es/03-4-many-buildings.md
+        - file: es/03-5-band-counts.md
     - title: English
       children:
         - file: en/index.md
@@ -31,8 +38,15 @@ project:
         - file: en/01-2-how-we-count.md
         - file: en/02-1-install-qgis.md
         - file: en/02-2-project-folder.md
+        - file: en/02-3-spec-in-a-file.md
+        - file: en/02-4-assumptions-and-checks.md
+        - file: en/02-5-data-register.md
+        - file: en/02-6-settings-files.md
         - file: en/03-1-strip-from-the-norm.md
         - file: en/03-2-voltage-as-text.md
+        - file: en/03-3-which-band.md
+        - file: en/03-4-many-buildings.md
+        - file: en/03-5-band-counts.md
 site:
   template: book-theme
   options:

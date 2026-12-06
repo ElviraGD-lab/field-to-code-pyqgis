@@ -4,64 +4,50 @@ title: "Qué construimos y para quién"
 
 ## Dónde lo dejamos
 
-De momento tenemos una pregunta —qué edificios residenciales están cerca de las líneas eléctricas aéreas y cuánto tarda en llegar la ayuda hasta ellos— y un lugar donde responderla: el municipio de Lena, en Asturias. La futura herramienta tiene nombre, LineReach, y un repositorio en el que solo hay documentos. Código no hay, y QGIS todavía no lo hemos abierto.
+De momento solo tenemos una pregunta y un lugar. La pregunta: qué edificios residenciales están cerca de las líneas eléctricas aéreas y cuánto tarda en llegar la ayuda hasta ellos. El lugar: el municipio de Lena, en Asturias. La futura herramienta tiene nombre, LineReach. Código no hay, QGIS todavía no lo hemos abierto y no hay ni una sola decisión por escrito.
 
 ## Qué queremos saber
 
-En esta lección no escribimos código. Acordamos qué tendrá que hacer exactamente el código: qué recibe la herramienta como entrada, qué entrega, para quién y qué no hará. Ese acuerdo puesto por escrito se llama pliego de condiciones, y al terminar la lección lo tendremos, en una página más o menos.
+En esta lección no escribimos código. Nos sentamos a acordar qué tendrá que hacer exactamente el código: qué recibe la herramienta como entrada, qué entrega y a quién, y qué no hará. Ese acuerdo puesto por escrito se llama pliego de condiciones. Al terminar la lección, todas las decisiones del pliego de condiciones estarán tomadas. Escribirlas en un archivo podremos en cuanto preparemos el puesto de trabajo.
 
 ## Por qué no empezamos por el código
 
-El primer impulso se entiende: abrir QGIS, cargar las líneas y los edificios y ver qué sale. Así lo hicimos cuando tanteábamos si el proyecto era siquiera viable, y el cálculo de prueba fue útil: quedó claro que los datos existen y que el cálculo, en principio, sale. Pero por el camino hubo que decidir varias cosas que nada tienen que ver con programar: qué edificios contar como residenciales, desde dónde medir la distancia, desde qué punto calcular el tiempo de viaje. Las decidimos sobre la marcha, y las decisiones se quedaron dentro del código. Si un mes después alguien hubiera preguntado por qué tenemos 4183 edificios y no 5155, la respuesta habría habido que buscarla entre las líneas del programa.
+El primer impulso se entiende: abrir QGIS, cargar las líneas y los edificios y ver qué sale. Pero muy pronto habrá que decidir por el camino cosas que nada tienen que ver con programar. ¿Qué edificios contamos como residenciales? ¿Desde dónde medimos la distancia? ¿Desde dónde calculamos el tiempo de viaje? Si lo decidimos sobre la marcha, las decisiones se quedan dentro del código, desperdigadas por las líneas. Y dentro de un mes alguien preguntará por qué unos edificios están en el resultado y otros no, y la respuesta habrá que buscarla en el programa.
 
-Por eso es más cómodo anotar esas decisiones aparte y con palabras. LineReach tiene para ello el archivo `docs/SPEC.md` [1]; en inglés ese documento se llama specification; en español, pliego de condiciones. Y hay una regla que mantendremos todo el libro: si el libro, el código y el pliego de condiciones discrepan en algo, primero se corrige el pliego de condiciones y, tras él, todo lo demás. Así, para la pregunta «¿y qué tiene que hacer la herramienta?» siempre hay un único sitio donde está la respuesta.
+Por eso estas decisiones se escriben aparte y con palabras, antes del código. Ese documento se llama pliego de condiciones; en inglés, specification. En LineReach será el archivo `docs/SPEC.md`. Ya está en el repositorio de la herramienta, y se puede abrir para cotejar [1]. Con el pliego de condiciones va unida una regla que mantendremos durante todo el libro: si el libro, el código y el pliego de condiciones discrepan en algo, primero corregimos el pliego de condiciones y, tras él, todo lo demás. Así, para la pregunta «¿y qué tiene que hacer la herramienta?» siempre hay un único sitio donde está la respuesta.
 
-## Qué hay detrás de cada palabra de la pregunta
+## Qué se esconde en nuestra pregunta
 
-Si leemos la pregunta despacio, esconde cinco decisiones, y merece la pena recorrerlas una a una.
+Si leemos la pregunta despacio, en casi cada palabra hay una decisión. Las recorremos una a una.
 
-**Edificios residenciales.** En el catastro cada edificio tiene anotado su uso principal. En el archivo de Lena del 21 de agosto de 2026 hay 5155 edificios, y por uso se reparten así [2]:
+Empezamos por «edificios residenciales». ¿Cómo sabrá la herramienta que un edificio es residencial? Por el catastro. El Catastro de España publica los edificios según el estándar europeo INSPIRE, y allí cada edificio tiene el campo `currentUse`, su uso principal. Este campo tiene seis valores [2]:
 
-| Uso (tal como figura en los datos) | Edificios |
+| Valor en los datos | Qué es |
 |---|---|
-| `1_residential` | 4183 |
-| `3_industrial` | 485 |
-| `4_3_publicServices` | 110 |
-| `4_2_retail` | 61 |
-| `2_agriculture` | 56 |
-| `4_1_office` | 4 |
-| sin indicar | 256 |
-| total | 5155 |
+| `1_residential` | residencial |
+| `2_agriculture` | agrario |
+| `3_industrial` | industrial |
+| `4_1_office` | oficinas |
+| `4_2_retail` | comercial |
+| `4_3_publicServices` | servicios públicos |
 
-Tomamos solo `1_residential`, es decir, 4183 edificios. No es la única elección razonable: también hay viviendas en edificios con otro uso principal, y más abajo contaremos cuántas. Pero la regla «solo residenciales» es sencilla, fácil de comprobar y fácil de explicar, y para una primera versión eso pesa más.
+Tomamos solo `1_residential`, y los edificios con este campo sin rellenar no los tomamos en absoluto. No es la única elección razonable, y conviene ver su precio desde el principio. También hay viviendas en edificios con otro uso principal: pensemos en un piso encima de una tienda, en un edificio registrado como comercial. Esas viviendas nuestra regla no las verá. Cuántas hay en Lena lo contaremos nosotros mismos cuando descarguemos el catastro. Entonces sabremos lo que cuesta nuestra regla en cifras. De momento, su ventaja es que es sencilla: es fácil de comprobar y fácil de explicar, y para una primera versión eso pesa más.
 
-No contaremos edificios, sino viviendas, es decir, pisos y casas unifamiliares: el catastro anota su número en cada edificio. A las personas, en cambio, el catastro no las conoce. En un piso pueden vivir cinco y en otro nadie, si es una casa de veraneo. Por eso en los resultados escribimos «viviendas» y no las convertimos en personas.
+Por cierto, no contaremos edificios, sino viviendas, es decir, pisos y casas unifamiliares. Su número lo anota el catastro en cada edificio. A las personas, en cambio, el catastro no las conoce: en un piso pueden vivir cinco y en otro nadie, si es una casa de veraneo. Por eso en los resultados escribimos «viviendas» y no las convertimos en personas.
 
-**Cerca.** Lo más sencillo sería tomar la distancia de la norma de líneas aéreas, la ITC-LAT 07. La norma prohíbe construir en la franja situada bajo los conductores más un margen a cada lado, y el margen se calcula así [3]:
+Después viene la palabra «cerca». Lo más sencillo sería tomar la distancia de la normativa. La norma española de líneas aéreas, la ITC-LAT 07, prohíbe construir bajo los conductores y en un margen hacia fuera desde el conductor extremo. Ese margen se compone de 3,3 metros más la llamada distancia eléctrica, que depende de la tensión de la línea, y nunca es menor de cinco metros [3]. Con las cifras de la tabla de la norma, en todas las líneas de hasta 220 kV el margen sale de cinco metros justos, y en las de 400 kV, de 6,1 metros. Al principio pensábamos calcularlo así, y solo después vimos la pega. Toda la diferencia entre la línea más corriente y la más potente es de 1,1 metros. Y la línea está dibujada en el mapa con un error de varios metros: según la descripción de la base nacional BTN, el error medio de posición es de 3 metros, y el máximo, de 5 [4]. Un límite más fino que el error del propio mapa no reparte nada: solo aparenta una precisión que no tenemos. Por eso repartimos los edificios en cinco intervalos de distancia: hasta 10 metros, de 10 a 25, de 25 a 50, de 50 a 100 y más de cien. Un edificio del primer intervalo no incumple por ello la normativa. Es simplemente un lugar que merece mirarse con más atención.
 
-```
-strip_m = max(3.3 + d_el, 5.0)
-```
+Las palabras «líneas aéreas» nos obligan a reconocer con honestidad lo que no sabemos. En los datos abiertos, una línea es simplemente un trazo en el mapa, y si va sobre apoyos o está enterrada no siempre consta. No podemos arreglarlo. Por eso en el pliego de condiciones se dice claramente: la herramienta no afirma que cada línea del mapa sea aérea.
 
-Aquí `strip_m` es el margen hacia fuera desde el conductor extremo, en metros. `d_el` es la distancia eléctrica de la tabla de la norma; depende de la tensión de la línea. Y `max(…, 5.0)` significa que el margen nunca es menor de cinco metros. Con los números de la tabla, para todas las líneas de hasta 220 kV salen 5,0 m, y para 400 kV, 6,1 m.
+La palabra «ayuda» la entendemos como los bomberos. Acuden también otros servicios, pero los parques de bomberos tienen direcciones fijas desde las que se puede calcular el trayecto, y para empezar es suficiente.
 
-Al principio pensábamos hacerlo así, y solo después vimos el problema. La diferencia entre la línea más débil y la más potente es de 1,1 metros, y la propia línea está dibujada en el mapa con un error de varios metros: según las especificaciones de la base BTN, el error medio cuadrático de posición es de 3 metros, y el máximo, de 5 metros [4]. Repartir los edificios con un límite más fino que el error del propio mapa es aparentar una precisión que no tenemos. Por eso repartimos los edificios en cinco intervalos de distancia: hasta 10 metros, de 10 a 25, de 25 a 50, de 50 a 100 y más de cien. Un edificio del primer intervalo no incumple la norma: es simplemente un lugar que merece mirarse con más atención.
-
-**Líneas aéreas.** Aquí lo honesto es decir desde el principio lo que no sabemos. En los datos abiertos una línea es solo una línea, y si va sobre apoyos o está enterrada no siempre consta. No podemos arreglarlo, así que en el pliego de condiciones figura tal cual: la herramienta no afirma que cada línea del mapa sea aérea.
-
-**Ayuda.** Calculamos el trayecto desde los parques de bomberos. También acuden otros servicios, pero los parques de bomberos tienen direcciones fijas desde las que se puede calcular la ruta, y para empezar nos basta.
-
-**Cuánto se tarda en llegar.** Es el tiempo por carretera desde el parque más cercano hasta el edificio, por separado de día y de noche, porque de noche no funcionan todos los parques. Este tiempo siempre es menor que el real: calculamos solo el trayecto, sin la recepción de la llamada ni la salida de la dotación, sin nieve ni árboles caídos. Por eso en el pliego de condiciones se llama estimación por defecto, y no se puede presentar como tiempo de llegada.
+Y lo último: «cuánto tarda». Es el tiempo por carretera desde el parque de bomberos más cercano hasta el edificio, por separado de día y de noche, porque de noche no funcionan todos los parques. Este tiempo siempre es menor que el real: calculamos solo el trayecto, sin la recepción de la llamada ni la salida de la dotación, sin nieve ni árboles caídos. Por eso en el pliego de condiciones se llama estimación por defecto, y no se puede presentar como tiempo de llegada.
 
 ## Quién mirará el resultado
 
-El cálculo, en el fondo, es uno solo: para cada edificio residencial, la distancia a la línea y el tiempo en que se puede llegar hasta él. Pero lo mirarán personas distintas, y a cada una le conviene su propio corte.
+El cálculo, en el fondo, es uno solo: para cada edificio residencial, la distancia a la línea y el tiempo en que se puede llegar hasta él. Pero lo mirarán personas distintas, y cada una necesita su propio corte.
 
-Al ingeniero de la distribuidora no le hace falta el edificio, sino la línea. Decide qué tramos inspeccionar y despejar primero, así que necesita la línea cortada en tramos y, para cada tramo, cuántas viviendas hay cerca y cuánto se tarda en llegar a ellas.
-
-A los bomberos y al 112 les hacen falta los propios edificios: cuáles están junto a las líneas y, además, más lejos del parque.
-
-Al municipio le hace falta la imagen del territorio —en qué partes suyas coinciden las dos condiciones— y un mapa que se pueda enseñar a los vecinos sin revelar quién vive dónde.
+Al ingeniero de la distribuidora no le hace falta el edificio, sino la línea. Decide qué tramos inspeccionar y despejar primero. Necesita la línea cortada en tramos y, para cada tramo, cuántas viviendas hay cerca y cuánto se tarda en llegar a ellas. A los bomberos y al 112, al contrario, les hacen falta los propios edificios: cuáles están junto a las líneas y, además, más lejos del parque. Y al municipio le hace falta la imagen del territorio, en qué partes suyas coinciden las dos cosas, y además un mapa que se pueda enseñar a los vecinos sin revelar quién vive dónde.
 
 De estas tres personas salieron los tres primeros resultados. Otros tres los añadimos por otros motivos. Estos son los seis:
 
@@ -74,35 +60,35 @@ De estas tres personas salieron los tres primeros resultados. Otros tres los añ
 | 5 | Mapa de completitud de los datos de líneas | GeoPackage | todos |
 | 6 | Informe de ejecución: qué datos, de qué fecha, qué versión de la herramienta, qué configuración | texto | quien repite el cálculo |
 
-La malla de zonas es la misma imagen que la tabla por subáreas, solo que en celdas regulares; se puede publicar porque en ella no se distingue un edificio concreto. El mapa de completitud hace falta porque las líneas las tomamos de dos fuentes que no siempre coinciden: donde una muestra una línea y la otra no, el resultado merece menos confianza, y eso tiene que verse. El informe de ejecución es para el futuro. Los datos cambian, y cuando dentro de un año alguien obtenga otras cifras, el informe mostrará qué ha cambiado: la fecha de los datos, la configuración o la versión de la herramienta.
+La malla de zonas es la misma imagen que la tabla por subáreas, solo que en celdas regulares. Se puede publicar porque en ella no se distingue un edificio concreto. El mapa de completitud hace falta porque las líneas las tomamos de dos fuentes, y no siempre coinciden. Donde una muestra una línea y la otra no, el resultado merece menos confianza, y eso tiene que verse. El informe de ejecución es para el futuro. Los datos cambian, y cuando dentro de un año alguien obtenga otras cifras, el informe indicará qué ha cambiado: los datos, la configuración o la propia herramienta.
 
 ## Qué recibe la herramienta
 
-Aquí hay una regla que pesa más que cualquier lista: todo lo que depende del lugar llega desde fuera, y en el código no queda nada que sea cierto solo para Lena.
+Aquí hay una regla que pesa más que cualquier lista: todo lo que depende del lugar llega desde fuera. En el código no debe quedar nada que sea cierto solo para Lena.
 
-La entrada son seis capas: el límite del municipio; las líneas eléctricas (una capa o varias); los edificios residenciales con su número de viviendas; las carreteras con su clase; los parques de bomberos con su horario; y, si hace falta, las subáreas: cualquier capa de polígonos en que se divida el municipio. Y tres archivos de configuración: las velocidades por clase de carretera, los límites de los intervalos de distancia y la matriz de urgencia.
+Por eso la herramienta recibe como entrada capas: el límite del municipio; las líneas eléctricas, una capa o varias; los edificios residenciales con su número de viviendas; las carreteras con su clase; los parques de bomberos con su horario; y, si hace falta, las subáreas: cualquier capa de polígonos en que se divida el municipio. Y además tres archivos de configuración: las velocidades por clase de carretera, los límites de los intervalos de distancia y la matriz de urgencia.
 
-Los edificios y las líneas los tomamos dentro del municipio, pero las líneas, además, en un kilómetro alrededor, porque una línea situada al otro lado del límite puede quedar más cerca de un edificio que las de dentro. Las carreteras y los parques de bomberos los tomamos con un margen de 20 kilómetros: el parque más cercano y la carretera más rápida pueden estar perfectamente en el municipio vecino [1].
+Los edificios y las líneas los tomamos dentro del municipio, y las líneas, además, en un kilómetro alrededor: una línea al otro lado del límite puede quedar más cerca de un edificio que las de dentro. Las carreteras y los parques de bomberos los tomamos con un margen de 20 kilómetros, porque el parque más cercano y la carretera más rápida pueden estar perfectamente en el municipio vecino [1].
 
-Este rigor hace falta para la comprobación más sencilla que existe: ejecutar la herramienta en otro municipio sin tocar el código. Si hay que corregir algo, es que en algún sitio de dentro se ha quedado Lena.
+¿Para qué tanto rigor? Para la comprobación más sencilla que existe: ejecutar la herramienta en otro municipio sin tocar el código. Si hay que corregir algo, es que en algún sitio de dentro se ha quedado Lena.
 
 ## Qué no hace la herramienta
 
 Este apartado del pliego de condiciones nos parece casi el más importante. Si no se escribe lo que la herramienta no sabe hacer, tarde o temprano se acabará usando para cualquier cosa.
 
-LineReach no comprueba si se cumple la norma de líneas: para eso hacen falta los conductores reales y su flecha, no una línea en el mapa. No dice quién se quedará sin luz, porque para eso hace falta el esquema de la red, y no es abierto. No evalúa los campos electromagnéticos ni afirma que cada línea del mapa sea aérea. Y no dice lo probable que es una avería: muestra a quién afectará si se produce [1].
+LineReach no comprueba si se cumple la norma: para eso hacen falta los conductores reales y su flecha, no un trazo en el mapa. No dice quién se quedará sin luz, porque para eso hace falta el esquema de la red, y no es abierto. No evalúa los campos electromagnéticos ni afirma que cada línea del mapa sea aérea. Y no dice lo probable que es una avería. Muestra a quién afectará si se produce [1].
 
 ## Dato curioso
 
-Mientras contábamos los edificios por uso, sumamos de paso las viviendas. En los 5155 edificios de Lena hay 8219, y en los 4183 residenciales, 8196 [2]. Así que 23 viviendas figuran en edificios con otro uso principal, y nuestra regla no las ve. Qué edificios son, todavía no lo hemos mirado. Es menos de tres décimas por ciento, así que mantenemos la regla, pero ahora sabemos lo que cuesta, en cifras.
+Los edificios los tomaremos del catastro que gestiona la Dirección General del Catastro. Esta publica sus conjuntos de datos según el estándar INSPIRE para toda España, salvo País Vasco y Navarra [6]. Allí el catastro lo llevan esos mismos territorios, y los datos de edificios salen de sus propios servicios. Para nuestra herramienta es una buena lección. Si hubiéramos dejado «cosida» en el código la descarga de edificios desde un único servicio nacional, LineReach no se podría ejecutar en Navarra. Por eso los edificios llegan como entrada en forma de capa ya preparada, y de dónde sale esa capa lo decide quien ejecuta la herramienta.
 
 ## Secretos del programador
 
-El pliego de condiciones es cómodo escribirlo en formato Markdown: es texto corriente en el que la almohadilla `#` al principio de la línea hace un título y las barras verticales dibujan una tabla. Un archivo con extensión `.md` se abre con cualquier editor, y GitHub lo muestra como una página con formato, de modo que el mismo pliego de condiciones resulta cómodo tanto de escribir como de leer.
+El pliego de condiciones es cómodo escribirlo en formato Markdown. Es texto corriente, solo que con un par de convenciones: la almohadilla `#` al principio de la línea hace un título, y las barras verticales dibujan una tabla. Un archivo con extensión `.md` se abre con cualquier editor, y GitHub lo muestra como una página con formato. El mismo pliego de condiciones resulta cómodo tanto de escribir como de leer.
 
-En la primera línea del pliego de condiciones figuran la versión y la fecha, y cambian con cada modificación. Parece una formalidad, hasta que un mes después nos encontramos con dos versiones distintas sin saber cuál es la más reciente.
+En la primera línea del pliego de condiciones figuran la versión y la fecha, y cambian con cada modificación. De momento parece una formalidad. Pero dentro de un mes nos podemos encontrar con dos versiones distintas y, sin la fecha, no saber cuál es la más reciente.
 
-Y una costumbre más: el apartado «qué no hace la herramienta» es mejor escribirlo enseguida, junto con las primeras líneas. Cuando el trabajo ya está en marcha, renunciar a ideas cuesta mucho más.
+Y una costumbre más: el apartado «qué no hace la herramienta» es mejor escribirlo enseguida, junto con las primeras líneas del pliego de condiciones. Cuando el trabajo ya está en marcha, renunciar a ideas cuesta mucho más.
 
 ## Términos nuevos
 
@@ -125,17 +111,17 @@ Y una costumbre más: el apartado «qué no hace la herramienta» es mejor escri
 
 ## Si algo falla
 
-Los errores de un pliego de condiciones no dan mensajes de error: afloran más tarde, cuando corregir ya sale más caro. Estos son los tres más frecuentes; dos de ellos los tuvimos también nosotros.
+Los errores de un pliego de condiciones no dan mensajes, como los errores del código. Afloran más tarde, cuando corregir ya sale más caro. Los más frecuentes son tres, y dos de ellos los tuvimos también nosotros.
 
-El primero es un resultado que nadie va a mirar. Idear una capa bonita es fácil, así que para cada resultado de la tabla rellenamos la columna «para quién». Si no hay con qué rellenarla, el resultado sobra.
+El primero es un resultado que nadie va a mirar. Idear una capa bonita es fácil. Por eso, para cada resultado de la tabla rellenamos la columna «para quién», y si no hay con qué rellenarla, el resultado sobra.
 
-El segundo es un lugar escondido en el propio pliego de condiciones. En la primera redacción teníamos totales «por parroquias», y las parroquias como unidad de división solo existen en Asturias y Galicia. Con un pliego de condiciones así, la herramienta no se habría podido ejecutar, por ejemplo, en Cantabria. Sustituimos las parroquias por «subáreas»: cualquier capa de polígonos que tenga el usuario [5].
+El segundo es un lugar escondido en el propio pliego de condiciones. En la primera redacción teníamos totales «por parroquias». Pero las parroquias como unidad de división solo existen en Asturias y Galicia, y con un pliego de condiciones así la herramienta no se habría podido ejecutar, por ejemplo, en Cantabria. Sustituimos las parroquias por «subáreas»: cualquier capa de polígonos que tenga el usuario [5].
 
 El tercero es una precisión que los datos no tienen. Empezamos por el límite de la franja de seguridad de la norma y solo después caímos en que la diferencia entre esos límites es menor que el error del mapa. El paso a los intervalos de distancia está anotado en las reglas de comprobación, con fecha y motivo [5].
 
 ## Tus datos
 
-Para el municipio propio todavía no hace falta ningún dato, solo un mapa y un buscador. Conviene averiguar cuatro cosas: qué empresa distribuye allí la electricidad; de dónde salen los bomberos y cuántos parques hay cerca; en qué partes se divide el municipio en la estadística oficial (parroquias, distritos, secciones censales); y si existe una capa abierta de edificios con su uso y su número de viviendas: en España es el catastro.
+Para el municipio propio todavía no hace falta ningún dato, solo un mapa y un buscador de internet. Conviene averiguar cuatro cosas. ¿Qué empresa distribuye allí la electricidad? ¿De dónde salen los bomberos y cuántos parques hay cerca? ¿En qué partes se divide el municipio en la estadística oficial: parroquias, distritos, secciones censales? ¿Y existe una capa abierta de edificios con su uso y su número de viviendas? En España es el catastro, y en País Vasco y Navarra, sus propios servicios de catastro.
 
 Si las cuatro preguntas tienen respuesta, la herramienta funcionará en ese territorio. Si alguna no la tiene, por ella habrá que empezar.
 
@@ -169,10 +155,10 @@ En esta lección todavía no hay código, así que los ejercicios son, de moment
 No hay un único texto correcto, pero uno bueno tiene tres rasgos. En la pregunta no hay palabras que se puedan entender de dos maneras: en lugar de «cerca» hay una distancia; en lugar de «rápido», un tiempo de viaje. De cada usuario se nombra una decisión, no un interés: no «a la empresa le importa saber», sino «la empresa decide qué tramos despejar primero». Y la renuncia se nombra sin rodeos, por ejemplo «no dice quién se quedará sin luz».
 :::
 
-2. La norma fija el margen con la fórmula `strip_m = max(3.3 + d_el, 5.0)`, donde para una línea de 400 kV `d_el` vale 2,80 m. Calcular `strip_m` para esa línea y, después, para una línea en la que `d_el` vale 0,22 m.
+2. Según la norma, el margen hacia fuera desde el conductor extremo es igual a 3,3 metros más la distancia eléctrica, y nunca menor de 5 metros. Para una línea de 400 kV, la distancia eléctrica es de 2,80 m; para una de 20 kV, de 0,22 m. Calcular el margen de las dos líneas.
 
 :::{dropdown} Respuesta
-Para 400 kV: 3,3 + 2,80 = 6,1; es mayor que 5,0, así que `strip_m` = 6,1 m. Para la segunda línea: 3,3 + 0,22 = 3,52; es menor que 5,0, así que `max` elige 5,0, y `strip_m` = 5,0 m. La segunda línea es de 20 kV [3].
+Para 400 kV: 3,3 + 2,80 = 6,1 metros, que es más de cinco, así que el margen es de 6,1 m. Para 20 kV: 3,3 + 0,22 = 3,52 metros, que es menos de cinco, así que se aplica el mínimo y el margen es de 5,0 m [3]. La diferencia entre las dos líneas es de 1,1 metros.
 :::
 
 3. Un edificio está a 18 metros de la línea, otro a 25 metros y un tercero a 140. ¿En qué intervalo cae cada uno? ¿Cuál de los tres casos no se puede resolver hasta que hayamos acordado los límites?
@@ -183,8 +169,9 @@ Para 400 kV: 3,3 + 2,80 = 6,1; es mayor que 5,0, así que `strip_m` = 6,1 m. Par
 
 ## Notas y fuentes
 
-1. LineReach, pliego de condiciones, versión 0.1 (`docs/SPEC.md`). <https://github.com/ElviraGD-lab/linereach/blob/main/docs/SPEC.md>
-2. Dirección General del Catastro, INSPIRE Buildings, municipio 33033 (Lena), archivo `A.ES.SDGC.BU.33033.building.gml`, versión de los datos 21.08.2026. Los números de edificios y de viviendas son recuento nuestro sobre este archivo.
-3. Real Decreto 223/2008, de 15 de febrero, ITC-LAT 07 «Líneas aéreas con conductores desnudos»: apartado 5.2, tabla 15, y apartado 5.12.2. BOE-A-2008-5269, texto consolidado. <https://www.boe.es/eli/es/rd/2008/02/15/223/con> (consultado el 02.12.2026). Explicaciones: «Guía Técnica de Aplicación ITC-LAT 07», Ministerio de Industria, edición 2, abril de 2019.
-4. Instituto Geográfico Nacional, «Base Topográfica Nacional (BTN). Puntos de interés de la Base Topográfica Nacional (BTN-POI). Especificaciones», sección 4.1 «Exactitud posicional»: 4.1.1, error medio cuadrático de 3 m; 4.1.2, error máximo de 5 m. <https://www.ign.es/resources/docs/IGNCnig/BTN/ESPBTN.pdf> (consultado el 02.12.2026). Cómo usa LineReach esta cifra: supuestos (`docs/ASSUMPTIONS.md`, A3).
+1. LineReach, pliego de condiciones (`docs/SPEC.md`). <https://github.com/ElviraGD-lab/linereach/blob/main/docs/SPEC.md>
+2. Dirección General del Catastro, Servicios INSPIRE de Cartografía Catastral, conjunto de edificios (Buildings, BU). <https://www.catastro.hacienda.gob.es/webinspire/index.html> ; los valores del campo `currentUse`: P. Gómez Domínguez, «Conjunto de datos de edificios (BU) en la Dirección General del Catastro», JIIDE 2017. <https://www.idee.es/resources/presentaciones/JIIDE17/Apresentacoes_JIIDE2017_Conjunto_datos_edificios_BU_en_la_Direccion_General_del_Catastro_Pablo_Gomez_Dominguez.pdf>
+3. Real Decreto 223/2008, de 15 de febrero, ITC-LAT 07 «Líneas aéreas con conductores desnudos»: apartado 5.2, tabla 15, y apartado 5.12.2. BOE-A-2008-5269, texto consolidado. <https://www.boe.es/eli/es/rd/2008/02/15/223/con> (consultado el 02.12.2026). Aclaraciones: «Guía Técnica de Aplicación ITC-LAT 07», Ministerio de Industria, edición 2, abril de 2019.
+4. Instituto Geográfico Nacional, «Base Topográfica Nacional (BTN). Puntos de interés de la Base Topográfica Nacional (BTN-POI). Especificaciones», apartado 4.1 «Exactitud posicional»: 4.1.1, error medio cuadrático de 3 m; 4.1.2, error máximo de 5 m. <https://www.ign.es/resources/docs/IGNCnig/BTN/ESPBTN.pdf> (consultado el 02.12.2026).
 5. LineReach, reglas de comprobación, apartado «Changes to these rules», anotaciones del 29.11.2026 (`CHECKS.md`). <https://github.com/ElviraGD-lab/linereach/blob/main/CHECKS.md>
+6. datos.gob.es, «Servicio de Parcelas Catastrales (Inspire)»: la Dirección General del Catastro ofrece los conjuntos INSPIRE de todo el territorio nacional, salvo País Vasco y Navarra. <https://datos.gob.es/es/catalogo/e05250001-servicio-de-parcelas-catastrales-inspire>
