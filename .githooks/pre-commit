@@ -1,5 +1,6 @@
 #!/bin/sh
-# Guard: no Cyrillic text in the repository (file names and contents).
+# Guard: no Cyrillic text in the repository (file names and contents),
+# except the Russian edition of the book: book/ru/, book/myst.yml and book/index.md.
 # Russian drafts live in the separate folder <repo>-ru/, which is not in git.
 #
 # Usage:
@@ -24,6 +25,9 @@ $list_cmd | SHOW_PREFIX="$show_prefix" perl -0 -CSD -ne '
   chomp; my $f = $_;
   if ($f =~ /\p{Cyrillic}/) { print "Blocked: Cyrillic in file name: $f\n"; $bad = 1; next }
   next if $f =~ /\.(png|jpe?g|gif|webp|pdf|zip|tiff?|ico)$/i;       # binary images and archives (SVG is text and is checked)
+  # Russian edition (rule of the owner, 08.12.2026): Cyrillic is allowed only in
+  # book/ru/, in the table of contents book/myst.yml and in the language link of book/index.md
+  next if $f =~ m{^book/ru/} || $f eq "book/myst.yml" || $f eq "book/index.md";
   my $text = `git show "$ENV{SHOW_PREFIX}$f" 2>/dev/null`;
   next if $text =~ /\0/;                                            # other binary files
   my $n = 0;

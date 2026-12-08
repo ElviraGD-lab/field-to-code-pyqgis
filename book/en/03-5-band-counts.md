@@ -1,5 +1,7 @@
 ---
 title: "How many buildings in each band"
+site:
+  hide_footer_links: true
 ---
 
 ## Where we left off

@@ -47,6 +47,24 @@ project:
         - file: en/03-3-which-band.md
         - file: en/03-4-many-buildings.md
         - file: en/03-5-band-counts.md
+    - title: Русский
+      children:
+        - file: ru/index.md
+        - file: ru/00-prologue.md
+        - file: ru/how-to-work.md
+        - file: ru/01-1-what-we-build.md
+        - file: ru/01-2-how-we-count.md
+        - file: ru/02-1-install-qgis.md
+        - file: ru/02-2-project-folder.md
+        - file: ru/02-3-spec-in-a-file.md
+        - file: ru/02-4-assumptions-and-checks.md
+        - file: ru/02-5-data-register.md
+        - file: ru/02-6-settings-files.md
+        - file: ru/03-1-strip-from-the-norm.md
+        - file: ru/03-2-voltage-as-text.md
+        - file: ru/03-3-which-band.md
+        - file: ru/03-4-many-buildings.md
+        - file: ru/03-5-band-counts.md
 site:
   template: book-theme
   options:
