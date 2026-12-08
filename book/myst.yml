@@ -69,6 +69,8 @@ project:
         - file: ru/03-3-which-band.md
         - file: ru/03-4-many-buildings.md
         - file: ru/03-5-band-counts.md
+        - file: ru/03-6-own-function.md
+        - file: ru/03-7-own-module.md
 site:
   template: book-theme
   options:
