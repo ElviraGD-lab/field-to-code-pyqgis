@@ -1,7 +1,5 @@
 ---
 title: "Cuántos edificios hay en cada intervalo"
-site:
-  hide_footer_links: true
 ---
 
 ## Dónde lo dejamos

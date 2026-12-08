@@ -32,3 +32,5 @@ El libro se está escribiendo ahora: las lecciones nuevas van saliendo a medida 
 - [En qué intervalo cae un edificio](03-3-which-band.md)
 - [No un edificio, sino cien](03-4-many-buildings.md)
 - [Cuántos edificios hay en cada intervalo](03-5-band-counts.md)
+- [Una función propia: una regla en un solo sitio](03-6-own-function.md)
+- [Un módulo propio: el núcleo por un lado, la comprobación por otro](03-7-own-module.md)
