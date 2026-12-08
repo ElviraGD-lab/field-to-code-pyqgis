@@ -34,3 +34,5 @@ The book is being written now: new lessons appear as the project moves forward. 
 - [Which band a building falls into](03-3-which-band.md)
 - [Not one building but a hundred](03-4-many-buildings.md)
 - [How many buildings in each band](03-5-band-counts.md)
+- [Our own function: one rule in one place](03-6-own-function.md)
+- [Our own module: the core separate, the check separate](03-7-own-module.md)

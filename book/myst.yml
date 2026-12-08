@@ -29,6 +29,8 @@ project:
         - file: es/03-3-which-band.md
         - file: es/03-4-many-buildings.md
         - file: es/03-5-band-counts.md
+        - file: es/03-6-own-function.md
+        - file: es/03-7-own-module.md
     - title: English
       children:
         - file: en/index.md
@@ -47,6 +49,8 @@ project:
         - file: en/03-3-which-band.md
         - file: en/03-4-many-buildings.md
         - file: en/03-5-band-counts.md
+        - file: en/03-6-own-function.md
+        - file: en/03-7-own-module.md
     - title: Русский
       children:
         - file: ru/index.md
