@@ -4,7 +4,7 @@ title: "Calculating the regulation's margin with our own code"
 
 ## Where we left off
 
-We have the project folder `linereach_lena` with the QGIS project `linereach_lena.qgz` in the coordinate reference system ETRS89 / UTM zone 30N (EPSG:25830). The `data` and `output` folders are still empty. The `scripts` folder holds one file, `02_02_project.py`: it asks the open project where it lies and which coordinate reference system it is in. Our QGIS is version 4.4, and the Python inside it is 3.12. We do not have a single calculation of our own yet.
+We have the workspace `linereach_lena` with the QGIS project `linereach_lena.qgz` in the coordinate reference system ETRS89 / UTM zone 30N (EPSG:25830). The `data` and `output` folders are still empty. The `scripts` folder holds one file, the project script `02_02_project.py`: it asks the open project where it lies and which coordinate reference system it is in. Our QGIS is version 4.4, and the Python inside it is 3.12. We do not have a single calculation of our own yet.
 
 The LineReach specification, however, already contains a decision on which the whole tool rests. We sort buildings into distance bands from the line, not by the safety strip that the Spanish regulation for overhead lines sets. This decision rests on one claim. The regulation requires a margin of 5 metres from the outermost conductor for all lines up to 220 kV and 6.1 metres for 400 kV lines. So the weakest and the most powerful line differ by only 1.1 metres, and that is less than the error with which the lines are drawn on the map. Until now these numbers have only been calculated on paper.
 
@@ -380,7 +380,7 @@ A file of code (called a **script**) is the same lines we typed in the console, 
 1. If a line uses a name, that name must appear **above** it: Python reads the file from top to bottom and does not know names it has not yet met.
 2. The file shows nothing by itself. The console showed values because it was waiting for our question; nobody asks a file anything. To see a result, we need the function `print`: Python prints its argument in the console.
 
-**Where the file goes.** On the Python Console panel we press the **Show Editor** button: the editor opens to the right of the console. We create a new file and save it straight away in our project's `scripts` folder under the name `linereach_core.py`:
+**Where the file goes.** On the Python Console panel we press the **Show Editor** button: the editor opens to the right of the console. We create a new file and save it straight away in the `scripts` folder of the workspace under the name `linereach_core.py`:
 
 ```
 macOS:    /Users/<user>/linereach_lena/scripts/linereach_core.py
@@ -388,7 +388,9 @@ Windows:  C:\Users\<user>\linereach_lena\scripts\linereach_core.py
 Linux:    /home/<user>/linereach_lena/scripts/linereach_core.py
 ```
 
-On Windows and Linux we have not checked this path ourselves; it is as given in the systems' documentation. Our project folder lies inside the folder with the book's working files, so our path is longer; this does not affect the calculation.
+On Windows and Linux we have not checked this path ourselves; it is as given in the systems' documentation. Our workspace lies inside the folder with the book's working files, so our path is longer; this does not affect the calculation.
+
+We agree on the name right away. The file `linereach_core.py` is a script, like the project script, but its role is different. The project script was a one-off question to the QGIS project, and for such one-off scripts we still create a separate file in `scripts` with the lesson number at the start of its name. `linereach_core.py`, however, is the beginning of the tool itself: from now on we will not create new files but extend and rebuild this one. That is why its name has no lesson number. We call this file the **core** until the end of the book.
 
 We build the file following our three steps.
 

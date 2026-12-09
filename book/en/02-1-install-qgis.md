@@ -72,7 +72,7 @@ QGIS answers:
 
 Here is what we wrote. `Qgis` is the name under which QGIS keeps a set of general information about the program itself. The console knows this name in advance: when it opens, it connects the main parts of QGIS by itself, so nothing needs to be added. The dot after the name means "take from it". `version` is what we take: the version. And the round brackets `()` mean "do it". Together: "from Qgis, do version". The answer is in quotation marks because it is text: the version number and its name, Auckland.
 
-The second line asks which Python is inside QGIS. Here we first need to import the module `sys`, in which Python keeps information about itself:
+The second line asks which Python is inside QGIS. Python keeps information about itself in the module `sys`. We import it:
 
 ```python
 import sys
@@ -85,7 +85,7 @@ Our answer began like this:
 '3.12.11 (main, Nov 18 2026, 16:24:39) ...
 ```
 
-`import sys` means "import the module sys"; a module is a set of ready-made tools that sits in Python and waits to be called. Without this line the next one would give an error, because the console does not know the name `sys`. `sys.version` means: from the module sys, take version. There are no brackets here, and this is not a typo: `version` in `sys` is not an action but simply a ready value, so there is nothing to execute. We will learn to tell actions from values when we get to them in detail. For now it is enough to see that the Python inside our QGIS is version 3.12.
+`import sys` means "import the module sys"; a module is a set of ready-made tools that sits in Python and waits to be called. The QGIS console imports `sys` by itself when it opens, together with the main parts of QGIS, so here the line `import sys` changes nothing [5]. We write it all the same: in plain Python, outside QGIS, the next line would give an error without it, because Python would not know the name `sys`. `sys.version` means: from the module sys, take version. There are no brackets here, and this is not a typo: `version` in `sys` is not an action but simply a ready value, so there is nothing to execute. We will learn to tell actions from values when we get to them in detail. For now it is enough to see that the Python inside our QGIS is version 3.12.
 
 The third line asks where the profile lies:
 
@@ -140,7 +140,7 @@ When a QGIS version has to be named in the book or in an error report, it is bet
 
 **`NameError: name 'qgis' is not defined`.** This happens if we type `qgis.version()` with a small letter. Python tells capital and small letters apart, and for it `qgis` and `Qgis` are different names. Correct: `Qgis.version()`.
 
-**`NameError: name 'sys' is not defined`.** We typed `sys.version` without importing the module. First `import sys`, then `sys.version`.
+**`NameError: name 'sys' is not defined`.** This is what plain Python outside QGIS answers if we type `sys.version` without importing the module. In the QGIS console this error does not appear: the console imports `sys` by itself. The rule is the same: first `import sys`, then `sys.version`.
 
 **`AttributeError: type object 'Qgis' has no attribute 'Version'`.** A typo in the name after the dot, here a capital letter in `Version`. Python writes that `Qgis` has no such thing. The way out is the same: compare every letter.
 
@@ -200,3 +200,4 @@ They need the layer of residential buildings: the distance from each to a line, 
 2. QGIS, Road Map: release schedule. <https://qgis.org/resources/roadmap/> (accessed 01.12.2026).
 3. QGIS Python API, class `QgsUserProfileManager`. <https://qgis.org/pyqgis/4.4/core/QgsUserProfileManager.html> (accessed 05.12.2026).
 4. The console answers (`'4.4.0-Auckland'`, `'3.12.11 …'`, the profile path, `40400`) were obtained by us on 02.12.2026 in the QGIS 4.4.0 window (Python Console); macOS, Intel processor.
+5. QGIS, source code of the Python console, branch `release-4_4`, `python/console/console_sci.py`, list `_init_statements`: when it opens, the console imports `sys`, `os`, `Path`, `re`, `math` and the main parts of QGIS. <https://github.com/qgis/QGIS/blob/release-4_4/python/console/console_sci.py> (accessed 09.12.2026).

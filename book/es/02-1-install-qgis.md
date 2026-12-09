@@ -72,7 +72,7 @@ QGIS responde:
 
 Vemos qué hemos escrito. `Qgis` es el nombre con el que, dentro de QGIS, está guardado un conjunto de datos generales sobre el propio programa. La consola ya conoce este nombre: al abrirse, carga ella misma las partes principales de QGIS, así que no hay que añadir nada. El punto después del nombre significa «toma de él». `version` es lo que tomamos: la versión. Y los paréntesis `()` significan «ejecuta». Todo junto queda: «de Qgis, ejecuta version». La respuesta va entre comillas porque es texto: el número de versión y su nombre, Auckland.
 
-La segunda línea pregunta qué Python lleva QGIS dentro. Aquí primero hay que cargar el módulo `sys`, en el que Python guarda datos sobre sí mismo:
+La segunda línea pregunta qué Python lleva QGIS dentro. Python guarda los datos sobre sí mismo en el módulo `sys`. Lo cargamos:
 
 ```python
 import sys
@@ -85,7 +85,7 @@ A nosotros la respuesta nos empezó así:
 '3.12.11 (main, Nov 18 2026, 16:24:39) ...
 ```
 
-`import sys` significa «carga el módulo sys»; un módulo es un conjunto de herramientas ya hechas que está en Python y espera a que lo llamen. Sin esta línea, la siguiente daría un error, porque la consola no conoce el nombre `sys`. `sys.version` significa: del módulo sys, toma version. Aquí no hay paréntesis, y no es una errata: `version` en `sys` no es una acción, sino simplemente un valor ya preparado que no hace falta ejecutar. A distinguir acciones de valores aprenderemos cuando lleguemos a ellos con detalle. Por ahora basta con ver que el Python de nuestro QGIS es de la versión 3.12.
+`import sys` significa «carga el módulo sys»; un módulo es un conjunto de herramientas ya hechas que está en Python y espera a que lo llamen. La consola de QGIS carga `sys` ella misma al abrirse, junto con las partes principales de QGIS, así que aquí la línea `import sys` no cambia nada [5]. La escribimos igualmente: en Python normal, fuera de QGIS, sin ella la línea siguiente daría un error, porque Python no conocería el nombre `sys`. `sys.version` significa: del módulo sys, toma version. Aquí no hay paréntesis, y no es una errata: `version` en `sys` no es una acción, sino simplemente un valor ya preparado que no hace falta ejecutar. A distinguir acciones de valores aprenderemos cuando lleguemos a ellos con detalle. Por ahora basta con ver que el Python de nuestro QGIS es de la versión 3.12.
 
 La tercera línea pregunta dónde está el perfil:
 
@@ -140,7 +140,7 @@ Cuando en el libro o en un aviso de error haya que indicar la versión de QGIS, 
 
 **`NameError: name 'qgis' is not defined`.** Sale si tecleamos `qgis.version()` con minúscula. Python distingue mayúsculas y minúsculas, y para él `qgis` y `Qgis` son nombres distintos. Lo correcto es `Qgis.version()`.
 
-**`NameError: name 'sys' is not defined`.** Hemos tecleado `sys.version` sin cargar el módulo. Primero `import sys`, después `sys.version`.
+**`NameError: name 'sys' is not defined`.** Así responde Python normal, fuera de QGIS, si tecleamos `sys.version` sin cargar el módulo. En la consola de QGIS este error no aparece: la consola carga `sys` ella misma. La regla es una: primero `import sys`, después `sys.version`.
 
 **`AttributeError: type object 'Qgis' has no attribute 'Version'`.** Una errata en el nombre después del punto; aquí, la mayúscula de `Version`. Python dice que `Qgis` no tiene nada con ese nombre. La salida es la misma: revisar letra por letra.
 
@@ -200,3 +200,4 @@ Necesitan la capa de edificios residenciales: la distancia de cada uno a la lín
 2. QGIS, Road Map: plan de versiones. <https://qgis.org/resources/roadmap/> (consultado el 01.12.2026).
 3. QGIS Python API, clase `QgsUserProfileManager`. <https://qgis.org/pyqgis/4.4/core/QgsUserProfileManager.html> (consultado el 05.12.2026).
 4. Las respuestas de la consola (`'4.4.0-Auckland'`, `'3.12.11 …'`, la ruta al perfil, `40400`) las obtuvimos el 02.12.2026 en la ventana de QGIS 4.4.0 (Python Console); macOS, procesador Intel.
+5. QGIS, código fuente de la consola de Python, rama `release-4_4`, `python/console/console_sci.py`, lista `_init_statements`: al abrirse, la consola carga `sys`, `os`, `Path`, `re`, `math` y las partes principales de QGIS. <https://github.com/qgis/QGIS/blob/release-4_4/python/console/console_sci.py> (consultado el 09.12.2026).

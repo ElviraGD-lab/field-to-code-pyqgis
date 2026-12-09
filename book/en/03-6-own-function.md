@@ -561,26 +561,7 @@ The second stands **at the very end**, after all the bands. This is the last saf
 - **The distance is not a number.** Python has a special value `nan` (not a number); it appears when a calculation has broken. Any comparison with `nan` answers "no": `nan < 0` – no, `0.0 <= nan < 10.0` – no, and so on for all five bands. Python goes straight through all the checks and reaches the last line.
 - **We made a mistake in the boundaries.** If a gap is left between bands, for example `band2_to_m = 25.0` and `band3_from_m = 30.0`, a building at 27 m will fall nowhere.
 
-We check both cases in the console (the function and the boundaries are the same as in the file):
-
-```python
-print(band_for_distance(float("nan")))
-```
-
-```
-None
-```
-
-```python
-band3_from_m = 30.0
-print(band_for_distance(27.0))
-```
-
-```
-None
-```
-
-That is why the last line has the comment "check the band boundaries". If we ever see "fits no band" for an ordinary distance, the boundaries are where to look. We put back `band3_from_m = 25.0`.
+That is why the last line has the comment "check the band boundaries". If we ever see "fits no band" for an ordinary distance, the boundaries are where to look. We will check both cases in the console once the file has been run.
 
 And one last thing. If a function reaches its end without meeting a `return`, Python returns `None` by itself, as it did with `strip_width_printed`. We still write the last `return None` explicitly: a month from now it will be clear that this is a decision, not a forgotten line.
 
@@ -654,6 +635,27 @@ distance -3.0 m -> band None
 ```
 
 The function answered `None`, and the message was printed by the loop. We put the lists back as they were.
+
+**Two cases of "fits no band".** A file run with the **Run Script** button leaves its names in the console: its function `band_for_distance` and its boundaries are there now. We check both cases from the part about the two `return None`:
+
+```python
+print(band_for_distance(float("nan")))
+```
+
+```
+None
+```
+
+```python
+band3_from_m = 30.0
+print(band_for_distance(27.0))
+```
+
+```
+None
+```
+
+We put the boundary back: we type `band3_from_m = 25.0`.
 
 ## Did you know
 

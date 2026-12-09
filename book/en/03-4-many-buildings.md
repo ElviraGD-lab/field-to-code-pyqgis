@@ -4,7 +4,7 @@ title: "Not one building but a hundred"
 
 ## Where we left off
 
-The `scripts` folder of the project `linereach_lena` holds `linereach_core.py` – the LineReach core, the rules that need no map. It can do three things:
+The `scripts` folder of the workspace `linereach_lena` holds `linereach_core.py` – the LineReach core, the rules that need no map. It can do three things:
 - under the ITC-LAT 07 regulation it calculates the margin from the outermost conductor (`5.0`, `5.0`, `6.1` for 20, 220 and 400 kV lines);
 - it turns the `voltage` tag from OpenStreetMap, the text `"30000;12000"`, into 30.0 kV;
 - it sorts a building into a distance band.
@@ -31,7 +31,7 @@ By the end of the lesson the file will print the band of each building, the list
 | What | Source | Version | Coordinate reference system | Where to look |
 |---|---|---|---|---|
 | Seven distances from a building to a line: 4.2; 10.0; 24.9; 25.0; 99.99; 100.0; 250.0 m | our test values: chosen at the band boundaries, where errors are most likely | 05.12.2026 | not applicable | in the text of the lesson |
-| Band boundaries | LineReach settings file `config/distance_bands.csv` | our file | not applicable | the tool folder `linereach` |
+| Band boundaries | LineReach bands file `config/distance_bands.csv` | our file | not applicable | the tool folder `linereach` |
 
 To be honest: these are not measured buildings but test numbers. The real distances will come from the geometry of buildings and lines when we open the map. The code we write today will not change then. Only where the list comes from will change.
 
@@ -152,6 +152,8 @@ Now the main thing. We want to do the same thing with each distance. A loop is w
 for distance_m in distances_m:
     print(distance_m)
 ```
+
+In the console the loop is typed in two lines. After the first one, with the colon, the console shows `...` and waits for more. We type the second line shifted by four spaces, and then press Enter once more on an empty line: that is how the console knows the loop is finished, and it runs it.
 
 It reads like English: "for each `distance_m` in `distances_m`". Word by word:
 
@@ -754,7 +756,7 @@ int(voltage_tag.split(";")[0]) / 1000
 
 ## Notes and sources
 
-1. LineReach, settings file `config/distance_bands.csv`; to compare: <https://github.com/ElviraGD-lab/linereach/blob/main/config/distance_bands.csv>
+1. LineReach, bands file `config/distance_bands.csv`; to compare: <https://github.com/ElviraGD-lab/linereach/blob/main/config/distance_bands.csv>
 2. LineReach, the tool's specification `docs/SPEC.md`, the section on the calculation (the band rule); to compare: <https://github.com/ElviraGD-lab/linereach/blob/main/docs/SPEC.md>
 3. Python Software Foundation, «The Python Tutorial», 3.1.3 Lists and 5.1 More on Lists (`append`), 5.1.3 List Comprehensions. <https://docs.python.org/3/tutorial/introduction.html#lists> ; <https://docs.python.org/3/tutorial/datastructures.html#more-on-lists> ; <https://docs.python.org/3/tutorial/datastructures.html#list-comprehensions>
 4. Python Software Foundation, «The Python Tutorial», 4.2 for Statements. <https://docs.python.org/3/tutorial/controlflow.html#for-statements>

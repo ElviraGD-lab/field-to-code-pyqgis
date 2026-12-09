@@ -4,17 +4,17 @@ title: "Cuántos edificios hay en cada intervalo"
 
 ## Dónde lo dejamos
 
-En la carpeta `scripts` del proyecto `linereach_lena` está `linereach_core.py`, el núcleo de LineReach. En él hay una lista de siete distancias de prueba de un edificio a una línea: 4,2; 10,0; 24,9; 25,0; 99,99; 100,0 y 250,0 m. El bucle `for` recorre la lista. La bifurcación dentro del bucle reparte cada distancia en cinco intervalos: 0–10, 10–25, 25–50, 50–100 m y de 100 m en adelante. Las respuestas se reúnen en la lista `bands`, y al final el archivo imprime `[1, 2, 2, 3, 4, 5, 5]` y `3 of 7 buildings are closer than 25 m`.
+En la carpeta `scripts` de la carpeta de trabajo `linereach_lena` está `linereach_core.py`, el núcleo de LineReach. En él hay una lista de siete distancias de prueba de un edificio a una línea: 4,2; 10,0; 24,9; 25,0; 99,99; 100,0 y 250,0 m. El bucle `for` recorre la lista. La bifurcación dentro del bucle reparte cada distancia en cinco intervalos: 0–10, 10–25, 25–50, 50–100 m y de 100 m en adelante. Las respuestas se reúnen en la lista `bands`, y al final el archivo imprime `[1, 2, 2, 3, 4, 5, 5]` y `3 of 7 buildings are closer than 25 m`.
 
-Y en la carpeta de la herramienta, en `linereach/config`, hay dos archivos de configuración: los límites y las etiquetas de los intervalos, `distance_bands.csv`, y las velocidades por clase de carretera, `road_speeds.csv`.
+Y en la carpeta de la herramienta, en `linereach/config`, hay dos archivos de configuración: el archivo de intervalos `distance_bands.csv`, con los límites y las etiquetas de los intervalos, y el archivo de velocidades `road_speeds.csv`, con las velocidades por clase de carretera.
 
 ## Qué queremos saber
 
-Para un informe, la lista `[1, 2, 2, 3, 4, 5, 5]` es incómoda: en Lena habrá miles de números así. Hace falta una tabla: intervalo y cuántos edificios hay en él. Una tabla en la que el valor se busca por su nombre hace falta también para la segunda tarea de la herramienta, el tiempo de viaje. La velocidad en un tramo de carretera depende de la clase de la carretera, y las velocidades por clase están en el archivo de configuración. Por el nombre de la clase hay que encontrar la velocidad, y con la velocidad, calcular los minutos.
+Para un informe, la lista `[1, 2, 2, 3, 4, 5, 5]` es incómoda: en Lena habrá miles de números así. Hace falta una tabla: intervalo y cuántos edificios hay en él. Una tabla en la que el valor se busca por su nombre hace falta también para la segunda tarea de la herramienta, el tiempo de viaje. La velocidad en un tramo de carretera depende de la clase de la carretera, y las velocidades por clase están en el archivo de velocidades. Por el nombre de la clase hay que encontrar la velocidad, y con la velocidad, calcular los minutos.
 
 Las dos tareas se resuelven con la misma herramienta de Python: el **diccionario**. El código vuelve a pertenecer al núcleo; no hace falta mapa. Los pasos:
 
-1. **Tomamos los datos**: las etiquetas de los intervalos y las velocidades por clase de carretera de los archivos de configuración, y la clase y la longitud de un tramo de carretera.
+1. **Tomamos los datos**: las etiquetas de los intervalos y las velocidades por clase de carretera del archivo de intervalos y del archivo de velocidades, y la clase y la longitud de un tramo de carretera.
 2. **Calculamos**: el número de edificios en cada intervalo y el tiempo en el tramo.
 3. **Comprobamos el resultado**: la suma por intervalos frente al número de edificios, y el tiempo calculado a mano.
 
@@ -24,8 +24,8 @@ Al terminar la lección, el archivo imprimirá la tabla `band 1 (under or beside
 
 | Qué | Fuente | Versión | Sistema de referencia de coordenadas | Dónde consultarlo |
 |---|---|---|---|---|
-| Etiquetas de los intervalos | archivo de configuración de LineReach `config/distance_bands.csv`, columna `label` | nuestro archivo | no se aplica | carpeta de la herramienta `linereach` |
-| Velocidad por clase de carretera, km/h | archivo de configuración de LineReach `config/road_speeds.csv`, columna `speed_kmh`; la fuente de cada valor, en la columna `source` | nuestro archivo | no se aplica | carpeta de la herramienta `linereach` |
+| Etiquetas de los intervalos | archivo de intervalos de LineReach `config/distance_bands.csv`, columna `label` | nuestro archivo | no se aplica | carpeta de la herramienta `linereach` |
+| Velocidad por clase de carretera, km/h | archivo de velocidades de LineReach `config/road_speeds.csv`, columna `speed_kmh`; la fuente de cada valor, en la columna `source` | nuestro archivo | no se aplica | carpeta de la herramienta `linereach` |
 | Clases de carretera | OpenStreetMap, clave `highway` | a 06.12.2026 | no se aplica | <https://wiki.openstreetmap.org/wiki/Key:highway> |
 | Tramo de carretera de ejemplo: clase `tertiary`, 2,4 km | nuestro valor de prueba | 06.12.2026 | no se aplica | en el texto de la lección |
 
@@ -284,6 +284,8 @@ Seguimos estos tres edificios paso a paso:
 Fijémonos en el orden: el intervalo 3 va primero en el diccionario porque apareció primero. El diccionario guarda los pares en el orden en que se escribieron. Para la tabla de un informe eso es incómodo, y lo resuelve la quinta pieza.
 
 ## Pieza 4. Recorrer un diccionario: `items` y `values`
+
+El bucle siguiente, como cualquier bucle en la consola, lo tecleamos con sangría en la segunda línea y lo terminamos pulsando Enter en una línea vacía.
 
 Un diccionario, como una lista, se puede recorrer con un bucle. El método `items` da los pares «clave, valor» [4]:
 
@@ -834,8 +836,8 @@ No hay punto y coma, `split` devuelve una lista de un solo trozo, `[0]` lo toma,
 
 ## Notas y fuentes
 
-1. LineReach, archivo de configuración `config/distance_bands.csv`; para cotejar: <https://github.com/ElviraGD-lab/linereach/blob/main/config/distance_bands.csv>
-2. LineReach, archivo de configuración `config/road_speeds.csv`: límites de velocidad para vehículos de más de 3,5 t, con la fuente de cada valor en la columna `source`; para cotejar: <https://github.com/ElviraGD-lab/linereach/blob/main/config/road_speeds.csv>
+1. LineReach, archivo de intervalos `config/distance_bands.csv`; para cotejar: <https://github.com/ElviraGD-lab/linereach/blob/main/config/distance_bands.csv>
+2. LineReach, archivo de velocidades `config/road_speeds.csv`: límites de velocidad para vehículos de más de 3,5 t, con la fuente de cada valor en la columna `source`; para cotejar: <https://github.com/ElviraGD-lab/linereach/blob/main/config/road_speeds.csv>
 3. Python Software Foundation, «The Python Tutorial», 5.5 Dictionaries. <https://docs.python.org/3/tutorial/datastructures.html#dictionaries>
 4. Python Software Foundation, «Built-in Types», Mapping Types — dict (`get`, `items`, `values`). <https://docs.python.org/3/library/stdtypes.html> ; «The Python Tutorial», 5.6 Looping Techniques. <https://docs.python.org/3/tutorial/datastructures.html#looping-techniques>
 5. OpenStreetMap Wiki, Key:highway (valores `primary`, `tertiary`, `track`, `path`), consultado el 06.12.2026. <https://wiki.openstreetmap.org/wiki/Key:highway>

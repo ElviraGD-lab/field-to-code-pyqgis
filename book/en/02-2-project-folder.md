@@ -1,5 +1,5 @@
 ---
-title: "The project folder and the first file of code"
+title: "The workspace and the first file of code"
 ---
 
 ## Where we left off
@@ -10,7 +10,7 @@ QGIS 4.4 is installed. We opened the Python Console in it and asked QGIS its fir
 
 In this lesson we set up the place where the whole project will live: a folder with a clear order inside, a QGIS project with the right coordinate reference system, and the first file of code, which can be saved and run again. At the same time we agree on how we will work with each lesson from now on, so that a month from now we are not hunting for where things are.
 
-By the end of the lesson we will have the folder `linereach_lena`, and in it the project file `linereach_lena.qgz` and the file `02_02_project.py`, which asks the project where it lies and which coordinate reference system it is in.
+By the end of the lesson we will have the workspace `linereach_lena`, and in it the QGIS project `linereach_lena.qgz` and the file `02_02_project.py`, which asks the project where it lies and which coordinate reference system it is in.
 
 ## Why order matters from the first day
 
@@ -32,6 +32,8 @@ linereach_lena/
 - `output/` – everything we calculated.
 - `scripts/` – files of code, one per lesson.
 - `linereach_lena.qgz` – the QGIS project: which layers are open, how they are drawn, which coordinate reference system the map is in.
+
+From this lesson on, the folder and the project have fixed names. We call the folder `linereach_lena` the **workspace**: it is where we work on Lena. We call the file `linereach_lena.qgz` the **QGIS project**. We will call them so until the end of the book.
 
 We write the names in English, in lower case, without spaces and without accented letters, and we join words with an underscore. It is not about looks. In code, the path to a file is text, and a space or the letter `ñ` in that text will sooner or later break a calculation somewhere, especially when the same code is run on another system.
 
@@ -60,7 +62,7 @@ Now we save: **Project → Save As…**, choose the folder `linereach_lena` and 
 The **Project Properties** window, **CRS** tab, with **ETRS89 / UTM zone 30N** selected (EPSG:25830).
 ```
 
-The project has one setting worth knowing from the very beginning: how it remembers where the layer files are. It can record the full path, from the root of the disk, or the path relative to the project folder, for example `data/boundary.gpkg`. With full paths the project breaks as soon as the folder is moved to another computer or another place. With relative ones it opens anywhere, as long as the folder moved as a whole. In QGIS 4.4 relative paths are the default; the setting is in **Project → Properties… → General**, on the **Save paths** line.
+The project has one setting worth knowing from the very beginning: how it remembers where the layer files are. It can record the full path, from the root of the disk, or the path relative to the workspace, for example `data/boundary.gpkg`. With full paths the project breaks as soon as the folder is moved to another computer or another place. With relative ones it opens anywhere, as long as the folder moved as a whole. In QGIS 4.4 relative paths are the default; the setting is in **Project → Properties… → General**, on the **Save paths** line.
 
 ## Asking the project about itself
 
@@ -113,6 +115,8 @@ Lines that start with a hash sign `#` are comments. Python skips them; they are 
 
 And a new word, `print`. In the console the answer appeared by itself, but when a file runs, Python shows nothing until asked to. `print(...)` means "print what is in the brackets". Inside the brackets is the same question to the project as in the console, so there are two pairs of brackets here: the outer pair belongs to `print`, the inner one to the question itself.
 
+A file of code that is run as a whole is called a **script**. We will call this file the **project script** `02_02_project.py`: it asks the QGIS project about itself.
+
 We save the file in the `scripts` folder under the name `02_02_project.py` and run it with the **Run Script** button in the editor. Three lines appear in the console. On macOS they are:
 
 ```
@@ -141,7 +145,7 @@ A `.qgz` file is actually an archive, like `.zip`. If we open our `linereach_len
 
 ## Programmer's secrets
 
-The project folder is handy to add to the favourites of the **Browser** panel in QGIS: right-click the folder → **Add as a Favorite**. Then the data and results are always at hand, and there is no need to look for them through the file-open window every time.
+The workspace is handy to add to the favourites of the **Browser** panel in QGIS: right-click the folder → **Add as a Favorite**. Then the data and results are always at hand, and there is no need to look for them through the file-open window every time.
 
 The rule "nothing in `data/` is edited" is worth keeping strictly, even when we badly want to fix one value by hand. If the source file is edited, a month later nobody will recall that it differs from the downloaded one, and the result cannot be repeated. An edit is always code that reads the source file and writes the corrected one to `output/`.
 
@@ -152,7 +156,7 @@ The rule "nothing in `data/` is edited" is worth keeping strictly, even when we 
 | project file `.qgz` | the QGIS project file: an archive holding the project description in XML and the styles |
 | `.qgs` | the same project without compression, an ordinary text file |
 | project CRS | the project's coordinate reference system: the map on the screen is drawn in it |
-| relative path | a path counted from the project folder, for example `data/boundary.gpkg` |
+| relative path | a path counted from the workspace, for example `data/boundary.gpkg` |
 | absolute path | a full path, from the root of the disk |
 | `QgsProject` | the QGIS project that is open now |
 | `instance()` | returns the one project that is open |
@@ -192,7 +196,7 @@ Because they are the reference point. If they are edited, the result can no long
 2. Why does the project need relative paths if everything works on our computer with full ones too?
 
 :::{dropdown} Answer
-So that the project opens on another computer or after the folder is moved. A full path is tied to one place on one disk. A relative one is counted from the project folder and stays correct wherever the folder is moved as a whole.
+So that the project opens on another computer or after the folder is moved. A full path is tied to one place on one disk. A relative one is counted from the workspace and stays correct wherever the folder is moved as a whole.
 :::
 
 3. Why is `print` needed in a file but not in the console?
@@ -231,6 +235,6 @@ In EPSG:4326 the coordinates are degrees of latitude and longitude, and a distan
 
 ## Notes and sources
 
-1. The code answers and error messages were obtained by us on 02.12.2026 in QGIS 4.4.0 (Python from QGIS, macOS, Intel processor): the empty answers of the unsaved project; after saving, the file path, the project folder, `EPSG:25830`, `ETRS89 / UTM zone 30N`; relative paths by default; the contents of the `.qgz` archive; the texts of the two `AttributeError` messages.
+1. The code answers and error messages were obtained by us on 02.12.2026 in QGIS 4.4.0 (Python from QGIS, macOS, Intel processor): the empty answers of the unsaved project; after saving, the file path, the workspace, `EPSG:25830`, `ETRS89 / UTM zone 30N`; relative paths by default; the contents of the `.qgz` archive; the texts of the two `AttributeError` messages.
 2. QGIS Python API, class `QgsProject`. <https://qgis.org/pyqgis/4.4/core/QgsProject.html>
 3. EPSG registry: EPSG:25830, ETRS89 / UTM zone 30N. <https://epsg.io/25830>

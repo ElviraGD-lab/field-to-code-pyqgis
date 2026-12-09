@@ -22,7 +22,7 @@ El libro se está escribiendo ahora: las lecciones nuevas van saliendo a medida 
 - [Qué construimos y para quién](01-1-what-we-build.md)
 - [Cómo calculamos y cómo sabremos que podemos fiarnos del cálculo](01-2-how-we-count.md)
 - [Instalamos QGIS 4.4 y encontramos Python dentro de él](02-1-install-qgis.md)
-- [La carpeta del proyecto y el primer archivo con código](02-2-project-folder.md)
+- [La carpeta de trabajo y el primer archivo con código](02-2-project-folder.md)
 - [El pliego de condiciones en un archivo](02-3-spec-in-a-file.md)
 - [Supuestos y reglas de comprobación](02-4-assumptions-and-checks.md)
 - [El registro de datos y las licencias](02-5-data-register.md)

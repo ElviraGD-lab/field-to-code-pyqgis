@@ -4,7 +4,7 @@ title: "In OpenStreetMap the voltage is written as text"
 
 ## Where we left off
 
-The `scripts` folder of our project `linereach_lena` holds the file `linereach_core.py` – the start of the LineReach core, the part of the tool where the rules that need no map live. The file is divided into three steps: "Take the data", "Calculate", "Check the result". At the moment it calculates, under the ITC-LAT 07 regulation, the margin from the outermost conductor for 20, 220 and 400 kV lines and prints `5.0`, `5.0` and `6.1`. The claim in the specification has been checked: under the regulation, the most powerful line differs from a 220 kV line by only 1.1 metres.
+The `scripts` folder of the workspace `linereach_lena` holds the file `linereach_core.py` – the start of the LineReach core, the part of the tool where the rules that need no map live. The file is divided into three steps: "Take the data", "Calculate", "Check the result". At the moment it calculates, under the ITC-LAT 07 regulation, the margin from the outermost conductor for 20, 220 and 400 kV lines and prints `5.0`, `5.0` and `6.1`. The claim in the specification has been checked: under the regulation, the most powerful line differs from a 220 kV line by only 1.1 metres.
 
 Everything the file knows we wrote into it by hand: numbers from the regulation's table. But in the tool the lines will come from open data, and their first source is the OpenStreetMap map. There every line has its voltage recorded in the tag `voltage`, and it is recorded not as a number but as text.
 

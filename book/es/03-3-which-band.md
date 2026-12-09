@@ -4,13 +4,13 @@ title: "En qué intervalo cae un edificio"
 
 ## Dónde lo dejamos
 
-En la carpeta `scripts` del proyecto `linereach_lena` está `linereach_core.py`, el núcleo de LineReach, las reglas sin mapa. Ahora mismo sabe hacer dos cosas:
+En la carpeta `scripts` de la carpeta de trabajo `linereach_lena` está `linereach_core.py`, el núcleo de LineReach, las reglas sin mapa. Ahora mismo sabe hacer dos cosas:
 - calcula, según la norma ITC-LAT 07, el margen desde el conductor extremo para las líneas de 20, 220 y 400 kV (`5.0`, `5.0`, `6.1`);
 - convierte la etiqueta `voltage` de OpenStreetMap, el texto `"30000;12000"`, en la tensión de 30,0 kV.
 
 El archivo está dividido en los pasos «Tomamos los datos», «Calculamos» y «Comprobamos el resultado».
 
-La pregunta principal de la herramienta todavía no la hemos tocado: a qué distancia está el edificio de la línea. Los edificios no los repartimos según la franja de la norma, sino en intervalos de distancia. Los límites de los intervalos están en el archivo de configuración de LineReach. La regla es esta: el límite inferior entra en el intervalo y el superior no.
+La pregunta principal de la herramienta todavía no la hemos tocado: a qué distancia está el edificio de la línea. Los edificios no los repartimos según la franja de la norma, sino en intervalos de distancia. Los límites de los intervalos están en el archivo de intervalos: el archivo de intervalos de LineReach `config/distance_bands.csv`, en la carpeta de la herramienta `linereach`. La regla es esta: el límite inferior entra en el intervalo y el superior no.
 
 ## Qué queremos saber
 
@@ -18,7 +18,7 @@ La pregunta de la lección: ¿en qué intervalo cae un edificio si está, por ej
 
 El código vuelve a pertenecer al núcleo: entra un número, la distancia en metros, y sale el número del intervalo. No hace falta mapa. Ahora los pasos son cuatro:
 
-1. **Tomamos los datos**: los límites de los intervalos del archivo de configuración y la distancia del edificio a la línea.
+1. **Tomamos los datos**: los límites de los intervalos del archivo de intervalos y la distancia del edificio a la línea.
 2. **Comprobamos la entrada**: una distancia no puede ser negativa.
 3. **Calculamos**: elegimos el intervalo.
 4. **Comprobamos el resultado**: probamos distancias en los puntos más traicioneros, los límites, y las cotejamos con la respuesta obtenida a mano.
@@ -29,7 +29,7 @@ Al terminar la lección, `linereach_core.py` imprimirá una línea más: `distan
 
 | Qué | Fuente | Versión | Sistema de referencia de coordenadas | Dónde consultarlo |
 |---|---|---|---|---|
-| Límites de los intervalos de distancia | archivo de configuración de LineReach `config/distance_bands.csv` | nuestro archivo | no se aplica | carpeta de la herramienta `linereach` |
+| Límites de los intervalos de distancia | archivo de intervalos de LineReach `config/distance_bands.csv` | nuestro archivo | no se aplica | carpeta de la herramienta `linereach` |
 | Regla «el límite inferior entra, el superior no» | pliego de condiciones de LineReach, `docs/SPEC.md`, apartado del cálculo | nuestro archivo | no se aplica | carpeta de la herramienta `linereach` |
 
 No hace falta descargar nada: el archivo está en nuestra carpeta de la herramienta y lo abrimos en VS Code. El código que lee estos archivos por sí mismo llegará cuando el cálculo lo necesite. Ahora copiamos a mano sus cinco líneas en el código, igual que antes copiábamos las cifras de la tabla de la norma. Esto es lo que contiene [1]:
@@ -146,7 +146,7 @@ Para las distancias no es un problema: casi nunca preguntamos «¿es igual?», s
 
 ## Pieza 2. La comparación encadenada: la regla del intervalo en una línea
 
-La regla del intervalo del archivo de configuración dice: la distancia no es menor que el límite inferior y es menor que el superior. En Python se puede escribir casi como en un libro de matemáticas:
+La regla del intervalo del archivo de intervalos dice: la distancia no es menor que el límite inferior y es menor que el superior. En Python se puede escribir casi como en un libro de matemáticas:
 
 ```python
 distance_m = 25.0
@@ -324,7 +324,7 @@ Se lee casi como en inglés: «si… si no, si… si no». Vemos de qué partes 
 
 La regla principal de la bifurcación: **Python va de arriba abajo, ejecuta el bloque de la primera pregunta con respuesta `True` y se salta todo lo demás.** Aunque más abajo haya otras preguntas con respuesta «sí», no les llegará el turno.
 
-Por cierto, esta bifurcación corta también funciona. Se apoya en el orden de las preguntas: a `elif distance_m < 25.0` solo llegan los edificios que ya no están por debajo de 10. Pero en la herramienta escribiremos para cada intervalo su regla completa, con el límite inferior y el superior, como en el archivo de configuración. Así cada línea del código se puede cotejar con una línea del archivo, y la regla no depende del orden en que estén las preguntas.
+Por cierto, esta bifurcación corta también funciona. Se apoya en el orden de las preguntas: a `elif distance_m < 25.0` solo llegan los edificios que ya no están por debajo de 10. Pero en la herramienta escribiremos para cada intervalo su regla completa, con el límite inferior y el superior, como en el archivo de intervalos. Así cada línea del código se puede cotejar con una línea del archivo, y la regla no depende del orden en que estén las preguntas.
 
 Sobre la consola: teclear una bifurcación en la consola es incómodo. Después de una línea con dos puntos, la consola espera la continuación (al principio de la línea aparece `...`), y para terminar hay que pulsar Enter en una línea vacía. Por eso las bifurcaciones las escribimos en un archivo, en el editor.
 
@@ -359,7 +359,7 @@ distance_ok = distance_m >= 0     # a distance cannot be negative
 
 Con el nombre `distance_ok` queda guardado `True` o `False`. A una respuesta se le puede asignar un nombre igual que a un número.
 
-**Calculamos.** Primero anotamos con honestidad que todavía no hay respuesta. Después va la bifurcación: la comprobación de la entrada y los cinco intervalos por orden, cada uno con su regla del archivo de configuración. El último `else` atrapa un caso que no debería darse.
+**Calculamos.** Primero anotamos con honestidad que todavía no hay respuesta. Después va la bifurcación: la comprobación de la entrada y los cinco intervalos por orden, cada uno con su regla del archivo de intervalos. El último `else` atrapa un caso que no debería darse.
 
 ```python
 band = None                       # None: no band found yet
@@ -383,9 +383,9 @@ Vemos las líneas que no se entienden a la primera.
 
 - `band = None` antes de la bifurcación. La respuesta solo aparece en la rama de un intervalo: `band = 1`, `band = 2`, etc. Pero en dos ramas no hay respuesta: con una distancia negativa y en `else`. Sin la primera línea, el nombre `band` no recibiría ningún valor en esos casos, y la última línea del archivo, la que imprime `band`, fallaría con el error `NameError: name 'band' is not defined`. Con ella, en la respuesta queda un «no hay intervalo» honesto.
 - `if not distance_ok:`: «si la distancia no vale». Es la primera pregunta. Con una distancia negativa imprimimos un aviso, y `band` se queda en `None`. A los intervalos no les llega el turno.
-- En los intervalos 1–4, los dos límites son números, así que la regla está escrita como comparación encadenada, letra por letra como en el archivo de configuración.
+- En los intervalos 1–4, los dos límites son números, así que la regla está escrita como comparación encadenada, letra por letra como en el archivo de intervalos.
 - El quinto intervalo no tiene límite superior, así que la pregunta es una sola: «¿no menos de 100?».
-- Con nuestros límites, `else` no se activará nunca: cualquier distancia no negativa cae en algún intervalo. Hace falta por si alguien deja un hueco entre los límites en el archivo de configuración. Entonces el código no se callará, sino que lo dirá.
+- Con nuestros límites, `else` no se activará nunca: cualquier distancia no negativa cae en algún intervalo. Hace falta por si alguien deja un hueco entre los límites en el archivo de intervalos. Entonces el código no se callará, sino que lo dirá.
 
 Aquí puede surgir una pregunta legítima: ¿para qué preguntar en el quinto intervalo «¿no menos de 100?», si a esa línea solo llegan los edificios a más de 100 metros? ¿Por qué no escribirlo más corto, `else: band = 5`?
 
@@ -743,7 +743,7 @@ print(strip_132kv)
 
 ## Notas y fuentes
 
-1. LineReach, archivo de configuración `config/distance_bands.csv`; para comprobar: <https://github.com/ElviraGD-lab/linereach/blob/main/config/distance_bands.csv>
+1. LineReach, archivo de intervalos `config/distance_bands.csv`; para comprobar: <https://github.com/ElviraGD-lab/linereach/blob/main/config/distance_bands.csv>
 2. LineReach, pliego de condiciones de la herramienta `docs/SPEC.md`, apartado del cálculo (regla del intervalo); para comprobar: <https://github.com/ElviraGD-lab/linereach/blob/main/docs/SPEC.md>
 3. Python Software Foundation, «The Python Tutorial», 4.1 if Statements. <https://docs.python.org/3/tutorial/controlflow.html#if-statements>
 4. Python Software Foundation, «The Python Tutorial», 5.7 More on Conditions (comparaciones encadenadas, `and`, `or`, `not`, evaluación en cortocircuito). <https://docs.python.org/3/tutorial/datastructures.html#more-on-conditions>

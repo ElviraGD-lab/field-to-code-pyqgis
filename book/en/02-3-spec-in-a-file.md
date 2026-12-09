@@ -4,7 +4,7 @@ title: "The specification in a file"
 
 ## Where we left off
 
-We have the folder `linereach_lena`. In it are a QGIS project in the coordinate reference system ETRS89 / UTM zone 30N and three folders: `data` for what we download, `output` for what we calculate and `scripts` for the code. The first file is already in `scripts`. This is our working folder for Lena: here we will calculate, try things out and make mistakes.
+We have the workspace `linereach_lena`. In it are the QGIS project `linereach_lena.qgz` in the coordinate reference system ETRS89 / UTM zone 30N and three folders: `data` for what we download, `output` for what we calculate and `scripts` for the code. The first file, the project script `02_02_project.py`, is already in `scripts`. The workspace is our place for Lena: here we will calculate, try things out and make mistakes.
 
 We also have decisions about the tool itself: what it calculates, for whom, what it receives as input and what it does not do, how we measure the distance, why buildings are sorted into distance bands and how we will check ourselves. But all these decisions so far exist only in our heads and in the text of the book. They are in no folder.
 
@@ -16,7 +16,7 @@ But first we have to decide where to put these documents. By the end of the less
 
 ## Two folders: the tool and the workspace
 
-Until now we had one folder, `linereach_lena`, and it seems natural to put the documents there too. But the tool is not the same thing as the calculation for Lena. The specification we are about to write will say: the tool contains nothing that is true only for one municipality. So it should also live separately from Lena. That is why we will have two folders. They relate to each other like a fair copy and a rough draft, but in the book we call them more precisely: the **tool folder** and the **workspace**. In English the first is called the project repository once it goes into git, and the second the workspace.
+Until now we had one folder, `linereach_lena`, and it seems natural to put the documents there too. But the tool is not the same thing as the calculation for Lena. The specification we are about to write will say: the tool contains nothing that is true only for one municipality. So it should also live separately from Lena. That is why we will have two folders. They relate to each other like a fair copy and a rough draft, but in the book we call them more precisely: the **tool folder** and the **workspace**. We will call them so until the end of the book. In English the first is called the project repository once it goes into git, and the second the workspace.
 
 `linereach_lena` is the workspace. It is the learning and working folder for Lena: the QGIS project, the downloaded data, the results, the lesson files, the trials and errors. Here we can try anything. If we want to calculate another municipality, it gets a folder of its own like this, for example `linereach_cabrales`.
 
@@ -268,7 +268,7 @@ Markdown was invented by John Gruber, the author of the Daring Fireball website.
 
 | Term | What it is in plain words |
 |---|---|
-| code editor | a program for plain text files: writes exactly the characters typed, shows the project folder |
+| code editor | a program for plain text files: writes exactly the characters typed, shows the open folder |
 | Visual Studio Code, VS Code | a free code editor from Microsoft for macOS, Windows and Linux |
 | Explorer | the panel on the left in VS Code with the tree of the open folder |
 | plain text | text without formatting: characters only |

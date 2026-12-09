@@ -4,7 +4,7 @@ title: "Не один дом, а сто"
 
 ## Где мы остановились
 
-В папке `scripts` проекта `linereach_lena` лежит `linereach_core.py` — ядро LineReach, правила без карты. Оно умеет три вещи:
+В папке `scripts` рабочей папки `linereach_lena` лежит `linereach_core.py` — ядро LineReach, правила без карты. Оно умеет три вещи:
 - считает по норме ITC-LAT 07 запас от крайнего провода (`5.0`, `5.0`, `6.1` для линий 20, 220 и 400 кВ);
 - превращает тег `voltage` из OpenStreetMap, текст `"30000;12000"`, в 30,0 кВ;
 - раскладывает дом по интервалу расстояния.
@@ -31,7 +31,7 @@ title: "Не один дом, а сто"
 | Что | Источник | Версия | Система координат | Где посмотреть |
 |---|---|---|---|---|
 | Семь расстояний от дома до линии: 4,2; 10,0; 24,9; 25,0; 99,99; 100,0; 250,0 м | наши проверочные значения: подобраны у границ интервалов, где ошибки вероятнее всего | 05.12.2026 | не применяется | в тексте урока |
-| Границы интервалов | файл настроек LineReach `config/distance_bands.csv` | наш файл | не применяется | папка инструмента `linereach` |
+| Границы интервалов | файл интервалов LineReach `config/distance_bands.csv` | наш файл | не применяется | папка инструмента `linereach` |
 
 Скажем честно: это не измеренные дома, а проверочные числа. Настоящие расстояния придут из геометрии зданий и линий, когда мы откроем карту. Код, который мы пишем сегодня, тогда не изменится. Изменится только то, откуда приходит список.
 
@@ -152,6 +152,8 @@ distances_m[3:]
 for distance_m in distances_m:
     print(distance_m)
 ```
+
+В консоли цикл набирается в две строки. После первой, с двоеточием, консоль покажет `...` и будет ждать продолжения. Вторую строку набираем со сдвигом в четыре пробела, а потом ещё раз нажимаем Enter на пустой строке: так консоль понимает, что цикл закончен, и выполняет его.
 
 Читается как по-английски: «для каждого `distance_m` в `distances_m`». Разберём по словам:
 
@@ -754,7 +756,7 @@ int(voltage_tag.split(";")[0]) / 1000
 
 ## Источники
 
-1. LineReach, файл настроек `config/distance_bands.csv`; для сверки: <https://github.com/ElviraGD-lab/linereach/blob/main/config/distance_bands.csv>
+1. LineReach, файл интервалов `config/distance_bands.csv`; для сверки: <https://github.com/ElviraGD-lab/linereach/blob/main/config/distance_bands.csv>
 2. LineReach, задание инструмента `docs/SPEC.md`, раздел о расчёте (правило интервала); для сверки: <https://github.com/ElviraGD-lab/linereach/blob/main/docs/SPEC.md>
 3. Python Software Foundation, «The Python Tutorial», 3.1.3 Lists и 5.1 More on Lists (`append`), 5.1.3 List Comprehensions. <https://docs.python.org/3/tutorial/introduction.html#lists> ; <https://docs.python.org/3/tutorial/datastructures.html#more-on-lists> ; <https://docs.python.org/3/tutorial/datastructures.html#list-comprehensions>
 4. Python Software Foundation, «The Python Tutorial», 4.2 for Statements. <https://docs.python.org/3/tutorial/controlflow.html#for-statements>

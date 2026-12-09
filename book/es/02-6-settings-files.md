@@ -76,6 +76,8 @@ band,from_m,to_m,label
 
 Cuatro columnas: el número del intervalo, el límite inferior en metros, el límite superior en metros y una etiqueta breve para tablas y mapas. La unidad está escrita en el propio nombre de la columna, `_m`: así nadie preguntará si son metros o pies.
 
+Este archivo es un archivo de configuración: en él están los números de los que depende el cálculo. A partir de aquí lo llamamos **archivo de intervalos** hasta el final del libro.
+
 Fijémonos en la última fila. El quinto intervalo no tiene límite superior, y la celda `to_m` está vacía: entre `100` y `beyond` hay dos comas seguidas.
 
 De dónde salen estos límites no está escrito en el archivo, y no es un olvido. Los límites son una decisión nuestra, y su motivo ya está anotado en el supuesto A3: el primer intervalo es el doble de ancho que el error máximo de posición de la línea en la BTN. El archivo de configuración guarda los números, y los supuestos guardan los motivos.
@@ -164,7 +166,7 @@ Y otro sitio donde no aplicamos la regla al pie de la letra. Parte de los camino
 
 ### Escribimos `road_speeds.csv`
 
-En la carpeta `config` creamos el segundo archivo. Cuatro columnas: la clase de OSM, la velocidad, el tipo jurídico de vía y la fuente. En el texto no hay ni una coma; en su lugar van dos puntos, y no harán falta comillas.
+En la carpeta `config` creamos el segundo archivo de configuración, `road_speeds.csv`. Lo llamamos **archivo de velocidades** hasta el final del libro. Cuatro columnas: la clase de OSM, la velocidad, el tipo jurídico de vía y la fuente. En el texto no hay ni una coma; en su lugar van dos puntos, y no harán falta comillas.
 
 ```
 road_class,speed_kmh,legal_type,source

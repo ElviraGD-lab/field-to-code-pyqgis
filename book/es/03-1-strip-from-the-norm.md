@@ -4,7 +4,7 @@ title: "Calculamos el margen de la norma con nuestro propio código"
 
 ## Dónde lo dejamos
 
-Tenemos la carpeta del proyecto `linereach_lena` con el proyecto de QGIS `linereach_lena.qgz` en el sistema de referencia de coordenadas ETRS89 / UTM zone 30N (EPSG:25830). Las carpetas `data` y `output` siguen vacías. En la carpeta `scripts` hay un solo archivo, `02_02_project.py`: le pregunta al proyecto abierto dónde está y en qué sistema de referencia de coordenadas trabaja. Nuestro QGIS es la versión 4.4, y el Python que lleva dentro, la 3.12. Todavía no tenemos ni un solo cálculo propio.
+Tenemos la carpeta de trabajo `linereach_lena` con el proyecto de QGIS `linereach_lena.qgz` en el sistema de referencia de coordenadas ETRS89 / UTM zone 30N (EPSG:25830). Las carpetas `data` y `output` siguen vacías. En la carpeta `scripts` hay un solo archivo, el script del proyecto `02_02_project.py`: le pregunta al proyecto abierto dónde está y en qué sistema de referencia de coordenadas trabaja. Nuestro QGIS es la versión 4.4, y el Python que lleva dentro, la 3.12. Todavía no tenemos ni un solo cálculo propio.
 
 Lo que sí hay ya en el pliego de condiciones de LineReach es una decisión sobre la que se apoya toda la herramienta. Repartimos los edificios en intervalos de distancia a la línea, y no según la franja que fija la norma española de líneas aéreas. Esta decisión se sostiene en una sola afirmación. La norma exige un margen de 5 metros desde el conductor extremo para todas las líneas de hasta 220 kV y de 6,1 metros para las de 400 kV. Por tanto, la línea más débil y la más potente se diferencian en solo 1,1 metros, y eso es menos que el error con el que las líneas están dibujadas en el mapa. Hasta ahora, estas cifras solo se habían calculado en papel.
 
@@ -380,7 +380,7 @@ Un archivo con código (se le llama **script**) son las mismas líneas que tecle
 1. Si una línea usa un nombre, ese nombre tiene que aparecer **más arriba**: Python lee el archivo de arriba abajo y no conoce los nombres que todavía no ha encontrado.
 2. El archivo no muestra nada por sí mismo. La consola mostraba el valor porque esperaba nuestra pregunta; al archivo no le pregunta nadie. Para ver el resultado hace falta la función `print`: Python imprime su argumento en la consola.
 
-**Dónde está el archivo.** En el panel de la Python Console pulsamos el botón **Show Editor**: a la derecha de la consola se abre el editor. Creamos un archivo nuevo y lo guardamos enseguida en la carpeta `scripts` de nuestro proyecto con el nombre `linereach_core.py`:
+**Dónde está el archivo.** En el panel de la Python Console pulsamos el botón **Show Editor**: a la derecha de la consola se abre el editor. Creamos un archivo nuevo y lo guardamos enseguida en la carpeta `scripts` de la carpeta de trabajo con el nombre `linereach_core.py`:
 
 ```
 macOS:    /Users/<user>/linereach_lena/scripts/linereach_core.py
@@ -388,7 +388,9 @@ Windows:  C:\Users\<user>\linereach_lena\scripts\linereach_core.py
 Linux:    /home/<user>/linereach_lena/scripts/linereach_core.py
 ```
 
-En Windows y Linux no hemos comprobado esta ruta nosotros mismos; es la que indica la documentación de esos sistemas. Nuestra carpeta del proyecto está dentro de la carpeta con los archivos de trabajo del libro, así que la ruta es más larga; en el cálculo no influye.
+En Windows y Linux no hemos comprobado esta ruta nosotros mismos; es la que indica la documentación de esos sistemas. Nuestra carpeta de trabajo está dentro de la carpeta con los archivos de trabajo del libro, así que la ruta es más larga; en el cálculo no influye.
+
+Acordemos ya el nombre. El archivo `linereach_core.py` es un script, como el script del proyecto, pero su papel es otro. El script del proyecto era una pregunta puntual al proyecto de QGIS, y para esos scripts puntuales seguimos creando en `scripts` un archivo aparte con el número de la lección al principio del nombre. En cambio, `linereach_core.py` es el comienzo de la propia herramienta: a partir de ahora no crearemos archivos nuevos, sino que completaremos y reorganizaremos este. Por eso su nombre no lleva número de lección. A este archivo lo llamamos **núcleo** hasta el final del libro.
 
 Montamos el archivo siguiendo nuestros tres pasos.
 

@@ -4,7 +4,7 @@ title: "No un edificio, sino cien"
 
 ## Dónde lo dejamos
 
-En la carpeta `scripts` del proyecto `linereach_lena` está `linereach_core.py`, el núcleo de LineReach, las reglas sin mapa. Sabe hacer tres cosas:
+En la carpeta `scripts` de la carpeta de trabajo `linereach_lena` está `linereach_core.py`, el núcleo de LineReach, las reglas sin mapa. Sabe hacer tres cosas:
 - calcula, según la norma ITC-LAT 07, el margen desde el conductor extremo (`5.0`, `5.0`, `6.1` para las líneas de 20, 220 y 400 kV);
 - convierte la etiqueta `voltage` de OpenStreetMap, el texto `"30000;12000"`, en 30,0 kV;
 - coloca un edificio en su intervalo de distancia.
@@ -31,7 +31,7 @@ Al terminar la lección, el archivo imprimirá el intervalo de cada edificio, la
 | Qué | Fuente | Versión | Sistema de referencia de coordenadas | Dónde consultarlo |
 |---|---|---|---|---|
 | Siete distancias de un edificio a la línea: 4,2; 10,0; 24,9; 25,0; 99,99; 100,0; 250,0 m | nuestros valores de prueba: elegidos junto a los límites de los intervalos, donde los errores son más probables | 05.12.2026 | no se aplica | en el texto de la lección |
-| Límites de los intervalos | archivo de configuración de LineReach `config/distance_bands.csv` | nuestro archivo | no se aplica | carpeta de la herramienta `linereach` |
+| Límites de los intervalos | archivo de intervalos de LineReach `config/distance_bands.csv` | nuestro archivo | no se aplica | carpeta de la herramienta `linereach` |
 
 Lo decimos con honestidad: no son edificios medidos, sino números de prueba. Las distancias reales llegarán de la geometría de los edificios y de las líneas, cuando abramos el mapa. El código que escribimos hoy no cambiará entonces. Solo cambiará de dónde llega la lista.
 
@@ -152,6 +152,8 @@ Ahora lo principal. Queremos hacer lo mismo con cada distancia. El bucle se escr
 for distance_m in distances_m:
     print(distance_m)
 ```
+
+En la consola, el bucle se teclea en dos líneas. Después de la primera, la de los dos puntos, la consola muestra `...` y espera la continuación. La segunda línea la tecleamos con una sangría de cuatro espacios, y después pulsamos Enter una vez más en una línea vacía: así la consola entiende que el bucle ha terminado y lo ejecuta.
 
 Se lee como en inglés: «para cada `distance_m` en `distances_m`». Lo vemos palabra por palabra:
 
@@ -754,7 +756,7 @@ int(voltage_tag.split(";")[0]) / 1000
 
 ## Notas y fuentes
 
-1. LineReach, archivo de configuración `config/distance_bands.csv`; para comprobar: <https://github.com/ElviraGD-lab/linereach/blob/main/config/distance_bands.csv>
+1. LineReach, archivo de intervalos `config/distance_bands.csv`; para comprobar: <https://github.com/ElviraGD-lab/linereach/blob/main/config/distance_bands.csv>
 2. LineReach, pliego de condiciones de la herramienta `docs/SPEC.md`, apartado del cálculo (regla del intervalo); para comprobar: <https://github.com/ElviraGD-lab/linereach/blob/main/docs/SPEC.md>
 3. Python Software Foundation, «The Python Tutorial», 3.1.3 Lists y 5.1 More on Lists (`append`), 5.1.3 List Comprehensions. <https://docs.python.org/3/tutorial/introduction.html#lists> ; <https://docs.python.org/3/tutorial/datastructures.html#more-on-lists> ; <https://docs.python.org/3/tutorial/datastructures.html#list-comprehensions>
 4. Python Software Foundation, «The Python Tutorial», 4.2 for Statements. <https://docs.python.org/3/tutorial/controlflow.html#for-statements>

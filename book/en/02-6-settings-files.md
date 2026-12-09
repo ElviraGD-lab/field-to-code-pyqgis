@@ -76,6 +76,8 @@ band,from_m,to_m,label
 
 Four columns: the band number, the lower boundary in metres, the upper boundary in metres and a short label for tables and maps. The unit is written right in the column name, `_m`: then nobody will ask whether these are metres or feet.
 
+This file is a settings file: it holds the numbers the calculation depends on. From here on we call it the **bands file** until the end of the book.
+
 We note the last line. The fifth band has no upper boundary, and the cell `to_m` is empty: between `100` and `beyond` there are two commas in a row.
 
 The file does not say where these boundaries come from, and that is not an oversight. The boundaries are our decision, and its reason is already written in assumption A3: the first band is twice as wide as the maximum positional error of a line in BTN. The settings file keeps the numbers, and the assumptions keep the reasons.
@@ -164,7 +166,7 @@ And one more place where we do not apply the rule literally. Some forest and fie
 
 ### Writing `road_speeds.csv`
 
-We create the second file in the folder `config`. Four columns: the OSM class, the speed, the legal road type and the source. There is not a single comma in the text; colons stand in their place, and quotation marks will not be needed.
+We create the second settings file, `road_speeds.csv`, in the folder `config`. We call it the **speeds file** until the end of the book. Four columns: the OSM class, the speed, the legal road type and the source. There is not a single comma in the text; colons stand in their place, and quotation marks will not be needed.
 
 ```
 road_class,speed_kmh,legal_type,source
