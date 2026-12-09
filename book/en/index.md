@@ -36,3 +36,5 @@ The book is being written now: new lessons appear as the project moves forward. 
 - [How many buildings in each band](03-5-band-counts.md)
 - [Our own function: one rule in one place](03-6-own-function.md)
 - [Our own module: the core separate, the check separate](03-7-own-module.md)
+- [Settings from a file: acceptance first, then calculation](03-8-settings-from-file.md)
+- [The numbers of the prologue with our own code](03-9-prologue-numbers.md)

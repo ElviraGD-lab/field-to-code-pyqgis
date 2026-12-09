@@ -31,6 +31,8 @@ project:
         - file: es/03-5-band-counts.md
         - file: es/03-6-own-function.md
         - file: es/03-7-own-module.md
+        - file: es/03-8-settings-from-file.md
+        - file: es/03-9-prologue-numbers.md
     - title: English
       children:
         - file: en/index.md
@@ -51,6 +53,8 @@ project:
         - file: en/03-5-band-counts.md
         - file: en/03-6-own-function.md
         - file: en/03-7-own-module.md
+        - file: en/03-8-settings-from-file.md
+        - file: en/03-9-prologue-numbers.md
     - title: Русский
       children:
         - file: ru/index.md
@@ -71,6 +75,8 @@ project:
         - file: ru/03-5-band-counts.md
         - file: ru/03-6-own-function.md
         - file: ru/03-7-own-module.md
+        - file: ru/03-8-settings-from-file.md
+        - file: ru/03-9-prologue-numbers.md
 site:
   template: book-theme
   options:
