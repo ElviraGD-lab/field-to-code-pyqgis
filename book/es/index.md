@@ -34,3 +34,5 @@ El libro se está escribiendo ahora: las lecciones nuevas van saliendo a medida 
 - [Cuántos edificios hay en cada intervalo](03-5-band-counts.md)
 - [Una función propia: una regla en un solo sitio](03-6-own-function.md)
 - [Un módulo propio: el núcleo por un lado, la comprobación por otro](03-7-own-module.md)
+- [La configuración desde un archivo: primero la aceptación, después el cálculo](03-8-settings-from-file.md)
+- [Las cifras del prólogo, con nuestro propio código](03-9-prologue-numbers.md)

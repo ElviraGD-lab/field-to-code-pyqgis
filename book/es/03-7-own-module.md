@@ -1,7 +1,5 @@
 ---
 title: "Un módulo propio: el núcleo por un lado, la comprobación por otro"
-site:
-  hide_footer_links: true
 ---
 
 ## Dónde lo dejamos

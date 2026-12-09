@@ -1,0 +1,140 @@
+"""LineReach core: rules and calculations that need no map.
+
+A module: it only defines settings and functions and prints nothing.
+Scripts use it with "import linereach_core as core".
+"""
+
+from pathlib import Path
+import csv
+
+# All distances are in metres; voltages in OpenStreetMap are in volts.
+# Source: RD 223/2008, ITC-LAT 07 (BOE-A-2008-5269),
+# section 5.12.2 (d_add, strip_min) and section 5.2, table 15 (d_el).
+# Voltage tag: OpenStreetMap, key 'voltage' (© OpenStreetMap contributors, ODbL).
+# Distance bands: read from the LineReach settings file config/distance_bands.csv;
+# a band includes its lower boundary and excludes its upper one.
+# Road speeds: LineReach settings, config/road_speeds.csv: legal limits for
+# vehicles over 3,500 kg, Reglamento General de Circulacion, articles 48 and 50
+# (assumption A7). Road classes are OpenStreetMap 'highway' values.
+
+# Settings
+road_speeds_kmh = {
+    "motorway": 90,
+    "motorway_link": 90,
+    "trunk": 90,
+    "trunk_link": 90,
+    "primary": 80,
+    "primary_link": 80,
+    "secondary": 80,
+    "secondary_link": 80,
+    "tertiary": 80,
+    "tertiary_link": 80,
+    "unclassified": 80,
+    "road": 80,
+    "residential": 50,
+    "track": 30,
+    "living_street": 20,
+    "service": 20,
+}
+
+
+def strip_width(d_el: float, d_add: float = 3.3, strip_min: float = 5.0) -> float:
+    """Width of the strip beside the outer conductor where buildings are not allowed, in metres.
+
+    ITC-LAT 07, section 5.12.2: d_add + d_el, never less than strip_min.
+    """
+    return max(d_add + d_el, strip_min)
+
+
+def parse_voltage(voltage_tag: str) -> float:
+    """Voltage of an OpenStreetMap 'voltage' tag, in kV.
+
+    The tag is in volts; several circuits are separated by ';', the highest first.
+    """
+    first_part = voltage_tag.split(";")[0]
+    return int(first_part) / 1000
+
+
+def to_number(text: str, where: str) -> float | None:
+    """A number read from a settings file; None if the cell is empty.
+
+    Stops with a clear message if the cell holds something that is not a number.
+    """
+    text = text.strip()
+    if text == "":
+        return None
+    try:
+        return float(text)
+    except ValueError:
+        raise ValueError(f"{where}: '{text}' is not a number") from None
+
+
+def read_bands(path: Path) -> list[dict]:
+    """Distance bands from config/distance_bands.csv, checked before use.
+
+    One dict per band: band, from_m, to_m (None for the last band), label.
+    Stops with a clear message if the file breaks the band rule.
+    """
+    with open(path, encoding="utf-8", newline="") as f:
+        reader = csv.DictReader(f)
+        columns = ["band", "from_m", "to_m", "label"]
+        if reader.fieldnames != columns:
+            raise ValueError(f"{path.name}: the columns must be {columns}, found {reader.fieldnames}")
+        bands = []
+        for line_number, row in enumerate(reader, start=2):
+            where = f"{path.name}, line {line_number}"
+            band_number = to_number(row["band"], where)
+            if band_number is None:
+                raise ValueError(f"{where}: band is empty")
+            bands.append({
+                "band": int(band_number),
+                "from_m": to_number(row["from_m"], where),
+                "to_m": to_number(row["to_m"], where),
+                "label": row["label"].strip(),
+            })
+
+    if not bands:
+        raise ValueError(f"{path.name}: no bands")
+    for number, band in enumerate(bands, start=1):
+        where = f"{path.name}, band {band['band']}"
+        if band["band"] != number:
+            raise ValueError(f"{where}: bands must be numbered 1, 2, 3... in order")
+        if band["from_m"] is None:
+            raise ValueError(f"{where}: from_m is empty")
+        if number == 1 and band["from_m"] != 0:
+            raise ValueError(f"{where}: the first band must start at 0 m")
+        if number > 1 and band["from_m"] != bands[number - 2]["to_m"]:
+            raise ValueError(f"{where}: starts at {band['from_m']} m, but the band before ends at {bands[number - 2]['to_m']} m")
+        if number < len(bands) and band["to_m"] is None:
+            raise ValueError(f"{where}: only the last band may have no upper boundary")
+        if band["to_m"] is not None and band["to_m"] <= band["from_m"]:
+            raise ValueError(f"{where}: to_m must be greater than from_m")
+    return bands
+
+
+def band_for_distance(distance_m: float, bands: list[dict]) -> int | None:
+    """Distance band of a building; None if the distance is negative.
+
+    A band includes its lower boundary and excludes its upper one.
+    """
+    if distance_m < 0:
+        return None
+    for band in bands:
+        if band["from_m"] <= distance_m and (band["to_m"] is None or distance_m < band["to_m"]):
+            return band["band"]
+    return None                           # no band: check the band boundaries
+
+
+def count_by_band(building_bands: list[int | None]) -> dict[int | None, int]:
+    """Number of buildings in each band."""
+    counts = {}
+    for band in building_bands:
+        counts[band] = counts.get(band, 0) + 1
+    return counts
+
+
+def segment_minutes(segment_km: float, speed_kmh: float | None) -> float | None:
+    """Travel time on one road segment, in minutes; None if there is no speed."""
+    if speed_kmh is None:
+        return None
+    return segment_km / speed_kmh * 60

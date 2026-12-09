@@ -1,7 +1,5 @@
 ---
 title: "Our own module: the core separate, the check separate"
-site:
-  hide_footer_links: true
 ---
 
 ## Where we left off

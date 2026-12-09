@@ -76,6 +76,8 @@ Everything is open, and you can use all of it.
 
 In the book's repository, in the `code/` folder, there is a reference file for every lesson with code: `code/chNN/NN_MM_name.py`, where `NN` is the chapter number and `MM` is the lesson number. We ran each of these files in QGIS before publication, and the output shown in the lesson is the output of that very run. The files appear together with the lessons. They are there for comparison when your result does not agree with ours, but typing the code yourself is still more useful.
 
+In the same repository, in the `data/` folder, are the data the lessons are built on, with a description of each file: where it comes from, under which conditions it may be used and how to read it. Everything the lessons need is in the book's own repository, so the book depends on no other website.
+
 The tool has its own repository, `linereach`. It holds the same documents and settings that we write in our own tool folder as the book goes on: the specification, the assumptions, the data register with its licences, the rules for checking and the settings files, and, as the work goes on, the code itself. Like the reference files of the lessons, they are there to compare with; our own documents and settings we write ourselves.
 
 The code is released under the Apache 2.0 licence: you can use it, change it and include it in your own work, commercial work included. The text and the figures are under CC BY 4.0: you can use and rework them too, only with credit to the author. The data have their own licences; they are recorded in the tool's data register, and they deserve the closest attention of all, especially if the result is published.
