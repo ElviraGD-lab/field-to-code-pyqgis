@@ -1,5 +1,8 @@
 .DS_Store
-data/
+# data/ is closed by default; only files listed here are published
+data/*
+!data/README.md
+!data/sepa_112_trees_powerlines_2012_2026.csv
 __pycache__/
 *.pyc
 *.qgs~
