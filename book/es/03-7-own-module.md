@@ -16,10 +16,10 @@ En la carpeta `scripts` de la carpeta de trabajo `linereach_lena` está `linerea
 Las cinco funciones son las reglas de LineReach. Pronto las usarán otros archivos: el script que lee las capas de Lena, después el algoritmo de Processing, después el complemento, después las pruebas. Pero ahora mismo las reglas están pegadas a las cifras de prueba y a la impresión en un solo archivo. No se pueden tomar de él solo las reglas.
 
 Hoy cortamos el archivo en dos:
-- **`linereach_core.py`, el módulo del núcleo.** Solo contiene la configuración y las funciones. No calcula nada ni imprime nada.
-- **`check_core.py`, el script de comprobación.** Contiene las cifras de prueba, las llamadas a las funciones y la impresión. Las reglas las toma del núcleo.
+- **`linereach_core.py`, el núcleo.** El nombre sigue siendo el mismo, pero el núcleo deja de ser un script y se convierte en un **módulo**: un archivo que otros archivos importan. Solo contiene la configuración y las funciones. No calcula nada ni imprime nada.
+- **`check_core.py`, el script de comprobación.** Contiene las cifras de prueba, las llamadas a las funciones y la impresión. Las reglas las toma del núcleo. Es un archivo nuevo, y lo llamamos **script de comprobación** hasta el final del libro.
 
-La comprobación de la lección es la de siempre cuando se reorganiza código sin cambiar las reglas: el script imprime exactamente las mismas 21 líneas que imprimía el archivo antes de separarlo.
+La comprobación de la lección es la de siempre cuando se reorganiza código sin cambiar las reglas: el script de comprobación imprime exactamente las mismas 21 líneas que imprimía el archivo antes de separarlo.
 
 ## La idea de la lección: la carpeta de normas y el estadillo
 
@@ -27,8 +27,8 @@ En cualquier oficina de topografía hay una carpeta común: tablas de normas y e
 
 | En la oficina | En Python |
 |---|---|
-| la carpeta común de normas e impresos | el módulo `linereach_core.py` |
-| el estadillo de un trabajo concreto | el script `check_core.py` |
+| la carpeta común de normas e impresos | el núcleo `linereach_core.py` |
+| el estadillo de un trabajo concreto | el script de comprobación `check_core.py` |
 | sacar la carpeta del armario y ponerla en la mesa | `import linereach_core` |
 | la lista de armarios donde buscamos la carpeta | `sys.path` |
 | la carpeta ya está en la mesa | el módulo en `sys.modules` |
@@ -67,9 +67,9 @@ import linereach_core
 ModuleNotFoundError: No module named 'linereach_core'
 ```
 
-El archivo está en su sitio, pero la consola no lo ha encontrado. Python no busca los módulos en cualquier parte, sino en la lista de carpetas `sys.path`, la «lista de armarios» [2]. La carpeta de nuestro proyecto no está en esa lista.
+El archivo está en su sitio, pero la consola no lo ha encontrado. Python no busca los módulos en cualquier parte, sino en la lista de carpetas `sys.path`, la «lista de armarios» [2]. La carpeta `scripts` de la carpeta de trabajo no está en esa lista.
 
-La añadimos. La dirección de la carpeta del proyecto la sabe el propio proyecto, así que el proyecto tiene que estar abierto:
+La añadimos. La dirección de la carpeta de trabajo la sabe el proyecto de QGIS, así que el proyecto tiene que estar abierto:
 
 ```python
 QgsProject.instance().homePath()
@@ -246,7 +246,7 @@ def segment_minutes(segment_km: float, speed_kmh: float | None) -> float | None:
 En el núcleo no hay ni un `print` ni un cálculo en el nivel superior. Eso es «el módulo calla».
 
 **Paso 3. El script.** Abrimos `check_core.py`:
-- todo el comentario del principio del archivo lo sustituimos por tres líneas propias: qué hace el script y que hay que guardarlo antes de ejecutarlo (las fuentes de las reglas se han quedado en el núcleo);
+- todo el comentario del principio del archivo lo sustituimos por tres líneas propias: qué hace el script de comprobación y que hay que guardarlo antes de ejecutarlo (las fuentes de las reglas se han quedado en el núcleo);
 - debajo ponemos las líneas con `import` y `reload`. Qué hacen lo vemos en las piezas 3 y 5;
 - de los datos quitamos la configuración: los límites de los intervalos, las etiquetas y las velocidades. Ahora viven en el núcleo;
 - quitamos las cinco funciones enteras;
@@ -322,7 +322,7 @@ else:
     print(f"{road_class} road, {segment_km} km at {speed_kmh} km/h -> {round(segment_min, 1)} min")
 ```
 
-¿Por qué las cifras de prueba han pasado al script y los límites de los intervalos se han quedado en el núcleo? Los límites son una regla de la herramienta, igual para cualquier municipio. Las siete distancias y la respuesta a mano son nuestra comprobación concreta, su estadillo. Cuando aparezcan las distancias del mapa de Lena, irán a otro script, y la regla seguirá siendo una sola.
+¿Por qué las cifras de prueba han pasado al script de comprobación y los límites de los intervalos se han quedado en el núcleo? Los límites son una regla de la herramienta, igual para cualquier municipio. Las siete distancias y la respuesta a mano son nuestra comprobación concreta, su estadillo. Cuando aparezcan las distancias del mapa de Lena, irán a otro script, y la regla seguirá siendo una sola.
 
 ## Pieza 3. Tres formas de decir `import`
 
@@ -355,7 +355,7 @@ A un módulo se le puede llamar de tres formas:
 
 El punto entre el nombre del módulo y el nombre de la función se lee como «de»: `core.band_for_distance` es la función `band_for_distance` del módulo `core`.
 
-En el script hemos elegido la segunda forma: `import linereach_core as core`. La escritura es corta, y aun así en cada línea se ve que la regla ha llegado del núcleo y no está escrita ahí mismo. La palabra `as` significa «con el nombre».
+En el script de comprobación hemos elegido la segunda forma: `import linereach_core as core`. La escritura es corta, y aun así en cada línea se ve que la regla ha llegado del núcleo y no está escrita ahí mismo. La palabra `as` significa «con el nombre».
 
 La tercera forma es cómoda en la consola, cuando hacen falta una o dos funciones:
 
@@ -423,7 +423,7 @@ El script lo ejecutamos con el botón **Run Script** del editor de la consola. Q
 2. el archivo se ejecuta;
 3. la carpeta se quita de `sys.path`.
 
-**Primera consecuencia.** El script y el módulo están en la misma carpeta `scripts`, así que, al ejecutar el script, el núcleo se encuentra solo. Las dos líneas de `scripts_folder` no hacen falta en el script: solo hacen falta en la consola.
+**Primera consecuencia.** El script de comprobación y el núcleo están en la misma carpeta `scripts`, así que, al ejecutar el script de comprobación, el núcleo se encuentra solo. Las dos líneas de `scripts_folder` no hacen falta en el script de comprobación: solo hacen falta en la consola.
 
 **Segunda consecuencia, menos evidente.** Si el script tiene cambios sin guardar, QGIS no ejecuta nuestro archivo, sino una copia temporal en la carpeta temporal del sistema [7]. Desde esa carpeta no se ve el núcleo:
 
@@ -433,7 +433,7 @@ ModuleNotFoundError: No module named 'linereach_core'
 
 Por eso el orden es siempre el mismo: **guardar** (**Cmd+S** en macOS, **Ctrl+S** en Windows y Linux) y después **Run Script**.
 
-**La tercera, la más traicionera: corregir el núcleo.** Imaginemos que el script ya se ha ejecutado y el núcleo está en memoria. Hemos cambiado en el núcleo el límite `band2_to_m = 25.0` por `25.1` y hemos guardado el núcleo. Si el script no tuviera la línea `reload`, imprimiría:
+**La tercera, la más traicionera: corregir el núcleo.** Imaginemos que el script de comprobación ya se ha ejecutado y el núcleo está en memoria. Hemos cambiado en el núcleo el límite `band2_to_m = 25.0` por `25.1` y hemos guardado el núcleo. Si el script no tuviera la línea `reload`, imprimiría:
 
 ```
 bands as worked out by hand: True
@@ -441,7 +441,7 @@ bands as worked out by hand: True
 
 Aunque, con el límite nuevo, el edificio a 25,0 m debería irse al segundo intervalo, y la comprobación tendría que fallar. `import` ha tomado el núcleo antiguo de la memoria, y QGIS no ha visto la corrección.
 
-Por eso, en el script, debajo de `import`, va esta línea:
+Por eso, en el script de comprobación, debajo de `import`, va esta línea:
 
 ```python
 importlib.reload(core)   # while we are still editing the core: always use the saved version
@@ -465,7 +465,7 @@ Llevamos un edificio, el de 24,9 m, por los dos archivos:
 | `check_core.py`: `importlib.reload(core)` | el núcleo se ejecuta otra vez, desde el archivo guardado | la versión nueva |
 | `check_core.py`: `core.band_for_distance(24.9)` | llamada a una función del núcleo | — |
 | `linereach_core.py`, dentro de la función: `band2_from_m <= 24.9 < band2_to_m` | los límites se toman del núcleo: 10.0 y 25.0 | `return 2` |
-| `check_core.py`: `bands.append(band)` | la respuesta ha vuelto al script | en la lista, `[1, 2, 2]` |
+| `check_core.py`: `bands.append(band)` | la respuesta ha vuelto al script de comprobación | en la lista, `[1, 2, 2]` |
 
 Abrimos `check_core.py` en el editor de la consola, comprobamos que los dos archivos están guardados y pulsamos **Run Script**:
 
@@ -508,9 +508,9 @@ core.band_for_distance(24.9)
 2
 ```
 
-`import` no ha impreso nada, y la función ha respondido. Aquí no hacen falta las líneas de `scripts_folder`: el script acaba de importar el núcleo, y está en memoria. En cambio, si QGIS se ha reiniciado entretanto, primero ejecutamos las dos líneas de `scripts_folder`.
+`import` no ha impreso nada, y la función ha respondido. Aquí no hacen falta las líneas de `scripts_folder`: el script de comprobación acaba de importar el núcleo, y está en memoria. En cambio, si QGIS se ha reiniciado entretanto, primero ejecutamos las dos líneas de `scripts_folder`.
 
-**La comprobación atrapa una corrección del núcleo.** Abrimos el núcleo, cambiamos `band2_to_m = 25.0` por `25.1`, guardamos el núcleo y ejecutamos el script: `bands as worked out by hand: False`. El script ve el núcleo nuevo gracias a `reload`, y la comprobación puede fallar. Volvemos a poner `25.0`, guardamos y ejecutamos: otra vez `True`.
+**La comprobación atrapa una corrección del núcleo.** Abrimos el núcleo, cambiamos `band2_to_m = 25.0` por `25.1`, guardamos el núcleo y ejecutamos el script de comprobación: `bands as worked out by hand: False`. El script de comprobación ve el núcleo nuevo gracias a `reload`, y la comprobación puede fallar. Volvemos a poner `25.0`, guardamos y ejecutamos: otra vez `True`.
 
 ## Dato curioso
 
@@ -586,7 +586,7 @@ ModuleNotFoundError: No module named 'linereach_core'
 
 Comprobamos por orden:
 - en la consola: si en esta sesión se han ejecutado las dos líneas de `scripts_folder` y si el proyecto está abierto;
-- con **Run Script**: si el script está guardado y si está en la misma carpeta que el núcleo;
+- con **Run Script**: si el script de comprobación está guardado y si está en la misma carpeta que el núcleo;
 - si hay una errata en el nombre (`import linereach_cor` da el mismo mensaje).
 
 **Errata en el nombre de la función con `from … import`:**
@@ -609,11 +609,11 @@ O la función realmente no existe, o se acaba de añadir, pero no se ha guardado
 NameError: name 'band_for_distance' is not defined
 ```
 
-En el script ya no está la función: está en el núcleo. Escribimos `core.band_for_distance`.
+En el script de comprobación ya no está la función: está en el núcleo. Escribimos `core.band_for_distance`.
 
 **El núcleo imprime al importarlo.** Es que en él ha quedado parte del cálculo o un `print` en el nivel superior. Buscamos líneas sin sangría por debajo de las funciones.
 
-**No se ve la corrección del núcleo; la respuesta es la antigua.** Falta la línea `importlib.reload(core)` en el script, o el núcleo no está guardado.
+**No se ve la corrección del núcleo; la respuesta es la antigua.** Falta la línea `importlib.reload(core)` en el script de comprobación, o el núcleo no está guardado.
 
 ## Tus datos
 
@@ -621,13 +621,13 @@ Añadimos a `check_core.py` nuestras propias distancias e intervalos deducidos a
 
 ## Tres preguntas para pensar
 
-1. ¿Por qué en el módulo del núcleo no debe haber `print` en el nivel superior?
+1. ¿Por qué en el núcleo no debe haber `print` en el nivel superior?
 
 :::{dropdown} Respuesta
 El código del nivel superior de un módulo se ejecuta en el primer `import` de la sesión, y solo entonces. La impresión del núcleo aparecería en un momento cualquiera: en el primer import desde cualquier script, complemento o prueba. En el segundo import no aparecería. Un módulo solo debe dar reglas, y qué mostrarle a una persona, y cuándo, lo decide el script.
 :::
 
-2. Hemos corregido un límite en el núcleo y lo hemos guardado, y un script sin `importlib.reload` mostraría la respuesta antigua. ¿Por qué?
+2. Hemos corregido un límite en el núcleo y lo hemos guardado, y el script de comprobación sin `importlib.reload` mostraría la respuesta antigua. ¿Por qué?
 
 :::{dropdown} Respuesta
 El núcleo se importó ya en la primera ejecución y se quedó en memoria. En la ejecución siguiente, `import` toma el módulo preparado de `sys.modules` y no lee el archivo. `importlib.reload` obliga a Python a ejecutar el archivo de nuevo y a tomar la versión guardada.
@@ -641,7 +641,15 @@ Python busca los módulos en la lista de carpetas `sys.path`, y esa lista vive u
 
 ## Tres ejercicios
 
-1. Pasar al núcleo la función `is_near` que escribimos en un ejercicio anterior: «a menos de 25 m, intervalos 1 y 2». Guardar el núcleo. En la consola, importarlo, comprobar `is_near` con los intervalos 2, 3 y `None` y contar cuántas de las siete distancias de prueba están a menos de 25 m. ¿Qué pasará si el núcleo ya estaba importado antes de añadir la función?
+1. Añadir al núcleo la función `is_near`: responde si el edificio está a menos de 25 m, es decir, en el intervalo 1 o 2. Escribirla en el núcleo después de la función `count_by_band`, separada por dos líneas en blanco:
+
+```python
+def is_near(band: int | None) -> bool:
+    """True if the building is closer than 25 m (bands 1 and 2)."""
+    return band is not None and band <= 2
+```
+
+Guardar el núcleo. En la consola, importarlo, comprobar `is_near` con los intervalos 2, 3 y `None` y contar cuántas de las siete distancias de prueba están a menos de 25 m. ¿Qué pasará si el núcleo ya estaba importado antes de añadir la función?
 
 :::{dropdown} Respuesta
 Si QGIS se ha reiniciado, primero le mostramos la carpeta a la consola e importamos el núcleo:

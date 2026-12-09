@@ -4,17 +4,17 @@ title: "How many buildings in each band"
 
 ## Where we left off
 
-The `scripts` folder of the project `linereach_lena` holds `linereach_core.py` – the LineReach core. It has a list of seven test distances from a building to a line: 4.2; 10.0; 24.9; 25.0; 99.99; 100.0 and 250.0 m. A `for` loop goes through the list. A fork inside the loop sorts each distance into five bands: 0–10, 10–25, 25–50, 50–100 m and from 100 m onwards. The answers are collected in the list `bands`, and at the end the file prints `[1, 2, 2, 3, 4, 5, 5]` and `3 of 7 buildings are closer than 25 m`.
+The `scripts` folder of the workspace `linereach_lena` holds `linereach_core.py` – the LineReach core. It has a list of seven test distances from a building to a line: 4.2; 10.0; 24.9; 25.0; 99.99; 100.0 and 250.0 m. A `for` loop goes through the list. A fork inside the loop sorts each distance into five bands: 0–10, 10–25, 25–50, 50–100 m and from 100 m onwards. The answers are collected in the list `bands`, and at the end the file prints `[1, 2, 2, 3, 4, 5, 5]` and `3 of 7 buildings are closer than 25 m`.
 
-And in the tool folder, in `linereach/config`, there are two settings files: the boundaries and labels of the bands, `distance_bands.csv`, and the speeds by road class, `road_speeds.csv`.
+And in the tool folder, in `linereach/config`, there are two settings files: the bands file `distance_bands.csv`, with the boundaries and labels of the bands, and the speeds file `road_speeds.csv`, with the speeds by road class.
 
 ## What we want to know
 
-For a report the list `[1, 2, 2, 3, 4, 5, 5]` is awkward: in Lena there will be thousands of such numbers. We need a table: band – how many buildings are in it. The same kind of table, in which a person looks up a value by its name, is also needed for the tool's second task, travel time. The speed on a stretch of road depends on the class of the road, and the speeds by class are in a settings file. From the name of the class we have to find the speed, and from the speed calculate the minutes.
+For a report the list `[1, 2, 2, 3, 4, 5, 5]` is awkward: in Lena there will be thousands of such numbers. We need a table: band – how many buildings are in it. The same kind of table, in which a person looks up a value by its name, is also needed for the tool's second task, travel time. The speed on a stretch of road depends on the class of the road, and the speeds by class are in the speeds file. From the name of the class we have to find the speed, and from the speed calculate the minutes.
 
 Both tasks use one and the same Python tool: the **dictionary**. The code again belongs to the core; no map is needed. The steps:
 
-1. **Take the data** – the band labels and the speeds by road class from the settings files, and the class and length of one stretch of road.
+1. **Take the data** – the band labels and the speeds by road class from the bands file and the speeds file, and the class and length of one stretch of road.
 2. **Calculate** – the number of buildings in each band and the time on the stretch.
 3. **Check the result** – the total over the bands against the number of buildings, and the time calculated by hand.
 
@@ -24,8 +24,8 @@ By the end of the lesson the file will print the table `band 1 (under or beside 
 
 | What | Source | Version | Coordinate reference system | Where to look |
 |---|---|---|---|---|
-| Band labels | LineReach settings file `config/distance_bands.csv`, column `label` | our file | not applicable | the tool folder `linereach` |
-| Speed by road class, km/h | LineReach settings file `config/road_speeds.csv`, column `speed_kmh`; the source of each value is in the column `source` | our file | not applicable | the tool folder `linereach` |
+| Band labels | LineReach bands file `config/distance_bands.csv`, column `label` | our file | not applicable | the tool folder `linereach` |
+| Speed by road class, km/h | LineReach speeds file `config/road_speeds.csv`, column `speed_kmh`; the source of each value is in the column `source` | our file | not applicable | the tool folder `linereach` |
 | Road classes | OpenStreetMap, key `highway` | as of 06.12.2026 | not applicable | <https://wiki.openstreetmap.org/wiki/Key:highway> |
 | A stretch of road for the example: class `tertiary`, 2.4 km | our test value | 06.12.2026 | not applicable | in the text of the lesson |
 
@@ -284,6 +284,8 @@ We follow these three buildings step by step:
 We note the order: band 3 stands first in the dictionary, because it was met first. A dictionary keeps its pairs in the order in which they were written. For a table in a report this is awkward, and the fifth building block solves it.
 
 ## Building block 4. Going through a dictionary: `items` and `values`
+
+The next loop, like any loop in the console, is typed with a shift in the second line and finished by pressing Enter on an empty line.
 
 A dictionary, like a list, can be gone through with a loop. The method `items` gives the pairs "key, value" [4]:
 
@@ -834,8 +836,8 @@ There is no semicolon, so `split` returns a list of one piece, `[0]` takes it, `
 
 ## Notes and sources
 
-1. LineReach, settings file `config/distance_bands.csv`; for comparison: <https://github.com/ElviraGD-lab/linereach/blob/main/config/distance_bands.csv>
-2. LineReach, settings file `config/road_speeds.csv`: speed limits for vehicles heavier than 3.5 t, the source of each value in the column `source`; for comparison: <https://github.com/ElviraGD-lab/linereach/blob/main/config/road_speeds.csv>
+1. LineReach, bands file `config/distance_bands.csv`; for comparison: <https://github.com/ElviraGD-lab/linereach/blob/main/config/distance_bands.csv>
+2. LineReach, speeds file `config/road_speeds.csv`: speed limits for vehicles heavier than 3.5 t, the source of each value in the column `source`; for comparison: <https://github.com/ElviraGD-lab/linereach/blob/main/config/road_speeds.csv>
 3. Python Software Foundation, «The Python Tutorial», 5.5 Dictionaries. <https://docs.python.org/3/tutorial/datastructures.html#dictionaries>
 4. Python Software Foundation, «Built-in Types», Mapping Types — dict (`get`, `items`, `values`). <https://docs.python.org/3/library/stdtypes.html> ; «The Python Tutorial», 5.6 Looping Techniques. <https://docs.python.org/3/tutorial/datastructures.html#looping-techniques>
 5. OpenStreetMap Wiki, Key:highway (the values `primary`, `tertiary`, `track`, `path`), accessed 06.12.2026. <https://wiki.openstreetmap.org/wiki/Key:highway>

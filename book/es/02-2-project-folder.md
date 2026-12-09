@@ -1,5 +1,5 @@
 ---
-title: "La carpeta del proyecto y el primer archivo con código"
+title: "La carpeta de trabajo y el primer archivo con código"
 ---
 
 ## Dónde lo dejamos
@@ -10,7 +10,7 @@ QGIS 4.4 está instalado. Abrimos en él la Python Console y le hicimos a QGIS l
 
 En esta lección preparamos el sitio donde vivirá todo el proyecto: una carpeta con un orden claro por dentro, un proyecto de QGIS con el sistema de referencia de coordenadas adecuado y un primer archivo con código que se puede guardar y volver a ejecutar. Y, de paso, acordamos cómo trabajaremos con cada lección siguiente, para no tener que buscar dentro de un mes dónde está cada cosa.
 
-Al terminar la lección tendremos la carpeta `linereach_lena`, dentro de ella el archivo de proyecto `linereach_lena.qgz` y el archivo `02_02_project.py`, que le pregunta al proyecto dónde está y en qué sistema de referencia de coordenadas trabaja.
+Al terminar la lección tendremos la carpeta de trabajo `linereach_lena`, dentro de ella el proyecto de QGIS `linereach_lena.qgz` y el archivo `02_02_project.py`, que le pregunta al proyecto dónde está y en qué sistema de referencia de coordenadas trabaja.
 
 ## Por qué hace falta orden desde el primer día
 
@@ -32,6 +32,8 @@ linereach_lena/
 - `output/`: todo lo que hemos calculado.
 - `scripts/`: los archivos con código, uno por lección.
 - `linereach_lena.qgz`: el proyecto de QGIS: qué capas están abiertas, cómo están representadas, en qué sistema de referencia de coordenadas está el mapa.
+
+Desde esta lección, la carpeta y el proyecto tienen nombres fijos. A la carpeta `linereach_lena` la llamamos **carpeta de trabajo**: en ella trabajamos sobre Lena. Al archivo `linereach_lena.qgz` lo llamamos **proyecto de QGIS**. Así los llamaremos hasta el final del libro.
 
 Los nombres los escribimos en inglés, en minúsculas, sin espacios y sin letras acentuadas, y unimos las palabras con guion bajo. No es cuestión de estética. En el código, la ruta a un archivo es texto, y un espacio o una `ñ` en ese texto tarde o temprano rompen el cálculo en algún sitio, sobre todo cuando el mismo código se ejecuta en otro sistema.
 
@@ -60,7 +62,7 @@ Ahora guardamos: **Project → Save As…**, elegimos la carpeta `linereach_lena
 Ventana **Project Properties**, pestaña **CRS**, con **ETRS89 / UTM zone 30N** seleccionado (EPSG:25830).
 ```
 
-El proyecto tiene un ajuste que conviene conocer desde el principio: cómo recuerda dónde están los archivos de las capas. Puede guardar la ruta completa, desde la raíz del disco, o la ruta relativa a la carpeta del proyecto, por ejemplo `data/boundary.gpkg`. Con rutas completas, el proyecto se rompe en cuanto la carpeta se lleva a otro ordenador o a otro sitio. Con rutas relativas, se abre en cualquier parte, siempre que la carpeta se haya movido entera. En QGIS 4.4 vienen por defecto las rutas relativas; este ajuste está en **Project → Properties… → General**, en la línea **Save paths**.
+El proyecto tiene un ajuste que conviene conocer desde el principio: cómo recuerda dónde están los archivos de las capas. Puede guardar la ruta completa, desde la raíz del disco, o la ruta relativa a la carpeta de trabajo, por ejemplo `data/boundary.gpkg`. Con rutas completas, el proyecto se rompe en cuanto la carpeta se lleva a otro ordenador o a otro sitio. Con rutas relativas, se abre en cualquier parte, siempre que la carpeta se haya movido entera. En QGIS 4.4 vienen por defecto las rutas relativas; este ajuste está en **Project → Properties… → General**, en la línea **Save paths**.
 
 ## Preguntamos al proyecto por sí mismo
 
@@ -113,6 +115,8 @@ Las líneas que empiezan por la almohadilla `#` son comentarios. Python se las s
 
 Y una palabra nueva: `print`. En la consola la respuesta aparecía sola, pero al ejecutar un archivo Python no muestra nada mientras no se le pida. `print(...)` significa «imprime lo que hay entre paréntesis». Dentro de los paréntesis está la misma pregunta al proyecto que en la consola, por eso aquí hay dos pares de paréntesis: el exterior es de `print` y el interior, de la propia pregunta.
 
+Un archivo con código que se ejecuta entero se llama **script**. A este archivo lo llamaremos **script del proyecto** `02_02_project.py`: le pregunta al proyecto de QGIS por sí mismo.
+
 Guardamos el archivo en la carpeta `scripts` con el nombre `02_02_project.py` y lo ejecutamos con el botón **Run Script** del editor. En la consola aparecen tres líneas. En macOS son estas:
 
 ```
@@ -141,7 +145,7 @@ El archivo `.qgz` es en realidad un archivo comprimido, como un `.zip`. Si abrim
 
 ## Secretos del programador
 
-Es cómodo añadir la carpeta del proyecto a los favoritos del panel **Browser** de QGIS: botón derecho sobre la carpeta → **Add as a Favorite**. Así los datos y los resultados están siempre a mano, y no hay que buscarlos cada vez en la ventana de abrir archivo.
+Es cómodo añadir la carpeta de trabajo a los favoritos del panel **Browser** de QGIS: botón derecho sobre la carpeta → **Add as a Favorite**. Así los datos y los resultados están siempre a mano, y no hay que buscarlos cada vez en la ventana de abrir archivo.
 
 La regla «en `data/` no se modifica nada» conviene cumplirla a rajatabla, aunque den muchas ganas de corregir un valor a mano. Si se corrige el archivo de origen, al cabo de un mes nadie recordará que es distinto del descargado, y el resultado no se podrá repetir. Una corrección es siempre código que lee el archivo de origen y escribe el corregido en `output/`.
 
@@ -152,7 +156,7 @@ La regla «en `data/` no se modifica nada» conviene cumplirla a rajatabla, aunq
 | project file `.qgz` | archivo de proyecto de QGIS: un archivo comprimido que contiene la descripción del proyecto en XML y los estilos |
 | `.qgs` | el mismo proyecto sin comprimir, un archivo de texto corriente |
 | project CRS | sistema de referencia de coordenadas del proyecto: en él se dibuja el mapa en pantalla |
-| relative path | ruta relativa: desde la carpeta del proyecto, por ejemplo `data/boundary.gpkg` |
+| relative path | ruta relativa: desde la carpeta de trabajo, por ejemplo `data/boundary.gpkg` |
 | absolute path | ruta completa: desde la raíz del disco |
 | `QgsProject` | el proyecto de QGIS abierto en este momento |
 | `instance()` | «instancia»: devuelve el único proyecto que está abierto |
@@ -192,7 +196,7 @@ Porque son el punto de partida. Si se modifican, el resultado ya no se puede rep
 2. ¿Para qué quiere el proyecto rutas relativas, si en nuestro ordenador todo funciona también con rutas completas?
 
 :::{dropdown} Respuesta
-Para que el proyecto se abra en otro ordenador o después de mover la carpeta. Una ruta completa está atada a un lugar de un disco concreto. Una relativa se cuenta desde la carpeta del proyecto y sigue siendo correcta adondequiera que se mueva la carpeta entera.
+Para que el proyecto se abra en otro ordenador o después de mover la carpeta. Una ruta completa está atada a un lugar de un disco concreto. Una relativa se cuenta desde la carpeta de trabajo y sigue siendo correcta adondequiera que se mueva la carpeta entera.
 :::
 
 3. ¿Por qué en un archivo hace falta `print` y en la consola no?
@@ -231,6 +235,6 @@ En EPSG:4326 las coordenadas son grados de latitud y longitud, y la distancia sa
 
 ## Notas y fuentes
 
-1. Las respuestas del código y los mensajes de error los obtuvimos el 02.12.2026 en QGIS 4.4.0 (Python de QGIS, macOS, procesador Intel): respuestas vacías del proyecto sin guardar; tras guardarlo, la ruta al archivo, la carpeta del proyecto, `EPSG:25830`, `ETRS89 / UTM zone 30N`; rutas relativas por defecto; contenido del archivo comprimido `.qgz`; textos de los dos errores `AttributeError`.
+1. Las respuestas del código y los mensajes de error los obtuvimos el 02.12.2026 en QGIS 4.4.0 (Python de QGIS, macOS, procesador Intel): respuestas vacías del proyecto sin guardar; tras guardarlo, la ruta al archivo, la carpeta de trabajo, `EPSG:25830`, `ETRS89 / UTM zone 30N`; rutas relativas por defecto; contenido del archivo comprimido `.qgz`; textos de los dos errores `AttributeError`.
 2. QGIS Python API, clase `QgsProject`. <https://qgis.org/pyqgis/4.4/core/QgsProject.html>
 3. Registro EPSG: EPSG:25830, ETRS89 / UTM zone 30N. <https://epsg.io/25830>

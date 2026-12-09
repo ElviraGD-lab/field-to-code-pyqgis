@@ -561,26 +561,7 @@ El segundo está **al final de todo**, después de todos los intervalos. Es la �
 - **La distancia no es un número.** Python tiene un valor especial, `nan` (not a number), que aparece cuando un cálculo se ha estropeado. Cualquier comparación con `nan` responde «no»: `nan < 0`, no; `0.0 <= nan < 10.0`, no, y así los cinco intervalos. Python atraviesa todas las comprobaciones y llega a la última línea.
 - **Nos hemos equivocado en los límites.** Si entre los intervalos queda un hueco, por ejemplo `band2_to_m = 25.0` y `band3_from_m = 30.0`, un edificio a 27 m no caerá en ninguna parte.
 
-Comprobamos los dos casos en la consola (la función y los límites son los mismos que en el archivo):
-
-```python
-print(band_for_distance(float("nan")))
-```
-
-```
-None
-```
-
-```python
-band3_from_m = 30.0
-print(band_for_distance(27.0))
-```
-
-```
-None
-```
-
-Por eso, junto a la última línea va el comentario «check the band boundaries». Si algún día vemos «fits no band» para una distancia normal, hay que buscar en los límites. Volvemos a poner `band3_from_m = 25.0`.
+Por eso, junto a la última línea va el comentario «check the band boundaries». Si algún día vemos «fits no band» para una distancia normal, hay que buscar en los límites. Los dos casos los comprobaremos en la consola cuando ejecutemos el archivo.
 
 Y una última cosa. Si una función llega al final sin encontrar un `return`, Python devuelve `None` por sí mismo, como pasaba con `strip_width_printed`. Aun así, escribimos el último `return None` de forma explícita: dentro de un mes se verá que es una decisión y no una línea olvidada.
 
@@ -654,6 +635,27 @@ distance -3.0 m -> band None
 ```
 
 La función ha respondido `None`, y el mensaje lo ha impreso el bucle. Dejamos las listas como estaban.
+
+**Dos casos de «fits no band».** Un archivo ejecutado con el botón **Run Script** deja sus nombres en la consola: ahora están ahí su función `band_for_distance` y sus límites. Comprobamos los dos casos del apartado sobre los dos `return None`:
+
+```python
+print(band_for_distance(float("nan")))
+```
+
+```
+None
+```
+
+```python
+band3_from_m = 30.0
+print(band_for_distance(27.0))
+```
+
+```
+None
+```
+
+Restauramos el límite: tecleamos `band3_from_m = 25.0`.
 
 ## Dato curioso
 

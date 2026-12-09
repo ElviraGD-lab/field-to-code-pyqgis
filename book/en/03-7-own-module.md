@@ -16,10 +16,10 @@ The `scripts` folder of the workspace `linereach_lena` holds `linereach_core.py`
 The five functions are the rules of LineReach. Soon other files will use them: a script that reads the layers of Lena, then a Processing algorithm, then the plugin, then tests. But at the moment the rules are glued together with the test numbers and the printing in one file. It is not possible to take only the rules from it.
 
 Today we cut the file in two:
-- **`linereach_core.py`, the core module.** It holds only settings and functions. It calculates nothing and prints nothing.
-- **`check_core.py`, the check script.** It holds the test numbers, the calls of the functions and the printing. It takes the rules from the core.
+- **`linereach_core.py`, the core.** The name stays the same, but the core stops being a script and becomes a **module**: a file that other files import. It holds only settings and functions. It calculates nothing and prints nothing.
+- **`check_core.py`, the check script.** It holds the test numbers, the calls of the functions and the printing. It takes the rules from the core. It is a new file, and we call it the **check script** until the end of the book.
 
-The check of the lesson is the same as always when reworking without changing the rules: the script prints exactly the same 21 lines that the file printed before the split.
+The check of the lesson is the same as always when reworking without changing the rules: the check script prints exactly the same 21 lines that the file printed before the split.
 
 ## The picture of the lesson: the standards folder and the computation sheet
 
@@ -27,8 +27,8 @@ Every survey office has a shared folder: tables of standards and blank calculati
 
 | In the office | In Python |
 |---|---|
-| the shared folder of standards and forms | the module `linereach_core.py` |
-| the computation sheet of a particular job | the script `check_core.py` |
+| the shared folder of standards and forms | the core `linereach_core.py` |
+| the computation sheet of a particular job | the check script `check_core.py` |
 | take the folder from the cabinet to the desk | `import linereach_core` |
 | the list of cabinets where we look for the folder | `sys.path` |
 | the folder is already on the desk | the module in `sys.modules` |
@@ -67,9 +67,9 @@ import linereach_core
 ModuleNotFoundError: No module named 'linereach_core'
 ```
 
-The file is there, but the console did not find it. Python does not look for modules everywhere, but along the list of folders `sys.path`, the "list of cabinets" [2]. Our project folder is not in this list.
+The file is there, but the console did not find it. Python does not look for modules everywhere, but along the list of folders `sys.path`, the "list of cabinets" [2]. The `scripts` folder of the workspace is not in this list.
 
-We add it. The project itself knows the address of the project folder, so the project has to be open:
+We add it. The QGIS project knows the address of the workspace, so the project has to be open:
 
 ```python
 QgsProject.instance().homePath()
@@ -246,7 +246,7 @@ def segment_minutes(segment_km: float, speed_kmh: float | None) -> float | None:
 The core has not a single `print` and not a single calculation at the top level. This is what "the module is silent" means.
 
 **Step 3. The script.** We open `check_core.py`:
-- we replace the whole comment at the top of the file with three lines of our own: what the script does and that it has to be saved before running (the sources of the rules have stayed in the core);
+- we replace the whole comment at the top of the file with three lines of our own: what the check script does and that it has to be saved before running (the sources of the rules have stayed in the core);
 - under them we put the lines with `import` and `reload`. What they do we go through in building blocks 3 and 5;
 - from the data we remove the settings: the band boundaries, the labels, the speeds. They now live in the core;
 - we remove all five functions in full;
@@ -322,7 +322,7 @@ else:
     print(f"{road_class} road, {segment_km} km at {speed_kmh} km/h -> {round(segment_min, 1)} min")
 ```
 
-Why did the test numbers go into the script, while the band boundaries stayed in the core? The boundaries are a rule of the tool; it is the same for any municipality. The seven distances and the answer worked out by hand are our particular check, its computation sheet. When distances from the map of Lena appear, they will go into another script, and the rule will stay one.
+Why did the test numbers go into the check script, while the band boundaries stayed in the core? The boundaries are a rule of the tool; it is the same for any municipality. The seven distances and the answer worked out by hand are our particular check, its computation sheet. When distances from the map of Lena appear, they will go into another script, and the rule will stay one.
 
 ## Building block 3. Three ways to say `import`
 
@@ -355,7 +355,7 @@ A module can be referred to in three ways:
 
 The dot between the module name and the function name reads as "from": `core.band_for_distance` is the function `band_for_distance` from the module `core`.
 
-In the script we took the second way: `import linereach_core as core`. The notation is short, and still every line shows that the rule came from the core and was not written right here. The word `as` means "under the name".
+In the check script we took the second way: `import linereach_core as core`. The notation is short, and still every line shows that the rule came from the core and was not written right here. The word `as` means "under the name".
 
 The third way is handy in the console when one or two functions are needed:
 
@@ -423,7 +423,7 @@ We run the script with the **Run Script** button in the console editor. What hap
 2. the file is run;
 3. the folder is removed from `sys.path`.
 
-**The first consequence.** The script and the module lie in the same folder, `scripts`, so when the script runs, the core is found by itself. The two lines with `scripts_folder` are not needed in the script: they are needed only in the console.
+**The first consequence.** The check script and the core lie in the same folder, `scripts`, so when the check script runs, the core is found by itself. The two lines with `scripts_folder` are not needed in the check script: they are needed only in the console.
 
 **The second consequence, less obvious.** If the script has unsaved changes, QGIS runs not our file but a temporary copy of it in the system's temporary folder [7]. From that folder the core cannot be seen:
 
@@ -433,7 +433,7 @@ ModuleNotFoundError: No module named 'linereach_core'
 
 So the order is always the same: **save** (**Cmd+S** on macOS, **Ctrl+S** on Windows and Linux), then **Run Script**.
 
-**The third, the most treacherous: an edit of the core.** Picture this: the script has already been run, and the core is in memory. We changed the boundary `band2_to_m = 25.0` in the core to `25.1` and saved the core. If the script had no `reload` line, it would print:
+**The third, the most treacherous: an edit of the core.** Picture this: the check script has already been run, and the core is in memory. We changed the boundary `band2_to_m = 25.0` in the core to `25.1` and saved the core. If the script had no `reload` line, it would print:
 
 ```
 bands as worked out by hand: True
@@ -441,7 +441,7 @@ bands as worked out by hand: True
 
 Although with the new boundary the building at 25.0 m should move into the second band, and the check has to fail. `import` took the old core from memory, and QGIS did not see the edit.
 
-That is why the script has this line under `import`:
+That is why the check script has this line under `import`:
 
 ```python
 importlib.reload(core)   # while we are still editing the core: always use the saved version
@@ -465,7 +465,7 @@ We take one building, at 24.9 m, through both files:
 | `check_core.py`: `importlib.reload(core)` | the core is run once more, from the saved file | a fresh version |
 | `check_core.py`: `core.band_for_distance(24.9)` | a call of a function from the core | — |
 | `linereach_core.py`, inside the function: `band2_from_m <= 24.9 < band2_to_m` | the boundaries are taken from the core: 10.0 and 25.0 | `return 2` |
-| `check_core.py`: `bands.append(band)` | the answer has come back to the script | the list holds `[1, 2, 2]` |
+| `check_core.py`: `bands.append(band)` | the answer has come back to the check script | the list holds `[1, 2, 2]` |
 
 We open `check_core.py` in the console editor, make sure both files are saved and press **Run Script**:
 
@@ -508,9 +508,9 @@ core.band_for_distance(24.9)
 2
 ```
 
-`import` printed nothing, and the function answered. The lines with `scripts_folder` are not needed here: the script has just imported the core, and it is in memory. But if QGIS has been restarted in the meantime, we first run the two lines with `scripts_folder`.
+`import` printed nothing, and the function answered. The lines with `scripts_folder` are not needed here: the check script has just imported the core, and it is in memory. But if QGIS has been restarted in the meantime, we first run the two lines with `scripts_folder`.
 
-**The check catches an edit of the core.** We open the core, change `band2_to_m = 25.0` to `25.1`, save the core, run the script: `bands as worked out by hand: False`. The script sees the fresh core thanks to `reload`, and the check can fail. We put back `25.0`, save, run: `True` again.
+**The check catches an edit of the core.** We open the core, change `band2_to_m = 25.0` to `25.1`, save the core, run the check script: `bands as worked out by hand: False`. The check script sees the fresh core thanks to `reload`, and the check can fail. We put back `25.0`, save, run: `True` again.
 
 ## Did you know
 
@@ -586,7 +586,7 @@ ModuleNotFoundError: No module named 'linereach_core'
 
 We check, in order:
 - in the console: whether the two lines with `scripts_folder` have been run in this session, and whether the project is open;
-- at **Run Script**: whether the script is saved, and whether it lies in the same folder as the core;
+- at **Run Script**: whether the check script is saved, and whether it lies in the same folder as the core;
 - whether there is a typo in the name (`import linereach_cor` gives the same message).
 
 **A typo in the function name with `from … import`:**
@@ -609,11 +609,11 @@ Either the function really is not there, or it has just been added but the core 
 NameError: name 'band_for_distance' is not defined
 ```
 
-The function is no longer in the script; it is in the core. We write `core.band_for_distance`.
+The function is no longer in the check script; it is in the core. We write `core.band_for_distance`.
 
 **The core prints when imported.** Then part of the calculation or a `print` is still at its top level. We look for lines without a shift below the functions.
 
-**An edit of the core is not seen, the answer is the old one.** There is no line `importlib.reload(core)` in the script, or the core is not saved.
+**An edit of the core is not seen, the answer is the old one.** There is no line `importlib.reload(core)` in the check script, or the core is not saved.
 
 ## Your data
 
@@ -621,13 +621,13 @@ We add our own distances and the bands worked out by hand to `check_core.py`, as
 
 ## Three questions to think about
 
-1. Why must there be no `print` at the top level of the core module?
+1. Why must there be no `print` at the top level of the core?
 
 :::{dropdown} Answer
 The top-level code of a module is carried out at the first `import` in a session, and only then. Printing from the core would appear at a random moment: at the first import from any script, plugin or test. At the second import it would not appear. A module should only provide the rules; what to show to a person, and when, is decided by the script.
 :::
 
-2. We changed a boundary in the core and saved it, and without `importlib.reload` the script would have shown the old answer. Why?
+2. We changed a boundary in the core and saved it, and without `importlib.reload` the check script would have shown the old answer. Why?
 
 :::{dropdown} Answer
 The core was imported at the first run and stayed in memory. At the next run `import` takes the ready module from `sys.modules` and does not read the file. `importlib.reload` makes Python run the file again and take the saved version.
@@ -641,7 +641,15 @@ Python looks for modules along the list of folders `sys.path`, and this list liv
 
 ## Three exercises
 
-1. Move the function `is_near` from the earlier exercise into the core: "closer than 25 m, bands 1 and 2". Save the core. In the console, import it, check `is_near` on bands 2, 3 and `None`, and count how many of the seven test distances are closer than 25 m. What happens if the core was already imported before the function was added?
+1. Add the function `is_near` to the core: it answers whether a building is closer than 25 m, that is, in band 1 or 2. Write it into the core after the function `count_by_band`, separated by two empty lines:
+
+```python
+def is_near(band: int | None) -> bool:
+    """True if the building is closer than 25 m (bands 1 and 2)."""
+    return band is not None and band <= 2
+```
+
+Save the core. In the console, import it, check `is_near` on bands 2, 3 and `None`, and count how many of the seven test distances are closer than 25 m. What happens if the core was already imported before the function was added?
 
 :::{dropdown} Answer
 If QGIS has been restarted, we first show the console the folder and import the core:

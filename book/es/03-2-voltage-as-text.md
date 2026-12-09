@@ -4,7 +4,7 @@ title: "En OpenStreetMap la tensión está escrita como texto"
 
 ## Dónde lo dejamos
 
-En la carpeta `scripts` de nuestro proyecto `linereach_lena` está el archivo `linereach_core.py`, el comienzo del núcleo de LineReach, la parte de la herramienta donde viven las reglas que no necesitan mapa. El archivo está dividido en tres pasos: «Tomamos los datos», «Calculamos», «Comprobamos el resultado». Ahora calcula, según la norma ITC-LAT 07, el margen desde el conductor extremo para las líneas de 20, 220 y 400 kV e imprime `5.0`, `5.0` y `6.1`. La afirmación del pliego de condiciones está comprobada: según la norma, la línea más potente se diferencia de la de 220 kV en solo 1,1 metros.
+En la carpeta `scripts` de la carpeta de trabajo `linereach_lena` está el archivo `linereach_core.py`, el comienzo del núcleo de LineReach, la parte de la herramienta donde viven las reglas que no necesitan mapa. El archivo está dividido en tres pasos: «Tomamos los datos», «Calculamos», «Comprobamos el resultado». Ahora calcula, según la norma ITC-LAT 07, el margen desde el conductor extremo para las líneas de 20, 220 y 400 kV e imprime `5.0`, `5.0` y `6.1`. La afirmación del pliego de condiciones está comprobada: según la norma, la línea más potente se diferencia de la de 220 kV en solo 1,1 metros.
 
 Todo lo que sabe el archivo lo hemos escrito en él a mano: las cifras de la tabla de la norma. Pero a la herramienta las líneas le llegarán de datos abiertos, y la primera fuente es el mapa de OpenStreetMap. Allí, en cada línea, la tensión está anotada en la etiqueta `voltage`, y no como número, sino como texto.
 

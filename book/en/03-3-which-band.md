@@ -4,13 +4,13 @@ title: "Which band a building falls into"
 
 ## Where we left off
 
-The `scripts` folder of the project `linereach_lena` holds `linereach_core.py` – the LineReach core, the rules that need no map. At the moment it can do two things:
+The `scripts` folder of the workspace `linereach_lena` holds `linereach_core.py` – the LineReach core, the rules that need no map. At the moment it can do two things:
 - under the ITC-LAT 07 regulation it calculates the margin from the outermost conductor for 20, 220 and 400 kV lines (`5.0`, `5.0`, `6.1`);
 - it turns the `voltage` tag from OpenStreetMap, the text `"30000;12000"`, into a voltage of 30.0 kV.
 
 The file is divided into the steps "Take the data", "Calculate", "Check the result".
 
-The main question of the tool has not been touched yet: how far a building is from the line. We sort buildings not by the safety strip from the regulation but into distance bands. The band boundaries are in the LineReach settings file. The rule is: the lower boundary belongs to the band, the upper one does not.
+The main question of the tool has not been touched yet: how far a building is from the line. We sort buildings not by the safety strip from the regulation but into distance bands. The band boundaries are in the bands file: the LineReach bands file `config/distance_bands.csv` in the tool folder `linereach`. The rule is: the lower boundary belongs to the band, the upper one does not.
 
 ## What we want to know
 
@@ -18,7 +18,7 @@ The question of the lesson: which band does a building fall into if it is, say, 
 
 The code again belongs to the core: a number in, the distance in metres, and the band number out. No map is needed. There are now four steps:
 
-1. **Take the data** – the band boundaries from the settings file and the distance from the building to the line.
+1. **Take the data** – the band boundaries from the bands file and the distance from the building to the line.
 2. **Check the input** – a distance cannot be negative.
 3. **Calculate** – we choose the band.
 4. **Check the result** – we run distances at the trickiest places, the boundaries, and compare them with the answer found by hand.
@@ -29,7 +29,7 @@ By the end of the lesson `linereach_core.py` will print one more line: `distance
 
 | What | Source | Version | Coordinate reference system | Where to look |
 |---|---|---|---|---|
-| Distance band boundaries | LineReach settings file `config/distance_bands.csv` | our file | not applicable | the tool folder `linereach` |
+| Distance band boundaries | LineReach bands file `config/distance_bands.csv` | our file | not applicable | the tool folder `linereach` |
 | The rule "the lower boundary belongs, the upper one does not" | the LineReach specification, `docs/SPEC.md`, the section on the calculation | our file | not applicable | the tool folder `linereach` |
 
 Nothing needs to be downloaded: the file is in our tool folder, and we open it in VS Code. Code that reads such files by itself will come when the calculation needs it. For now we copy its five lines into the code by hand, as we copied the numbers from the regulation's table before. Here is what it holds [1]:
@@ -146,7 +146,7 @@ For distances this is no problem: we hardly ever ask "is it equal?"; we ask "is 
 
 ## Building block 2. Chained comparison: the band rule in one line
 
-The band rule from the settings file says: the distance is not less than the lower boundary and less than the upper one. In Python it can be written almost as in a mathematics textbook:
+The band rule from the bands file says: the distance is not less than the lower boundary and less than the upper one. In Python it can be written almost as in a mathematics textbook:
 
 ```python
 distance_m = 25.0
@@ -324,7 +324,7 @@ It reads almost like English: "if… else if… else". We look at what it is mad
 
 The main rule of the if statement: **Python goes from top to bottom, carries out the block of the first question whose answer is `True` and skips everything else.** Even if further down there are other questions whose answer is "yes", their turn never comes.
 
-This short if statement, by the way, also works. It relies on the order of the questions: only buildings that are already not less than 10 reach `elif distance_m < 25.0`. But in the tool we write each band with its full rule, the lower and the upper boundary, as in the settings file. Then every line of code can be checked against a line of the file, and the rule does not depend on the order in which the questions stand.
+This short if statement, by the way, also works. It relies on the order of the questions: only buildings that are already not less than 10 reach `elif distance_m < 25.0`. But in the tool we write each band with its full rule, the lower and the upper boundary, as in the bands file. Then every line of code can be checked against a line of the file, and the rule does not depend on the order in which the questions stand.
 
 About the console: typing an if statement in the console is awkward. After a line with a colon the console waits for the continuation (`...` appears at the start of the line), and to finish, we have to press Enter on an empty line. So we write if statements in a file, in the editor.
 
@@ -359,7 +359,7 @@ distance_ok = distance_m >= 0     # a distance cannot be negative
 
 The name `distance_ok` holds `True` or `False`. A name can hold the answer to a question just as it holds a number.
 
-**Calculate.** First we honestly write down that there is no answer yet. Then comes the if statement: the input check and the five bands in order, each with its rule from the settings file. The last `else` catches a case that should not happen.
+**Calculate.** First we honestly write down that there is no answer yet. Then comes the if statement: the input check and the five bands in order, each with its rule from the bands file. The last `else` catches a case that should not happen.
 
 ```python
 band = None                       # None: no band found yet
@@ -383,9 +383,9 @@ We go through the lines that do not read at once.
 
 - `band = None` before the if statement. An answer appears only in a band branch: `band = 1`, `band = 2` and so on. But two branches give no answer: the negative distance and `else`. Without the first line the name `band` would get no value in these cases, and the last line of the file, which prints `band`, would fail with the error `NameError: name 'band' is not defined`. With it, the answer is an honest "no band".
 - `if not distance_ok:` – "if the distance is not usable". This is the first question. For a negative distance we print a warning, and `band` stays `None`. The bands never get their turn.
-- For bands 1–4 both boundaries are numbers, so the rule is written as a chained comparison, letter for letter as in the settings file.
+- For bands 1–4 both boundaries are numbers, so the rule is written as a chained comparison, letter for letter as in the bands file.
 - The fifth band has no upper boundary, so there is one question: "not less than 100?"
-- With our boundaries, `else` will never fire: any non-negative distance falls into some band. It is there in case someone leaves a gap between the boundaries in the settings file. Then the code will not stay silent but will say so.
+- With our boundaries, `else` will never fire: any non-negative distance falls into some band. It is there in case someone leaves a gap between the boundaries in the bands file. Then the code will not stay silent but will say so.
 
 A fair question may arise here: why ask the fifth band "not less than 100?" at all, if only buildings further than 100 metres reach this line? Why not write it shorter, `else: band = 5`?
 
@@ -743,7 +743,7 @@ print(strip_132kv)
 
 ## Notes and sources
 
-1. LineReach, settings file `config/distance_bands.csv`; to compare: <https://github.com/ElviraGD-lab/linereach/blob/main/config/distance_bands.csv>
+1. LineReach, bands file `config/distance_bands.csv`; to compare: <https://github.com/ElviraGD-lab/linereach/blob/main/config/distance_bands.csv>
 2. LineReach, the tool's specification `docs/SPEC.md`, the section on the calculation (the band rule); to compare: <https://github.com/ElviraGD-lab/linereach/blob/main/docs/SPEC.md>
 3. Python Software Foundation, «The Python Tutorial», 4.1 if Statements. <https://docs.python.org/3/tutorial/controlflow.html#if-statements>
 4. Python Software Foundation, «The Python Tutorial», 5.7 More on Conditions (chained comparisons, `and`, `or`, `not`, short-circuit evaluation). <https://docs.python.org/3/tutorial/datastructures.html#more-on-conditions>

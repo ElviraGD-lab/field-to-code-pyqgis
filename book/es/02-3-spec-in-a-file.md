@@ -4,7 +4,7 @@ title: "El pliego de condiciones en un archivo"
 
 ## Dónde lo dejamos
 
-Tenemos la carpeta `linereach_lena`. En ella hay un proyecto de QGIS en el sistema de referencia de coordenadas ETRS89 / UTM zone 30N y tres carpetas: `data`, para lo descargado; `output`, para lo calculado; y `scripts`, para el código. En `scripts` ya está el primer archivo. Es nuestra carpeta de trabajo para Lena: en ella calcularemos, probaremos y nos equivocaremos.
+Tenemos la carpeta de trabajo `linereach_lena`. En ella hay un proyecto de QGIS, `linereach_lena.qgz`, en el sistema de referencia de coordenadas ETRS89 / UTM zone 30N y tres carpetas: `data`, para lo descargado; `output`, para lo calculado; y `scripts`, para el código. En `scripts` ya está el primer archivo, el script del proyecto `02_02_project.py`. La carpeta de trabajo es nuestro sitio para Lena: en ella calcularemos, probaremos y nos equivocaremos.
 
 También tenemos decisiones sobre la propia herramienta: qué calcula, para quién, qué recibe como entrada y qué no hace, cómo medimos la distancia, por qué los edificios se reparten en intervalos y cómo nos vamos a comprobar. Pero todas esas decisiones solo existen, de momento, en nuestra cabeza y en el texto del libro. No están en ninguna carpeta.
 
@@ -16,7 +16,7 @@ Pero primero hay que decidir dónde poner esos documentos. Al terminar la lecci�
 
 ## Dos carpetas: la de la herramienta y la de trabajo
 
-Hasta ahora teníamos una sola carpeta, `linereach_lena`, y parece natural meter los documentos ahí. Pero la herramienta no es lo mismo que el cálculo para Lena. En el pliego de condiciones que vamos a escribir dirá: en la herramienta no hay nada que sea cierto solo para un municipio. Por tanto, también tiene que vivir aparte de Lena. Por eso tendremos dos carpetas. Se relacionan entre sí como la copia en limpio y el borrador, pero en el libro las llamaremos con más precisión: **carpeta de la herramienta** y **carpeta de trabajo**. En inglés, a la primera se le llama repositorio del proyecto (project repository) cuando pasa a git, y a la segunda, carpeta de trabajo (workspace).
+Hasta ahora teníamos una sola carpeta, `linereach_lena`, y parece natural meter los documentos ahí. Pero la herramienta no es lo mismo que el cálculo para Lena. En el pliego de condiciones que vamos a escribir dirá: en la herramienta no hay nada que sea cierto solo para un municipio. Por tanto, también tiene que vivir aparte de Lena. Por eso tendremos dos carpetas. Se relacionan entre sí como la copia en limpio y el borrador, pero en el libro las llamaremos con más precisión: **carpeta de la herramienta** y **carpeta de trabajo**. Así las llamaremos hasta el final del libro. En inglés, a la primera se le llama repositorio del proyecto (project repository) cuando pasa a git, y a la segunda, carpeta de trabajo (workspace).
 
 `linereach_lena` es la carpeta de trabajo. Es la carpeta de aprendizaje y de trabajo para Lena: el proyecto de QGIS, los datos descargados, los resultados, los archivos de las lecciones, las pruebas y los errores. Aquí se puede probar lo que sea. Si queremos calcular otro municipio, tendrá su propia carpeta de este tipo, por ejemplo `linereach_cabrales`.
 
@@ -268,7 +268,7 @@ Markdown lo inventó John Gruber, autor del sitio Daring Fireball. Se puso un so
 
 | Término | Qué es, en palabras sencillas |
 |---|---|
-| code editor (editor de código) | programa para archivos de texto sencillos: escribe exactamente los caracteres tecleados y muestra la carpeta del proyecto |
+| code editor (editor de código) | programa para archivos de texto sencillos: escribe exactamente los caracteres tecleados y muestra la carpeta abierta |
 | Visual Studio Code, VS Code | editor de código gratuito de Microsoft para macOS, Windows y Linux |
 | Explorer (panel de la carpeta) | panel de la izquierda de VS Code con el árbol de la carpeta abierta |
 | plain text (texto plano) | texto sin formato: solo caracteres |
