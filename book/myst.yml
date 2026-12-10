@@ -33,6 +33,8 @@ project:
         - file: es/03-7-own-module.md
         - file: es/03-8-settings-from-file.md
         - file: es/03-9-prologue-numbers.md
+        - file: es/03-10-qgis-objects.md
+        - file: es/04-1-first-web-layer.md
     - title: English
       children:
         - file: en/index.md
@@ -55,6 +57,8 @@ project:
         - file: en/03-7-own-module.md
         - file: en/03-8-settings-from-file.md
         - file: en/03-9-prologue-numbers.md
+        - file: en/03-10-qgis-objects.md
+        - file: en/04-1-first-web-layer.md
     - title: Русский
       children:
         - file: ru/index.md
@@ -77,6 +81,8 @@ project:
         - file: ru/03-7-own-module.md
         - file: ru/03-8-settings-from-file.md
         - file: ru/03-9-prologue-numbers.md
+        - file: ru/03-10-qgis-objects.md
+        - file: ru/04-1-first-web-layer.md
 site:
   template: book-theme
   options:

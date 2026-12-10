@@ -1,7 +1,5 @@
 ---
 title: "The numbers of the prologue with our own code"
-site:
-  hide_footer_links: true
 ---
 
 ## Where we left off

@@ -36,3 +36,5 @@ El libro se está escribiendo ahora: las lecciones nuevas van saliendo a medida 
 - [Un módulo propio: el núcleo por un lado, la comprobación por otro](03-7-own-module.md)
 - [La configuración desde un archivo: primero la aceptación, después el cálculo](03-8-settings-from-file.md)
 - [Las cifras del prólogo, con nuestro propio código](03-9-prologue-numbers.md)
+- [De qué están hechos los objetos de QGIS](03-10-qgis-objects.md)
+- [La primera capa de un servicio web: los municipios de Asturias](04-1-first-web-layer.md)
