@@ -38,3 +38,5 @@ The book is being written now: new lessons appear as the project moves forward. 
 - [Our own module: the core separate, the check separate](03-7-own-module.md)
 - [Settings from a file: acceptance first, then calculation](03-8-settings-from-file.md)
 - [The numbers of the prologue with our own code](03-9-prologue-numbers.md)
+- [What QGIS objects are made of](03-10-qgis-objects.md)
+- [The first layer from a web service: the municipalities of Asturias](04-1-first-web-layer.md)

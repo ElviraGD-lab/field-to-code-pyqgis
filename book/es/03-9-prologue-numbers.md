@@ -1,7 +1,5 @@
 ---
 title: "Las cifras del prólogo, con nuestro propio código"
-site:
-  hide_footer_links: true
 ---
 
 ## Dónde lo dejamos
