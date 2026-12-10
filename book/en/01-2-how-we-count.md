@@ -57,7 +57,7 @@ So we sort the buildings into five distance bands:
 | 4 | 50 | 100 | near |
 | 5 | 100 | — | beyond 100 m |
 
-Where these numbers came from we say straight out. We deliberately made the first band, up to 10 metres, twice as wide as the maximum BTN error. Then a building right by the line will not drop out of the first band just because the line was drawn five metres to one side. The other boundaries roughly double. This is our choice, not a requirement of the regulation and not a result of a calculation. It is precisely because the boundaries were chosen by us that the rules of checking will include a recalculation with other boundaries: if the answer depends strongly on them, we need to know. We will write the boundaries not into the code but into a separate settings file, so that changing one line is enough for a recalculation.
+Where these numbers came from we say straight out. We deliberately made the first band, up to 10 metres, twice as wide as the maximum BTN error. Then a building right by the line will not drop out of the first band just because the line was drawn five metres to one side. The other boundaries roughly double. This is our choice, not a requirement of the regulation and not a result of a calculation. We set these boundaries for good after a trial run on Lena on 29 November 2026. So Lena is for us the municipality on which the tool is tuned, and the honest check will be Cabrales: we did not look at its data in advance. It is precisely because the boundaries were chosen by us that the rules of checking will include a recalculation with other boundaries: if the answer depends strongly on them, we need to know. We will write the boundaries not into the code but into a separate settings file, so that changing one line is enough for a recalculation.
 
 One small thing remains, which in code turns into an error. A building standing exactly 25 metres away – is it in the second band or the third? We settle it like this: the lower boundary belongs to the band, the upper one does not. As a condition:
 
@@ -83,9 +83,9 @@ A calculation like this cannot be done with no simplifications at all. But for e
 | a line missed by both maps | the buildings next to it do not enter the calculation: the number of buildings is **underestimated** |
 | an underground cable drawn as an overhead line | extra buildings: the number is **overestimated** |
 | time by road only, without taking the call, assembling the crew, snow and trees | the real time is longer: the time is **underestimated** |
-| dwellings instead of people | there are usually fewer people than dwellings |
+| dwellings instead of people | both ways: a family lives in a dwelling, and an empty house adds no one; this is not a counting error but a different quantity |
 
-Almost all the rows point the same way: in reality there are no fewer buildings by the lines than we will count, and the drive to them is no quicker. So our numbers are a lower bound, "at least this many". One row points the other way, underground cables, and we do not forget it. Most often it concerns village centres, where lines are more readily put underground [3, A4].
+Most rows push the answer down: in reality there are no fewer buildings by the lines than we will count, and the drive to them is no quicker. Two things push it up. The first is underground cables drawn as overhead lines; most often in village centres, where lines are more readily put underground [3, A4]. The second is a line that remains on one of the maps although it no longer exists on the ground. And the positional error of a line moves a building closer or further, both ways. So "at least this many" is an honest reading for most of our numbers, but not for all, and where it does not hold we will say so separately.
 
 ## Why the rules of checking are written in advance
 
@@ -114,7 +114,7 @@ In the same part of the regulation that deals with buildings there are two cases
 
 Numbers that may change are not written inside the code. The band boundaries will sit in a separate CSV file, and to recalculate everything with other boundaries it will be enough to change one line in that file. The code is not touched, which means nothing in it can be broken by accident. The robustness check from our list will be done exactly this way.
 
-The rules of checking, the assumptions and the settings are kept next to the code and under version control, in git. Every change there has a date and a description, and a year from now the history will let us reconstruct what was decided and when. The command `git log` shows this history. We will use it when we get to git.
+The rules of checking, the assumptions and the settings are kept next to the code and under version control, in git. Every change there has a date and a description, and a year from now the history will show what was decided and when. The command `git log` shows this history. We will use it when we get to git.
 
 ## New terms
 

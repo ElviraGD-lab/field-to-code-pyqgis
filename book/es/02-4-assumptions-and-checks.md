@@ -53,7 +53,7 @@ Los recorremos uno a uno. Todos han salido de decisiones que ya hemos tomado.
 
 **A4. No toda línea del mapa es aérea.** Aquí nos apoyamos en cómo describen las líneas los propios mapas. En la especificación de la BTN, una línea eléctrica es un conjunto de conductores sobre torres o postes para transportar energía eléctrica, y si la línea pasa a ser subterránea, el tramo subterráneo no se representa [1]. En OpenStreetMap, las líneas aéreas se marcan con las etiquetas `power=line` y `power=minor_line`, y los cables aislados, con la etiqueta `power=cable`, que por defecto supone `location=underground` [2]. Los cables con `power=cable` o con `location=underground` no los tomamos. Pero el mapa puede ir por detrás de la realidad: la línea se ha enterrado, y en el mapa sigue dibujada como aérea. Entonces aparecerán junto a ella edificios de más. La cercanía está sobrestimada, sobre todo en los centros de los pueblos.
 
-**A5. Las viviendas no son personas.** El catastro conoce el número de viviendas, no el de habitantes. Las casas vacías y las de veraneo hacen que haya menos personas que viviendas, y las residencias de mayores y los hoteles, más. En parte de los edificios puede no estar anotado el número de viviendas. Cuántos son lo contaremos cuando descarguemos el catastro. Lo atrapará la comprobación de viviendas: la comparación con un recuento oficial independiente.
+**A5. Las viviendas no son personas.** El catastro conoce el número de viviendas, no el de habitantes. En una vivienda corriente vive una familia, así que las personas suelen ser más que las viviendas: en el conjunto de España, 1,8 habitantes por vivienda [6]. Las casas vacías y las de veraneo restan personas, y las residencias de mayores y los hoteles suman. En parte de los edificios puede no estar anotado el número de viviendas. Cuántos son lo contaremos cuando descarguemos el catastro. Lo atrapará la comprobación de viviendas: la comparación con un recuento oficial independiente.
 
 **A6. El tiempo de viaje es una estimación por defecto.** Carreteras libres, una sola velocidad por clase de carretera, sin tiempo de recepción de la llamada ni de salida de la dotación. Todavía no hay reglas de sentido único. El edificio se une a la carretera más cercana en línea recta. Con temporal, el tiempo real es mayor y parte de las carreteras está cortada. El tiempo está subestimado.
 
@@ -106,7 +106,7 @@ BTN maps lines on towers or poles and does not capture underground stretches (sp
 
 ## A5. Dwellings are not people
 
-The cadastre gives dwellings per building. Empty and second homes make people fewer than dwellings; care homes and hotels make them more. Some buildings may have no dwellings recorded; how many is counted when the cadastre is downloaded.
+The cadastre gives dwellings per building. An occupied dwelling usually houses more than one person (Spain, 2021 census: 1.78 inhabitants per dwelling, INE); empty and second homes pull the number of people down, care homes and hotels push it up. Some buildings may have no dwellings recorded; how many is counted when the cadastre is downloaded.
 
 **Effect.** Results are in dwellings and are not converted into people.
 
@@ -183,13 +183,15 @@ Después, la comprobación principal, de contenido. Recorremos los supuestos y, 
 |---|---|
 | A1, la norma como contexto | no hace falta: es una decisión |
 | A2, trazo en lugar de conductor | distancias sobre la ortofoto |
-| A3, error de posición | distancias sobre la ortofoto; comparación de los dos mapas |
+| A3, error de posición | distancias sobre la ortofoto; además, los mapas se comparan entre sí: es la primera pregunta del estudio, no una regla de comprobación |
 | A4, no toda línea es aérea | distancias sobre la ortofoto: donde está la línea no hay apoyos |
-| A5, las viviendas no son personas | viviendas frente al recuento oficial |
+| A5, las viviendas no son personas | viviendas frente al recuento oficial: atrapa los huecos del catastro, pero no la diferencia entre personas y viviendas |
 | A6, el tiempo como estimación por defecto | tiempo de viaje |
 | A7, las velocidades como configuración | robustez |
 
-Cada simplificación tiene una comprobación que puede atraparla. Por tanto, no hemos dejado ningún sitio donde un error pueda esconderse sin dejar rastro. Lo comprobamos también en sentido contrario: cada regla de comprobación atrapa al menos un supuesto o un error directo de cálculo. Por ejemplo, las sumas atrapan un error del código cuando un edificio se cuenta dos veces o se pierde.
+Casi cada simplificación tiene una comprobación que puede atraparla. Donde no la hay, se dice claramente: A1 es una decisión nuestra, y la diferencia entre personas y viviendas no la atrapará nada, porque no contamos personas. Por tanto, ningún sitio donde un error pueda esconderse se ha quedado sin señalar. Lo comprobamos también en sentido contrario: cada regla de comprobación atrapa al menos un supuesto o un error directo de cálculo. Por ejemplo, las sumas atrapan un error del código cuando un edificio se cuenta dos veces o se pierde.
+
+Más tarde, el 7 de diciembre de 2026, antes aún de descargar las capas para el cálculo, el estudio hecho con esta herramienta se registró de antemano en el registro abierto OSF: doi:10.17605/OSF.IO/2CF6X. Allí están las preguntas del estudio, el plan de cálculo y estas reglas de comprobación, y el enlace al registro está en el `CHECKS.md` del repositorio de LineReach [5].
 
 Y el árbol de la carpeta de la herramienta:
 
@@ -306,3 +308,4 @@ La distancia real está entre 22 − 5 = 17 y 22 + 5 = 27 metros. Por tanto, el 
 3. B. A. Nosek, C. R. Ebersole, A. C. DeHaven, D. T. Mellor, «The preregistration revolution», Proceedings of the National Academy of Sciences 115 (11), 2600–2606, 2018. <https://doi.org/10.1073/pnas.1708274114>
 4. Real Decreto 223/2008, ITC-LAT 07: apartado 5.2, tabla 15, y apartado 5.12.2. BOE-A-2008-5269, texto consolidado. <https://www.boe.es/eli/es/rd/2008/02/15/223/con>
 5. LineReach, supuestos (`docs/ASSUMPTIONS.md`) y reglas de comprobación (`CHECKS.md`), para cotejar. <https://github.com/ElviraGD-lab/linereach>
+6. INE, Censos de Población y Viviendas 2021, nota de prensa del 30.06.2023 (versión inglesa): 47 400 798 habitantes y 26 623 708 viviendas a 1 de enero de 2021, es decir, 1,78 habitantes por vivienda. <https://www.ine.es/en/prensa/censo_2021_jun_en.pdf>

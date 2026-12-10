@@ -76,7 +76,7 @@ Everything is open, and you can use all of it.
 
 In the book's repository, in the `code/` folder, there is a reference file for every lesson with code: `code/chNN/NN_MM_name.py`, where `NN` is the chapter number and `MM` is the lesson number. We ran each of these files in QGIS before publication, and the output shown in the lesson is the output of that very run. The files appear together with the lessons. They are there for comparison when your result does not agree with ours, but typing the code yourself is still more useful.
 
-In the same repository, in the `data/` folder, are the data the lessons are built on, with a description of each file: where it comes from, under which conditions it may be used and how to read it. Everything the lessons need is in the book's own repository, so the book depends on no other website.
+In the same repository, in the `data/` folder, are the data the lessons are built on, with a description of each file: where it comes from, under which conditions it may be used and how to read it. Here are the data that are not openly published, such as the 112 table: even if their source closes, the lessons built on them can still be repeated. The open layers (OpenStreetMap, BTN, cadastre) we download in the lessons themselves, from those who maintain them.
 
 The tool has its own repository, `linereach`. It holds the same documents and settings that we write in our own tool folder as the book goes on: the specification, the assumptions, the data register with its licences, the rules for checking and the settings files, and, as the work goes on, the code itself. Like the reference files of the lessons, they are there to compare with; our own documents and settings we write ourselves.
 

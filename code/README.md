@@ -17,3 +17,10 @@ These files run inside QGIS, from the editor of the Python Console: names such a
 | `ch02/02_02_project.py` | The project folder and the first file of code |
 | `ch03/03_01_linereach_core.py` | Calculating the regulation's margin with our own code |
 | `ch03/03_02_linereach_core.py` | In OpenStreetMap the voltage is written as text |
+| `ch03/03_03_linereach_core.py` | Which band a building falls into |
+| `ch03/03_04_linereach_core.py` | Not one building but a hundred |
+| `ch03/03_05_linereach_core.py` | How many buildings in each band |
+| `ch03/03_06_linereach_core.py` | Our own function: one rule in one place |
+| `ch03/03_07_linereach_core.py`, `ch03/03_07_check_core.py` | Our own module: the core separate, the check separate |
+| `ch03/03_08_linereach_core.py`, `ch03/03_08_check_core.py` | Settings from a file: acceptance first, then calculation |
+| `ch03/03_09_prologue_numbers.py` | The numbers of the prologue with our own code |

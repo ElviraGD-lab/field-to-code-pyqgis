@@ -141,7 +141,7 @@ Lo descargado va a `data/` y no se vuelve a tocar. Lo calculado se escribe en `o
 
 ## Dato curioso
 
-El archivo `.qgz` es en realidad un archivo comprimido, como un `.zip`. Si abrimos nuestro `linereach_lena.qgz` con un descompresor, dentro aparecen dos archivos: `linereach_lena.qgs`, el propio proyecto como texto en formato XML, y una pequeña base de datos con los estilos. Antes, QGIS guardaba los proyectos directamente en `.qgs`, y todavía se puede hacer eligiendo otro tipo de archivo al guardar. El `.qgs` de texto ocupa más, pero se puede abrir con cualquier editor de texto y ver qué ha anotado QGIS sobre cada capa.
+El archivo `.qgz` es en realidad un archivo comprimido, como un `.zip`. Si abrimos nuestro `linereach_lena.qgz` con un descompresor, dentro aparecen dos archivos: `linereach_lena.qgs`, el propio proyecto como texto en formato XML, y `linereach_lena.qgd`, una pequeña base de datos SQLite para los datos auxiliares del proyecto; si no hay tales datos, está vacía [4]. Antes, QGIS guardaba los proyectos directamente en `.qgs`, y todavía se puede hacer eligiendo otro tipo de archivo al guardar. El `.qgs` de texto ocupa más, pero se puede abrir con cualquier editor de texto y ver qué ha anotado QGIS sobre cada capa.
 
 ## Secretos del programador
 
@@ -238,3 +238,4 @@ En EPSG:4326 las coordenadas son grados de latitud y longitud, y la distancia sa
 1. Las respuestas del código y los mensajes de error los obtuvimos el 02.12.2026 en QGIS 4.4.0 (Python de QGIS, macOS, procesador Intel): respuestas vacías del proyecto sin guardar; tras guardarlo, la ruta al archivo, la carpeta de trabajo, `EPSG:25830`, `ETRS89 / UTM zone 30N`; rutas relativas por defecto; contenido del archivo comprimido `.qgz`; textos de los dos errores `AttributeError`.
 2. QGIS Python API, clase `QgsProject`. <https://qgis.org/pyqgis/4.4/core/QgsProject.html>
 3. Registro EPSG: EPSG:25830, ETRS89 / UTM zone 30N. <https://epsg.io/25830>
+4. QGIS User Guide, «QGIS File Formats»: el archivo QGZ es un archivo zip con los archivos QGS y QGD; QGD es una base de datos SQLite con los datos auxiliares del proyecto. <https://docs.qgis.org/3.44/en/docs/user_manual/appendices/qgis_file_formats.html>
