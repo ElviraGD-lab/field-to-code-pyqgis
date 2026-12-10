@@ -38,13 +38,13 @@ Today we need these files. The last two do not exist yet; we create them in this
 
 ## What we want to know
 
-The prologue of the book opens with a number: from 15 June 2012 to 19 November 2026 the 112 service of Asturias recorded 35,461 incidents involving trees and lines, in all 78 municipalities of the region. We took this number from the service's reply. Today we recount it ourselves, from the service's own table, and on the way find out how many such incidents there were in our municipality, Lena.
+The prologue of the book opens with a number: from 15 June 2012 to 19 November 2026 the table of the 112 service of Asturias holds 35,461 records of incidents involving trees and lines, in all 78 municipalities of the region. We took this number from the service's reply. Today we recount it ourselves, from the service's own table, and on the way find out how many such records there are in our municipality, Lena.
 
 Why count what the service has already counted? It is the same check as always: a number the book stands on has to agree when worked out a second way. Besides, the 112 table is the first real large file in the book: 32,847 rows, not six as in the bands file. It shows what happens with data that someone else prepared.
 
 The code of this lesson is not part of the tool: LineReach does not read the 112 table. So this is a one-off script, and by the rule of the workspace its name starts with the lesson number: `03_09_prologue_numbers.py`. It imports the core in the same way as the check script, to take `to_number` from it.
 
-The check of the lesson: the prologue script prints 35,461 incidents in 78 municipalities, from 2012-06-15 to 2026-11-19. The sums by type and by municipality agree with the total.
+The check of the lesson: the prologue script prints 35,461 records of incidents in 78 municipalities, from 2012-06-15 to 2026-11-19. The sums by type and by municipality agree with the total.
 
 ## Preparation: getting the 112 table
 
@@ -122,7 +122,7 @@ names
 ```
 
 ```
-['﻿Fecha;Concejo;Localidad;Tipo de incidencia;Número de incidencias']
+['\ufeffFecha;Concejo;Localidad;Tipo de incidencia;Número de incidencias']
 ```
 
 ```python
@@ -146,10 +146,10 @@ names
 ```
 
 ```
-['﻿Fecha', 'Concejo', 'Localidad', 'Tipo de incidencia', 'Número de incidencias']
+['\ufeffFecha', 'Concejo', 'Localidad', 'Tipo de incidencia', 'Número de incidencias']
 ```
 
-Five columns. But the first has something extra at the start: `﻿`.
+Five columns. But the first has something extra at the start: `\ufeff`.
 
 ## Building block 2. An invisible character at the start of the file
 
@@ -160,7 +160,7 @@ names[0]
 ```
 
 ```
-'﻿Fecha'
+'\ufeffFecha'
 ```
 
 ```python
@@ -179,9 +179,9 @@ names[0] == 'Fecha'
 False
 ```
 
-The word `Fecha` has five letters, but Python counted six. The sixth is an invisible character at the very start of the file, the BOM (byte order mark). Some programs put it there, for example Excel and Notepad on Windows, when they save a file in UTF-8: that is how they mark that the file is in this encoding. VS Code does not show it, while Python, reading in `utf-8`, honestly gives it back as the character `﻿`.
+The word `Fecha` has five letters, but Python counted six. The sixth is an invisible character at the very start of the file, the BOM (byte order mark). Some programs put it there, for example Excel and Notepad on Windows, when they save a file in UTF-8: that is how they mark that the file is in this encoding. VS Code does not show it, while Python, reading in `utf-8`, honestly gives it back as a character of its own. Since it is invisible, in its output Python writes its code instead: `\ufeff`.
 
-Why this is dangerous: the column is called not `'Fecha'` but `'﻿Fecha'`. The line `row['Fecha']` will fail with `KeyError`, although our eyes see exactly "Fecha". For such files Python has the encoding `utf-8-sig`: it is the same UTF-8, only it removes the mark at the start [3]. We read the whole table, this time as it should be done:
+Why this is dangerous: the column is called not `'Fecha'` but `'\ufeffFecha'`. The line `row['Fecha']` will fail with `KeyError`, although our eyes see exactly "Fecha". For such files Python has the encoding `utf-8-sig`: it is the same UTF-8, only it removes the mark at the start [3]. We read the whole table, this time as it should be done:
 
 ```python
 with open(calls_file, encoding='utf-8-sig', newline='') as f:
@@ -503,15 +503,15 @@ Fuente: Servicio de Emergencias del Principado de Asturias (SEPA) – 112 Asturi
 
 ## Checking the result a second way
 
-**Against the official number.** In its reply to our request the 112 service gave 35,461 incidents in 78 municipalities for 15.06.2012–19.11.2026 [1]. The prologue script gave the same 35,461, the same 78 and the same period. The number of the prologue agrees with the data.
+**Against the official number.** In its reply to our request the 112 service gave 35,461 records of incidents in 78 municipalities for 15.06.2012–19.11.2026 [1]. The prologue script gave the same 35,461, the same 78 and the same period. The number of the prologue agrees with the data.
 
-**The sums agree.** Each incident stands in exactly one row, in one municipality and under one type. So both the sum by type and the sum by municipality must give the total. Both gave 35,461. In Lena the sum by type is 195 + 330 + 27 + 55 + 10 = 617. This is the same number as the selection of the Lena rows in building block 3, reached by another route.
+**The sums agree.** Each record of the table, one incident entered under one type, stands in exactly one row and in one municipality. So both the sum by type and the sum by municipality must give the same total. Both gave 35,461 records. Distinct incidents are as many or fewer: one incident could be entered under two types, so there are between 25,908 and 35,461. In Lena the sum by type is 195 + 330 + 27 + 55 + 10 = 617. This is the same number as the selection of the Lena rows in building block 3, reached by another route.
 
 **Rows are not incidents.** Lena has 584 rows and 617 incidents. The difference comes from the rows where on one day, in one place and of one type there was more than one incident. If we had counted rows, Lena would have "lost" 33 incidents.
 
 ## Did you know
 
-In Lena most calls are of the type "tree or branch on a road or vehicle", 330 of 617. Trees on the wires are only 10. This does not mean that trees rarely fall on lines. A person who has a tree lying across the road calls 112. A tree on a wire in a forest is seen first of all by the electricity company itself, from the loss of voltage, and the calls about outages go to the company too. The 112 table shows well where roads to homes are blocked in a storm. How many lines the storm damaged, it does not show. That is exactly why it cannot be retold as "617 trees fell".
+In Lena most calls are of the type "tree or branch on a road or vehicle", 330 of 617. Trees on the wires are only 10. This does not mean that trees rarely fall on lines. A person who has a tree lying across the road calls 112. A tree on a wire in a forest is most likely noticed first by the electricity company itself, from the loss of voltage, and the calls about outages probably go mainly to the company too. This is our explanation, not data. The 112 table shows where 112 was called in a storm because of trees on roads. How many lines the storm damaged, it does not show. That is exactly why it cannot be retold as "617 trees fell".
 
 ## Programmer's secrets
 
@@ -533,7 +533,7 @@ In Lena most calls are of the type "tree or branch on a road or vehicle", 330 of
 |---|---|
 | delimiter | the character between the cells of a CSV; set with `csv.DictReader(f, delimiter=";")` |
 | `fieldnames` | the column names that `DictReader` took from the first line |
-| BOM | the invisible character `﻿` at the start of some UTF-8 files |
+| BOM | the invisible character at the start of some UTF-8 files; in the output of Python, `\ufeff` |
 | `utf-8-sig` | an encoding: UTF-8 with the BOM mark at the start removed |
 | unpacking | `day, month, year = ...`: the pieces are laid out into several names at once |
 | lexicographic order | texts are compared character by character from left to right |
@@ -547,12 +547,12 @@ All the messages are from Python 3.12 inside QGIS 4.4.
 **All the columns stuck together into one** – there is no message, but `len(reader.fieldnames)` equals 1, and in the prologue script the acceptance steps in:
 
 ```
-ValueError: sepa_112_trees_powerlines_2012_2026.csv: the columns must be ['Fecha', 'Concejo', 'Localidad', 'Tipo de incidencia', 'Número de incidencias'], found ['﻿Fecha;Concejo;Localidad;Tipo de incidencia;Número de incidencias']
+ValueError: sepa_112_trees_powerlines_2012_2026.csv: the columns must be ['Fecha', 'Concejo', 'Localidad', 'Tipo de incidencia', 'Número de incidencias'], found ['\ufeffFecha;Concejo;Localidad;Tipo de incidencia;Número de incidencias']
 ```
 
 `delimiter=";"` has been forgotten.
 
-**`KeyError: 'Fecha'`**, although the column is there: the file was read in `utf-8`, and the column is called `'﻿Fecha'`. The encoding `utf-8-sig` is needed.
+**`KeyError: 'Fecha'`**, although the column is there: the file was read in `utf-8`, and the column is called `'\ufeffFecha'`. The encoding `utf-8-sig` is needed.
 
 **`KeyError: 'Numero de incidencias'`**: the column name lacks the accent. We copy the name from `reader.fieldnames` rather than typing it from memory.
 

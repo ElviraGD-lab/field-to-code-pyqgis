@@ -57,7 +57,7 @@ Por eso repartimos los edificios en cinco intervalos:
 | 4 | 50 | 100 | a poca distancia |
 | 5 | 100 | — | más de 100 m |
 
-De dónde salen estas cifras, mejor decirlo sin rodeos. El primer intervalo, hasta 10 metros, lo hemos hecho a propósito el doble de ancho que el error máximo de la BTN. Así, un edificio pegado a la línea no saldrá del primer intervalo solo porque la línea se haya dibujado cinco metros más allá. Los demás límites se van duplicando aproximadamente. Es una elección nuestra, no un requisito de la norma ni el resultado de un cálculo. Precisamente porque los límites los hemos elegido nosotros, entre las reglas de comprobación habrá un recálculo con otros límites: si la respuesta depende mucho de ellos, necesitamos saberlo. Los límites no los escribiremos en el código, sino en un archivo de configuración aparte, para que para recalcular baste con corregir una línea.
+De dónde salen estas cifras, mejor decirlo sin rodeos. El primer intervalo, hasta 10 metros, lo hemos hecho a propósito el doble de ancho que el error máximo de la BTN. Así, un edificio pegado a la línea no saldrá del primer intervalo solo porque la línea se haya dibujado cinco metros más allá. Los demás límites se van duplicando aproximadamente. Es una elección nuestra, no un requisito de la norma ni el resultado de un cálculo. Estos límites los fijamos definitivamente después de una prueba en Lena, el 29 de noviembre de 2026. Por eso Lena es para nosotros el municipio en el que se ajusta la herramienta, y la comprobación honesta será Cabrales: sus datos no los miramos de antemano. Precisamente porque los límites los hemos elegido nosotros, entre las reglas de comprobación habrá un recálculo con otros límites: si la respuesta depende mucho de ellos, necesitamos saberlo. Los límites no los escribiremos en el código, sino en un archivo de configuración aparte, para que para recalcular baste con corregir una línea.
 
 Queda un detalle que en el código se convierte en error. Un edificio situado justo a 25 metros, ¿está en el segundo intervalo o en el tercero? Lo decidimos así: el límite inferior entra en el intervalo y el superior no. Escrito como condición:
 
@@ -83,9 +83,9 @@ Un cálculo así no se puede hacer sin ninguna simplificación. Pero de cada sim
 | ninguno de los dos mapas recoge la línea | los edificios junto a ella no entran en el cálculo: el número de edificios está **subestimado** |
 | un cable subterráneo dibujado como línea aérea | edificios de más: el número está **sobrestimado** |
 | tiempo solo de trayecto, sin recepción de la llamada, salida de la dotación, nieve ni árboles | el tiempo real es mayor: el tiempo está **subestimado** |
-| viviendas en lugar de personas | las personas suelen ser menos que las viviendas |
+| viviendas en lugar de personas | en ambos sentidos: en una vivienda vive una familia, y una casa vacía no suma a nadie; no es un error del recuento, sino otra magnitud |
 
-Casi todas las filas apuntan al mismo lado: en realidad, los edificios junto a las líneas no son menos de los que contemos, y no se tarda menos en llegar hasta ellos. Por eso nuestras cifras son una estimación por defecto: «por lo menos, tantos». Una fila apunta al lado contrario, la de los cables subterráneos, y no la olvidamos. Afecta sobre todo a los centros de los pueblos, donde las líneas se entierran con más frecuencia [3, A4].
+La mayoría de las filas rebajan la respuesta: en realidad, los edificios junto a las líneas no son menos de los que contemos, y no se tarda menos en llegar hasta ellos. Dos cosas la inflan. La primera, los cables subterráneos dibujados como líneas aéreas; sobre todo en los centros de los pueblos, donde las líneas se entierran con más frecuencia [3, A4]. La segunda, una línea que sigue en uno de los mapas aunque sobre el terreno ya no exista. Y el error de posición de la línea acerca o aleja el edificio, en los dos sentidos. Por eso «por lo menos, tantos» es una lectura honesta para la mayoría de nuestras cifras, pero no para todas, y donde no sirva lo diremos aparte.
 
 ## Por qué las reglas de comprobación se escriben de antemano
 

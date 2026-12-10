@@ -53,7 +53,7 @@ We go through them one by one. All of them grew out of decisions we have already
 
 **A4. Not every line on the map is overhead.** Here we rely on how the maps themselves describe lines. In the BTN specification a power line is a set of conductors on towers or poles for transmitting electricity, and if a line goes underground, the underground stretch is not mapped [1]. In OpenStreetMap overhead lines are marked with the tags `power=line` and `power=minor_line`, and insulated cables with the tag `power=cable`, which by default implies `location=underground` [2]. We do not take cables with `power=cable` or with `location=underground`. But a map can lag behind reality: a line has been put underground, but the map still shows it as overhead. Then extra buildings will appear next to it. Closeness is overstated, most often in village centres.
 
-**A5. Dwellings are not people.** The cadastre knows the number of dwellings, not of residents. Empty and summer houses make the people fewer than the dwellings, and care homes and hotels make them more. Some buildings may have no number of dwellings recorded at all. How many, we will count when we download the cadastre. The dwellings check will catch this: a comparison with an independent official count.
+**A5. Dwellings are not people.** The cadastre knows the number of dwellings, not of residents. An ordinary dwelling houses a family, so people usually outnumber dwellings: across Spain there are 1.8 inhabitants per dwelling [6]. Empty and summer houses pull the number of people down, and care homes and hotels push it up. Some buildings may have no number of dwellings recorded at all. How many, we will count when we download the cadastre. The dwellings check will catch this: a comparison with an independent official count.
 
 **A6. Travel time is a lower bound.** The roads are free, each road class has one speed, and there is no time for taking the call and assembling the crew. There are no one-way rules yet. The building is joined to the nearest road in a straight line. In a storm the real time is longer, and some roads are closed. Time is understated.
 
@@ -106,7 +106,7 @@ BTN maps lines on towers or poles and does not capture underground stretches (sp
 
 ## A5. Dwellings are not people
 
-The cadastre gives dwellings per building. Empty and second homes make people fewer than dwellings; care homes and hotels make them more. Some buildings may have no dwellings recorded; how many is counted when the cadastre is downloaded.
+The cadastre gives dwellings per building. An occupied dwelling usually houses more than one person (Spain, 2021 census: 1.78 inhabitants per dwelling, INE); empty and second homes pull the number of people down, care homes and hotels push it up. Some buildings may have no dwellings recorded; how many is counted when the cadastre is downloaded.
 
 **Effect.** Results are in dwellings and are not converted into people.
 
@@ -183,13 +183,15 @@ Then the main check, of the meaning. We go through the assumptions and for each 
 |---|---|
 | A1, the regulation as context | none needed: it is a decision |
 | A2, the stroke instead of the conductor | distances on the orthophoto |
-| A3, positional error | distances on the orthophoto; comparison of the two maps |
+| A3, positional error | distances on the orthophoto; besides, the maps are compared with each other: this is the first question of the study, not a rule of checking |
 | A4, not every line is overhead | distances on the orthophoto: no poles where the line is |
-| A5, dwellings are not people | dwellings against the official count |
+| A5, dwellings are not people | dwellings against the official count: it catches gaps in the cadastre, but not the difference between people and dwellings |
 | A6, time is a lower bound | travel time |
 | A7, speeds are a setting | robustness |
 
-Every simplification has a check that can catch it. So we have not left a single place where an error could hide without a trace. We also check the other way round: every rule of checking catches at least one assumption or a straightforward calculation error. For example, the totals check catches an error in the code where a building is counted twice or lost.
+Almost every simplification has a check that can catch it. Where there is none, this is said plainly: A1 is our decision, and nothing will catch the difference between people and dwellings, because we do not count people. So no place where an error could hide is left unmarked. We also check the other way round: every rule of checking catches at least one assumption or a straightforward calculation error. For example, the totals check catches an error in the code where a building is counted twice or lost.
+
+Later, on 7 December 2026, still before the layers for the calculation were downloaded, the study built on this tool was preregistered in the open registry OSF: doi:10.17605/OSF.IO/2CF6X. It holds the research questions, the analysis plan and these rules of checking, and the link to the registration is in `CHECKS.md` of the LineReach repository [5].
 
 And the tree of the tool folder:
 
@@ -306,3 +308,4 @@ The real distance lies between 22 − 5 = 17 and 22 + 5 = 27 metres. So the buil
 3. B. A. Nosek, C. R. Ebersole, A. C. DeHaven, D. T. Mellor, «The preregistration revolution», Proceedings of the National Academy of Sciences 115 (11), 2600–2606, 2018. <https://doi.org/10.1073/pnas.1708274114>
 4. Real Decreto 223/2008, ITC-LAT 07: section 5.2, table 15, and section 5.12.2. BOE-A-2008-5269, consolidated text. <https://www.boe.es/eli/es/rd/2008/02/15/223/con>
 5. LineReach, assumptions (`docs/ASSUMPTIONS.md`) and rules of checking (`CHECKS.md`), for comparison. <https://github.com/ElviraGD-lab/linereach>
+6. INE, Population and Housing Census 2021, press release of 30.06.2023 (English version): 47,400,798 inhabitants and 26,623,708 dwellings on 1 January 2021, that is, 1.78 inhabitants per dwelling. <https://www.ine.es/en/prensa/censo_2021_jun_en.pdf>

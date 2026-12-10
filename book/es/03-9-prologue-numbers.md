@@ -38,13 +38,13 @@ Hoy nos hacen falta estos archivos. Los dos últimos todavía no existen: los cr
 
 ## Qué queremos saber
 
-El prólogo del libro empieza con una cifra: el servicio 112 Asturias, entre el 15 de junio de 2012 y el 19 de noviembre de 2026, registró 35 461 incidencias en las que había árboles y líneas de por medio, en los 78 municipios de la región. Esa cifra la tomamos de la respuesta del servicio. Hoy la volvemos a contar nosotros, a partir de su propia tabla, y de paso averiguamos cuántas incidencias de ese tipo hay en nuestro municipio, Lena.
+El prólogo del libro empieza con una cifra: la tabla del servicio 112 Asturias, entre el 15 de junio de 2012 y el 19 de noviembre de 2026, tiene 35 461 registros de incidencias en las que había árboles y líneas de por medio, en los 78 municipios de la región. Esa cifra la tomamos de la respuesta del servicio. Hoy la volvemos a contar nosotros, a partir de su propia tabla, y de paso averiguamos cuántos registros de ese tipo hay en nuestro municipio, Lena.
 
 ¿Para qué contar lo que el servicio ya ha contado? Es la comprobación de siempre: una cifra sobre la que se apoya el libro tiene que cuadrar por una segunda vía. Además, la tabla del 112 es el primer archivo grande de verdad del libro: 32 847 filas, no seis como en el archivo de intervalos. Con él se ve lo que pasa con unos datos que no ha preparado uno mismo.
 
 El código de la lección no forma parte de la herramienta: LineReach no lee la tabla del 112. Por eso es un script de un solo uso y, según la regla de la carpeta de trabajo, su nombre empieza por el número de la lección: `03_09_prologue_numbers.py`. Importa el núcleo igual que el script de comprobación, para tomar de él `to_number`.
 
-La comprobación de la lección: el script del prólogo imprime 35 461 incidencias en 78 municipios, del 2012-06-15 al 2026-11-19. Las sumas por tipos y por municipios cuadran con el total.
+La comprobación de la lección: el script del prólogo imprime 35 461 registros de incidencias en 78 municipios, del 2012-06-15 al 2026-11-19. Las sumas por tipos y por municipios cuadran con el total.
 
 ## Preparación: tomamos la tabla del 112
 
@@ -122,7 +122,7 @@ names
 ```
 
 ```
-['﻿Fecha;Concejo;Localidad;Tipo de incidencia;Número de incidencias']
+['\ufeffFecha;Concejo;Localidad;Tipo de incidencia;Número de incidencias']
 ```
 
 ```python
@@ -146,10 +146,10 @@ names
 ```
 
 ```
-['﻿Fecha', 'Concejo', 'Localidad', 'Tipo de incidencia', 'Número de incidencias']
+['\ufeffFecha', 'Concejo', 'Localidad', 'Tipo de incidencia', 'Número de incidencias']
 ```
 
-Cinco columnas. Pero la primera lleva delante algo que sobra: `﻿`.
+Cinco columnas. Pero la primera lleva delante algo que sobra: `\ufeff`.
 
 ## Pieza 2. Un carácter invisible al principio del archivo
 
@@ -160,7 +160,7 @@ names[0]
 ```
 
 ```
-'﻿Fecha'
+'\ufeffFecha'
 ```
 
 ```python
@@ -179,9 +179,9 @@ names[0] == 'Fecha'
 False
 ```
 
-La palabra `Fecha` tiene cinco letras, y Python ha contado seis. La sexta es un carácter invisible al principio del archivo, el BOM (byte order mark, «marca de orden de bytes»). Lo ponen algunos programas, por ejemplo Excel y el Bloc de notas de Windows, cuando guardan un archivo en UTF-8: así señalan que el archivo está en esa codificación. VS Code no lo muestra, y Python, al leer en `utf-8`, lo entrega honradamente como el carácter `﻿`.
+La palabra `Fecha` tiene cinco letras, y Python ha contado seis. La sexta es un carácter invisible al principio del archivo, el BOM (byte order mark, «marca de orden de bytes»). Lo ponen algunos programas, por ejemplo Excel y el Bloc de notas de Windows, cuando guardan un archivo en UTF-8: así señalan que el archivo está en esa codificación. VS Code no lo muestra, y Python, al leer en `utf-8`, lo entrega honradamente como un carácter más. Como es invisible, en la salida Python escribe en su lugar su código: `\ufeff`.
 
-El peligro es este: la columna no se llama `'Fecha'`, sino `'﻿Fecha'`. La línea `row['Fecha']` se detendrá con un `KeyError`, aunque a la vista leamos exactamente «Fecha». Para estos archivos Python tiene la codificación `utf-8-sig`: es el mismo UTF-8, solo que quita la marca del principio [3]. Leemos la tabla entera, ahora como es debido:
+El peligro es este: la columna no se llama `'Fecha'`, sino `'\ufeffFecha'`. La línea `row['Fecha']` se detendrá con un `KeyError`, aunque a la vista leamos exactamente «Fecha». Para estos archivos Python tiene la codificación `utf-8-sig`: es el mismo UTF-8, solo que quita la marca del principio [3]. Leemos la tabla entera, ahora como es debido:
 
 ```python
 with open(calls_file, encoding='utf-8-sig', newline='') as f:
@@ -503,15 +503,15 @@ Fuente: Servicio de Emergencias del Principado de Asturias (SEPA) – 112 Asturi
 
 ## Comprobamos el resultado por una segunda vía
 
-**Frente a la cifra oficial.** El servicio 112, en su respuesta a nuestra solicitud, dio 35 461 incidencias en 78 municipios en el periodo 15.06.2012–19.11.2026 [1]. El script del prólogo ha dado las mismas 35 461, los mismos 78 y el mismo periodo. La cifra del prólogo cuadra con los datos.
+**Frente a la cifra oficial.** El servicio 112, en su respuesta a nuestra solicitud, dio 35 461 registros de incidencias en 78 municipios en el periodo 15.06.2012–19.11.2026 [1]. El script del prólogo ha dado las mismas 35 461, los mismos 78 y el mismo periodo. La cifra del prólogo cuadra con los datos.
 
-**Las sumas cuadran.** Cada incidencia está exactamente en una fila, en un municipio y con un tipo. Por eso tanto la suma por tipos como la suma por municipios tienen que dar el total. Las dos han dado 35 461. En Lena, la suma por tipos es 195 + 330 + 27 + 55 + 10 = 617. Es la misma cifra que la selección de filas de Lena de la pieza 3, obtenida por otro camino.
+**Las sumas cuadran.** Cada registro de la tabla, una incidencia anotada con un tipo, está exactamente en una fila y en un municipio. Por eso tanto la suma por tipos como la suma por municipios tienen que dar el mismo total. Las dos han dado 35 461 registros. Las incidencias distintas son las mismas o menos: una incidencia pudo entrar con dos tipos, así que son entre 25 908 y 35 461. En Lena, la suma por tipos es 195 + 330 + 27 + 55 + 10 = 617. Es la misma cifra que la selección de filas de Lena de la pieza 3, obtenida por otro camino.
 
 **Las filas no son incidencias.** En Lena hay 584 filas y 617 incidencias. La diferencia son las filas en las que, en un mismo día, en un mismo lugar y del mismo tipo, hubo más de una incidencia. Si contáramos filas, a Lena se le «perderían» 33 incidencias.
 
 ## Dato curioso
 
-En Lena, las llamadas más numerosas son del tipo «árbol o rama sobre vía o vehículo»: 330 de 617. Árboles sobre los cables, solo 10. Eso no quiere decir que los árboles caigan rara vez sobre las líneas. Quien tiene un árbol atravesado en la carretera llama al 112. En cambio, un árbol sobre un cable en medio del monte lo ve antes que nadie la propia distribuidora, por la pérdida de tensión, y a ella van también las llamadas por los cortes de luz. La tabla del 112 muestra bien dónde quedan cortadas en un temporal las carreteras hacia los edificios. Cuántas líneas dañó el temporal, no lo muestra. Precisamente por eso no se puede contar como «cayeron 617 árboles».
+En Lena, las llamadas más numerosas son del tipo «árbol o rama sobre vía o vehículo»: 330 de 617. Árboles sobre los cables, solo 10. Eso no quiere decir que los árboles caigan rara vez sobre las líneas. Quien tiene un árbol atravesado en la carretera llama al 112. En cambio, de un árbol sobre un cable en medio del monte probablemente se entera antes que nadie la propia distribuidora, por la pérdida de tensión, y es de suponer que también las llamadas por los cortes de luz van sobre todo a ella. Es nuestra explicación, no un dato. La tabla del 112 muestra adónde se llamó en un temporal por árboles en las carreteras. Cuántas líneas dañó el temporal, no lo muestra. Precisamente por eso no se puede contar como «cayeron 617 árboles».
 
 ## Secretos del programador
 
@@ -533,7 +533,7 @@ En Lena, las llamadas más numerosas son del tipo «árbol o rama sobre vía o v
 |---|---|
 | delimiter (separador) | el carácter que hay entre las celdas de un CSV; se indica con `csv.DictReader(f, delimiter=";")` |
 | `fieldnames` | los nombres de las columnas que `DictReader` ha tomado de la primera línea |
-| BOM (marca de orden de bytes) | el carácter invisible `﻿` al principio de algunos archivos UTF-8 |
+| BOM (marca de orden de bytes) | el carácter invisible al principio de algunos archivos UTF-8; en la salida de Python, `\ufeff` |
 | `utf-8-sig` | codificación: UTF-8 en el que se quita la marca BOM del principio |
 | unpacking (desempaquetado) | `day, month, year = ...`: los trozos se reparten entre varios nombres a la vez |
 | lexicographic order (orden de diccionario) | los textos se comparan carácter por carácter de izquierda a derecha |
@@ -547,12 +547,12 @@ Todos los mensajes son de Python 3.12 dentro de QGIS 4.4.
 **Todas las columnas se han pegado en una:** no hay mensaje, pero `len(reader.fieldnames)` es 1, y en el script del prólogo salta la aceptación:
 
 ```
-ValueError: sepa_112_trees_powerlines_2012_2026.csv: the columns must be ['Fecha', 'Concejo', 'Localidad', 'Tipo de incidencia', 'Número de incidencias'], found ['﻿Fecha;Concejo;Localidad;Tipo de incidencia;Número de incidencias']
+ValueError: sepa_112_trees_powerlines_2012_2026.csv: the columns must be ['Fecha', 'Concejo', 'Localidad', 'Tipo de incidencia', 'Número de incidencias'], found ['\ufeffFecha;Concejo;Localidad;Tipo de incidencia;Número de incidencias']
 ```
 
 Falta `delimiter=";"`.
 
-**`KeyError: 'Fecha'`**, aunque la columna está ahí: el archivo se ha leído en `utf-8`, y la columna se llama `'﻿Fecha'`. Hace falta la codificación `utf-8-sig`.
+**`KeyError: 'Fecha'`**, aunque la columna está ahí: el archivo se ha leído en `utf-8`, y la columna se llama `'\ufeffFecha'`. Hace falta la codificación `utf-8-sig`.
 
 **`KeyError: 'Numero de incidencias'`**: al nombre de la columna le falta la tilde. Copiamos el nombre de `reader.fieldnames` en lugar de teclearlo de memoria.
 

@@ -141,7 +141,7 @@ What we download goes into `data/` and is not touched again. What we calculate w
 
 ## Did you know
 
-A `.qgz` file is actually an archive, like `.zip`. If we open our `linereach_lena.qgz` with an archiver, inside there are two files: `linereach_lena.qgs`, the project itself as text in XML format, and a small database with styles. QGIS used to save projects directly as `.qgs`, and this can still be done by choosing a different file type when saving. The text `.qgs` takes more space, but it can be opened in any text editor to see what QGIS recorded about each layer.
+A `.qgz` file is actually an archive, like `.zip`. If we open our `linereach_lena.qgz` with an archiver, inside there are two files: `linereach_lena.qgs`, the project itself as text in XML format, and `linereach_lena.qgd`, a small SQLite database for the auxiliary data of the project; if there are no such data, it is empty [4]. QGIS used to save projects directly as `.qgs`, and this can still be done by choosing a different file type when saving. The text `.qgs` takes more space, but it can be opened in any text editor to see what QGIS recorded about each layer.
 
 ## Programmer's secrets
 
@@ -238,3 +238,4 @@ In EPSG:4326 the coordinates are degrees of latitude and longitude, and a distan
 1. The code answers and error messages were obtained by us on 02.12.2026 in QGIS 4.4.0 (Python from QGIS, macOS, Intel processor): the empty answers of the unsaved project; after saving, the file path, the workspace, `EPSG:25830`, `ETRS89 / UTM zone 30N`; relative paths by default; the contents of the `.qgz` archive; the texts of the two `AttributeError` messages.
 2. QGIS Python API, class `QgsProject`. <https://qgis.org/pyqgis/4.4/core/QgsProject.html>
 3. EPSG registry: EPSG:25830, ETRS89 / UTM zone 30N. <https://epsg.io/25830>
+4. QGIS User Guide, "QGIS File Formats": a QGZ file is a zip archive with a QGS and a QGD file; QGD is an SQLite database with the auxiliary data of the project. <https://docs.qgis.org/3.44/en/docs/user_manual/appendices/qgis_file_formats.html>

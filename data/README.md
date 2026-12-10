@@ -1,6 +1,6 @@
 # Data passport
 
-The lessons of the book read the data they need from this folder, so the book does not depend on any other repository or service. This file says, for every dataset, where it comes from, under which conditions it may be used and how it should be read.
+This folder holds the data the lessons use that are not openly published, so the lessons built on them do not depend on any other repository or service. Open layers are downloaded in the lessons from those who maintain them. This file says, for every dataset, where it comes from, under which conditions it may be used and how it should be read.
 
 The data of this folder are not part of the LineReach tool. The tool reads its layers as inputs and keeps no place-specific data of its own.
 

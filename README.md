@@ -2,7 +2,7 @@
 
 The diary of one project: we build a real QGIS tool, from the first question to a working plugin, and learn Python and PyQGIS from scratch along the way.
 
-Book 1 of the *From Field to Code* series. Written in Spanish and English.
+Book 1 of the *From Field to Code* series. Written in Spanish and English, with a Russian version.
 
 > Status: work in progress (started November 2026). Lessons are published as the project moves forward.
 
