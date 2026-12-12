@@ -37,6 +37,8 @@ project:
         - file: es/04-1-first-web-layer.md
         - file: es/04-2-find-lena.md
         - file: es/04-3-lena-area.md
+        - file: es/04-4-zones.md
+        - file: es/04-5-git.md
     - title: English
       children:
         - file: en/index.md
@@ -63,6 +65,8 @@ project:
         - file: en/04-1-first-web-layer.md
         - file: en/04-2-find-lena.md
         - file: en/04-3-lena-area.md
+        - file: en/04-4-zones.md
+        - file: en/04-5-git.md
     - title: Русский
       children:
         - file: ru/index.md

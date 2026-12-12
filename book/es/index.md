@@ -40,3 +40,5 @@ El libro se está escribiendo ahora: las lecciones nuevas van saliendo a medida 
 - [La primera capa de un servicio web: los municipios de Asturias](04-1-first-web-layer.md)
 - [Encontrar Lena entre 78](04-2-find-lena.md)
 - [La superficie de Lena: la nuestra y la oficial](04-3-lena-area.md)
+- [La zona con margen y el primer archivo de resultados](04-4-zones.md)
+- [El código, con historial: git](04-5-git.md)

@@ -1,7 +1,5 @@
 ---
 title: "La superficie de Lena: la nuestra y la oficial"
-site:
-  hide_footer_links: true
 ---
 
 ## Dónde lo dejamos

@@ -42,3 +42,5 @@ The book is being written now: new lessons appear as the project moves forward. 
 - [The first layer from a web service: the municipalities of Asturias](04-1-first-web-layer.md)
 - [Finding Lena among 78](04-2-find-lena.md)
 - [The area of Lena: ours and the official one](04-3-lena-area.md)
+- [A zone with a margin and the first result file](04-4-zones.md)
+- [Code with a history: git](04-5-git.md)
