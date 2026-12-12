@@ -897,13 +897,13 @@ bands = core.read_bands(Path(QgsProject.instance().homePath()).parent / "linerea
 [10.0, 15.0, 25.0, 50.0, None]
 ```
 
-Ширины растут почти вдвое от интервала к интервалу, как и задумано при выборе границ.
+Ширины растут от интервала к интервалу: 10, 15, 25 и 50 метров.
 :::
 
 2. По таблице 112: сколько записей о происшествиях в Lena за каждый год? Запустим скрипт пролога `scripts/03_09_prologue_numbers.py` (**Run Script**): после него в консоли есть список строк таблицы `rows`. Посчитаем записи по годам словарём и проверим сумму вторым способом.
 
 :::{dropdown} Ответ
-Две команды, по очереди:
+По очереди:
 
 ```python
 by_year = {}
@@ -982,4 +982,4 @@ None
 4. Python Software Foundation, «code — Interpreter base classes»: `InteractiveInterpreter`, пространство имён с `__name__ = '__console__'`. <https://docs.python.org/3/library/code.html>
 5. QGIS Python API 4.4, класс `QgsProject`, метод `instance()`. <https://qgis.org/pyqgis/4.4/core/QgsProject.html>
 6. QGIS Python API 4.4, класс `QgsVectorLayer`: `isValid()`, `name()`, `crs()`, `featureCount()`. <https://qgis.org/pyqgis/4.4/core/QgsVectorLayer.html>
-7. PyQGIS Developer Cookbook, Loading Layers, Memory provider. <https://docs.qgis.org/3.44/en/docs/pyqgis_developer_cookbook/loadlayer.html>
+7. PyQGIS Developer Cookbook, Loading Layers, Memory provider. <https://docs.qgis.org/4.4/en/docs/pyqgis_developer_cookbook/loadlayer.html>
