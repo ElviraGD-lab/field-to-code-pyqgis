@@ -108,7 +108,7 @@ Un ejemplo. En el archivo de intervalos, en la segunda línea de intervalos, pon
 | qué pasa con un edificio a 12 m | cae en el intervalo equivocado, y nadie lo sabe | no hay cálculo mientras no se corrija el archivo |
 | cuánto cuesta encontrar el error | no se sabe: quizá nunca se encuentre | un minuto: abrir el archivo, línea 3 |
 
-Para una herramienta con la que se va a decidir adónde ir primero, la segunda columna es inadmisible. Por eso hoy no aprendemos a evitar los errores, sino a hacerlos **ruidosos y con dirección**.
+Para una herramienta con la que se va a decidir adónde ir primero, la variante silenciosa es inadmisible. Por eso hoy no aprendemos a evitar los errores, sino a hacerlos **ruidosos y con dirección**.
 
 Dónde irá el código nuevo: leer y aceptar el archivo de intervalos es una regla de la herramienta, no necesita el mapa, así que va al núcleo. Y la ruta del archivo de intervalos el script de comprobación la tomará del proyecto de QGIS.
 

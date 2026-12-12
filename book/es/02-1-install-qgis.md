@@ -138,7 +138,7 @@ Cuando en el libro o en un aviso de error haya que indicar la versión de QGIS, 
 
 ## Si algo falla
 
-**`NameError: name 'qgis' is not defined`.** Sale si tecleamos `qgis.version()` con minúscula. Python distingue mayúsculas y minúsculas, y para él `qgis` y `Qgis` son nombres distintos. Lo correcto es `Qgis.version()`.
+**`AttributeError: module 'qgis' has no attribute 'version'`.** Sale si tecleamos `qgis.version()` con minúscula. Python distingue mayúsculas y minúsculas, y para él `qgis` y `Qgis` son nombres distintos. La consola también conoce el nombre `qgis`, pero ese no tiene versión. Lo correcto es `Qgis.version()`.
 
 **`NameError: name 'sys' is not defined`.** Así responde Python normal, fuera de QGIS, si tecleamos `sys.version` sin cargar el módulo. En la consola de QGIS este error no aparece: la consola carga `sys` ella misma. La regla es una: primero `import sys`, después `sys.version`.
 

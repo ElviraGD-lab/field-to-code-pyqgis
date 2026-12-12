@@ -108,7 +108,7 @@ An example. In the second band line of the bands file there is `1O` instead of `
 | what happens to a building at 12 m | it falls into the wrong band, and nobody knows | no calculation until the file is fixed |
 | what it costs to find the error | unknown: maybe it is never found | a minute: open the file, line 3 |
 
-For a tool by which people will decide where to drive first, the second column is unacceptable. So today we learn not to avoid errors but to make them **loud and with an address**.
+For a tool by which people will decide where to drive first, the silent variant is unacceptable. So today we learn not to avoid errors but to make them **loud and with an address**.
 
 Where the new code goes: reading and accepting the bands file is a rule of the tool, and it needs no map, so it goes into the core. And the check script will take the path to the bands file from the QGIS project.
 
