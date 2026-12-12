@@ -138,7 +138,7 @@ Qgis.versionInt()
 
 ## Возможные ошибки
 
-**`NameError: name 'qgis' is not defined`.** Так выйдет, если набрать `qgis.version()` с маленькой буквы. Python различает большие и маленькие буквы, и `qgis` и `Qgis` для него — разные имена. Правильно: `Qgis.version()`.
+**`AttributeError: module 'qgis' has no attribute 'version'`.** Так выйдет, если набрать `qgis.version()` с маленькой буквы. Python различает большие и маленькие буквы, и `qgis` и `Qgis` для него — разные имена. Имя `qgis` консоль тоже знает, но версии у него нет. Правильно: `Qgis.version()`.
 
 **`NameError: name 'sys' is not defined`.** Так ответит обычный Python вне QGIS, если набрать `sys.version`, не подключив модуль. В консоли QGIS этой ошибки не будет: консоль подключает `sys` сама. Правило одно: сначала `import sys`, потом `sys.version`.
 
