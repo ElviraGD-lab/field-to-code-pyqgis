@@ -26,3 +26,5 @@ These files run inside QGIS, from the editor of the Python Console: names such a
 | `ch03/03_09_prologue_numbers.py` | The numbers of the prologue with our own code |
 | `ch03/03_10_linereach_core.py`, `ch03/03_10_check_core.py` | What QGIS objects are made of |
 | `ch04/04_01_municipalities.py` | The first layer from a web service: the municipalities of Asturias |
+| `ch04/04_02_find_municipality.py` | Finding Lena among 78 |
+| `ch04/04_03_area.py` | The area of Lena: ours and the official one |

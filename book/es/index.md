@@ -38,3 +38,5 @@ El libro se está escribiendo ahora: las lecciones nuevas van saliendo a medida 
 - [Las cifras del prólogo, con nuestro propio código](03-9-prologue-numbers.md)
 - [De qué están hechos los objetos de QGIS](03-10-qgis-objects.md)
 - [La primera capa de un servicio web: los municipios de Asturias](04-1-first-web-layer.md)
+- [Encontrar Lena entre 78](04-2-find-lena.md)
+- [La superficie de Lena: la nuestra y la oficial](04-3-lena-area.md)

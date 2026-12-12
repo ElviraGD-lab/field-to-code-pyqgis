@@ -42,3 +42,5 @@ site:
 - [Числа пролога своим кодом](03-9-prologue-numbers.md)
 - [Из чего сделаны объекты QGIS](03-10-qgis-objects.md)
 - [Первый слой из веб-сервиса: муниципалитеты Asturias](04-1-first-web-layer.md)
+- [Найти Lena среди 78](04-2-find-lena.md)
+- [Площадь Lena: своя и официальная](04-3-lena-area.md)

@@ -1,7 +1,5 @@
 ---
 title: "La primera capa de un servicio web: los municipios de Asturias"
-site:
-  hide_footer_links: true
 ---
 
 ## Dónde lo dejamos

@@ -1,7 +1,5 @@
 ---
 title: "The first layer from a web service: the municipalities of Asturias"
-site:
-  hide_footer_links: true
 ---
 
 ## Where we left off

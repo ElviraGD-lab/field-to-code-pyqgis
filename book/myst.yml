@@ -35,6 +35,8 @@ project:
         - file: es/03-9-prologue-numbers.md
         - file: es/03-10-qgis-objects.md
         - file: es/04-1-first-web-layer.md
+        - file: es/04-2-find-lena.md
+        - file: es/04-3-lena-area.md
     - title: English
       children:
         - file: en/index.md
@@ -59,6 +61,8 @@ project:
         - file: en/03-9-prologue-numbers.md
         - file: en/03-10-qgis-objects.md
         - file: en/04-1-first-web-layer.md
+        - file: en/04-2-find-lena.md
+        - file: en/04-3-lena-area.md
     - title: Русский
       children:
         - file: ru/index.md
@@ -83,6 +87,8 @@ project:
         - file: ru/03-9-prologue-numbers.md
         - file: ru/03-10-qgis-objects.md
         - file: ru/04-1-first-web-layer.md
+        - file: ru/04-2-find-lena.md
+        - file: ru/04-3-lena-area.md
 site:
   template: book-theme
   options:
