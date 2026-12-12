@@ -45,7 +45,7 @@ The tool's specification says the same: everything that depends on the place is 
 
 The check of the lesson:
 - the municipality search script finds by the INE code `33033` exactly one feature, Lena, and selects it on the map;
-- the same code belongs to Lena in the INE census tables.
+- in the official INE list of municipalities the same code belongs to Lena.
 
 ## The picture of the lesson: a card index
 
@@ -190,7 +190,7 @@ result
 [(33008, 'CABRALES', 'CABRALES'), (33033, 'LENA', 'LLENA')]
 ```
 
-Both were found. Lena has three names: "Lena" in the 112 table, "LENA" and "LLENA" here. But one code: `33033`. The INE code of a municipality has five digits: the first two are the province, `33` for Asturias, and the other three are the number of the municipality within it [4]. The same code stands next to Lena in the INE census tables, "33033-Lena" [5]. So by the code we can link together the boundaries, the census and any other tables that carry it. By name, only if we are lucky with the spelling.
+Both were found. Lena has three names: "Lena" in the 112 table, "LENA" and "LLENA" here. But one code: `33033`. The INE code of a municipality has five digits: the first two are the province, `33` for Asturias, and the other three are the number of the municipality within it [4]. The same code stands next to Lena in the official INE list of municipalities: province 33, number 033 [5]. So by the code we can link together the boundaries, the census and any other tables that carry it. By name, only if we are lucky with the spelling.
 
 The decision follows simply: we search by code, and print the name to check it with our own eyes.
 
@@ -449,7 +449,7 @@ Both times the calculation stopped, and the message makes clear at once what is 
 
 ## Checking the result a second way
 
-**The code against the census.** In the INE census tables for the province of Asturias, the municipality row is labelled "33033-Lena", and for Cabrales "33008-Cabrales" [5]. Our search by the code 33033 gave Lena. The code and the name agree in two independent sources.
+**The code against the INE list.** In the official INE list of municipalities as at 1 January 2026, province 33, number 033 is Lena, and number 008 is Cabrales [5]. Our search by the code 33033 gave Lena. The code and the name agree in two independent sources.
 
 **With our own eyes.** We open the attribute table of the layer (right-click the layer → **Open Attribute Table**) and at the bottom of the window choose **Show Selected Features**. The table has one row: `33033`, `LENA`, `LLENA`.
 
@@ -471,7 +471,7 @@ len(codes), len(set(codes)), min(codes), max(codes)
 
 ## Data for this lesson
 
-Unidades Administrativas, the IDEAS WFS service, Principado de Asturias, CC BY 4.0 [6]. The attribution under a map or table: "Unidades Administrativas 2026 CC-BY 4.0, Administración del Principado de Asturias". For checking the codes: the INE census tables for the province of Asturias [5].
+Unidades Administrativas, the IDEAS WFS service, Principado de Asturias, CC BY 4.0 [6]. The attribution under a map or table: "Unidades Administrativas 2026 CC-BY 4.0, Administración del Principado de Asturias". For checking the codes: the official INE list of municipalities [5].
 
 ## Did you know
 
@@ -664,5 +664,5 @@ Two of 78. In the 112 table the article stands in brackets after the name, while
 2. QGIS Python API 4.4: `QgsFeature` (`attributes`, `attributeMap`, `id`, access to a field by name), `QgsFeatureRequest` (`setFilterExpression`), `QgsVectorLayer` (`getFeatures`, `selectByExpression`, `selectByIds`, `selectedFeatureCount`, `removeSelection`). <https://qgis.org/pyqgis/4.4/core/QgsFeature.html> ; <https://qgis.org/pyqgis/4.4/core/QgsFeatureRequest.html> ; <https://qgis.org/pyqgis/4.4/core/QgsVectorLayer.html>
 3. PyQGIS Developer Cookbook, Expressions, Filtering and Calculating Values. <https://docs.qgis.org/3.44/en/docs/pyqgis_developer_cookbook/expressions.html>
 4. INE, Relación de municipios y sus códigos por provincias: the municipality code has five digits, the first two for the province, the other three for the municipality. <https://ine.es/daco/daco42/codmun/codmun00i.htm>
-5. INE, Censo, tables for the province 33-Asturias, for example «Main dwellings in buildings destined mainly for dwellings according to year of construction of the building»: the rows «33008-Cabrales», «33033-Lena». <https://ine.es/censo/en/tablas/provincial/33/V15.html>
+5. INE, Relación de municipios y sus códigos por provincias a 01-01-2026, file diccionario26.xlsx: CPRO 33, CMUN 008, Cabrales; CMUN 033, Lena. <https://www.ine.es/daco/daco42/codmun/diccionario26.xlsx>
 6. IDEAS, «Licencias y términos de uso»: CC BY 4.0. <https://ideas.asturias.es/licencias-terminos-uso>
