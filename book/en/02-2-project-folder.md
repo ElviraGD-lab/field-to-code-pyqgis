@@ -153,7 +153,7 @@ The rule "nothing in `data/` is edited" is worth keeping strictly, even when we 
 
 | Term | What it is |
 |---|---|
-| project file `.qgz` | the QGIS project file: an archive holding the project description in XML and the styles |
+| project file `.qgz` | the QGIS project file: an archive holding the project description in XML and a small database of auxiliary data |
 | `.qgs` | the same project without compression, an ordinary text file |
 | project CRS | the project's coordinate reference system: the map on the screen is drawn in it |
 | relative path | a path counted from the workspace, for example `data/boundary.gpkg` |

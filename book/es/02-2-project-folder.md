@@ -153,7 +153,7 @@ La regla «en `data/` no se modifica nada» conviene cumplirla a rajatabla, aunq
 
 | Término | Qué es |
 |---|---|
-| project file `.qgz` | archivo de proyecto de QGIS: un archivo comprimido que contiene la descripción del proyecto en XML y los estilos |
+| project file `.qgz` | archivo de proyecto de QGIS: un archivo comprimido que contiene la descripción del proyecto en XML y una pequeña base de datos auxiliares |
 | `.qgs` | el mismo proyecto sin comprimir, un archivo de texto corriente |
 | project CRS | sistema de referencia de coordenadas del proyecto: en él se dibuja el mapa en pantalla |
 | relative path | ruta relativa: desde la carpeta de trabajo, por ejemplo `data/boundary.gpkg` |
