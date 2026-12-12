@@ -122,7 +122,7 @@ qgis._analysis
 
 **WFS** (Web Feature Service) — общий стандарт, по которому веб-служба отдаёт векторные объекты вместе с их полями [7]. Муниципалитеты Asturias отдаёт служба геопортала Principado de Asturias, IDEAS. Её адрес найдём сами, на самом геопортале.
 
-1. Откроем в браузере **<https://ideas.asturias.es**>.
+1. Откроем в браузере <https://ideas.asturias.es>.
 2. В меню выберем **Servicios web**: там список всех служб IDEAS [5].
 3. В фильтре **Tipo de servicio** выберем **WFS**. Нам нужны сами объекты с полями, а их отдают службы WFS.
 4. В поиске наберём **Unidades Administrativas**. Найдётся служба **«Unidades Administrativas - WFS»**, а у неё ссылка на каталог службы:
