@@ -1,7 +1,5 @@
 ---
 title: "The area of Lena: ours and the official one"
-site:
-  hide_footer_links: true
 ---
 
 ## Where we left off
