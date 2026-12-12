@@ -383,7 +383,7 @@ def find_by_code(layer: QgsVectorLayer, code_field: str, code: int) -> QgsFeatur
 
 # Take the data
 layer_name = "municipalities"
-code_field = "CODIGO_INE"        # INE municipality code, the same in every Spanish dataset
+code_field = "CODIGO_INE"        # INE municipality code, used by most Spanish open data
 municipality_code = 33033        # Lena
 
 layers = QgsProject.instance().mapLayersByName(layer_name)
@@ -662,7 +662,7 @@ sorted(name for name in names_112 if name.upper() not in upper_ideas)
 
 1. Ответы кода получены у нас 11.12.2026 в QGIS 4.4.0 (Python 3.12.11, macOS), служба WFS IDEAS — в тот же день.
 2. QGIS Python API 4.4: `QgsFeature` (`attributes`, `attributeMap`, `id`, доступ к полю по имени), `QgsFeatureRequest` (`setFilterExpression`), `QgsVectorLayer` (`getFeatures`, `selectByExpression`, `selectByIds`, `selectedFeatureCount`, `removeSelection`). <https://qgis.org/pyqgis/4.4/core/QgsFeature.html> ; <https://qgis.org/pyqgis/4.4/core/QgsFeatureRequest.html> ; <https://qgis.org/pyqgis/4.4/core/QgsVectorLayer.html>
-3. PyQGIS Developer Cookbook, Expressions, Filtering and Calculating Values. <https://docs.qgis.org/3.44/en/docs/pyqgis_developer_cookbook/expressions.html>
+3. PyQGIS Developer Cookbook, Expressions, Filtering and Calculating Values. <https://docs.qgis.org/4.4/en/docs/pyqgis_developer_cookbook/expressions.html>
 4. INE, Relación de municipios y sus códigos por provincias: код муниципалитета — пять цифр, две первые — провинция, три остальные — муниципалитет. <https://ine.es/daco/daco42/codmun/codmun00i.htm>
 5. INE, Relación de municipios y sus códigos por provincias a 01-01-2026, файл diccionario26.xlsx: CPRO 33, CMUN 008 — Cabrales, CMUN 033 — Lena. <https://www.ine.es/daco/daco42/codmun/diccionario26.xlsx>
 6. IDEAS, «Licencias y términos de uso»: CC BY 4.0. <https://ideas.asturias.es/licencias-terminos-uso>

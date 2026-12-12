@@ -225,7 +225,7 @@ QgsWkbTypes.displayString(municipalities.wkbType())
 'MultiPolygon'
 ```
 
-78 объектов, наша система координат, шесть полей. Среди полей — код INE (`CODIGO_INE`) и название на двух языках: `CONCEJO` по-испански, `CONCEYU` по-астурийски. Тип геометрии — мультиполигон: у муниципалитета может быть несколько отдельных частей.
+78 объектов, наша система координат, шесть полей. Среди полей — код INE (`CODIGO_INE`) и название на двух языках: `CONCEJO` по-испански, `CONCEYU` по-астурийски. Тип геометрии — мультиполигон: у муниципалитета может быть несколько отдельных частей. `wkbType()` отдаёт тип геометрии слоя кодом, а `QgsWkbTypes.displayString` переводит этот код в слово.
 
 Почему `isValid()` первым? Посмотрим, что будет с ошибкой в одной букве: `Concejo` вместо `Concejos`.
 
@@ -343,7 +343,7 @@ layer.extent().width() / 1000, layer.extent().height() / 1000
 (222.12859949272726, 98.84804893091228)
 ```
 
-Около 222 на 99 километров. Это размер области, а не доли градуса. Значит, координаты действительно пришли в метрах, в EPSG:25830.
+Около 222 на 99 километров. Это рамка, в которую служба вписывает слой, с небольшим запасом вокруг Asturias. Главное, что число в километрах, а не в долях градуса: координаты действительно пришли в метрах, в EPSG:25830.
 
 **Глазами.** Щёлкнем правой кнопкой по слою → **Open Attribute Table**. В заголовке окна указано общее число объектов: 78.
 
@@ -522,7 +522,7 @@ localities True 6663 Point
 
 1. Ответы кода получены у нас 10.12.2026 в QGIS 4.4.0 (Python 3.12.11, macOS), служба WFS IDEAS — в тот же день.
 2. QGIS Python API 4.4, класс `QgsVectorLayer`: Bases, конструктор `__init__`, методы. <https://qgis.org/pyqgis/4.4/core/QgsVectorLayer.html>; родительский класс `QgsMapLayer`: <https://qgis.org/pyqgis/4.4/core/QgsMapLayer.html>
-3. PyQGIS Developer Cookbook, Loading Layers: векторные слои, провайдеры `WFS` и `memory`. <https://docs.qgis.org/3.44/en/docs/pyqgis_developer_cookbook/loadlayer.html>
+3. PyQGIS Developer Cookbook, Loading Layers: векторные слои, провайдеры `WFS` и `memory`. <https://docs.qgis.org/4.4/en/docs/pyqgis_developer_cookbook/loadlayer.html>
 4. QGIS Python API 4.4, главная страница: модули `core`, `gui`, `analysis`; класс `QgisInterface`. <https://qgis.org/pyqgis/4.4/> ; <https://qgis.org/pyqgis/4.4/gui/QgisInterface.html>
 5. IDEAS, Infraestructura de Datos Espaciales de Asturias, «Servicios web»: служба «Unidades Administrativas - WFS» и ссылка на её каталог. <https://ideas.asturias.es/recursos-y-productos/servicios-web> ; каталог службы: <https://sig.asturias.es/servicios/services/UnidadesAdministrativas/MapServer/WFSServer?request=GetCapabilities&service=WFS>
 6. IDEAS, «Licencias y términos de uso»: CC BY 4.0 и формула подписи. <https://ideas.asturias.es/licencias-terminos-uso>
