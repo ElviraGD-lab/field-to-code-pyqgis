@@ -122,7 +122,7 @@ We open the page of the class `QgsVectorLayer` in the browser: <https://qgis.org
 
 **WFS** (Web Feature Service) is a common standard by which a web service delivers vector features together with their fields [7]. The municipalities of Asturias are delivered by the service of the geoportal of the Principado de Asturias, IDEAS. We find its address ourselves, on the geoportal.
 
-1. We open **<https://ideas.asturias.es**> in the browser.
+1. We open <https://ideas.asturias.es> in the browser.
 2. In the menu we choose **Servicios web**: there is the list of all the IDEAS services [5].
 3. In the filter **Tipo de servicio** we choose **WFS**. We need the features themselves with their fields, and those are delivered by WFS services.
 4. In the search we type **Unidades Administrativas**. The service **"Unidades Administrativas - WFS"** is found, and it has a link to the service catalogue:
