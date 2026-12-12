@@ -17,8 +17,9 @@ The tool has its own repository, with the specification, the assumptions, the da
 
 ## What is in this repository
 
-- `book/`: the pages of the book (MyST Markdown), in Spanish (`book/es/`) and English (`book/en/`).
+- `book/`: the pages of the book (MyST Markdown), in Spanish (`book/es/`), English (`book/en/`) and Russian (`book/ru/`).
 - `code/`: a reference copy of the file written in each lesson, `code/chNN/NN_MM_name.py`.
+- `data/`: the data the lessons use that are not openly published elsewhere, with a data passport (`data/README.md`).
 
 ## Found a mistake?
 

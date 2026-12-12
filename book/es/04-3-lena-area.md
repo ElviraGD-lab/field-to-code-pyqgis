@@ -33,7 +33,7 @@ El número del objeto puede salir distinto en cada caso. Ahora la consola conoce
 
 ## Qué queremos saber
 
-La herramienta calculará viviendas por unidad de superficie, por partes del municipio y por una malla. Si la superficie está mal calculada, estará mal todo lo que se apoya en ella. Por eso empezamos por una cifra que tiene respuesta oficial: la superficie del propio municipio.
+A partir de aquí la herramienta va a medir: distancias de las viviendas a las líneas, longitudes de líneas, superficies de territorios. Antes de fiarnos de sus mediciones, las comprobamos con una cifra que tiene respuesta oficial: la superficie del propio municipio.
 
 Hoy calculamos la superficie de Lena con nuestro propio código y la cotejamos con la oficial. De paso averiguamos por qué un mismo polígono puede tener varias superficies. Y decidimos de cuál se fía la herramienta.
 
@@ -289,7 +289,7 @@ EPSG:7030 es el elipsoide WGS 84. Para la superficie de un municipio, la diferen
 
 ## Al archivo
 
-Lo reunimos todo en el script de la superficie. La superficie sobre el elipsoide la escribimos como una función, `area_km2`: la herramienta la llamará para las partes del municipio y para las celdas de la malla. La cifra oficial la escribimos en la configuración del script, con la fuente en un comentario.
+Lo reunimos todo en el script de la superficie. La superficie sobre el elipsoide la escribimos como una función, `area_km2`: servirá allí donde haga falta la superficie de un territorio. La cifra oficial la escribimos en la configuración del script, con la fuente en un comentario.
 
 Abrimos en el editor de la consola un archivo nuevo (**New Editor**), escribimos el texto y lo guardamos en `scripts` de la carpeta de trabajo con el nombre `04_03_area.py`. Es el **script de la superficie**, y así lo llamaremos hasta el final del libro. El script usa la función `find_by_code`, así que primero ejecutamos el script de búsqueda del municipio, y después el script de la superficie.
 
@@ -362,7 +362,7 @@ Dos de las vías coinciden con la cifra oficial hasta la milésima de kilómetro
 
 ## Comprobamos el resultado por una segunda vía
 
-**La cifra oficial.** La hemos sacado a mano de la tabla de SADEI, no de nuestro código. Una coincidencia de hasta 0,001 km² dice dos cosas a la vez. El límite de IDEAS es el mismo con el que SADEI calcula la superficie. Y medimos de la misma manera.
+**La cifra oficial.** La hemos sacado a mano de la tabla de SADEI, no de nuestro código. Una coincidencia de hasta 0,001 km² dice dos cosas a la vez. El límite de IDEAS es, con toda probabilidad, el mismo con el que SADEI calcula la superficie. Y medimos de la misma manera.
 
 **Otro municipio, otro estiramiento.** Si la causa de la diferencia es el estiramiento de UTM, en un municipio más cercano al meridiano central la diferencia tiene que ser otra. Se comprueba en el primer ejercicio, con Cabrales.
 
@@ -375,11 +375,11 @@ Dos de las vías coinciden con la cifra oficial hasta la milésima de kilómetro
 
 ## Dato curioso
 
-Hasta 2020, las superficies oficiales de los municipios de España se tomaban del Registro de Entidades Locales. En él convivían mediciones hechas en tres sistemas geodésicos y proyecciones distintos: cada cifra solo se actualizaba cuando el IGN cambiaba el límite del municipio. Desde 2020, SADEI recalcula todas las superficies de una sola manera, en una sola proyección equivalente [5]. Nuestra lección muestra a pequeña escala por qué hizo falta: un mismo límite da superficies distintas en proyecciones distintas. Por eso, junto a una cifra científica siempre se indica el método con que se ha obtenido.
+Hasta 2020, las superficies municipales de la tabla de SADEI se tomaban del Registro de Entidades Locales. En él convivían mediciones hechas en tres sistemas geodésicos y proyecciones distintos: cada cifra solo se actualizaba cuando el IGN cambiaba el límite del municipio. Desde 2020, SADEI recalcula todas las superficies de una sola manera, en una sola proyección equivalente [5]. Nuestra lección muestra a pequeña escala por qué hizo falta: un mismo límite da superficies distintas en proyecciones distintas. Por eso, junto a una cifra científica siempre se indica el método con que se ha obtenido.
 
 ## Secretos del programador
 
-**La superficie, sobre el elipsoide o en una proyección equivalente.** Para superficies y densidades, en la herramienta usamos `QgsDistanceArea` con el elipsoide del sistema de referencia de coordenadas de los datos.
+**La superficie, sobre el elipsoide o en una proyección equivalente.** Para las superficies, en la herramienta usamos `QgsDistanceArea` con el elipsoide del sistema de referencia de coordenadas de los datos.
 
 **Las distancias junto a los edificios se pueden medir en UTM.** El estiramiento de UTM en Lena es del 0,025 % de la longitud. En 100 metros son 2,5 centímetros, mucho menos que el error de posición de una línea en el mapa. Para los intervalos de distancia, UTM sirve; para la superficie de un municipio, la diferencia ya se nota.
 
@@ -428,7 +428,7 @@ Lena está unos 230 km al oeste del meridiano central del huso 30. Ahí el mapa 
 `transform` cambia la geometría en su sitio. Sin una copia perderíamos el límite en nuestro sistema de referencia de coordenadas, y nos hace falta después: para las distancias y para el mapa.
 :::
 
-3. ¿Qué superficie usará la herramienta para la densidad de viviendas, y por qué?
+3. ¿Qué superficie de un territorio usará la herramienta, y por qué?
 
 :::{dropdown} Respuesta
 La superficie sobre el elipsoide (`QgsDistanceArea`), con el elipsoide del sistema de referencia de coordenadas de los datos. Coincide con el método oficial y no depende de en qué parte del huso UTM esté el municipio ni de la configuración del proyecto.
@@ -516,7 +516,7 @@ bigger
 ['ALLANDE', 'ALLER', 'CANGAS DEL NARCEA', 'IBIAS', 'VALDÉS', 'TINEO']
 ```
 
-Seis municipios son mayores que Lena. Según la tabla de SADEI, igual: los seis tienen una superficie mayor de 318,196 km², y el siguiente por tamaño, Somiedo, es menor, con 290,117 km² [5].
+Seis municipios son mayores que Lena. El siguiente por tamaño, Caso, ya es menor: 306,619 km² con el mismo cálculo sobre el elipsoide (`round(areas["CASO"], 3)`).
 :::
 
 ## Notas y fuentes
@@ -526,5 +526,5 @@ Seis municipios son mayores que Lena. Según la tabla de SADEI, igual: los seis 
 3. PROJ, Universal Transverse Mercator (UTM): el meridiano central del huso, el falso este de 500 000 m, la escala 0,9996. <https://proj.org/en/stable/operations/projections/utm.html>
 4. J. P. Snyder, «Map Projections — A Working Manual», U.S. Geological Survey Professional Paper 1395, 1987, «8. Transverse Mercator projection», pág. 63, fórmula (8-16): la escala k en función de x; k₀ = 0,9996 para UTM. <https://pubs.usgs.gov/pp/1395/report.pdf>
 5. SADEI, «Evolución de la superficie municipal», 2026, km², con la nota sobre el método de cálculo (Líneas Límite IGN, ETRS89 LAEA). <https://www.sadei.es/sadei/pxweb/es/01/01__02__04/01020412.px>
-6. PyQGIS Developer Cookbook, Projections Support. <https://docs.qgis.org/3.44/en/docs/pyqgis_developer_cookbook/crs.html>
+6. PyQGIS Developer Cookbook, Projections Support. <https://docs.qgis.org/4.4/en/docs/pyqgis_developer_cookbook/crs.html>
 7. datos.gob.es, «Evolución de la superficie municipal en el Principado de Asturias»: publicador, Principado de Asturias; condiciones de uso, CC BY 4.0. <https://datos.gob.es/es/catalogo/a03002951-evolucion-superficie-municipal-asturias>

@@ -33,7 +33,7 @@ The feature number may be different on another computer. Now the console knows t
 
 ## What we want to know
 
-The tool will count dwellings per unit of area, by parts of the municipality and by grid. If the area is calculated wrongly, everything that stands on it will be wrong. So we start with a number for which there is an official answer: the area of the municipality itself.
+From here on the tool will measure: distances from buildings to lines, lengths of lines, areas of territories. Before we trust its measurements, we check them on a number for which there is an official answer: the area of the municipality itself.
 
 Today we calculate the area of Lena with our own code and compare it with the official one. Along the way we find out why the same polygon can have several areas. And we decide which of them the tool trusts.
 
@@ -289,7 +289,7 @@ EPSG:7030 is the WGS 84 ellipsoid. For the area of a municipality the difference
 
 ## Into the file
 
-We put everything together in the area script. The area on the ellipsoid we write as a function, `area_km2`: the tool will call it for the parts of a municipality and for the cells of the grid. The official number goes into the settings of the script, with its source in a comment.
+We put everything together in the area script. The area on the ellipsoid we write as a function, `area_km2`: it will serve wherever the area of a territory is needed. The official number goes into the settings of the script, with its source in a comment.
 
 We open a new file in the console editor (**New Editor**), type in the text and save it in `scripts` of the workspace under the name `04_03_area.py`. This is the **area script**, and that is what we will call it until the end of the book. The script uses the function `find_by_code`, so first we run the municipality search script, and then the area script.
 
@@ -362,7 +362,7 @@ Two methods agree with the official number to a thousandth of a square kilometre
 
 ## Checking the result a second way
 
-**The official number.** We got it by hand from the SADEI table, not from our own code. Agreement to 0.001 km² tells us two things at once. The IDEAS boundary is the same one by which SADEI calculates the area. And we measure in the same way.
+**The official number.** We got it by hand from the SADEI table, not from our own code. Agreement to 0.001 km² tells us two things at once. The IDEAS boundary is, in all likelihood, the same one by which SADEI calculates the area. And we measure in the same way.
 
 **Another municipality, another stretching.** If the cause of the difference is the stretching of UTM, then for a municipality closer to the central meridian the difference should be different. This is checked in the first exercise, on Cabrales.
 
@@ -375,11 +375,11 @@ Two methods agree with the official number to a thousandth of a square kilometre
 
 ## Did you know
 
-Until 2020 the official areas of the municipalities of Spain were taken from the Registro de Entidades Locales. In it, measurements made in three different geodetic systems and projections lived side by side: each number was updated only when IGN changed the boundary of a municipality. Since 2020 SADEI recalculates all the areas in one way, in one equal-area projection [5]. Our lesson shows on a small scale why this was needed: the same boundary gives a different area in different projections. That is why a scientific number always comes with the method by which it was obtained.
+Until 2020 the municipal areas in the SADEI table were taken from the Registro de Entidades Locales. In it, measurements made in three different geodetic systems and projections lived side by side: each number was updated only when IGN changed the boundary of a municipality. Since 2020 SADEI recalculates all the areas in one way, in one equal-area projection [5]. Our lesson shows on a small scale why this was needed: the same boundary gives a different area in different projections. That is why a scientific number always comes with the method by which it was obtained.
 
 ## Programmer's secrets
 
-**Area on the ellipsoid or in an equal-area projection.** For areas and densities in the tool we use `QgsDistanceArea` with the ellipsoid of the data's coordinate reference system.
+**Area on the ellipsoid or in an equal-area projection.** For areas in the tool we use `QgsDistanceArea` with the ellipsoid of the data's coordinate reference system.
 
 **Distances at buildings can be measured in UTM.** The stretching of UTM in Lena is 0.025% of length. Over 100 metres that is 2.5 centimetres, far less than the error in the position of a line on the map. For distance bands UTM is good enough; for the area of a municipality the difference is already visible.
 
@@ -428,7 +428,7 @@ Lena lies about 230 km west of the central meridian of zone 30. There the UTM ma
 `transform` changes the geometry in place. Without a copy we would lose the boundary in our coordinate reference system, and we need it later: for distances and for the map.
 :::
 
-3. Which area will the tool use for the density of dwellings, and why?
+3. Which area of a territory will the tool use, and why?
 
 :::{dropdown} Answer
 The area on the ellipsoid (`QgsDistanceArea`), with the ellipsoid from the data's coordinate reference system. It agrees with the official method and depends neither on where in the UTM zone the municipality lies nor on the project settings.
@@ -516,7 +516,7 @@ bigger
 ['ALLANDE', 'ALLER', 'CANGAS DEL NARCEA', 'IBIAS', 'VALDÉS', 'TINEO']
 ```
 
-Six municipalities are larger than Lena. The SADEI table says the same: all six have an area larger than 318.196 km², and the next in size, Somiedo, is smaller, at 290.117 km² [5].
+Six municipalities are larger than Lena. The next in size, Caso, is already smaller: 306.619 km² by the same calculation on the ellipsoid (`round(areas["CASO"], 3)`).
 :::
 
 ## Notes and sources
@@ -526,5 +526,5 @@ Six municipalities are larger than Lena. The SADEI table says the same: all six 
 3. PROJ, Universal Transverse Mercator (UTM): the central meridian of the zone, the false easting of 500,000 m, the scale 0.9996. <https://proj.org/en/stable/operations/projections/utm.html>
 4. J. P. Snyder, «Map Projections — A Working Manual», U.S. Geological Survey Professional Paper 1395, 1987, «8. Transverse Mercator projection», p. 63, formula (8-16): the scale k as a function of x; k₀ = 0.9996 for UTM. <https://pubs.usgs.gov/pp/1395/report.pdf>
 5. SADEI, «Evolución de la superficie municipal», 2026, km², with the note on the method of calculation (Líneas Límite IGN, ETRS89 LAEA). <https://www.sadei.es/sadei/pxweb/es/01/01__02__04/01020412.px>
-6. PyQGIS Developer Cookbook, Projections Support. <https://docs.qgis.org/3.44/en/docs/pyqgis_developer_cookbook/crs.html>
+6. PyQGIS Developer Cookbook, Projections Support. <https://docs.qgis.org/4.4/en/docs/pyqgis_developer_cookbook/crs.html>
 7. datos.gob.es, «Evolución de la superficie municipal en el Principado de Asturias»: publisher Principado de Asturias, terms of use CC BY 4.0. <https://datos.gob.es/es/catalogo/a03002951-evolucion-superficie-municipal-asturias>

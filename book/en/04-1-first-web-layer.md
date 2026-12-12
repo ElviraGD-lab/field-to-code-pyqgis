@@ -225,7 +225,7 @@ QgsWkbTypes.displayString(municipalities.wkbType())
 'MultiPolygon'
 ```
 
-78 features, our coordinate reference system, six fields. Among the fields are the INE code (`CODIGO_INE`) and the name in two languages: `CONCEJO` in Spanish, `CONCEYU` in Asturian. The geometry type is a multipolygon: a municipality can have several separate parts.
+78 features, our coordinate reference system, six fields. Among the fields are the INE code (`CODIGO_INE`) and the name in two languages: `CONCEJO` in Spanish, `CONCEYU` in Asturian. The geometry type is a multipolygon: a municipality can have several separate parts. `wkbType()` returns the geometry type of the layer as a code, and `QgsWkbTypes.displayString` turns that code into a word.
 
 Why `isValid()` first? We look at what happens with an error in one letter: `Concejo` instead of `Concejos`.
 
@@ -343,7 +343,7 @@ layer.extent().width() / 1000, layer.extent().height() / 1000
 (222.12859949272726, 98.84804893091228)
 ```
 
-About 222 by 99 kilometres. That is the size of the region, not fractions of a degree. So the coordinates really did come in metres, in EPSG:25830.
+About 222 by 99 kilometres. This is the frame the service declares for the layer, with some margin around Asturias. What matters is that the number is in kilometres, not fractions of a degree: the coordinates really did come in metres, in EPSG:25830.
 
 **With our own eyes.** We right-click the layer → **Open Attribute Table**. The title of the window gives the total number of features: 78.
 
@@ -522,7 +522,7 @@ The service delivers the localities as points, 6,663 of them. The loop added not
 
 1. The answers of the code were obtained by us on 10.12.2026 in QGIS 4.4.0 (Python 3.12.11, macOS), and from the IDEAS WFS service on the same day.
 2. QGIS Python API 4.4, class `QgsVectorLayer`: Bases, the constructor `__init__`, methods. <https://qgis.org/pyqgis/4.4/core/QgsVectorLayer.html>; the parent class `QgsMapLayer`: <https://qgis.org/pyqgis/4.4/core/QgsMapLayer.html>
-3. PyQGIS Developer Cookbook, Loading Layers: vector layers, the providers `WFS` and `memory`. <https://docs.qgis.org/3.44/en/docs/pyqgis_developer_cookbook/loadlayer.html>
+3. PyQGIS Developer Cookbook, Loading Layers: vector layers, the providers `WFS` and `memory`. <https://docs.qgis.org/4.4/en/docs/pyqgis_developer_cookbook/loadlayer.html>
 4. QGIS Python API 4.4, main page: the modules `core`, `gui`, `analysis`; the class `QgisInterface`. <https://qgis.org/pyqgis/4.4/> ; <https://qgis.org/pyqgis/4.4/gui/QgisInterface.html>
 5. IDEAS, Infraestructura de Datos Espaciales de Asturias, «Servicios web»: the service «Unidades Administrativas - WFS» and the link to its catalogue. <https://ideas.asturias.es/recursos-y-productos/servicios-web> ; service catalogue: <https://sig.asturias.es/servicios/services/UnidadesAdministrativas/MapServer/WFSServer?request=GetCapabilities&service=WFS>
 6. IDEAS, «Licencias y términos de uso»: CC BY 4.0 and the attribution formula. <https://ideas.asturias.es/licencias-terminos-uso>

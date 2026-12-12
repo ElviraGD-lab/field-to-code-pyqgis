@@ -225,7 +225,7 @@ QgsWkbTypes.displayString(municipalities.wkbType())
 'MultiPolygon'
 ```
 
-78 objetos, nuestro sistema de referencia de coordenadas, seis campos. Entre los campos están el código del INE (`CODIGO_INE`) y el nombre en dos lenguas: `CONCEJO` en castellano y `CONCEYU` en asturiano. El tipo de geometría es multipolígono: un municipio puede tener varias partes separadas.
+78 objetos, nuestro sistema de referencia de coordenadas, seis campos. Entre los campos están el código del INE (`CODIGO_INE`) y el nombre en dos lenguas: `CONCEJO` en castellano y `CONCEYU` en asturiano. El tipo de geometría es multipolígono: un municipio puede tener varias partes separadas. `wkbType()` devuelve el tipo de geometría de la capa como un código, y `QgsWkbTypes.displayString` convierte ese código en una palabra.
 
 ¿Por qué `isValid()` lo primero? Veamos qué pasa con un error en una sola letra: `Concejo` en lugar de `Concejos`.
 
@@ -343,7 +343,7 @@ layer.extent().width() / 1000, layer.extent().height() / 1000
 (222.12859949272726, 98.84804893091228)
 ```
 
-Unos 222 por 99 kilómetros. Es el tamaño de la región, no fracciones de grado. Por tanto, las coordenadas han llegado de verdad en metros, en EPSG:25830.
+Unos 222 por 99 kilómetros. Es el marco en el que el servicio inscribe la capa, con algo de margen alrededor de Asturias. Lo importante es que la cifra está en kilómetros y no en fracciones de grado: las coordenadas han llegado de verdad en metros, en EPSG:25830.
 
 **A la vista.** Hacemos clic con el botón derecho en la capa → **Open Attribute Table**. En el título de la ventana figura el número total de objetos: 78.
 
@@ -522,7 +522,7 @@ Las localidades el servicio las entrega como puntos, y son 6663. El bucle no ha 
 
 1. Las respuestas del código las obtuvimos el 10.12.2026 en QGIS 4.4.0 (Python 3.12.11, macOS), y las del servicio WFS de IDEAS, el mismo día.
 2. QGIS Python API 4.4, clase `QgsVectorLayer`: Bases, el constructor `__init__`, los métodos. <https://qgis.org/pyqgis/4.4/core/QgsVectorLayer.html>; la clase base `QgsMapLayer`: <https://qgis.org/pyqgis/4.4/core/QgsMapLayer.html>
-3. PyQGIS Developer Cookbook, Loading Layers: capas vectoriales, proveedores `WFS` y `memory`. <https://docs.qgis.org/3.44/en/docs/pyqgis_developer_cookbook/loadlayer.html>
+3. PyQGIS Developer Cookbook, Loading Layers: capas vectoriales, proveedores `WFS` y `memory`. <https://docs.qgis.org/4.4/en/docs/pyqgis_developer_cookbook/loadlayer.html>
 4. QGIS Python API 4.4, página principal: los módulos `core`, `gui`, `analysis`; la clase `QgisInterface`. <https://qgis.org/pyqgis/4.4/> ; <https://qgis.org/pyqgis/4.4/gui/QgisInterface.html>
 5. IDEAS, Infraestructura de Datos Espaciales de Asturias, «Servicios web»: el servicio «Unidades Administrativas - WFS» y el enlace a su catálogo. <https://ideas.asturias.es/recursos-y-productos/servicios-web> ; catálogo del servicio: <https://sig.asturias.es/servicios/services/UnidadesAdministrativas/MapServer/WFSServer?request=GetCapabilities&service=WFS>
 6. IDEAS, «Licencias y términos de uso»: CC BY 4.0 y la fórmula de atribución. <https://ideas.asturias.es/licencias-terminos-uso>

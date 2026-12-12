@@ -897,13 +897,13 @@ bands = core.read_bands(Path(QgsProject.instance().homePath()).parent / "linerea
 [10.0, 15.0, 25.0, 50.0, None]
 ```
 
-Las anchuras casi se duplican de un intervalo a otro, tal como se pensó al elegir los límites.
+Las anchuras crecen de un intervalo a otro: 10, 15, 25 y 50 metros.
 :::
 
 2. Con la tabla del 112: ¿cuántos registros de incidencias hay en Lena cada año? Ejecutar el script del prólogo `scripts/03_09_prologue_numbers.py` (**Run Script**): después, en la consola está la lista de filas de la tabla, `rows`. Contar los registros por años con un diccionario y comprobar la suma por una segunda vía.
 
 :::{dropdown} Respuesta
-Dos órdenes, de una en una:
+De una en una:
 
 ```python
 by_year = {}
@@ -982,4 +982,4 @@ La clase `footway` (senda peatonal) no está en el diccionario de velocidades, `
 4. Python Software Foundation, «code — Interpreter base classes»: `InteractiveInterpreter`, el espacio de nombres con `__name__ = '__console__'`. <https://docs.python.org/3/library/code.html>
 5. QGIS Python API 4.4, clase `QgsProject`, método `instance()`. <https://qgis.org/pyqgis/4.4/core/QgsProject.html>
 6. QGIS Python API 4.4, clase `QgsVectorLayer`: `isValid()`, `name()`, `crs()`, `featureCount()`. <https://qgis.org/pyqgis/4.4/core/QgsVectorLayer.html>
-7. PyQGIS Developer Cookbook, Loading Layers, Memory provider. <https://docs.qgis.org/3.44/en/docs/pyqgis_developer_cookbook/loadlayer.html>
+7. PyQGIS Developer Cookbook, Loading Layers, Memory provider. <https://docs.qgis.org/4.4/en/docs/pyqgis_developer_cookbook/loadlayer.html>
