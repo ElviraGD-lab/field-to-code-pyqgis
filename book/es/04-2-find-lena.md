@@ -45,7 +45,7 @@ El pliego de condiciones de la herramienta dice lo mismo: todo lo que depende de
 
 La comprobación de la lección:
 - el script de búsqueda del municipio encuentra con el código INE `33033` exactamente un objeto, Lena, y lo selecciona en el mapa;
-- en las tablas del censo del INE, ese mismo código pertenece a Lena.
+- en la relación oficial de municipios del INE, ese mismo código pertenece a Lena.
 
 ## La idea de la lección: el fichero
 
@@ -190,7 +190,7 @@ result
 [(33008, 'CABRALES', 'CABRALES'), (33033, 'LENA', 'LLENA')]
 ```
 
-Han aparecido los dos. Lena tiene tres nombres: «Lena» en la tabla del 112, «LENA» y «LLENA» aquí. Pero el código es uno: `33033`. El código INE de un municipio tiene cinco cifras: las dos primeras son la provincia, que en Asturias es `33`, y las otras tres, el número del municipio dentro de ella [4]. Ese mismo código figura junto a Lena en las tablas del censo del INE, «33033-Lena» [5]. Por tanto, con el código se pueden enlazar entre sí los límites, el censo y cualquier otra tabla en la que esté. Con el nombre, solo si hay suerte con la grafía.
+Han aparecido los dos. Lena tiene tres nombres: «Lena» en la tabla del 112, «LENA» y «LLENA» aquí. Pero el código es uno: `33033`. El código INE de un municipio tiene cinco cifras: las dos primeras son la provincia, que en Asturias es `33`, y las otras tres, el número del municipio dentro de ella [4]. Ese mismo código figura junto a Lena en la relación oficial de municipios del INE: provincia 33, número 033 [5]. Por tanto, con el código se pueden enlazar entre sí los límites, el censo y cualquier otra tabla en la que esté. Con el nombre, solo si hay suerte con la grafía.
 
 De aquí sale una solución sencilla: buscamos por el código, e imprimimos el nombre para comprobarlo a la vista.
 
@@ -449,7 +449,7 @@ Las dos veces el cálculo se ha detenido, y por el mensaje se entiende enseguida
 
 ## Comprobamos el resultado por una segunda vía
 
-**El código frente al censo.** En las tablas del censo del INE de la provincia de Asturias, la fila del municipio se rotula «33033-Lena», y la de Cabrales, «33008-Cabrales» [5]. Nuestra búsqueda por el código 33033 ha dado Lena. El código y el nombre cuadran en dos fuentes independientes.
+**El código frente a la relación del INE.** En la relación oficial de municipios del INE a 1 de enero de 2026, en la provincia 33, con el número 033 figura Lena, y con el 008, Cabrales [5]. Nuestra búsqueda por el código 33033 ha dado Lena. El código y el nombre cuadran en dos fuentes independientes.
 
 **A la vista.** Abrimos la tabla de atributos de la capa (botón derecho sobre la capa → **Open Attribute Table**) y, abajo en la ventana, elegimos **Show Selected Features**. En la tabla hay una sola fila: `33033`, `LENA`, `LLENA`.
 
@@ -471,7 +471,7 @@ len(codes), len(set(codes)), min(codes), max(codes)
 
 ## Datos de partida
 
-Unidades Administrativas, servicio WFS de IDEAS, Principado de Asturias, CC BY 4.0 [6]. Atribución al pie del mapa o de la tabla: «Unidades Administrativas 2026 CC-BY 4.0, Administración del Principado de Asturias». Para cotejar los códigos, las tablas del censo del INE de la provincia de Asturias [5].
+Unidades Administrativas, servicio WFS de IDEAS, Principado de Asturias, CC BY 4.0 [6]. Atribución al pie del mapa o de la tabla: «Unidades Administrativas 2026 CC-BY 4.0, Administración del Principado de Asturias». Para cotejar los códigos, la relación oficial de municipios del INE [5].
 
 ## Dato curioso
 
@@ -664,5 +664,5 @@ Dos de 78. En la tabla del 112, el artículo va entre paréntesis detrás del no
 2. QGIS Python API 4.4: `QgsFeature` (`attributes`, `attributeMap`, `id`, acceso a un campo por su nombre), `QgsFeatureRequest` (`setFilterExpression`), `QgsVectorLayer` (`getFeatures`, `selectByExpression`, `selectByIds`, `selectedFeatureCount`, `removeSelection`). <https://qgis.org/pyqgis/4.4/core/QgsFeature.html> ; <https://qgis.org/pyqgis/4.4/core/QgsFeatureRequest.html> ; <https://qgis.org/pyqgis/4.4/core/QgsVectorLayer.html>
 3. PyQGIS Developer Cookbook, Expressions, Filtering and Calculating Values. <https://docs.qgis.org/3.44/en/docs/pyqgis_developer_cookbook/expressions.html>
 4. INE, Relación de municipios y sus códigos por provincias: el código del municipio tiene cinco cifras; las dos primeras son la provincia, y las tres restantes, el municipio. <https://ine.es/daco/daco42/codmun/codmun00i.htm>
-5. INE, Censo, tablas de la provincia 33-Asturias, por ejemplo «Main dwellings in buildings destined mainly for dwellings according to year of construction of the building»: filas «33008-Cabrales», «33033-Lena». <https://ine.es/censo/en/tablas/provincial/33/V15.html>
+5. INE, Relación de municipios y sus códigos por provincias a 01-01-2026, archivo diccionario26.xlsx: CPRO 33, CMUN 008, Cabrales; CMUN 033, Lena. <https://www.ine.es/daco/daco42/codmun/diccionario26.xlsx>
 6. IDEAS, «Licencias y términos de uso»: CC BY 4.0. <https://ideas.asturias.es/licencias-terminos-uso>

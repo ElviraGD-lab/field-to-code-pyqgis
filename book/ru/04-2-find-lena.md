@@ -45,7 +45,7 @@ layer.isValid(), layer.featureCount()
 
 Проверка урока:
 - скрипт поиска муниципалитета находит по коду INE `33033` ровно один объект — Lena — и выделяет его на карте;
-- тот же код в таблицах переписи INE принадлежит Lena.
+- в официальном перечне муниципалитетов INE тот же код принадлежит Lena.
 
 ## Картина урока: картотека
 
@@ -190,7 +190,7 @@ result
 [(33008, 'CABRALES', 'CABRALES'), (33033, 'LENA', 'LLENA')]
 ```
 
-Нашлись оба. У Lena три имени: «Lena» в таблице 112, «LENA» и «LLENA» здесь. А код один: `33033`. Код INE муниципалитета — пятизначный: первые две цифры — провинция, у Asturias это `33`, остальные три — номер муниципалитета внутри неё [4]. Этот же код стоит у Lena в таблицах переписи INE, «33033-Lena» [5]. Значит, по коду можно связать между собой границы, перепись и любые другие таблицы, где он есть. По названию — только если повезёт с написанием.
+Нашлись оба. У Lena три имени: «Lena» в таблице 112, «LENA» и «LLENA» здесь. А код один: `33033`. Код INE муниципалитета — пятизначный: первые две цифры — провинция, у Asturias это `33`, остальные три — номер муниципалитета внутри неё [4]. Этот же код стоит у Lena в официальном перечне муниципалитетов INE: провинция 33, номер 033 [5]. Значит, по коду можно связать между собой границы, перепись и любые другие таблицы, где он есть. По названию — только если повезёт с написанием.
 
 Решение отсюда простое: ищем по коду, а название печатаем, чтобы проверить глазами.
 
@@ -449,7 +449,7 @@ ValueError: municipalities: no field CODIGO, the fields are ['OBJECTID', 'CODIGO
 
 ## Проверяем результат вторым способом
 
-**Код против переписи.** В таблицах переписи INE по провинции Asturias строка муниципалитета подписана «33033-Lena», а у Cabrales — «33008-Cabrales» [5]. Наш поиск по коду 33033 дал Lena. Код и название сошлись в двух независимых источниках.
+**Код против перечня INE.** В официальном перечне муниципалитетов INE на 1 января 2026 года в провинции 33 под номером 033 стоит Lena, а под номером 008 — Cabrales [5]. Наш поиск по коду 33033 дал Lena. Код и название сошлись в двух независимых источниках.
 
 **Глазами.** Откроем таблицу атрибутов слоя (правой кнопкой по слою → **Open Attribute Table**) и внизу окна выберем **Show Selected Features**. В таблице одна строка: `33033`, `LENA`, `LLENA`.
 
@@ -471,7 +471,7 @@ len(codes), len(set(codes)), min(codes), max(codes)
 
 ## Данные урока
 
-Unidades Administrativas, служба WFS IDEAS, Principado de Asturias, CC BY 4.0 [6]. Подпись под картой или таблицей: «Unidades Administrativas 2026 CC-BY 4.0, Administración del Principado de Asturias». Для сверки кодов — таблицы переписи INE по провинции Asturias [5].
+Unidades Administrativas, служба WFS IDEAS, Principado de Asturias, CC BY 4.0 [6]. Подпись под картой или таблицей: «Unidades Administrativas 2026 CC-BY 4.0, Administración del Principado de Asturias». Для сверки кодов — официальный перечень муниципалитетов INE [5].
 
 ## Это интересно
 
@@ -664,5 +664,5 @@ sorted(name for name in names_112 if name.upper() not in upper_ideas)
 2. QGIS Python API 4.4: `QgsFeature` (`attributes`, `attributeMap`, `id`, доступ к полю по имени), `QgsFeatureRequest` (`setFilterExpression`), `QgsVectorLayer` (`getFeatures`, `selectByExpression`, `selectByIds`, `selectedFeatureCount`, `removeSelection`). <https://qgis.org/pyqgis/4.4/core/QgsFeature.html> ; <https://qgis.org/pyqgis/4.4/core/QgsFeatureRequest.html> ; <https://qgis.org/pyqgis/4.4/core/QgsVectorLayer.html>
 3. PyQGIS Developer Cookbook, Expressions, Filtering and Calculating Values. <https://docs.qgis.org/3.44/en/docs/pyqgis_developer_cookbook/expressions.html>
 4. INE, Relación de municipios y sus códigos por provincias: код муниципалитета — пять цифр, две первые — провинция, три остальные — муниципалитет. <https://ine.es/daco/daco42/codmun/codmun00i.htm>
-5. INE, Censo, таблицы по провинции 33-Asturias, например «Main dwellings in buildings destined mainly for dwellings according to year of construction of the building»: строки «33008-Cabrales», «33033-Lena». <https://ine.es/censo/en/tablas/provincial/33/V15.html>
+5. INE, Relación de municipios y sus códigos por provincias a 01-01-2026, файл diccionario26.xlsx: CPRO 33, CMUN 008 — Cabrales, CMUN 033 — Lena. <https://www.ine.es/daco/daco42/codmun/diccionario26.xlsx>
 6. IDEAS, «Licencias y términos de uso»: CC BY 4.0. <https://ideas.asturias.es/licencias-terminos-uso>
