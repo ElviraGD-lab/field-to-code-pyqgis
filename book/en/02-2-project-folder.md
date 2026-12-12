@@ -72,7 +72,7 @@ We open the Python Console (**Plugins → Python Console**) and ask the project 
 QgsProject.instance().fileName()
 ```
 
-We go through the words. `QgsProject` is the QGIS project, the one open in the window now. The prefix `Qgs`, as always, says that this is a part of QGIS. `instance()` means "instance": in QGIS only one project is open at a time, and `instance()` returns exactly that one. The brackets, as before, mean "do it". Then comes a dot and `fileName()` – "file name": from the open project, do "give the file name".
+We go through the words. `QgsProject` is the QGIS project, the one open in the window now. The prefix `Qgs`, as always, says that this is a part of QGIS. `instance()` means "instance": in QGIS only one project is open at a time, and `instance()` returns exactly that one [2]. The brackets, as before, mean "do it". Then comes a dot and `fileName()` – "file name": from the open project, do "give the file name".
 
 If we had asked this before saving, the answer would have been an empty string `''`: an unsaved project has no file yet. After saving, the answer is the full path to `linereach_lena.qgz`. On macOS the answer looks like this, only with the user name instead of `<name>`; on Windows and Linux the path will be as in the section "Creating the folder":
 
@@ -89,7 +89,7 @@ QgsProject.instance().homePath()
 QgsProject.instance().crs().authid()
 ```
 
-`homePath()` is the project's "home path", that is, the folder in which its file lies. All relative paths are counted from it. `crs()` is the project's coordinate reference system, and `authid()` is its code in the EPSG registry. Here there are two dots in a row, and they are read in order, from left to right: from the project take the coordinate reference system, and from that the code. The answers on macOS:
+`homePath()` is the project's "home path", that is, the folder in which its file lies. All relative paths are counted from it. `crs()` is the project's coordinate reference system, and `authid()` is its code in the EPSG registry [3]. Here there are two dots in a row, and they are read in order, from left to right: from the project take the coordinate reference system, and from that the code. The answers on macOS:
 
 ```
 '/Users/<name>/linereach_lena'
@@ -238,4 +238,4 @@ In EPSG:4326 the coordinates are degrees of latitude and longitude, and a distan
 1. The code answers and error messages were obtained by us on 02.12.2026 in QGIS 4.4.0 (Python from QGIS, macOS, Intel processor): the empty answers of the unsaved project; after saving, the file path, the workspace, `EPSG:25830`, `ETRS89 / UTM zone 30N`; relative paths by default; the contents of the `.qgz` archive; the texts of the two `AttributeError` messages.
 2. QGIS Python API, class `QgsProject`. <https://qgis.org/pyqgis/4.4/core/QgsProject.html>
 3. EPSG registry: EPSG:25830, ETRS89 / UTM zone 30N. <https://epsg.io/25830>
-4. QGIS User Guide, "QGIS File Formats": a QGZ file is a zip archive with a QGS and a QGD file; QGD is an SQLite database with the auxiliary data of the project. <https://docs.qgis.org/3.44/en/docs/user_manual/appendices/qgis_file_formats.html>
+4. QGIS User Guide, "QGIS File Formats": a QGZ file is a zip archive with a QGS and a QGD file; QGD is an SQLite database with the auxiliary data of the project. <https://docs.qgis.org/4.4/en/docs/user_manual/appendices/qgis_file_formats.html>

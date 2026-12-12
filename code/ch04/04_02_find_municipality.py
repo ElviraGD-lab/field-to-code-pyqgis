@@ -22,7 +22,7 @@ def find_by_code(layer: QgsVectorLayer, code_field: str, code: int) -> QgsFeatur
 
 # Take the data
 layer_name = "municipalities"
-code_field = "CODIGO_INE"        # INE municipality code, the same in every Spanish dataset
+code_field = "CODIGO_INE"        # INE municipality code, used by most Spanish open data
 municipality_code = 33033        # Lena
 
 layers = QgsProject.instance().mapLayersByName(layer_name)

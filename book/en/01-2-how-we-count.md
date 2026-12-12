@@ -125,7 +125,6 @@ The rules of checking, the assumptions and the settings are kept next to the cod
 | Del | the smallest distance through the air from a conductor to an earthed object at which there is still no discharge; depends on the voltage |
 | Dadd | the addition to Del that keeps a person or an object from coming closer to the conductor than Del; 3.3 m |
 | Us | the highest voltage of the network, by which Del is chosen (24 kV for a 20 kV line) |
-| servidumbre de vuelo | the strip beneath the conductors, over which the line passes |
 | bias | a systematic error: the answer is always shifted in the same direction |
 | lower bound | the real value is not less than this |
 | half-open interval | an interval that includes its lower boundary but not its upper one: `from_m <= d < to_m` |

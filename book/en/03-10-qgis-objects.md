@@ -897,13 +897,13 @@ bands = core.read_bands(Path(QgsProject.instance().homePath()).parent / "linerea
 [10.0, 15.0, 25.0, 50.0, None]
 ```
 
-The widths grow almost twofold from band to band, as intended when the boundaries were chosen.
+The widths grow from band to band: 10, 15, 25 and 50 metres.
 :::
 
 2. From the 112 table: how many records of incidents are there for Lena in each year? We run the prologue script `scripts/03_09_prologue_numbers.py` (**Run Script**): after it the console has the list of table rows `rows`. We count the records by year with a dictionary and check the sum a second way.
 
 :::{dropdown} Answer
-Two commands, one after the other:
+One after the other:
 
 ```python
 by_year = {}
@@ -982,4 +982,4 @@ The class `footway` (a footpath) is not in the dictionary of speeds, `get` retur
 4. Python Software Foundation, «code — Interpreter base classes»: `InteractiveInterpreter`, the namespace with `__name__ = '__console__'`. <https://docs.python.org/3/library/code.html>
 5. QGIS Python API 4.4, class `QgsProject`, method `instance()`. <https://qgis.org/pyqgis/4.4/core/QgsProject.html>
 6. QGIS Python API 4.4, class `QgsVectorLayer`: `isValid()`, `name()`, `crs()`, `featureCount()`. <https://qgis.org/pyqgis/4.4/core/QgsVectorLayer.html>
-7. PyQGIS Developer Cookbook, Loading Layers, Memory provider. <https://docs.qgis.org/3.44/en/docs/pyqgis_developer_cookbook/loadlayer.html>
+7. PyQGIS Developer Cookbook, Loading Layers, Memory provider. <https://docs.qgis.org/4.4/en/docs/pyqgis_developer_cookbook/loadlayer.html>

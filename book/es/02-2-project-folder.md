@@ -72,7 +72,7 @@ Abrimos la Python Console (**Plugins → Python Console**) y le preguntamos al p
 QgsProject.instance().fileName()
 ```
 
-Vemos las palabras una a una. `QgsProject` es el proyecto de QGIS, el que está abierto ahora en la ventana. El prefijo `Qgs`, como siempre, indica que es una parte de QGIS. `instance()` significa en inglés «instancia»: en QGIS siempre hay un solo proyecto abierto, e `instance()` devuelve justamente ese. Los paréntesis, como antes, significan «ejecuta». Después vienen el punto y `fileName()`, «nombre de archivo»: del proyecto abierto, ejecuta «dame el nombre de archivo».
+Vemos las palabras una a una. `QgsProject` es el proyecto de QGIS, el que está abierto ahora en la ventana. El prefijo `Qgs`, como siempre, indica que es una parte de QGIS. `instance()` significa en inglés «instancia»: en QGIS siempre hay un solo proyecto abierto, e `instance()` devuelve justamente ese [2]. Los paréntesis, como antes, significan «ejecuta». Después vienen el punto y `fileName()`, «nombre de archivo»: del proyecto abierto, ejecuta «dame el nombre de archivo».
 
 Si lo hubiéramos preguntado antes de guardar, la respuesta habría sido una cadena vacía `''`: un proyecto sin guardar todavía no tiene archivo. Después de guardarlo, la respuesta es la ruta completa a `linereach_lena.qgz`. En macOS la respuesta tiene este aspecto, solo que en lugar de `<name>` estará el nombre de usuario; en Windows y Linux la ruta será como en el apartado «Creamos la carpeta»:
 
@@ -89,7 +89,7 @@ QgsProject.instance().homePath()
 QgsProject.instance().crs().authid()
 ```
 
-`homePath()` es la «ruta de inicio» del proyecto, es decir, la carpeta en la que está su archivo. Desde ella se cuentan todas las rutas relativas. `crs()` es el sistema de referencia de coordenadas del proyecto, y `authid()`, su código en el registro EPSG. Aquí hay dos puntos seguidos, y se leen en orden, de izquierda a derecha: del proyecto, toma el sistema de referencia de coordenadas, y de este, el código. Las respuestas en macOS:
+`homePath()` es la «ruta de inicio» del proyecto, es decir, la carpeta en la que está su archivo. Desde ella se cuentan todas las rutas relativas. `crs()` es el sistema de referencia de coordenadas del proyecto, y `authid()`, su código en el registro EPSG [3]. Aquí hay dos puntos seguidos, y se leen en orden, de izquierda a derecha: del proyecto, toma el sistema de referencia de coordenadas, y de este, el código. Las respuestas en macOS:
 
 ```
 '/Users/<name>/linereach_lena'
@@ -238,4 +238,4 @@ En EPSG:4326 las coordenadas son grados de latitud y longitud, y la distancia sa
 1. Las respuestas del código y los mensajes de error los obtuvimos el 02.12.2026 en QGIS 4.4.0 (Python de QGIS, macOS, procesador Intel): respuestas vacías del proyecto sin guardar; tras guardarlo, la ruta al archivo, la carpeta de trabajo, `EPSG:25830`, `ETRS89 / UTM zone 30N`; rutas relativas por defecto; contenido del archivo comprimido `.qgz`; textos de los dos errores `AttributeError`.
 2. QGIS Python API, clase `QgsProject`. <https://qgis.org/pyqgis/4.4/core/QgsProject.html>
 3. Registro EPSG: EPSG:25830, ETRS89 / UTM zone 30N. <https://epsg.io/25830>
-4. QGIS User Guide, «QGIS File Formats»: el archivo QGZ es un archivo zip con los archivos QGS y QGD; QGD es una base de datos SQLite con los datos auxiliares del proyecto. <https://docs.qgis.org/3.44/en/docs/user_manual/appendices/qgis_file_formats.html>
+4. QGIS User Guide, «QGIS File Formats»: el archivo QGZ es un archivo zip con los archivos QGS y QGD; QGD es una base de datos SQLite con los datos auxiliares del proyecto. <https://docs.qgis.org/4.4/en/docs/user_manual/appendices/qgis_file_formats.html>

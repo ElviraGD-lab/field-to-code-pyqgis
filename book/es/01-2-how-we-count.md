@@ -125,7 +125,6 @@ Las reglas de comprobación, los supuestos y la configuración se guardan junto 
 | Del | distancia mínima en el aire entre el conductor y un objeto puesto a tierra a la que todavía no hay descarga; depende de la tensión |
 | Dadd | distancia adicional a Del para que una persona o un objeto no se acerque al conductor a menos de Del; 3,3 m |
 | Us | tensión más elevada de la red, según la cual se elige Del (24 kV para una línea de 20 kV) |
-| servidumbre de vuelo | franja bajo los conductores, sobre la que pasa la línea |
 | bias | sesgo: error sistemático, un desplazamiento de la respuesta siempre hacia el mismo lado |
 | lower bound | estimación por defecto: el valor real no es menor que este |
 | half-open interval | intervalo semiabierto: el límite inferior entra en él y el superior no: `from_m <= d < to_m` |
