@@ -227,7 +227,7 @@ QgsWkbTypes.displayString(municipalities.wkbType())
 
 78 objetos, nuestro sistema de referencia de coordenadas, seis campos. Entre los campos están el código del INE (`CODIGO_INE`) y el nombre en dos lenguas: `CONCEJO` en castellano y `CONCEYU` en asturiano. El tipo de geometría es multipolígono: un municipio puede tener varias partes separadas. `wkbType()` devuelve el tipo de geometría de la capa como un código, y `QgsWkbTypes.displayString` convierte ese código en una palabra.
 
-¿Por qué `isValid()` lo primero? Veamos qué pasa con un error en una sola letra: `Concejo` en lugar de `Concejos`.
+¿Por qué `isValid()` lo primero? Veamos qué pasa con un error en una sola letra: `Concejo` en lugar de `Concejos`. El método de texto `replace` devuelve una copia del texto en la que la primera palabra está cambiada por la segunda: así tenemos la dirección con la errata sin escribirla de nuevo.
 
 ```python
 wrong = QgsVectorLayer(uri.replace("Concejos", "Concejo"), "wrong", "WFS")
@@ -333,7 +333,7 @@ El proyecto no ha guardado los objetos en sí, sino el albarán, la dirección d
 
 **78, la misma cifra, pero de otra fuente.** En la tabla del 112 contamos nosotros mismos 78 municipios. El servicio de IDEAS ha dado 78 objetos. Dos organismos distintos, una misma cuenta.
 
-**Metros, no grados.** La extensión de la capa en kilómetros:
+**Metros, no grados.** El método `extent()` da la extensión de la capa: el rectángulo en el que la capa está inscrita. El rectángulo tiene anchura, `width()`, y altura, `height()`, en las unidades de las coordenadas de la capa. La extensión de la capa en kilómetros:
 
 ```python
 layer.extent().width() / 1000, layer.extent().height() / 1000

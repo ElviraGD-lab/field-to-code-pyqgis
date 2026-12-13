@@ -258,7 +258,7 @@ Aquí el número del objeto de Lena es 34, y el del primer objeto de antes era 1
 
 **Qué errores atrapa QGIS por sí solo y cuáles no.** Estropeamos la expresión a propósito, de dos maneras distintas, y vemos qué responde QGIS.
 
-La primera manera es un error de escritura: ponemos dos signos de igual seguidos. Según las reglas del lenguaje de expresiones, eso no se puede escribir. El método `hasParserError()` responde a la pregunta «¿hay un error de escritura?»:
+La primera manera es un error de escritura: ponemos dos signos de igual seguidos. Según las reglas del lenguaje de expresiones, eso no se puede escribir. La clase `QgsExpression` es una expresión de QGIS: entre paréntesis se le da el texto de la expresión, y ella lo analiza. Su método `hasParserError()` responde a la pregunta «¿hay un error de escritura?»:
 
 ```python
 QgsExpression('"CODIGO_INE" = = 33033').hasParserError()

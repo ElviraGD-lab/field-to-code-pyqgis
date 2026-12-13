@@ -258,7 +258,7 @@ The feature number of Lena here is 34, while the first feature above had 1. The 
 
 **Which errors QGIS catches by itself, and which it does not.** We spoil the expression on purpose, in two different ways, and look at what QGIS answers.
 
-The first way is an error in the writing: we put two equals signs in a row. By the rules of the expression language this is not allowed. The method `hasParserError()` answers the question "is there an error in the writing?":
+The first way is an error in the writing: we put two equals signs in a row. By the rules of the expression language this is not allowed. The class `QgsExpression` is a QGIS expression: in the brackets we give it the text of the expression, and it parses it. Its method `hasParserError()` answers the question "is there an error in the writing?":
 
 ```python
 QgsExpression('"CODIGO_INE" = = 33033').hasParserError()

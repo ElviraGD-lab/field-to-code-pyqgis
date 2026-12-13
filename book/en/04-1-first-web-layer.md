@@ -227,7 +227,7 @@ QgsWkbTypes.displayString(municipalities.wkbType())
 
 78 features, our coordinate reference system, six fields. Among the fields are the INE code (`CODIGO_INE`) and the name in two languages: `CONCEJO` in Spanish, `CONCEYU` in Asturian. The geometry type is a multipolygon: a municipality can have several separate parts. `wkbType()` returns the geometry type of the layer as a code, and `QgsWkbTypes.displayString` turns that code into a word.
 
-Why `isValid()` first? We look at what happens with an error in one letter: `Concejo` instead of `Concejos`.
+Why `isValid()` first? We look at what happens with an error in one letter: `Concejo` instead of `Concejos`. The text method `replace` gives a copy of the text in which the first word is replaced by the second: this way we get the address with the typo without typing it again.
 
 ```python
 wrong = QgsVectorLayer(uri.replace("Concejos", "Concejo"), "wrong", "WFS")
@@ -333,7 +333,7 @@ The project remembered not the features themselves but the delivery note, the ad
 
 **78 – the same number, but from another source.** In the 112 table we counted 78 municipalities ourselves. The IDEAS service gave 78 features. Two different agencies, one count.
 
-**Metres, not degrees.** The extent of the layer in kilometres:
+**Metres, not degrees.** The method `extent()` gives the extent of the layer: the rectangle the layer fits into. The rectangle has a width, `width()`, and a height, `height()`, in the units of the layer's coordinates. The extent of the layer in kilometres:
 
 ```python
 layer.extent().width() / 1000, layer.extent().height() / 1000
