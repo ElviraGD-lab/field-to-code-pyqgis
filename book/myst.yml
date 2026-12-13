@@ -97,6 +97,7 @@ project:
         - file: ru/04-3-lena-area.md
         - file: ru/04-4-zones.md
         - file: ru/04-5-git.md
+        - file: ru/04-6-github.md
 site:
   template: book-theme
   options:
