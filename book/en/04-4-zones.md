@@ -372,7 +372,7 @@ zone_geometry.contains(boundary_geometry)
 True
 ```
 
-**The third question: is the area of the zone what it should be?** Here we need an estimate made by hand. Imagine walking along the boundary carrying a staff 1 km long beside us, perpendicular to the boundary, pointing outward. The staff sweeps a strip. The area of the strip is roughly the length of the boundary times the width: perimeter × 1 km. At convex corners the staff turns and sweeps a sector of a circle as well; all such sectors together give no more than one full circle of radius 1 km. And where the boundary bends inward, the strips from the two sides of the inlet overlap, and the area comes out smaller. Hence the upper limit:
+**The third question: is the area of the zone what it should be?** Here we need an estimate made by hand. Imagine walking along the boundary carrying a staff 1 km long beside us, perpendicular to the boundary, pointing outward. The staff sweeps a strip. The area of the strip is roughly the length of the boundary times the width: perimeter × 1 km. At convex corners the staff turns and sweeps a sector of a circle as well. For a convex shape all such sectors add up to exactly one full circle of radius 1 km. An indented boundary has more sectors, but where the boundary bends inward, the strips from the two sides of the inlet overlap, and this overlap takes away no less than the extra sectors add. Hence the upper limit:
 
 ```
 zone_km2 <= boundary_km2 + perimeter_km * margin_km + pi * margin_km ** 2
@@ -685,7 +685,7 @@ The **Measure** window and the measurement line from the boundary of Lena to the
 
 Along the shortest path on a straight stretch of the boundary it comes out at 1000 m. If the second click did not land exactly opposite, the number will be larger: on the slant it is further.
 
-For the 20 km zone layer, exactly 20,000 m cannot be reached with the mouse. There are two reasons. Snapping takes the line from vertex to vertex, and that is rarely the shortest path. And the edge of the zone itself runs slightly closer than the margin at the rounded corners: the tool draws the arc with segments, five per quarter circle, and a segment cuts across the arc.
+For the 20 km zone layer, exactly 20,000 m cannot be reached with the mouse. There are two reasons. Snapping takes the line from vertex to vertex, and that is rarely the shortest path. And the edge of the zone itself runs slightly closer than the margin at the rounded corners: the tool draws the arc with segments, five per quarter circle, and a segment cuts across the arc. How much it cuts depends on the angle by which the boundary turns: we checked on simple corners, and at a right angle it came to 1.2%, with the most, 2.6%, at a turn of 26°.
 
 ```{figure} ../images/ch04-04-measure-20km.png
 :alt: The measurement line from a vertex on the edge of the 20 km zone to a vertex of the boundary of Lena: 20,126.959 m. Unidades Administrativas 2026 CC-BY 4.0, Administración del Principado de Asturias

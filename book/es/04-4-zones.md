@@ -372,7 +372,7 @@ zone_geometry.contains(boundary_geometry)
 True
 ```
 
-**Tercera pregunta: ¿la superficie de la zona es la que tiene que ser?** Aquí hace falta una estimación hecha a mano. Imaginemos que recorremos el límite llevando a nuestro lado un listón de 1 km de largo, perpendicular al límite y hacia fuera. El listón barre una franja. La superficie de la franja es, más o menos, la longitud del límite por la anchura: perímetro × 1 km. En las esquinas salientes, el listón gira y barre además un sector de círculo; todos esos sectores juntos no dan más que un círculo completo de 1 km de radio. Y donde el límite se mete hacia dentro, las franjas de los dos lados del entrante se solapan, y la superficie sale menor. De aquí sale una cota superior:
+**Tercera pregunta: ¿la superficie de la zona es la que tiene que ser?** Aquí hace falta una estimación hecha a mano. Imaginemos que recorremos el límite llevando a nuestro lado un listón de 1 km de largo, perpendicular al límite y hacia fuera. El listón barre una franja. La superficie de la franja es, más o menos, la longitud del límite por la anchura: perímetro × 1 km. En las esquinas salientes, el listón gira y barre además un sector de círculo. En una figura convexa, todos esos sectores suman exactamente un círculo completo de 1 km de radio. Un límite recortado tiene más sectores, pero donde el límite se mete hacia dentro, las franjas de los dos lados del entrante se solapan, y ese solape quita al menos tanto como añaden los sectores de más. De aquí sale una cota superior:
 
 ```
 zone_km2 <= boundary_km2 + perimeter_km * margin_km + pi * margin_km ** 2
@@ -685,7 +685,7 @@ Ventana **Measure** y línea de medición desde el límite de Lena hasta el bord
 
 Por el camino más corto, en un tramo recto del límite, salen 1000 m. Si el segundo clic no ha caído justo enfrente, la cifra será mayor: en diagonal hay más distancia.
 
-En la capa de la zona de 20 km, exactamente 20 000 m con el ratón no salen. Hay dos razones. El ajuste lleva la línea de vértice a vértice, y eso rara vez es el camino más corto. Y el propio borde de la zona, en los redondeos, pasa un poco más cerca que el margen: la herramienta dibuja el arco con segmentos, cinco por cuarto de circunferencia, y cada segmento recorta el arco.
+En la capa de la zona de 20 km, exactamente 20 000 m con el ratón no salen. Hay dos razones. El ajuste lleva la línea de vértice a vértice, y eso rara vez es el camino más corto. Y el propio borde de la zona, en los redondeos, pasa un poco más cerca que el margen: la herramienta dibuja el arco con segmentos, cinco por cuarto de circunferencia, y cada segmento recorta el arco. Cuánto recorta depende del ángulo que gira el límite: lo hemos comprobado con esquinas sencillas, y en un ángulo recto sale un 1,2 %, y el máximo, un 2,6 %, en un giro de 26°.
 
 ```{figure} ../images/ch04-04-measure-20km.png
 :alt: Línea de medición desde un vértice del borde de la zona de 20 km hasta un vértice del límite de Lena: 20 126,959 m. Unidades Administrativas 2026 CC-BY 4.0, Administración del Principado de Asturias
