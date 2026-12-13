@@ -24,8 +24,6 @@ QGIS desde el principio: damos por hecho que ya conoces la capa, la tabla de atr
 
 Todo Python y todo QGIS. Del lenguaje tomamos una base sólida; de QGIS, lo que necesita nuestra herramienta. Lo que la herramienta no necesita no está en el libro, aunque sea interesante.
 
-Lo que tratan otros libros de la serie. Cuando necesitemos una muestra aleatoria para una comprobación, la aplicaremos y remitiremos a *Spatial Statistics from Scratch*; las consultas a una base de datos son cosa de *Spatial SQL from Scratch*; cómo están hechas las propias líneas, de *Power Lines from Scratch*.
-
 Y tampoco habrá facilidad. A nadie le sale el código a la primera. A cambio, cada error que te encuentres por el camino está analizado en el libro: qué ha escrito el programa, qué significa y qué hacer con ello.
 
 ## Qué hay que saber de antemano

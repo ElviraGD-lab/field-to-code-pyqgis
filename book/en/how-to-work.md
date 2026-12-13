@@ -24,8 +24,6 @@ QGIS from the very beginning: we assume that a layer, an attribute table and a c
 
 All of Python and all of QGIS. From the language we take a solid foundation, from QGIS what our tool needs. What the tool does not need is not in the book, even if it is interesting.
 
-What the other books of the series are about. When we need a random sample for a check, we apply it and refer to *Spatial Statistics from Scratch*; database queries are *Spatial SQL from Scratch*; how the lines themselves are built is *Power Lines from Scratch*.
-
 And there will be no easy ride either. Nobody gets code right the first time. But every error we meet on the way is worked through in the book: what the program wrote, what it means and what to do about it.
 
 ## What you need to be able to do beforehand
