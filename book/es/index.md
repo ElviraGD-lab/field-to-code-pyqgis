@@ -42,3 +42,4 @@ El libro se está escribiendo ahora: las lecciones nuevas van saliendo a medida 
 - [La superficie de Lena: la nuestra y la oficial](04-3-lena-area.md)
 - [La zona con margen y el primer archivo de resultados](04-4-zones.md)
 - [El código, con historial: git](04-5-git.md)
+- [El historial en GitHub](04-6-github.md)

@@ -44,3 +44,4 @@ The book is being written now: new lessons appear as the project moves forward. 
 - [The area of Lena: ours and the official one](04-3-lena-area.md)
 - [A zone with a margin and the first result file](04-4-zones.md)
 - [Code with a history: git](04-5-git.md)
+- [The history on GitHub](04-6-github.md)
