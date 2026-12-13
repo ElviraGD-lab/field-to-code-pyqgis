@@ -685,7 +685,7 @@ Ventana **Measure** y línea de medición desde el límite de Lena hasta el bord
 
 Por el camino más corto, en un tramo recto del límite, salen 1000 m. Si el segundo clic no ha caído justo enfrente, la cifra será mayor: en diagonal hay más distancia.
 
-En la capa de la zona de 20 km, exactamente 20 000 m con el ratón no salen. Hay dos razones. El ajuste lleva la línea de vértice a vértice, y eso rara vez es el camino más corto. Y el propio borde de la zona, en los redondeos, pasa un poco más cerca que el margen: la herramienta dibuja el arco con segmentos, cinco por cuarto de circunferencia, y cada segmento recorta el arco. Cuánto recorta depende del ángulo que gira el límite: lo hemos comprobado con esquinas sencillas, y en un ángulo recto sale un 1,2 %, y el máximo, un 2,6 %, en un giro de 26°.
+En la capa de la zona de 20 km, exactamente 20 000 m con el ratón no salen. Hay dos razones. El ajuste lleva la línea de vértice a vértice, y eso rara vez es el camino más corto. Y el propio borde de la zona, en los redondeos, pasa un poco más cerca que el margen: la herramienta dibuja el arco con segmentos, y cada segmento recorta el arco.
 
 ```{figure} ../images/ch04-04-measure-20km.png
 :alt: Línea de medición desde un vértice del borde de la zona de 20 km hasta un vértice del límite de Lena: 20 126,959 m. Unidades Administrativas 2026 CC-BY 4.0, Administración del Principado de Asturias
@@ -694,9 +694,75 @@ En la capa de la zona de 20 km, exactamente 20 000 m con el ratón no salen. Hay
 Línea de medición desde un vértice del borde de la zona de 20 km hasta un vértice del límite de Lena: 20 126,959 m. Unidades Administrativas 2026 CC-BY 4.0, Administración del Principado de Asturias.
 ```
 
-Cuánto más cerca que el margen queda el borde lo hemos medido con código: para cada vértice del borde y para el punto medio de cada uno de sus segmentos, tomamos la distancia al límite. El sitio más cercano está a 974 m en la zona de 1 km y a 19 495 m en la zona de 20 km. En algunos sitios, la zona se queda corta respecto al margen en un 2,5–2,6 %. Desde el vértice del borde de la captura hasta el límite, por el camino más corto, hay 19 757 m, y la línea de la captura va a otro vértice, por eso es más larga.
+Cuánto recorta un segmento lo calculamos nosotros. Cinco segmentos por cuarto de circunferencia son 90° / 5 = 18° para cada uno. Los extremos del segmento están sobre la circunferencia, justo a la distancia del margen desde la esquina del límite. El punto medio del segmento está más cerca de la esquina: hasta él hay el margen multiplicado por el coseno de la mitad del ángulo, es decir, de 9°. La función `math.cos` espera el ángulo en radianes, y `math.radians` pasa los grados a radianes:
 
-Para un marco con el que seleccionamos datos, eso basta. El arco lo hace más exacto el campo `SEGMENTS`: con 30 segmentos por cuarto de circunferencia, la zona de 20 km solo se queda 12 m corta respecto al margen.
+```python
+1000 * math.cos(math.radians(9))
+```
+
+```
+987.6883405951378
+```
+
+Con un margen de 1000 m, el punto medio del segmento queda a 987,7 m de la esquina: 12 m, o un 1,2 %, más cerca que el margen.
+
+Ahora lo medimos en las propias zonas. Hace falta la distancia más corta entre el límite y el borde de la zona. El borde de un polígono como línea lo da el método `convertToType`: se le dice a qué tipo de geometría pasar, y `Qgis.GeometryType.Line` significa «línea». Tomamos la misma zona que en la primera comprobación, `boundary_geometry.buffer(1000, 5)`:
+
+```python
+edge_1km = boundary_geometry.buffer(1000, 5).convertToType(Qgis.GeometryType.Line)
+```
+
+El método `distance` da la distancia más corta entre dos geometrías, en las unidades de sus coordenadas, aquí en metros:
+
+```python
+boundary_geometry.distance(edge_1km)
+```
+
+```
+973.5629463586273
+```
+
+Lo mismo para la zona de 20 km:
+
+```python
+edge_20km = boundary_geometry.buffer(20000, 5).convertToType(Qgis.GeometryType.Line)
+```
+
+```python
+boundary_geometry.distance(edge_20km)
+```
+
+```
+19494.59597316987
+```
+
+En el sitio más cercano, el borde de la zona de 1 km pasa a 974 m del límite, y el borde de la zona de 20 km, a 19 495 m. Es un 2,6 y un 2,5 % más cerca que el margen: más que el 1,2 % de nuestro cálculo. Entonces, en esos sitios el segmento abarca un arco de más de 18°. Cuánto, lo encontramos al revés: `math.acos` da el ángulo a partir del coseno, y `math.degrees` pasa los radianes a grados.
+
+```python
+2 * math.degrees(math.acos(973.5629463586273 / 1000))
+```
+
+```
+26.408006142413168
+```
+
+Unos 26°. Por qué la herramienta ha puesto en ese sitio un segmento más largo de lo que esperábamos, su documentación no lo explica. Por eso nos apoyamos en el número medido y no en el calculado: el borde de la zona puede quedar un 2,6 % más cerca que el margen.
+
+Para un marco con el que seleccionamos datos, eso basta. El arco lo hace más exacto el campo `SEGMENTS`. Lo comprobamos con 30 segmentos por cuarto de circunferencia:
+
+```python
+edge_fine = boundary_geometry.buffer(20000, 30).convertToType(Qgis.GeometryType.Line)
+```
+
+```python
+boundary_geometry.distance(edge_fine)
+```
+
+```
+19987.978391726712
+```
+
+Con 30 segmentos, la zona de 20 km solo se queda 12 m corta respecto al margen.
 
 **El archivo vive sin el servicio.** Cerramos el proyecto (**Project → Close**) y volvemos a abrir `linereach_lena.qgz`. En la consola:
 
@@ -749,6 +815,8 @@ GeoPackage es un estándar abierto del consorcio OGC. El propio estándar lo des
 | GeoPackage | el formato `.gpkg`: un solo archivo con muchas capas dentro |
 | `ogr` | el proveedor de QGIS que lee archivos con datos vectoriales |
 | `math.pi` | el número π del módulo `math` |
+| `convertToType` | método de la geometría: pasarla a otro tipo; de polígono a línea, para obtener su borde |
+| `distance` | método de la geometría: la distancia más corta hasta otra geometría |
 
 ## Si algo falla
 

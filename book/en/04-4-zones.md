@@ -685,7 +685,7 @@ The **Measure** window and the measurement line from the boundary of Lena to the
 
 Along the shortest path on a straight stretch of the boundary it comes out at 1000 m. If the second click did not land exactly opposite, the number will be larger: on the slant it is further.
 
-For the 20 km zone layer, exactly 20,000 m cannot be reached with the mouse. There are two reasons. Snapping takes the line from vertex to vertex, and that is rarely the shortest path. And the edge of the zone itself runs slightly closer than the margin at the rounded corners: the tool draws the arc with segments, five per quarter circle, and a segment cuts across the arc. How much it cuts depends on the angle by which the boundary turns: we checked on simple corners, and at a right angle it came to 1.2%, with the most, 2.6%, at a turn of 26°.
+For the 20 km zone layer, exactly 20,000 m cannot be reached with the mouse. There are two reasons. Snapping takes the line from vertex to vertex, and that is rarely the shortest path. And the edge of the zone itself runs slightly closer than the margin at the rounded corners: the tool draws the arc with segments, and a segment cuts across the arc.
 
 ```{figure} ../images/ch04-04-measure-20km.png
 :alt: The measurement line from a vertex on the edge of the 20 km zone to a vertex of the boundary of Lena: 20,126.959 m. Unidades Administrativas 2026 CC-BY 4.0, Administración del Principado de Asturias
@@ -694,9 +694,75 @@ For the 20 km zone layer, exactly 20,000 m cannot be reached with the mouse. The
 The measurement line from a vertex on the edge of the 20 km zone to a vertex of the boundary of Lena: 20,126.959 m. Unidades Administrativas 2026 CC-BY 4.0, Administración del Principado de Asturias.
 ```
 
-How much closer than the margin the edge comes, we measured with code: for every vertex of the edge and for the middle of each of its segments, we took the distance to the boundary. The closest place is 974 m for the 1 km zone and 19,495 m for the 20 km zone. In places the zone falls short of the margin by 2.5–2.6%. From the vertex of the edge in the screenshot to the boundary, the shortest path is 19,757 m, while the line in the screenshot goes to another vertex, so it is longer.
+How much a segment cuts, we work out ourselves. Five segments per quarter circle are 90° / 5 = 18° each. The ends of a segment lie on the circle, exactly at the margin from the corner of the boundary. The middle of the segment is closer to the corner: the distance to it is the margin multiplied by the cosine of half the angle, that is, of 9°. The function `math.cos` expects the angle in radians, and `math.radians` turns degrees into radians:
 
-For a frame with which we select data, this is enough. The arc is made more precise by the field `SEGMENTS`: with 30 segments per quarter circle, the 20 km zone falls short of the margin by only 12 m.
+```python
+1000 * math.cos(math.radians(9))
+```
+
+```
+987.6883405951378
+```
+
+With a margin of 1000 m, the middle of the segment lies 987.7 m from the corner: 12 m, or 1.2%, closer than the margin.
+
+Now we measure on the zones themselves. We need the shortest distance from the boundary to the edge of the zone. The edge of a polygon as a line is given by the method `convertToType`: we tell it which geometry type to turn into, and `Qgis.GeometryType.Line` means a line. We take the same zone as in the first check, `boundary_geometry.buffer(1000, 5)`:
+
+```python
+edge_1km = boundary_geometry.buffer(1000, 5).convertToType(Qgis.GeometryType.Line)
+```
+
+The method `distance` gives the shortest distance between two geometries, in the units of their coordinates, here in metres:
+
+```python
+boundary_geometry.distance(edge_1km)
+```
+
+```
+973.5629463586273
+```
+
+The same for the 20 km zone:
+
+```python
+edge_20km = boundary_geometry.buffer(20000, 5).convertToType(Qgis.GeometryType.Line)
+```
+
+```python
+boundary_geometry.distance(edge_20km)
+```
+
+```
+19494.59597316987
+```
+
+At the closest place, the edge of the 1 km zone runs 974 m from the boundary, and the edge of the 20 km zone 19,495 m. That is 2.6% and 2.5% closer than the margin: more than the 1.2% of our calculation. So in these places a segment spans an arc wider than 18°. How wide, we find by going backwards: `math.acos` gives the angle from the cosine, and `math.degrees` turns radians into degrees.
+
+```python
+2 * math.degrees(math.acos(973.5629463586273 / 1000))
+```
+
+```
+26.408006142413168
+```
+
+About 26°. Why the tool put a longer segment in this place than we expected, its documentation does not explain. So we rely on the measured number, not on the calculated one: the edge of the zone can be 2.6% closer than the margin.
+
+For a frame with which we select data, this is enough. The arc is made more precise by the field `SEGMENTS`. We check with 30 segments per quarter circle:
+
+```python
+edge_fine = boundary_geometry.buffer(20000, 30).convertToType(Qgis.GeometryType.Line)
+```
+
+```python
+boundary_geometry.distance(edge_fine)
+```
+
+```
+19987.978391726712
+```
+
+With 30 segments, the 20 km zone falls short of the margin by only 12 m.
 
 **The file lives without the service.** We close the project (**Project → Close**) and open `linereach_lena.qgz` again. In the console:
 
@@ -749,6 +815,8 @@ GeoPackage is an open standard of the OGC consortium. The standard itself descri
 | GeoPackage | the `.gpkg` format: one file holding many layers |
 | `ogr` | the QGIS provider that reads files with vector data |
 | `math.pi` | the number π from the module `math` |
+| `convertToType` | a method of a geometry: turn it into another type; from polygon to line, to get its edge |
+| `distance` | a method of a geometry: the shortest distance to another geometry |
 
 ## If something goes wrong
 
