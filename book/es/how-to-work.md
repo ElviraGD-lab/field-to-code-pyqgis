@@ -80,7 +80,7 @@ En el mismo repositorio, en la carpeta `data/`, están los datos en los que se a
 
 La herramienta tiene su propio repositorio, `linereach`. En él están los mismos documentos y archivos de configuración que, a lo largo del libro, escribimos en nuestra carpeta de la herramienta: el pliego de condiciones, los supuestos, el registro de datos con sus licencias, las reglas de comprobación y los archivos de configuración, y, a medida que avanza el trabajo, el propio código. Igual que los archivos de referencia de las lecciones, sirven para comparar; nuestros propios documentos y configuración los escribimos nosotros.
 
-El código se publica con licencia Apache 2.0: puedes usarlo, modificarlo e incluirlo en tu propio trabajo, también comercial. El texto y las figuras, con CC BY 4.0: también puedes usarlos y transformarlos, siempre que cites la autoría. Los datos tienen sus propias licencias, anotadas en el registro de datos de la herramienta, y son las que hay que vigilar con más cuidado, sobre todo si el resultado se publica.
+El código de las lecciones se publica con licencia Apache 2.0: puedes usarlo, modificarlo e incluirlo en tu propio trabajo, también comercial. El código de la herramienta, con licencia GPL, versión 2 o posterior, como el propio QGIS: también puedes usarlo y modificarlo, incluso en trabajo comercial, y una versión modificada que distribuyas debe mantener la misma licencia. El texto y las figuras, con CC BY 4.0: también puedes usarlos y transformarlos, siempre que cites la autoría. Los datos tienen sus propias licencias, anotadas en el registro de datos de la herramienta, y son las que hay que vigilar con más cuidado, sobre todo si el resultado se publica.
 
 ## Si aparece un error
 
@@ -100,3 +100,4 @@ Tus preguntas e ideas también puedes escribirlas ahí.
 4. QGIS, página de descarga: <https://qgis.org/download/>
 5. Licencia Apache 2.0: <https://www.apache.org/licenses/LICENSE-2.0>
 6. Licencia CC BY 4.0: <https://creativecommons.org/licenses/by/4.0/>
+7. Licencia GPL, versión 2: <https://www.gnu.org/licenses/old-licenses/gpl-2.0.html>

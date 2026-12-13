@@ -80,7 +80,7 @@ In the same repository, in the `data/` folder, are the data the lessons are buil
 
 The tool has its own repository, `linereach`. It holds the same documents and settings that we write in our own tool folder as the book goes on: the specification, the assumptions, the data register with its licences, the rules for checking and the settings files, and, as the work goes on, the code itself. Like the reference files of the lessons, they are there to compare with; our own documents and settings we write ourselves.
 
-The code is released under the Apache 2.0 licence: you can use it, change it and include it in your own work, commercial work included. The text and the figures are under CC BY 4.0: you can use and rework them too, only with credit to the author. The data have their own licences; they are recorded in the tool's data register, and they deserve the closest attention of all, especially if the result is published.
+The code of the lessons is released under the Apache 2.0 licence: you can use it, change it and include it in your own work, commercial work included. The code of the tool is under the GPL, version 2 or later, like QGIS itself: you can use and change it too, in commercial work as well, and a changed version that you distribute must stay under the same licence. The text and the figures are under CC BY 4.0: you can use and rework them too, only with credit to the author. The data have their own licences; they are recorded in the tool's data register, and they deserve the closest attention of all, especially if the result is published.
 
 ## If you find an error
 
@@ -100,3 +100,4 @@ You can write questions and ideas there too.
 4. QGIS, download page: <https://qgis.org/download/>
 5. Apache 2.0 licence: <https://www.apache.org/licenses/LICENSE-2.0>
 6. CC BY 4.0 licence: <https://creativecommons.org/licenses/by/4.0/>
+7. GPL licence, version 2: <https://www.gnu.org/licenses/old-licenses/gpl-2.0.html>
