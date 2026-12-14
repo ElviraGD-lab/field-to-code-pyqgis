@@ -1,7 +1,5 @@
 ---
 title: "El historial en GitHub"
-site:
-  hide_footer_links: true
 ---
 
 ## Dónde lo dejamos

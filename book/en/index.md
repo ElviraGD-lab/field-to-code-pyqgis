@@ -20,6 +20,7 @@ The book is being written now: new lessons appear as the project moves forward. 
 ## Contents
 
 - [Prologue. Homes by the lines and the road to them](00-prologue.md)
+- [Our study](linereach-study.md)
 - [How to work with this book](how-to-work.md)
 - [What we build and for whom](01-1-what-we-build.md)
 - [How we count, and how we will know the calculation can be trusted](01-2-how-we-count.md)
@@ -45,3 +46,6 @@ The book is being written now: new lessons appear as the project moves forward. 
 - [A zone with a margin and the first result file](04-4-zones.md)
 - [Code with a history: git](04-5-git.md)
 - [The history on GitHub](04-6-github.md)
+- [BTN lines](05-1-lines-btn.md)
+- [OpenStreetMap lines](05-2-lines-osm.md)
+- [The third map: IDEAS lines](05-3-lines-ideas.md)

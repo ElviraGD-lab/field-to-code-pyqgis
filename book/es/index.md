@@ -18,6 +18,7 @@ El libro se está escribiendo ahora: las lecciones nuevas van saliendo a medida 
 ## Contenido
 
 - [Prólogo. Los edificios junto a las líneas y el camino hasta ellos](00-prologue.md)
+- [Nuestro estudio](linereach-study.md)
 - [Cómo trabajar con este libro](how-to-work.md)
 - [Qué construimos y para quién](01-1-what-we-build.md)
 - [Cómo calculamos y cómo sabremos que podemos fiarnos del cálculo](01-2-how-we-count.md)
@@ -43,3 +44,6 @@ El libro se está escribiendo ahora: las lecciones nuevas van saliendo a medida 
 - [La zona con margen y el primer archivo de resultados](04-4-zones.md)
 - [El código, con historial: git](04-5-git.md)
 - [El historial en GitHub](04-6-github.md)
+- [Las líneas de la BTN](05-1-lines-btn.md)
+- [Las líneas de OpenStreetMap](05-2-lines-osm.md)
+- [El tercer mapa: las líneas de IDEAS](05-3-lines-ideas.md)

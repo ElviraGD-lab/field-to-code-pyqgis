@@ -29,3 +29,6 @@ These files run inside QGIS, from the editor of the Python Console: names such a
 | `ch04/04_02_find_municipality.py` | Finding Lena among 78 |
 | `ch04/04_03_area.py` | The area of Lena: ours and the official one |
 | `ch04/04_04_zones.py` | The boundary of Lena and the zones around it: 1 km for lines, 20 km for roads and fire stations |
+| `ch05/05_01_lines_btn.py` | BTN lines in the 1 km zone |
+| `ch05/05_02_lines_osm.py` | OpenStreetMap lines in the 1 km zone |
+| `ch05/05_03_lines_ideas.py` | The third map: IDEAS lines in the 1 km zone |
