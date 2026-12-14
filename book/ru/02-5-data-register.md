@@ -77,11 +77,13 @@ Obra derivada de BTN <date> CC-BY 4.0 ign.es
 
 С сервисом своя деталь. Ортофото PNOA мы будем не скачивать, а смотреть через картографический сервис IGN. Для сервиса лицензия велит брать формулу из его собственного описания [4]. У сервиса ортофото PNOA там записано `CC BY 4.0 scne.es` [8].
 
-Той же лицензией, CC BY 4.0, пользуется и IDEAS, инфраструктура данных Principado de Asturias. Оттуда мы возьмём границу муниципалитета и приходы. Формула у IDEAS своя: «название продукта, год, CC-BY 4.0, Administración del Principado de Asturias» [6]. Для слоя административных единиц выходит:
+Той же лицензией, CC BY 4.0, пользуется и IDEAS, инфраструктура данных Principado de Asturias. Оттуда мы возьмём границу муниципалитета и приходы. Условия IDEAS просят назвать источником данных Administración del Principado de Asturias такими словами: «Origen de los datos: Administración del Principado de Asturias», со ссылкой на её официальный сайт, и указать дату последнего обновления данных [6]. Готовой формулы с названием продукта, как у IGN, там нет. Поэтому слова IDEAS мы пишем точно, а лицензию, название службы и год дописываем сами:
 
 ```
-Unidades Administrativas <year> CC-BY 4.0, Administración del Principado de Asturias
+Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, <year>)
 ```
+
+У одного слоя этой службы, границ муниципалитетов, в описании назван ещё один правообладатель: Instituto Geográfico Nacional [11]. Когда на карте или в расчёте есть эти границы, к подписи добавляем: `límites municipales: Instituto Geográfico Nacional (IGN)`.
 
 ## Вид второй: подпись и «дальше на тех же условиях» (ODbL)
 
@@ -170,7 +172,7 @@ Version 0.1, <date>. Every source the tool reads: what it is, where it is offere
 
 Copied exactly; `<date>` and `<year>` are filled in from the downloaded data.
 
-- D1: `Unidades Administrativas <year> CC-BY 4.0, Administración del Principado de Asturias`
+- D1: `Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, <year>)`, linked to [asturias.es](https://www.asturias.es/); for the municipal boundaries we add `límites municipales: Instituto Geográfico Nacional (IGN)`, the holder named in the description of that layer
 - D2: `© OpenStreetMap contributors`, linked to [openstreetmap.org/copyright](https://www.openstreetmap.org/copyright)
 - D3: the data as it is: `BTN <date> CC-BY 4.0 ign.es`; our results: `Obra derivada de BTN <date> CC-BY 4.0 ign.es`
 - D4: not required by the licence; we write `Derived from Dirección General del Catastro, INSPIRE Buildings, <date>`
@@ -233,7 +235,7 @@ linereach/
 
 ## Это интересно
 
-Данные IGN открыты не всегда. Нынешний порядок задала Orden FOM/2807/2015 от 18 декабря 2015 года. Она изменила прежнюю, FOM/956/2008, и сделала цифровые продукты IGN свободными и бесплатными при одном строгом условии: указать их происхождение и собственника [4][5]. Поэтому подпись IGN — не вежливость, а вся цена этих данных. И платим её мы тем, что пишем формулу точно.
+Данные IGN открыты не всегда. Нынешний порядок задала Orden FOM/2807/2015 от 18 декабря 2015 года. Она отменила и заменила прежнюю, FOM/956/2008, и сделала цифровые продукты IGN свободными и бесплатными при одном строгом условии: указать их происхождение и собственника [4][5]. Поэтому подпись IGN — не вежливость, а вся цена этих данных. И платим её мы тем, что пишем формулу точно.
 
 ## Секреты программиста
 
@@ -307,7 +309,7 @@ linereach/
 © OpenStreetMap contributors (openstreetmap.org/copyright)
 Obra derivada de BTN <date> CC-BY 4.0 ign.es
 CC BY 4.0 scne.es
-Unidades Administrativas <year> CC-BY 4.0, Administración del Principado de Asturias
+Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, <year>)
 Derived from Dirección General del Catastro, INSPIRE Buildings, <date>
 ```
 
@@ -345,8 +347,9 @@ Derived from Dirección General del Catastro, INSPIRE Buildings, <date>
 3. OpenStreetMap Foundation, «Licence and Legal FAQ»: Derivative Database, Produced Work, публичное использование. <https://osmfoundation.org/wiki/Licence/Licence_and_Legal_FAQ> (открыто 06.12.2026).
 4. Instituto Geográfico Nacional, «Licencia de los productos y servicios de datos geográficos producidos por el IGN…»: CC BY 4.0, формула подписи, «Obra derivada de», подпись сервиса из `<AccessConstraints>`. <https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf> (открыто 06.12.2026).
 5. Orden FOM/2807/2015, de 18 de diciembre, por la que se aprueba la política de difusión pública de la información geográfica generada por la Dirección General del Instituto Geográfico Nacional. BOE núm. 309, 26.12.2015. <https://www.boe.es/boe/dias/2015/12/26/pdfs/BOE-A-2015-14129.pdf>
-6. IDEAS, Principado de Asturias, «Licencias y términos de uso»: CC BY 4.0 и формула подписи. <https://ideas.asturias.es/licencias-terminos-uso> (открыто 06.12.2026).
+6. IDEAS, Principado de Asturias, «Licencias y términos de uso»: CC BY 4.0, слова «Origen de los datos: Administración del Principado de Asturias» и дата последнего обновления. <https://ideas.asturias.es/licencias-terminos-uso> (открыто 14.12.2026).
 7. Dirección General del Catastro, «Licencia de acceso y uso de los servicios y conjuntos de datos INSPIRE de la Dirección General del Catastro», versión 1.0, julio 2016. <https://www.catastro.hacienda.gob.es/webinspire/documentos/Licencia.pdf> (открыто 06.12.2026).
 8. IGN, картографический сервис WMS ортофото PNOA (`pnoa-ma`), описание сервиса (GetCapabilities): `<AccessConstraints>CC BY 4.0 scne.es</AccessConstraints>`. <https://www.ign.es/wms-inspire/pnoa-ma?request=GetCapabilities&service=WMS> (открыто 06.12.2026).
 9. GitHub Flavored Markdown Spec, раздел «Links». <https://github.github.com/gfm/#links>
 10. LineReach, реестр данных (`docs/DATA.md`) — для сверки. <https://github.com/ElviraGD-lab/linereach>
+11. IDEAS, служба «Unidades Administrativas», описание слоя «Concejos»: правообладатель Instituto Geográfico Nacional (IGN). <https://sig.asturias.es/servicios/rest/services/UnidadesAdministrativas/MapServer/2> (открыто 14.12.2026).

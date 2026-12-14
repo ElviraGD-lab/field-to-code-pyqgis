@@ -295,7 +295,7 @@ EPSG:7030 — эллипсоид WGS 84. Для площади муниципа�
 # Area of one municipality, measured three ways, against the official figure.
 # Run it from the Python Console editor (Run Script), with linereach_lena.qgz open,
 # after the municipality search script (it provides find_by_code).
-# Data: Unidades Administrativas 2026 CC-BY 4.0, Administración del Principado de Asturias.
+# Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN).
 # Official area: SADEI, Evolución de la superficie municipal, 2026 (from IGN boundary lines,
 # ETRS89 Lambert Azimuthal Equal Area), Lena 318.196 km2.
 
@@ -368,7 +368,7 @@ LENA (33033)
 
 ## Данные урока
 
-- Граница: Unidades Administrativas, служба WFS IDEAS, CC BY 4.0. Подпись: «Unidades Administrativas 2026 CC-BY 4.0, Administración del Principado de Asturias».
+- Граница: Unidades Administrativas, служба WFS IDEAS, CC BY 4.0. Подпись: «Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN)».
 - Официальная площадь: SADEI, «Evolución de la superficie municipal», 2026, по данным IGN [5]. Набор опубликован Principado de Asturias в национальном каталоге открытых данных с лицензией CC BY 4.0: использовать можно, указывая источник [7].
 
 ## Это интересно

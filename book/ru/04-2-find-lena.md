@@ -311,10 +311,10 @@ layer.selectedFeatureCount()
 Lena на карте стала жёлтой: так QGIS показывает выделенные объекты.
 
 ```{figure} ../images/ch04-02-lena-selected.png
-:alt: Слой муниципалитетов, Lena выделена жёлтым. Unidades Administrativas 2026 CC-BY 4.0, Administración del Principado de Asturias
+:alt: Слой муниципалитетов, Lena выделена жёлтым. Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN)
 :width: 80%
 
-Слой муниципалитетов, Lena выделена жёлтым. Unidades Administrativas 2026 CC-BY 4.0, Administración del Principado de Asturias.
+Слой муниципалитетов, Lena выделена жёлтым. Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN).
 ```
 
 Снимем выделение:
@@ -363,7 +363,7 @@ layer.selectedFeatureCount()
 # and select it on the map.
 # Run it from the Python Console editor (Run Script), with linereach_lena.qgz open
 # and the municipalities layer in the project.
-# Data: Unidades Administrativas 2026 CC-BY 4.0, Administración del Principado de Asturias.
+# Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN).
 
 
 def find_by_code(layer: QgsVectorLayer, code_field: str, code: int) -> QgsFeature:
@@ -471,7 +471,7 @@ len(codes), len(set(codes)), min(codes), max(codes)
 
 ## Данные урока
 
-Unidades Administrativas, служба WFS IDEAS, Principado de Asturias, CC BY 4.0 [6]. Подпись под картой или таблицей: «Unidades Administrativas 2026 CC-BY 4.0, Administración del Principado de Asturias». Для сверки кодов — официальный перечень муниципалитетов INE [5].
+Unidades Administrativas, служба WFS IDEAS, Principado de Asturias, CC BY 4.0 [6]. Подпись под картой или таблицей: «Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN)». Для сверки кодов — официальный перечень муниципалитетов INE [5].
 
 ## Это интересно
 

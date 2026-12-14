@@ -49,7 +49,7 @@ Del зависит от напряжения линии, но не от того
 | 220 кВ | 245 | 1,70 |
 | 400 кВ | 420 | 2,80 |
 
-Числа сверены по тексту нормы, который приводит руководство министерства: таблица 1 — стр. 2–3, таблица 15 — стр. 49, п. 5.12.2 — стр. 66 [2].
+Числа сверены по тексту нормы, который приводит руководство министерства: таблица 1 — стр. 2–3, таблица 15 — стр. 49, п. 5.12.2 — стр. 66–67 [2].
 
 ## Картина урока: как Python читает строку
 
@@ -500,7 +500,7 @@ print(round(0.5), round(1.5), round(2.5), round(3.5))
 0 2 2 4
 ```
 
-Смысл в том, что так ошибки округления в большой сумме гасят друг друга. 0,5 + 1,5 + 2,5 + 3,5 = 8; к чётному получается 0 + 2 + 2 + 4 = 8, а «половина всегда вверх» дала бы 1 + 2 + 3 + 4 = 10.
+`print` принимает несколько значений через запятую и печатает их в одну строку через пробел. Смысл округления к чётному в том, что так ошибки округления в большой сумме гасят друг друга. 0,5 + 1,5 + 2,5 + 3,5 = 8; к чётному получается 0 + 2 + 2 + 4 = 8, а «половина всегда вверх» дала бы 1 + 2 + 3 + 4 = 10.
 
 ## Секреты программиста
 
@@ -672,7 +672,7 @@ EPSG:25830
 ## Источники
 
 1. Real Decreto 223/2008, de 15 de febrero, ITC-LAT 07 «Líneas aéreas con conductores desnudos»: п. 1.2, таблица 1; п. 5.2, таблица 15; п. 5.12.2. BOE-A-2008-5269, консолидированный текст. <https://www.boe.es/eli/es/rd/2008/02/15/223/con> (открыто 03.12.2026).
-2. Ministerio de Industria, «Guía Técnica de Aplicación ITC-LAT 07», редакция 2, апрель 2019: текст нормы с пояснениями. Таблица 1 — стр. 2–3, таблица 15 — стр. 49, п. 5.12.2 — стр. 66. <https://industria.gob.es/Calidad-Industrial/seguridadindustrial/instalacionesindustriales/lineas-alta-tension/Paginas/lineas-alta-tension.aspx> (числа сверены 04.12.2026).
+2. Ministerio de Industria, «Guía Técnica de Aplicación ITC-LAT 07», редакция 2, апрель 2019: текст нормы с пояснениями. Таблица 1 — стр. 2–3, таблица 15 — стр. 49, п. 5.12.2 — стр. 66–67. <https://industria.gob.es/Calidad-Industrial/seguridadindustrial/instalacionesindustriales/lineas-alta-tension/Paginas/lineas-alta-tension.aspx> (числа сверены 04.12.2026).
 3. Python Software Foundation, «The Python Tutorial», 3.1.1 Numbers. <https://docs.python.org/3/tutorial/introduction.html#numbers>
 4. Python Software Foundation, «The Python Tutorial», 15. Floating-Point Arithmetic: Issues and Limitations. <https://docs.python.org/3/tutorial/floatingpoint.html>
 5. Python Software Foundation, «Built-in Functions»: `max`, `min`, `round`, `type`, `print`, `help`. <https://docs.python.org/3/library/functions.html>

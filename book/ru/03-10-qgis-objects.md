@@ -480,7 +480,7 @@ import csv
 # Distance bands: read from the LineReach settings file config/distance_bands.csv;
 # a band includes its lower boundary and excludes its upper one.
 # Road speeds: LineReach settings, config/road_speeds.csv: legal limits for
-# vehicles over 3,500 kg, Reglamento General de Circulacion, articles 48 and 50
+# lorries, Reglamento General de Circulacion, articles 48 and 50
 # (assumption A7). Road classes are OpenStreetMap 'highway' values.
 
 # Settings
@@ -832,11 +832,11 @@ ValueError: distance_bands.csv, band 2: starts at 12.0 m, but the band before en
 
 **`TypeError: DistanceBand.__init__() takes 4 positional arguments but 5 were given`** — в `def __init__` забыли `self`. Python всё равно подставляет объект первым, и параметров оказывается на один больше, чем написано.
 
-**`NameError: name 'self' is not defined`** внутри метода — в `def contains` забыли параметр `self`, а в теле им пользуемся.
+**`TypeError: DistanceBand.contains() takes 1 positional argument but 2 were given`** — в `def contains` забыли параметр `self`. Причина та же: Python подставляет объект первым, и значений приходит на одно больше, чем написано параметров.
 
 **`TypeError: 'DistanceBand' object is not subscriptable`** — интервал читаем по-словарному, `band["to_m"]`. Теперь это `band.to_m`. Так чаще всего бывает в своём коде, который писали до переделки: в задании или в собственном скрипте.
 
-**`AttributeError: 'DistanceBand' object has no attribute 'to-m'`** — опечатка в имени графы. Сравним с графами класса: `band`, `from_m`, `to_m`, `label`.
+**`AttributeError: 'DistanceBand' object has no attribute 'to_n'. Did you mean: 'to_m'?`** — опечатка в имени графы, `band.to_n`. Python сам подсказывает похожее имя. Сравним с графами класса: `band`, `from_m`, `to_m`, `label`.
 
 **`SyntaxError: multiple statements found while compiling a single statement`** — в одну ячейку консоли вставили две отдельные команды, например строку `x = {}` и цикл `for` под ней. Консоль принимает одну команду за раз: вставим их по очереди.
 
@@ -982,4 +982,4 @@ None
 4. Python Software Foundation, «code — Interpreter base classes»: `InteractiveInterpreter`, пространство имён с `__name__ = '__console__'`. <https://docs.python.org/3/library/code.html>
 5. QGIS Python API 4.4, класс `QgsProject`, метод `instance()`. <https://qgis.org/pyqgis/4.4/core/QgsProject.html>
 6. QGIS Python API 4.4, класс `QgsVectorLayer`: `isValid()`, `name()`, `crs()`, `featureCount()`. <https://qgis.org/pyqgis/4.4/core/QgsVectorLayer.html>
-7. PyQGIS Developer Cookbook, Loading Layers, Memory provider. <https://docs.qgis.org/4.4/en/docs/pyqgis_developer_cookbook/loadlayer.html>
+7. PyQGIS Developer Cookbook, Using Vector Layers, Memory provider. <https://docs.qgis.org/4.4/en/docs/pyqgis_developer_cookbook/vector.html>

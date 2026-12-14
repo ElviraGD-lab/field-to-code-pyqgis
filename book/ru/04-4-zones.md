@@ -514,7 +514,7 @@ from_file.isValid(), from_file.featureCount(), from_file.providerType(), from_fi
 # Boundary of one municipality and the zones around it, saved to output/boundary.gpkg.
 # Run it from the Python Console editor (Run Script), with linereach_lena.qgz open
 # and the municipalities layer in the project.
-# Data: Unidades Administrativas 2026 CC-BY 4.0, Administración del Principado de Asturias.
+# Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN).
 # Margins: LineReach specification, section 3: lines 1 km, roads and fire stations 20 km.
 
 import math
@@ -677,10 +677,10 @@ boundary_geometry.buffer(20000, 5).area() / 1_000_000
 **Мышкой.** Включим привязку (**Project → Snapping Options…**, кнопка с магнитом, **All Layers**), затем инструмент **Measure Line** (**View → Measure → Measure Line**). В окне **Measure** выберем единицы **meters** и переключатель **Cartesian**: зону мы строили на плоскости, на ней и меряем. Щёлкнем по границе Lena на прямом участке, потом по краю слоя зоны 1 км точно напротив, и закончим правым щелчком.
 
 ```{figure} ../images/ch04-04-measure-1km.png
-:alt: Окно Measure и линия измерения от границы Lena до края зоны 1 км: 1000,000 м. Unidades Administrativas 2026 CC-BY 4.0, Administración del Principado de Asturias
+:alt: Окно Measure и линия измерения от границы Lena до края зоны 1 км: 1000,000 м. Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN)
 :width: 80%
 
-Окно **Measure** и линия измерения от границы Lena до края зоны 1 км: 1000,000 м. Unidades Administrativas 2026 CC-BY 4.0, Administración del Principado de Asturias.
+Окно **Measure** и линия измерения от границы Lena до края зоны 1 км: 1000,000 м. Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN).
 ```
 
 По кратчайшему пути на прямом участке границы выходит 1000 м. Если второй щелчок попал не точно напротив, число будет больше: наискосок дальше.
@@ -688,10 +688,10 @@ boundary_geometry.buffer(20000, 5).area() / 1_000_000
 У слоя зоны 20 км ровно 20 000 м мышкой не выходит. Причин две. Привязка ведёт линию от вершины к вершине, а это редко кратчайший путь. И сам край зоны на скруглениях проходит чуть ближе запаса: дугу инструмент рисует отрезками, а отрезок срезает дугу.
 
 ```{figure} ../images/ch04-04-measure-20km.png
-:alt: Линия измерения от вершины на краю зоны 20 км до вершины границы Lena: 20 126,959 м. Unidades Administrativas 2026 CC-BY 4.0, Administración del Principado de Asturias
+:alt: Линия измерения от вершины на краю зоны 20 км до вершины границы Lena: 20 126,959 м. Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN)
 :width: 80%
 
-Линия измерения от вершины на краю зоны 20 км до вершины границы Lena: 20 126,959 м. Unidades Administrativas 2026 CC-BY 4.0, Administración del Principado de Asturias.
+Линия измерения от вершины на краю зоны 20 км до вершины границы Lena: 20 126,959 м. Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN).
 ```
 
 Сколько срезает отрезок, посчитаем сами. Пять отрезков на четверть окружности — это 90° / 5 = 18° на каждый. Концы отрезка лежат на окружности, ровно на расстоянии запаса от угла границы. Середина отрезка к углу ближе: до неё запас, умноженный на косинус половины угла, то есть 9°. Функция `math.cos` ждёт угол в радианах, а градусы в радианы переводит `math.radians`:

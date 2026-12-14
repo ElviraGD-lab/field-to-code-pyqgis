@@ -403,7 +403,7 @@ print(f"bands as worked out by hand: {bands == expected_bands}")
 # Distance bands: LineReach settings, config/distance_bands.csv;
 # a band includes its lower boundary and excludes its upper one.
 # Road speeds: LineReach settings, config/road_speeds.csv: legal limits for
-# vehicles over 3,500 kg, Reglamento General de Circulacion, articles 48 and 50
+# lorries, Reglamento General de Circulacion, articles 48 and 50
 # (assumption A7). Road classes are OpenStreetMap 'highway' values.
 
 # Take the data
@@ -692,7 +692,7 @@ None
 | positional argument (позиционный аргумент) | аргумент, который попадает в графу по своему месту |
 | local name (локальное имя) | имя внутри функции; снаружи его нет |
 | docstring (строка описания) | строка в тройных кавычках под `def`, её показывает `help` |
-| type hint (подсказка типа) | подпись к графе и ответу: `distance_m: float`, `-> int \| None`; Python её не проверяет |
+| type hint (подсказка типа) | подпись к графе и ответу: `distance_m: float`, `-> int \| None`; `dict[int \| None, int]` — словарь «интервал → число домов»; Python её не проверяет |
 | `nan` (not a number) | особое дробное значение «не число»; любое сравнение с ним отвечает «нет» |
 | refactoring (рефакторинг) | переделка кода без изменения его ответов |
 | pure function (чистая функция) | функция, у которой ответ зависит только от входа и которая ничего вокруг не меняет |
@@ -763,7 +763,7 @@ NameError: name 'result' is not defined
 
 ## Три задания
 
-1. Напишите функцию `is_near`, которая получает номер интервала (или `None`) и отвечает `True`, если дом ближе 25 метров, то есть в интервале 1 или 2. Посчитайте ей, сколько из семи домов ближе 25 м.
+1. Напишите функцию `is_near`, которая получает номер интервала (или `None`) и отвечает `True`, если дом ближе 25 метров, то есть в интервале 1 или 2. Посчитайте с её помощью, сколько из семи домов ближе 25 м.
 
 :::{dropdown} Ответ
 ```python
@@ -818,5 +818,5 @@ sum([d < 25 for d in distances_m])
 5. G. van Rossum, J. Lehtosalo, Ł. Langa, «PEP 484 — Type Hints»: подсказки доступны во время работы программы, но типы при этом не проверяются. <https://peps.python.org/pep-0484/>
 6. Python Software Foundation, «Built-in Types», Union Type (`X | Y`, с Python 3.10); PEP 604. <https://docs.python.org/3/library/stdtypes.html#types-union> ; <https://peps.python.org/pep-0604/>
 7. G. van Rossum, B. Warsaw, A. Coghlan, «PEP 8 — Style Guide for Python Code»: пустые строки и имена функций. <https://peps.python.org/pep-0008/>
-8. M. Kuhn, «QGIS macOS builds for 3.44», рассылка qgis-psc, 19.11.2025: в сборке QGIS 3.44 для macOS Python 3.12.11. <https://lists.osgeo.org/pipermail/qgis-psc/2025-November/010681.html>
+8. M. Kuhn, «QGIS macOS builds for 3.44», рассылка qgis-psc, 19.11.2025: в сборке QGIS 3.44 для macOS Python 3.12.11. <https://lists.osgeo.org/pipermail/qgis-psc/2025-November/010680.html>
 9. Python Software Foundation, «PEP 257 — Docstring Conventions». <https://peps.python.org/pep-0257/>

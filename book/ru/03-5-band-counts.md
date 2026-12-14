@@ -10,9 +10,9 @@ title: "Сколько домов в каждом интервале"
 
 ## Что мы хотим узнать
 
-Для отчёта список `[1, 2, 2, 3, 4, 5, 5]` неудобен: в Lena таких чисел будут тысячи. Нужна таблица: интервал — сколько в нём домов. Таблица, в которой значение ищут по названию, нужна и для второй задачи инструмента — времени доезда. Скорость на участке дороги зависит от класса дороги, и скорости по классам лежат в файле скоростей. По названию класса надо найти скорость, а по скорости посчитать минуты.
+Для отчёта список `[1, 2, 2, 3, 4, 5, 5]` неудобен: в настоящем расчёте таких чисел будет столько же, сколько домов. Нужна таблица: интервал — сколько в нём домов. Таблица, в которой значение ищут по названию, нужна и для второй задачи инструмента — времени доезда. Скорость на участке дороги зависит от класса дороги, и скорости по классам лежат в файле скоростей. По названию класса надо найти скорость, а по скорости посчитать минуты.
 
-Обе задачи — один и тот же инструмент Python: **словарь**. Код снова относится к ядру, карта не нужна. Шаги:
+Обе задачи решает один и тот же инструмент Python: **словарь**. Код снова относится к ядру, карта не нужна. Шаги:
 
 1. **Берём данные** — подписи интервалов и скорости по классам дорог из файла интервалов и файла скоростей, класс и длина одного участка дороги.
 2. **Считаем** — число домов в каждом интервале и время на участке.
@@ -31,7 +31,7 @@ title: "Сколько домов в каждом интервале"
 
 Скачивать ничего не нужно: оба файла настроек лежат в нашей папке инструмента. Откроем их в VS Code и перепишем значения в код руками. Код, который читает такие файлы сам, появится, когда до этого дойдёт расчёт.
 
-Вспомним, что за числа в `road_speeds.csv`. Это предельные скорости испанских правил дорожного движения для машин тяжелее 3,5 тонны, по типу дороги. У каждой строки в столбце `source` стоит статья закона, а где закона нет — слова «none: our choice» [2][9]. Время, посчитанное по пределам, — нижняя граница настоящего времени: так записано в допущении A7 [6]. Классы дорог — это значения тега `highway` в OpenStreetMap: `primary` — главная дорога, `tertiary` — дорога между посёлками, `track` — грунтовая дорога для сельхозтехники и леса [5].
+Вспомним, что за числа в `road_speeds.csv`. Это предельные скорости испанских правил дорожного движения для грузовиков, по типу дороги. У каждой строки в столбце `source` стоит статья закона, а где закона нет — слова «none: our choice» [2][9]. Время, посчитанное по пределам, почти всегда нижняя граница настоящего времени; два исключения записаны в допущении A7 [6]. Классы дорог — это значения тега `highway` в OpenStreetMap: `primary` — главная дорога, `tertiary` — дорога между посёлками, `track` — грунтовая дорога для сельхозтехники и леса [5].
 
 ## Картина урока: справочник
 
@@ -492,7 +492,7 @@ else:
 # Distance bands: LineReach settings, config/distance_bands.csv;
 # a band includes its lower boundary and excludes its upper one.
 # Road speeds: LineReach settings, config/road_speeds.csv: legal limits for
-# vehicles over 3,500 kg, Reglamento General de Circulacion, articles 48 and 50
+# lorries, Reglamento General de Circulacion, articles 48 and 50
 # (assumption A7). Road classes are OpenStreetMap 'highway' values.
 
 # Take the data
@@ -837,7 +837,7 @@ int(voltage_tag.split(";")[0]) / 1000
 ## Источники
 
 1. LineReach, файл интервалов `config/distance_bands.csv`; для сверки: <https://github.com/ElviraGD-lab/linereach/blob/main/config/distance_bands.csv>
-2. LineReach, файл скоростей `config/road_speeds.csv`: предельные скорости для машин тяжелее 3,5 т, источник каждого значения в столбце `source`; для сверки: <https://github.com/ElviraGD-lab/linereach/blob/main/config/road_speeds.csv>
+2. LineReach, файл скоростей `config/road_speeds.csv`: предельные скорости для грузовиков, источник каждого значения в столбце `source`; для сверки: <https://github.com/ElviraGD-lab/linereach/blob/main/config/road_speeds.csv>
 3. Python Software Foundation, «The Python Tutorial», 5.5 Dictionaries. <https://docs.python.org/3/tutorial/datastructures.html#dictionaries>
 4. Python Software Foundation, «Built-in Types», Mapping Types — dict (`get`, `items`, `values`). <https://docs.python.org/3/library/stdtypes.html> ; «The Python Tutorial», 5.6 Looping Techniques. <https://docs.python.org/3/tutorial/datastructures.html#looping-techniques>
 5. OpenStreetMap Wiki, Key:highway (значения `primary`, `tertiary`, `track`, `path`), открыто 06.12.2026. <https://wiki.openstreetmap.org/wiki/Key:highway>

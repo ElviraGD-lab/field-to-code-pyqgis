@@ -66,7 +66,7 @@ linereach_lena/
 
 ## Спрашиваем проект о себе
 
-Откроем Python Console (**Plugins → Python Console**) и спросим у проекта, где он лежит:
+Откроем Python Console (**Plugins → Python Console**) и спросим у проекта, где он лежит (ответы в этом уроке — наши [1]):
 
 ```python
 QgsProject.instance().fileName()

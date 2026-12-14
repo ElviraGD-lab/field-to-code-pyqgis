@@ -108,7 +108,7 @@ band,from_m,to_m,label
 | что с домом на 12 м | попадает не в тот интервал, и никто об этом не знает | расчёта нет, пока файл не исправлен |
 | сколько стоит найти ошибку | неизвестно: может, никогда | минута: открыть файл, строка 3 |
 
-Для инструмента, по которому будут решать, куда ехать первыми, тихий вариант недопустим. Поэтому сегодня мы учимся не избегать ошибок, а делать их **громкими и с адресом**.
+Для инструмента, который должен помогать решать, куда ехать первыми, тихий вариант недопустим. Поэтому сегодня мы учимся не избегать ошибок, а делать их **громкими и с адресом**.
 
 Где будет новый код: чтение и приёмка файла интервалов — правило инструмента, карта для него не нужна, значит, оно пойдёт в ядро. А путь к файлу интервалов скрипт проверки возьмёт у проекта QGIS.
 
@@ -376,7 +376,7 @@ if number > 1 and band["from_m"] != bands[number - 2]["to_m"]:
     raise ValueError(f"{where}: starts at {band['from_m']} m, but the band before ends at {bands[number - 2]['to_m']} m")
 ```
 
-`raise` сразу останавливает функцию, как `return`, только вместо ответа поднимает ошибку. Строки ниже не выполняются, и весь расчёт тоже.
+`raise` сразу останавливает функцию, как `return`, только вместо ответа поднимает ошибку. Строки ниже не выполняются, и весь расчёт тоже. В примере `number` — номер интервала по порядку, с единицы, а места в списке считаются с нуля, поэтому предыдущий интервал — это `bands[number - 2]`.
 
 Чтобы пометка называла строку файла, нужен номер строки. Его даёт встроенная функция `enumerate`, «пронумеровать» [5]:
 
@@ -456,7 +456,7 @@ import csv
 # Distance bands: read from the LineReach settings file config/distance_bands.csv;
 # a band includes its lower boundary and excludes its upper one.
 # Road speeds: LineReach settings, config/road_speeds.csv: legal limits for
-# vehicles over 3,500 kg, Reglamento General de Circulacion, articles 48 and 50
+# lorries, Reglamento General de Circulacion, articles 48 and 50
 # (assumption A7). Road classes are OpenStreetMap 'highway' values.
 
 # Settings
@@ -588,12 +588,13 @@ def segment_minutes(segment_km: float, speed_kmh: float | None) -> float | None:
 |---|---|
 | `with open(...) as f:` | открывает журнал; закроет сам, когда блок кончится |
 | `reader = csv.DictReader(f)` | читает файл по графам; первая строка — названия граф |
-| `if reader.fieldnames != columns: raise` | сначала сверяем заголовок: если граф не тех, дальше читать бессмысленно |
+| `if reader.fieldnames != columns: raise` | сначала сверяем заголовок: если графы не те, дальше читать бессмысленно |
 | `for line_number, row in enumerate(reader, start=2):` | по строкам файла, с номером строки |
 | `where = f"{path.name}, line {line_number}"` | адрес для пометок: «файл, строка» |
 | `to_number(...)` для трёх числовых граф | текст → число, пустая → `None`, ошибка → остановка с адресом |
 | `"band": int(band_number)` | номер пришёл текстом `'1'`, `to_number` дала `1.0`, `int` делает из неё целое `1`, как ключи подписей |
 | `bands.append({...})` | интервал в виде словаря кладём в список |
+| `if not bands: raise` | пустой список Python считает за «нет»: в файле нет ни одного интервала, считать нечем |
 | второй цикл `for number, band in enumerate(bands, start=1):` | журнал прочитан целиком, проверяем правило интервалов по таблице кирпичика 4 |
 | `return bands` | сюда доходим, только если все проверки пройдены |
 
@@ -838,11 +839,14 @@ FileNotFoundError: [Errno 2] No such file or directory: '/Users/admin/projects/f
 ```
 Traceback (most recent call last):
   File "<input>", line 1, in <module>
-  File "Untitled-2", line 13, in <module>
+  File ".../scripts/check_core.py", line 15, in <module>
+    bands = core.read_bands(bands_file)
+  File ".../scripts/linereach_core.py", line 78, in read_bands
+    with open(path, encoding="utf-8", newline="") as f:
 FileNotFoundError: [Errno 2] No such file or directory: '/Users/admin/projects/field-to-code-pyqgis-ru/linereach/config/distance_bands.csv'
 ```
 
-Проверяем: есть ли в папке инструмента папка `config` и в ней `distance_bands.csv` (раздел «Подготовка»); лежат ли папка инструмента и рабочая папка рядом; так ли называются папки и файл; открыт ли проект QGIS `linereach_lena.qgz` — адрес собирается от него. `Untitled-2` во второй строке следа значит, что запускался несохранённый файл из редактора, его временная копия.
+Проверяем: есть ли в папке инструмента папка `config` и в ней `distance_bands.csv` (раздел «Подготовка»); лежат ли папка инструмента и рабочая папка рядом; так ли называются папки и файл; открыт ли проект QGIS `linereach_lena.qgz` — адрес собирается от него.
 
 **В ячейке не число:**
 
