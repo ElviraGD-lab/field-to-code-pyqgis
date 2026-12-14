@@ -188,6 +188,9 @@ fatal: The current branch main has no upstream branch.
 To push the current branch and set the remote as upstream, use
 
     git push --set-upstream origin main
+
+To have this happen automatically for branches without a tracking
+upstream, see 'push.autoSetupRemote' in 'git help config'.
 ```
 
 Git now knows the address. But it does not know which branch on GitHub our `main` is linked to. The first time, this is said explicitly. The short form of `--set-upstream` is `-u`:
@@ -216,7 +219,7 @@ We read the last three lines; the rest is the count of packed data:
 
 | Line | What it means |
 |---|---|
-| `To <https://github.com/…>` | where it was sent |
+| `To https://github.com/…` | where it was sent |
 | `* [new branch]      main -> main` | a branch `main` was created on GitHub from our `main` |
 | `branch 'main' set up to track 'origin/main'` | the link is remembered: from now on `git push` is enough |
 

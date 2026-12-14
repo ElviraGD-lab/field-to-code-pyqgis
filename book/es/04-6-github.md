@@ -188,6 +188,9 @@ fatal: The current branch main has no upstream branch.
 To push the current branch and set the remote as upstream, use
 
     git push --set-upstream origin main
+
+To have this happen automatically for branches without a tracking
+upstream, see 'push.autoSetupRemote' in 'git help config'.
 ```
 
 La dirección git ya la conoce. Pero no sabe con qué rama de GitHub está enlazada nuestra `main`. La primera vez hay que decirlo de forma explícita. La forma corta de `--set-upstream` es `-u`:
@@ -216,7 +219,7 @@ Leemos las tres últimas líneas; lo demás es la cuenta de los datos empaquetad
 
 | Línea | Qué significa |
 |---|---|
-| `To <https://github.com/…>` | adónde se ha enviado |
+| `To https://github.com/…` | adónde se ha enviado |
 | `* [new branch]      main -> main` | en GitHub se ha creado la rama `main` a partir de nuestra `main` |
 | `branch 'main' set up to track 'origin/main'` | el enlace ha quedado recordado: en adelante basta con `git push` |
 
