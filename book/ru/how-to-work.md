@@ -98,4 +98,4 @@ QGIS с самого начала: мы считаем, что слой, таб�
 4. QGIS, страница загрузки: <https://qgis.org/download/>
 5. Лицензия Apache 2.0: <https://www.apache.org/licenses/LICENSE-2.0>
 6. Лицензия CC BY 4.0: <https://creativecommons.org/licenses/by/4.0/>
-7. Лицензия GPL, версия 2: <https://www.gnu.org/licenses/old-licenses/gpl-2.0.html>
+7. Лицензия GPL, версия 2 или более поздняя (GPL-2.0-or-later), текст на странице SPDX: <https://spdx.org/licenses/GPL-2.0-or-later.html> (открыто 15.12.2026).
