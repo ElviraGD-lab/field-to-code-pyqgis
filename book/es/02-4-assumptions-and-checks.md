@@ -8,7 +8,7 @@ Tenemos dos carpetas. `linereach_lena` es la carpeta de trabajo para Lena: el pr
 
 ## Qué queremos saber
 
-Hoy aparecerán en la carpeta de la herramienta otros dos documentos. El primero, los supuestos: cada simplificación que hacemos, por qué, hacia qué lado desplaza la respuesta y qué comprobación puede atraparla. El segundo, las reglas de comprobación: cómo vamos a comprobar el resultado y qué consideramos de antemano un fallo. El segundo documento lo escribimos ahora, cuando todavía no se ha descargado ninguna capa, y le ponemos fecha. Por qué es tan importante lo vemos con detalle.
+Hoy aparecerán en la carpeta de la herramienta otros dos documentos. El primero, los supuestos: cada simplificación que hacemos, por qué, hacia qué lado desplaza la respuesta y qué comprobación puede atraparla. El segundo, las reglas de comprobación: cómo vamos a comprobar el resultado y qué consideramos de antemano un fallo. El segundo documento lo escribimos ahora, antes de descargar los datos para el cálculo, y le ponemos fecha. Por qué es tan importante lo vemos con detalle.
 
 Al terminar la lección, en `linereach` estarán `docs/ASSUMPTIONS.md` y `CHECKS.md`.
 
@@ -138,7 +138,7 @@ Imaginemos que hemos calculado, hemos abierto el mapa y hemos visto que junto a 
 En ciencia, esta trampa se conoce desde hace tiempo. Brian Nosek y sus colegas escriben en el artículo «The preregistration revolution» que mezclar la comprobación de predicciones con la explicación de lo ya visto es peligroso, y que este error es difícil de evitar por los sesgos corrientes del pensamiento, como el de «a toro pasado todo es evidente». Y proponen una salida: definir las preguntas de la investigación y el plan de análisis antes de ver los resultados. Eso se llama registro previo [3].
 
 Para nosotros significa tres cosas:
-- las reglas de comprobación las escribimos ahora, cuando no se ha descargado ninguna capa;
+- las reglas de comprobación las escribimos ahora, antes de descargar los datos para el cálculo;
 - en cada regla está escrito de antemano qué cuenta como fallo;
 - el archivo lleva fecha, y las reglas solo se pueden cambiar a la vista: con una anotación del cambio, su fecha y su motivo, y el resultado con las dos versiones.
 
@@ -191,7 +191,9 @@ Después, la comprobación principal, de contenido. Recorremos los supuestos y, 
 
 Casi cada simplificación tiene una comprobación que puede atraparla. Donde no la hay, se dice claramente: A1 es una decisión nuestra, y la diferencia entre personas y viviendas no la atrapará nada, porque no contamos personas. Por tanto, ningún sitio donde un error pueda esconderse se ha quedado sin señalar. Lo comprobamos también en sentido contrario: cada regla de comprobación atrapa al menos un supuesto o un error directo de cálculo. Por ejemplo, las sumas atrapan un error del código cuando un edificio se cuenta dos veces o se pierde.
 
-Más tarde, el 7 de diciembre de 2026, antes aún de descargar las capas para el cálculo, LineReach study, nuestro estudio hecho con esta herramienta, se registró de antemano en el registro abierto OSF: doi:10.17605/OSF.IO/2CF6X. Allí están las preguntas de LineReach study, el plan de cálculo y estas reglas de comprobación, y el enlace al registro está en el `CHECKS.md` del repositorio de LineReach [5].
+Más tarde, el 7 de diciembre de 2026, antes aún de descargar las capas para el cálculo, registramos de antemano nuestro estudio, LineReach study, en el registro abierto OSF: doi:10.17605/OSF.IO/2CF6X. Allí están las preguntas de LineReach study, el plan de cálculo y estas reglas de comprobación, y el enlace al registro está en el `CHECKS.md` del repositorio de LineReach [5].
+
+El registro dice también lo que hubo antes. El 29 de noviembre de 2026 hicimos un cálculo de prueba en Lena con un borrador temprano de la herramienta: sumamos las longitudes de las líneas en dos mapas y contamos los edificios junto a las líneas según cada uno. Los límites de los intervalos se eligieron después de ese cálculo. Por eso, en LineReach study, Lena es el caso en el que la herramienta se escribe y se ajusta, y el caso de confirmación es un segundo municipio, Cabrales: sus líneas, edificios y distancias no los abrimos hasta que esté lista una versión numerada de la herramienta. En el libro, todo el cálculo se hace de nuevo, paso a paso.
 
 Y el árbol de la carpeta de la herramienta:
 

@@ -38,7 +38,7 @@ band,from_m,to_m
 2,10,25
 ```
 
-Se lee igual que se leería en papel. La primera fila son los títulos de las columnas: el número del intervalo, desde cuántos metros y hasta cuántos. Cada fila siguiente es un intervalo. El formato está descrito en el documento RFC 4180 [4], y sus reglas son pocas:
+Se lee igual que se leería en papel. La primera fila son los títulos de las columnas: el número del intervalo, desde cuántos metros y hasta cuántos. Cada fila siguiente es un intervalo. El formato está descrito en el documento RFC 4180 [4]. De él nos hacen falta tres reglas, y la cuarta, la del punto decimal, la añadimos nosotros: sobre cómo escribir los números, el RFC no dice nada.
 
 1. **Cada fila tiene tantas celdas como la fila de encabezado.** Aunque una celda esté vacía.
 2. **Una celda vacía es nada entre comas.** La fila `5,100,` significa: intervalo 5, desde 100 metros, sin límite superior.
@@ -100,7 +100,7 @@ Aquí hay tres preguntas, y las respondemos una a una.
 
 **En pocas palabras:** calculamos el tiempo para el vehículo principal de bomberos, un camión con agua y bomba, y tomamos para él los límites de velocidad de los camiones.
 
-La ley española divide los límites de velocidad por tipo de vehículo. Los vehículos de bomberos, según la norma europea EN 1846-1, se dividen en clases por masa: la clase ligera empieza en 3 toneladas, la media llega hasta 16 toneladas, y la pesada pasa de 16 toneladas [6]. Por tanto, un vehículo de bomberos puede estar tanto por debajo como por encima de las 3,5 toneladas: es el límite con el que la ley separa los camiones. Calculamos el tiempo para una autobomba de más de 3,5 toneladas, y para ella se aplica la columna de «camiones». Es una elección nuestra: para los vehículos ligeros los límites son más altos. La anotaremos en un supuesto.
+La ley española divide los límites de velocidad por tipo de vehículo: los turismos tienen su columna, los autobuses la suya, y los camiones y las furgonetas la suya, que es la más baja [1]. Los vehículos de bomberos son variados: según la norma europea EN 1846-1 se dividen en clases por masa, la clase ligera empieza en 3 toneladas, la media llega hasta 16 toneladas, y la pesada pasa de 16 toneladas [6]. Calculamos el tiempo para el principal, la autobomba. Es un camión, y para ella se aplica la columna de «camiones». Es una elección nuestra: si el parque sale con un vehículo que la ley trata como turismo, sus límites son más altos. Anotaremos la elección en un supuesto.
 
 ### Segunda pregunta: ¿de dónde tomar la velocidad?
 
@@ -117,7 +117,7 @@ Pero precisamente eso hace que el límite nos resulte cómodo. El tiempo de viaj
 
 Para el edificio A, el tiempo es casi correcto. Para el edificio B está subestimado, y sabemos hacia qué lado va el error. Un error de sentido conocido, como acordamos, también es conocimiento.
 
-Los propios límites están escritos en el RGC, en el texto consolidado del BOE [1]. Para los vehículos de más de 3,5 toneladas fuera de poblado, artículo 48.1.a:
+Los propios límites están escritos en el RGC, en el texto consolidado del BOE [1]. Para los camiones fuera de poblado, artículo 48.1.a:
 
 | Tipo de vía | Límite para camiones |
 |---|---|
@@ -195,7 +195,7 @@ En `docs/ASSUMPTIONS.md` sustituimos el apartado A7 y cambiamos la línea de ver
 ```markdown
 ## A7. Road speeds are a setting
 
-The speed for each road class is in `config/road_speeds.csv`, with its source. Speeds are the legal limits for vehicles over 3,500 kg (Reglamento General de Circulación, RGC, articles 48 and 50). Where an OSM class can be more than one legal road type, the higher limit is taken. Two classes have no legal limit of their own (`living_street`, `service`); their values are our choice and the file says so.
+The speed for each road class is in `config/road_speeds.csv`, with its source. Speeds are the legal limits for lorries (Reglamento General de Circulación, RGC, articles 48 and 50): the main fire engine, a tanker with a pump, is a lorry. Where an OSM class can be more than one legal road type, the higher limit is taken. Two classes have no legal limit of their own (`living_street`, `service`); their values are our choice and the file says so.
 
 **Effect.** Travel time is **understated** wherever the engine drives below the limit. Two exceptions: priority vehicles in an emergency may exceed the limits (RGC article 68), and a paved `track` is counted at the unpaved limit of 30 km/h. There the time may be overstated.
 
@@ -278,7 +278,7 @@ Los límites urbanos de España han cambiado hace muy poco. Hasta 2021, en la ma
 
 ## Tus datos
 
-Las velocidades dependen de la ley del país, y la nuestra es una sola para toda España, así que el archivo de velocidades sirve para cualquier municipio español. Pero hay dos sitios que conviene mirar pensando en el nuestro. Si en el municipio hay muchos caminos forestales y agrícolas asfaltados, la excepción de `track` pesa más que en Lena. Y si el parque de bomberos va en vehículos ligeros de hasta 3,5 toneladas, para ellos se aplica otra columna de la ley: 120 km/h en autopista y autovía y 90 km/h en carretera convencional [1]. Esa decisión se anota en el supuesto A7, no se corrige en silencio en el archivo.
+Las velocidades dependen de la ley del país, y la nuestra es una sola para toda España, así que el archivo de velocidades sirve para cualquier municipio español. Pero hay dos sitios que conviene mirar pensando en el nuestro. Si en el municipio hay muchos caminos forestales y agrícolas asfaltados, la excepción de `track` pesa más que en Lena. Y si el parque de bomberos sale con un vehículo que la ley trata como turismo o como pick-up, para él se aplica otra columna de la ley: 120 km/h en autopista y autovía y 90 km/h en carretera convencional [1]. Esa decisión se anota en el supuesto A7, no se corrige en silencio en el archivo.
 
 ## Tres preguntas para pensar
 

@@ -403,7 +403,7 @@ The whole file:
 # Distance bands: LineReach settings, config/distance_bands.csv;
 # a band includes its lower boundary and excludes its upper one.
 # Road speeds: LineReach settings, config/road_speeds.csv: legal limits for
-# vehicles over 3,500 kg, Reglamento General de Circulacion, articles 48 and 50
+# lorries, Reglamento General de Circulacion, articles 48 and 50
 # (assumption A7). Road classes are OpenStreetMap 'highway' values.
 
 # Take the data
@@ -692,7 +692,7 @@ The word "function" came into programming from mathematics, where a function has
 | positional argument | an argument that goes into a box by its place |
 | local name | a name inside a function; outside it, it does not exist |
 | docstring | a string in triple quotation marks under `def`; `help` shows it |
-| type hint | a label on a box and on the answer: `distance_m: float`, `-> int \| None`; Python does not check it |
+| type hint | a label on a box and on the answer: `distance_m: float`, `-> int \| None`; `dict[int \| None, int]` is a dictionary "band → number of buildings"; Python does not check it |
 | `nan` (not a number) | a special fractional value, "not a number"; any comparison with it answers "no" |
 | refactoring | reworking code without changing its answers |
 | pure function | a function whose answer depends only on its input and which changes nothing around it |
@@ -818,5 +818,5 @@ It agrees: three buildings, at 4.2, 10.0 and 24.9 m. The building exactly at 25 
 5. G. van Rossum, J. Lehtosalo, Ł. Langa, «PEP 484 — Type Hints»: the hints are available while the program runs, but the types are not checked. <https://peps.python.org/pep-0484/>
 6. Python Software Foundation, «Built-in Types», Union Type (`X | Y`, from Python 3.10); PEP 604. <https://docs.python.org/3/library/stdtypes.html#types-union> ; <https://peps.python.org/pep-0604/>
 7. G. van Rossum, B. Warsaw, A. Coghlan, «PEP 8 — Style Guide for Python Code»: blank lines and function names. <https://peps.python.org/pep-0008/>
-8. M. Kuhn, «QGIS macOS builds for 3.44», qgis-psc mailing list, 19.11.2025: the QGIS 3.44 build for macOS has Python 3.12.11. <https://lists.osgeo.org/pipermail/qgis-psc/2025-November/010681.html>
+8. M. Kuhn, «QGIS macOS builds for 3.44», qgis-psc mailing list, 19.11.2025: the QGIS 3.44 build for macOS has Python 3.12.11. <https://lists.osgeo.org/pipermail/qgis-psc/2025-November/010680.html>
 9. Python Software Foundation, «PEP 257 — Docstring Conventions». <https://peps.python.org/pep-0257/>

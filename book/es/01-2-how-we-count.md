@@ -19,7 +19,7 @@ La segunda pregunta parece prematura, porque todavía no hay nada que comprobar.
 | Margen desde el conductor y tabla de distancias eléctricas | Real Decreto 223/2008, ITC-LAT 07 | texto consolidado del BOE | apartados 5.2 y 5.12.2 |
 | Precisión de las líneas en el mapa BTN | especificación de la base BTN, IGN | consultado el 02.12.2026 | apartado 4.1 |
 
-Las distancias van siempre en metros, en el sistema de referencia de coordenadas EPSG:25830 (ETRS89 / UTM, huso 30 norte). Lena cae entera en esta proyección, y en ella una distancia en el mapa son metros sobre el terreno, con un error que para lo que necesitamos se puede despreciar. Si calculáramos en grados, la «distancia» saldría en fracciones de grado, y ahí un metro en longitud no equivale a un metro en latitud.
+Las distancias van siempre en metros, en el sistema de referencia de coordenadas EPSG:25830 (ETRS89 / UTM, huso 30 norte). Lena cae entera en esta proyección, y en ella una distancia en el mapa son metros sobre el terreno, con un error que para lo que necesitamos se puede despreciar. Si calculáramos en grados, la «distancia» saldría en fracciones de grado, y ahí un grado de longitud no son tantos metros como un grado de latitud.
 
 ## La distancia: desde dónde y hasta dónde
 
@@ -91,7 +91,7 @@ La mayoría de las filas rebajan la respuesta: en realidad, los edificios junto 
 
 Imaginemos que primero calculamos, miramos el mapa y solo después ideamos cómo comprobarlo. Casi seguro que elegiríamos las comprobaciones que el mapa supera. No por falta de honradez, sino porque ya conocemos la respuesta y, sin querer, nos ajustamos a ella. Por eso en ciencia el plan de comprobación se escribe de antemano y después se muestra junto con el resultado.
 
-Nosotros haremos lo mismo. Las reglas de comprobación las escribimos ahora, cuando todavía no se ha descargado ni una capa, y las guardaremos de forma que se vea la fecha en que se escribieron. Son seis, y de cada una se dice de antemano qué cuenta como fallo:
+Nosotros haremos lo mismo. Las reglas de comprobación las escribimos ahora, antes de descargar los datos para el cálculo, y las guardaremos de forma que se vea la fecha en que se escribieron. Son seis, y de cada una se dice de antemano qué cuenta como fallo:
 
 | Qué comprobamos | Cómo | Qué cuenta como fallo |
 |---|---|---|

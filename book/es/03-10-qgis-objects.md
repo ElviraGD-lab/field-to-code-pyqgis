@@ -480,7 +480,7 @@ import csv
 # Distance bands: read from the LineReach settings file config/distance_bands.csv;
 # a band includes its lower boundary and excludes its upper one.
 # Road speeds: LineReach settings, config/road_speeds.csv: legal limits for
-# vehicles over 3,500 kg, Reglamento General de Circulacion, articles 48 and 50
+# lorries, Reglamento General de Circulacion, articles 48 and 50
 # (assumption A7). Road classes are OpenStreetMap 'highway' values.
 
 # Settings
@@ -832,11 +832,11 @@ En Python todo es un objeto, no solo nuestras hojas. El número `4.2` es un obje
 
 **`TypeError: DistanceBand.__init__() takes 4 positional arguments but 5 were given`**: en `def __init__` se ha olvidado `self`. Python pone de todos modos el objeto en primer lugar, y resulta un parámetro más de los que hay escritos.
 
-**`NameError: name 'self' is not defined`** dentro de un método: en `def contains` se ha olvidado el parámetro `self`, y en el cuerpo lo usamos.
+**`TypeError: DistanceBand.contains() takes 1 positional argument but 2 were given`**: en `def contains` se ha olvidado el parámetro `self`. La causa es la misma: Python pone el objeto en primer lugar, y llega un valor más que los parámetros escritos.
 
 **`TypeError: 'DistanceBand' object is not subscriptable`**: leemos el intervalo a la manera de un diccionario, `band["to_m"]`. Ahora es `band.to_m`. Suele pasar en código propio escrito antes de la reforma: en un ejercicio o en un script nuestro.
 
-**`AttributeError: 'DistanceBand' object has no attribute 'to-m'`**: una errata en el nombre de la casilla. Lo comparamos con las casillas de la clase: `band`, `from_m`, `to_m`, `label`.
+**`AttributeError: 'DistanceBand' object has no attribute 'to_n'. Did you mean: 'to_m'?`**: una errata en el nombre de la casilla, `band.to_n`. Python mismo sugiere un nombre parecido. Lo comparamos con las casillas de la clase: `band`, `from_m`, `to_m`, `label`.
 
 **`SyntaxError: multiple statements found while compiling a single statement`**: en una sola celda de la consola se han pegado dos órdenes separadas, por ejemplo la línea `x = {}` y un bucle `for` debajo. La consola acepta una orden cada vez: las pegamos de una en una.
 
@@ -982,4 +982,4 @@ La clase `footway` (senda peatonal) no está en el diccionario de velocidades, `
 4. Python Software Foundation, «code — Interpreter base classes»: `InteractiveInterpreter`, el espacio de nombres con `__name__ = '__console__'`. <https://docs.python.org/3/library/code.html>
 5. QGIS Python API 4.4, clase `QgsProject`, método `instance()`. <https://qgis.org/pyqgis/4.4/core/QgsProject.html>
 6. QGIS Python API 4.4, clase `QgsVectorLayer`: `isValid()`, `name()`, `crs()`, `featureCount()`. <https://qgis.org/pyqgis/4.4/core/QgsVectorLayer.html>
-7. PyQGIS Developer Cookbook, Loading Layers, Memory provider. <https://docs.qgis.org/4.4/en/docs/pyqgis_developer_cookbook/loadlayer.html>
+7. PyQGIS Developer Cookbook, Using Vector Layers, Memory provider. <https://docs.qgis.org/4.4/en/docs/pyqgis_developer_cookbook/vector.html>

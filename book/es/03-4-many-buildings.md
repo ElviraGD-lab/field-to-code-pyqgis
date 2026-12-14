@@ -15,7 +15,7 @@ Pero en el archivo hay una sola distancia. Para comprobar ocho edificios en los 
 
 ## Qué queremos saber
 
-En Lena hay miles de edificios junto a las líneas, y la herramienta tiene que repartir cada uno en su intervalo. Por tanto, hace falta saber hacer dos cosas. La primera, guardar todas las distancias juntas, con un solo nombre. La segunda, decirle a Python una sola vez: «haz con cada una lo mismo que con una». Y al final, sacar un total: cuántos edificios han quedado a menos de 25 metros, es decir, en el primer y el segundo intervalo.
+En el cálculo de verdad los edificios no serán siete, sino tantos como edificios residenciales haya en el municipio, y la herramienta tiene que repartir cada uno en su intervalo. Por tanto, hace falta saber hacer dos cosas. La primera, guardar todas las distancias juntas, con un solo nombre. La segunda, decirle a Python una sola vez: «haz con cada una lo mismo que con una». Y al final, sacar un total: cuántos edificios han quedado a menos de 25 metros, es decir, en el primer y el segundo intervalo.
 
 El código nuevo vuelve a pertenecer al núcleo: entra una lista de números y sale una lista de intervalos y un número, el total. No hace falta mapa. Los pasos:
 
@@ -331,7 +331,7 @@ Ahora la forma corta del bucle: la **lista por comprensión** [3]. Es un bucle q
 [4.2, 10.0, 24.9, 25.0]
 ```
 
-Por el sentido, se lee de derecha a izquierda: «para cada `d` en `distances_m`, si `d < 50.0`, pon `d` en la lista nueva». Es el mismo bucle con colector de la pieza 3, solo que sin la lista vacía del principio y sin `append`. La parte del `if` es opcional. Sin ella, a la lista va lo que hay antes de `for`, para cada elemento:
+Se lee empezando por el medio: «para cada `d` en `distances_m`, si `d < 50.0`, pon `d` en la lista nueva». Es el mismo bucle con colector de la pieza 3, solo que sin la lista vacía del principio y sin `append`. La parte del `if` es opcional. Sin ella, a la lista va lo que hay antes de `for`, para cada elemento:
 
 ```python
 [d < 25.0 for d in distances_m]
@@ -657,15 +657,15 @@ En una lista de siete elementos, el último índice es el 6, o `-1`.
 **Errata en un nombre.** Por ejemplo, `distance` en lugar de `distance_m`:
 
 ```
-NameError: name 'distance' is not defined
+NameError: name 'distance' is not defined. Did you mean: 'distance_m'?
 ```
 
-«El nombre `distance` no está definido». Python solo conoce los nombres a los que se les ha asignado algo.
+«El nombre `distance` no está definido». Python solo conoce los nombres a los que se les ha asignado algo, y él mismo sugiere uno parecido.
 
 **`None` en una lista que se pasa a `min` o a `sum`.** Si en `bands` hay un `None` (un edificio sin intervalo):
 
 ```
-TypeError: '<' not supported between instances of 'NoneType' and 'float'
+TypeError: '<' not supported between instances of 'NoneType' and 'int'
 ```
 
 con `min`, y

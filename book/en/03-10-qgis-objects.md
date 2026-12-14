@@ -480,7 +480,7 @@ import csv
 # Distance bands: read from the LineReach settings file config/distance_bands.csv;
 # a band includes its lower boundary and excludes its upper one.
 # Road speeds: LineReach settings, config/road_speeds.csv: legal limits for
-# vehicles over 3,500 kg, Reglamento General de Circulacion, articles 48 and 50
+# lorries, Reglamento General de Circulacion, articles 48 and 50
 # (assumption A7). Road classes are OpenStreetMap 'highway' values.
 
 # Settings
@@ -832,11 +832,11 @@ In Python everything is an object, not just our sheets. The number `4.2` is an o
 
 **`TypeError: DistanceBand.__init__() takes 4 positional arguments but 5 were given`** – `self` is missing in `def __init__`. Python passes the object first anyway, and there turns out to be one parameter more than written.
 
-**`NameError: name 'self' is not defined`** inside a method – the parameter `self` is missing in `def contains`, while the body uses it.
+**`TypeError: DistanceBand.contains() takes 1 positional argument but 2 were given`** – the parameter `self` is missing in `def contains`. The cause is the same: Python passes the object first, and one value more arrives than there are parameters written.
 
 **`TypeError: 'DistanceBand' object is not subscriptable`** – a band is read in the dictionary way, `band["to_m"]`. Now it is `band.to_m`. This most often happens in our own code written before the rebuild: in an exercise or in a script of our own.
 
-**`AttributeError: 'DistanceBand' object has no attribute 'to-m'`** – a typo in a column name. We compare with the columns of the class: `band`, `from_m`, `to_m`, `label`.
+**`AttributeError: 'DistanceBand' object has no attribute 'to_n'. Did you mean: 'to_m'?`** – a typo in a column name, `band.to_n`. Python itself suggests a similar name. We compare with the columns of the class: `band`, `from_m`, `to_m`, `label`.
 
 **`SyntaxError: multiple statements found while compiling a single statement`** – two separate commands were pasted into one console cell, for example the line `x = {}` and a `for` loop under it. The console takes one command at a time: we paste them one after the other.
 
@@ -982,4 +982,4 @@ The class `footway` (a footpath) is not in the dictionary of speeds, `get` retur
 4. Python Software Foundation, «code — Interpreter base classes»: `InteractiveInterpreter`, the namespace with `__name__ = '__console__'`. <https://docs.python.org/3/library/code.html>
 5. QGIS Python API 4.4, class `QgsProject`, method `instance()`. <https://qgis.org/pyqgis/4.4/core/QgsProject.html>
 6. QGIS Python API 4.4, class `QgsVectorLayer`: `isValid()`, `name()`, `crs()`, `featureCount()`. <https://qgis.org/pyqgis/4.4/core/QgsVectorLayer.html>
-7. PyQGIS Developer Cookbook, Loading Layers, Memory provider. <https://docs.qgis.org/4.4/en/docs/pyqgis_developer_cookbook/loadlayer.html>
+7. PyQGIS Developer Cookbook, Using Vector Layers, Memory provider. <https://docs.qgis.org/4.4/en/docs/pyqgis_developer_cookbook/vector.html>

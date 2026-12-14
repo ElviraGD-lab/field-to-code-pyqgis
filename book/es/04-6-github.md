@@ -90,7 +90,7 @@ Abrimos en el navegador <https://github.com> y creamos una cuenta: **Sign up**. 
 
 Enseguida, un ajuste sobre la dirección de correo. En cada uno de nuestros commits está anotada una dirección, y después del envío estará en GitHub. Para no mostrar el correo personal, GitHub da una dirección de servicio. Pulsamos en nuestra imagen, arriba a la derecha, después en **Settings**, en el menú lateral en **Emails**, y activamos **Keep my email addresses private** [3]. La dirección de servicio GitHub la muestra en esa misma página. (según la documentación; nosotros ya lo teníamos configurado de antes)
 
-Esa dirección la anotamos en la configuración de git. Lo que va entre comillas más abajo es un modelo, no un valor listo: `name@users.noreply.github.com` se cambia por la dirección de servicio que GitHub nos ha mostrado en la página **Emails**. Si la dirección de servicio ya está anotada en git, saltamos la orden; qué hay anotado ahora lo responde `git config --global user.email`.
+Esa dirección la anotamos en la configuración de git. Lo que va entre comillas más abajo es un modelo, no un valor listo: `name@users.noreply.github.com` se cambia por la dirección de servicio que GitHub nos ha mostrado en la página **Emails**. Primero preguntamos qué hay anotado ahora: `git config --global user.email`. Si ya es la dirección de servicio, saltamos la orden. Si es otra dirección, que necesitan los demás repositorios, no tocamos la anotación general: en la carpeta de la herramienta ejecutamos la misma orden sin `--global`, y la dirección de servicio valdrá solo en este repositorio.
 
 ```bash
 git config --global user.email "name@users.noreply.github.com"
@@ -117,13 +117,13 @@ Rellenamos:
 | **Choose visibility** | **Private** en lugar de **Public** | de momento, el repositorio solo lo vemos nosotros |
 | **Add README** | lo dejamos en **Off** | tenemos nuestra propia descripción de la herramienta |
 | **Add .gitignore** | lo dejamos en **No .gitignore** | tenemos nuestro propio archivo de exclusiones |
-| **Add license** | lo dejamos en **No license** | la licencia la elegiremos nosotros |
+| **Add license** | lo dejamos en **No license** | el archivo de la licencia lo añadiremos nosotros |
 
 Lo demás no lo tocamos, y pulsamos **Create repository**.
 
 **Por qué el repositorio está vacío.** Si GitHub pone en él por su cuenta un README, en el servidor aparecerá un commit que nosotros no tenemos. Los historiales se separarán, y el primer envío no saldrá adelante [1].
 
-**Por qué es privado.** En un repositorio público, cualquiera ve todos los archivos y todo el historial. Una herramienta abierta necesita una licencia: sin ella, nadie tiene derecho a usarla. Todavía no tenemos licencia, así que el repositorio es privado. Se puede hacer público más adelante, en la configuración.
+**Por qué es privado.** En un repositorio público, cualquiera ve todos los archivos y todo el historial. Una herramienta abierta necesita un archivo de licencia: sin él se aplica el derecho de autor ordinario, y nadie puede copiar ni distribuir el código [8]. La licencia está nombrada en la especificación (GPL-2.0-or-later), pero el archivo `LICENSE` todavía no está en el repositorio, así que por ahora es privado. Se puede hacer público más adelante, en la configuración.
 
 Después de crearlo, GitHub muestra una página con la dirección del repositorio [1]. Nos hace falta la dirección que empieza por `https://` y termina en `.git`:
 
@@ -499,7 +499,7 @@ Creamos un repositorio en GitHub para cualquier carpeta nuestra que ya esté baj
 3. ¿Por qué creamos el repositorio de GitHub vacío y privado?
 
 :::{dropdown} Respuesta
-Vacío, para que en el servidor no aparezca un commit que nosotros no tenemos: en ese caso los historiales se separan y el primer envío no sale adelante. Privado, porque la herramienta todavía no tiene licencia, y un repositorio público muestra a todo el mundo todos los archivos y todo el historial.
+Vacío, para que en el servidor no aparezca un commit que nosotros no tenemos: en ese caso los historiales se separan y el primer envío no sale adelante. Privado, porque en el repositorio todavía no está el archivo de la licencia, y un repositorio público muestra a todo el mundo todos los archivos y todo el historial.
 :::
 
 ## Tres ejercicios
@@ -576,3 +576,4 @@ sum([files == 1 for files in commits.values()])
 5. Pro Git, «Getting Started — About Version Control». <https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control> (consultado el 13.12.2026).
 6. Las órdenes y las respuestas de git las obtuvimos el 13.12.2026: git 2.50.1 (Apple Git-155), macOS, VS Code 1.139.1. En la línea `To …`, en lugar de la dirección de nuestro repositorio, se ha escrito la forma general de la dirección.
 7. GitHub Docs, «About remote repositories»: al trabajar con una dirección HTTPS, cuando se pide la contraseña no se escribe la contraseña de la cuenta, sino un personal access token. <https://docs.github.com/en/get-started/git-basics/about-remote-repositories> (consultado el 14.12.2026).
+8. GitHub Docs, «Licensing a repository»: sin licencia se aplica el derecho de autor ordinario, y nadie puede copiar ni distribuir el código, ni hacer obras derivadas. <https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository> (consultado el 14.12.2026).

@@ -1,7 +1,7 @@
 # Area of one municipality, measured three ways, against the official figure.
 # Run it from the Python Console editor (Run Script), with linereach_lena.qgz open,
 # after the municipality search script (it provides find_by_code).
-# Data: Unidades Administrativas 2026 CC-BY 4.0, Administración del Principado de Asturias.
+# Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN).
 # Official area: SADEI, Evolución de la superficie municipal, 2026 (from IGN boundary lines,
 # ETRS89 Lambert Azimuthal Equal Area), Lena 318.196 km2.
 

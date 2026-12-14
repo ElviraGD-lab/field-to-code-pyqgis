@@ -77,11 +77,13 @@ Obra derivada de BTN <date> CC-BY 4.0 ign.es
 
 A service has its own detail. The PNOA orthophoto we will not download but view through an IGN map service. For a service the licence says to take the formula from the service's own description [4]. For the PNOA orthophoto service it reads `CC BY 4.0 scne.es` [8].
 
-The same licence, CC BY 4.0, is used by IDEAS, the spatial data infrastructure of the Principado de Asturias. From there we will take the municipality boundary and the parishes. IDEAS has its own formula: "product name, year, CC-BY 4.0, Administración del Principado de Asturias" [6]. For the layer of administrative units this gives:
+The same licence, CC BY 4.0, is used by IDEAS, the spatial data infrastructure of the Principado de Asturias. From there we will take the municipality boundary and the parishes. The IDEAS terms ask us to cite the Administración del Principado de Asturias as the source of the data in these words: "Origen de los datos: Administración del Principado de Asturias", with a link to its official website, and to state the date of the last update of the data [6]. There is no ready formula with the product name there, as the IGN has. So we write the words of IDEAS exactly, and add the licence, the name of the service and the year ourselves:
 
 ```
-Unidades Administrativas <year> CC-BY 4.0, Administración del Principado de Asturias
+Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, <year>)
 ```
+
+One layer of this service, the municipal boundaries, names another holder in its description: the Instituto Geográfico Nacional [11]. When these boundaries are on the map or in the calculation, we add to the attribution: `límites municipales: Instituto Geográfico Nacional (IGN)`.
 
 ## Kind two: attribution and "onwards on the same terms" (ODbL)
 
@@ -170,7 +172,7 @@ Version 0.1, <date>. Every source the tool reads: what it is, where it is offere
 
 Copied exactly; `<date>` and `<year>` are filled in from the downloaded data.
 
-- D1: `Unidades Administrativas <year> CC-BY 4.0, Administración del Principado de Asturias`
+- D1: `Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, <year>)`, linked to [asturias.es](https://www.asturias.es/); for the municipal boundaries we add `límites municipales: Instituto Geográfico Nacional (IGN)`, the holder named in the description of that layer
 - D2: `© OpenStreetMap contributors`, linked to [openstreetmap.org/copyright](https://www.openstreetmap.org/copyright)
 - D3: the data as it is: `BTN <date> CC-BY 4.0 ign.es`; our results: `Obra derivada de BTN <date> CC-BY 4.0 ign.es`
 - D4: not required by the licence; we write `Derived from Dirección General del Catastro, INSPIRE Buildings, <date>`
@@ -233,7 +235,7 @@ Our data register is also in the LineReach repository, and our own file can be c
 
 ## Did you know
 
-IGN data have not always been open. The present arrangement was set by Orden FOM/2807/2015 of 18 December 2015. It amended the earlier FOM/956/2008 and made the digital products of the IGN free and at no cost on one strict condition: that their origin and owner be stated [4][5]. So the IGN attribution is not a courtesy but the whole price of these data. And we pay it by writing the formula exactly.
+IGN data have not always been open. The present arrangement was set by Orden FOM/2807/2015 of 18 December 2015. It repealed and replaced the earlier FOM/956/2008 and made the digital products of the IGN free and at no cost on one strict condition: that their origin and owner be stated [4][5]. So the IGN attribution is not a courtesy but the whole price of these data. And we pay it by writing the formula exactly.
 
 ## Programmer's secrets
 
@@ -307,7 +309,7 @@ All the sources that are visible in the figure or went into the calculation:
 © OpenStreetMap contributors (openstreetmap.org/copyright)
 Obra derivada de BTN <date> CC-BY 4.0 ign.es
 CC BY 4.0 scne.es
-Unidades Administrativas <year> CC-BY 4.0, Administración del Principado de Asturias
+Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, <year>)
 Derived from Dirección General del Catastro, INSPIRE Buildings, <date>
 ```
 
@@ -345,8 +347,9 @@ A space is needed after the hashes and after the hyphen; otherwise the first lin
 3. OpenStreetMap Foundation, «Licence and Legal FAQ»: Derivative Database, Produced Work, public use. <https://osmfoundation.org/wiki/Licence/Licence_and_Legal_FAQ> (accessed 06.12.2026).
 4. Instituto Geográfico Nacional, «Licencia de los productos y servicios de datos geográficos producidos por el IGN…»: CC BY 4.0, the attribution formula, «Obra derivada de», the attribution of a service from `<AccessConstraints>`. <https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf> (accessed 06.12.2026).
 5. Orden FOM/2807/2015, de 18 de diciembre, por la que se aprueba la política de difusión pública de la información geográfica generada por la Dirección General del Instituto Geográfico Nacional. BOE núm. 309, 26.12.2015. <https://www.boe.es/boe/dias/2015/12/26/pdfs/BOE-A-2015-14129.pdf>
-6. IDEAS, Principado de Asturias, «Licencias y términos de uso»: CC BY 4.0 and the attribution formula. <https://ideas.asturias.es/licencias-terminos-uso> (accessed 06.12.2026).
+6. IDEAS, Principado de Asturias, «Licencias y términos de uso»: CC BY 4.0, the words "Origen de los datos: Administración del Principado de Asturias" and the date of the last update. <https://ideas.asturias.es/licencias-terminos-uso> (accessed 14.12.2026).
 7. Dirección General del Catastro, «Licencia de acceso y uso de los servicios y conjuntos de datos INSPIRE de la Dirección General del Catastro», versión 1.0, julio 2016. <https://www.catastro.hacienda.gob.es/webinspire/documentos/Licencia.pdf> (accessed 06.12.2026).
 8. IGN, WMS map service of PNOA orthophotos (`pnoa-ma`), service description (GetCapabilities): `<AccessConstraints>CC BY 4.0 scne.es</AccessConstraints>`. <https://www.ign.es/wms-inspire/pnoa-ma?request=GetCapabilities&service=WMS> (accessed 06.12.2026).
 9. GitHub Flavored Markdown Spec, section «Links». <https://github.github.com/gfm/#links>
 10. LineReach, data register (`docs/DATA.md`), for comparison. <https://github.com/ElviraGD-lab/linereach>
+11. IDEAS, service «Unidades Administrativas», description of the layer «Concejos»: holder, Instituto Geográfico Nacional (IGN). <https://sig.asturias.es/servicios/rest/services/UnidadesAdministrativas/MapServer/2> (accessed 14.12.2026).

@@ -38,7 +38,7 @@ band,from_m,to_m
 2,10,25
 ```
 
-It reads just as it would on paper. The first line holds the column headings: the band number, from how many metres, up to how many. Each following line is one band. The format is described in the document RFC 4180 [4], and it has few rules:
+It reads just as it would on paper. The first line holds the column headings: the band number, from how many metres, up to how many. Each following line is one band. The format is described in the document RFC 4180 [4]. We need three rules from it, and the fourth, about the decimal point, we add ourselves: the RFC says nothing about how numbers are written.
 
 1. **Every line has as many cells as the header.** Even if a cell is empty.
 2. **An empty cell is nothing between commas.** The line `5,100,` means: band 5, from 100 metres, no upper boundary.
@@ -100,7 +100,7 @@ There are three questions here, and we answer them in turn.
 
 **In short:** we calculate the time for the main fire engine, a truck with water and a pump, and take the truck speed limits for it.
 
-Spanish law divides speed limits by type of vehicle. Fire engines, under the European standard EN 1846-1, are divided into classes by mass: the light class starts at 3 tonnes, the medium goes up to 16 tonnes, the heavy is over 16 tonnes [6]. So a fire engine may be either lighter or heavier than 3.5 tonnes: that is the boundary at which the law separates trucks. We calculate the time for a tanker heavier than 3.5 tonnes, and for it the "trucks" column applies. This is our choice: for light vehicles the limits are higher. We will write it into the assumption.
+Spanish law divides speed limits by type of vehicle: cars have their column, buses theirs, and trucks and vans theirs, which is the lowest [1]. Fire engines vary: under the European standard EN 1846-1 they are divided into classes by mass, the light class starts at 3 tonnes, the medium goes up to 16 tonnes, the heavy is over 16 tonnes [6]. We calculate the time for the main one, a tanker with a pump. It is a truck, and for it the "trucks" column applies. This is our choice: if the station sends a vehicle that the law treats as a car, its limits are higher. We will write the choice into the assumption.
 
 ### Question two: where to take the speed from?
 
@@ -117,7 +117,7 @@ But it is exactly this that makes the limit convenient for us. We have already p
 
 For building A the time is almost right. For building B it is understated, and we know which way the error goes. An error with a known direction, as we agreed, is knowledge too.
 
-The limits themselves are written in the RGC, in the BOE consolidated text [1]. For vehicles heavier than 3.5 tonnes outside built-up areas, article 48.1.a:
+The limits themselves are written in the RGC, in the BOE consolidated text [1]. For trucks outside built-up areas, article 48.1.a:
 
 | Road type | Limit for trucks |
 |---|---|
@@ -195,7 +195,7 @@ In `docs/ASSUMPTIONS.md` we replace section A7 and change the version line at th
 ```markdown
 ## A7. Road speeds are a setting
 
-The speed for each road class is in `config/road_speeds.csv`, with its source. Speeds are the legal limits for vehicles over 3,500 kg (Reglamento General de Circulación, RGC, articles 48 and 50). Where an OSM class can be more than one legal road type, the higher limit is taken. Two classes have no legal limit of their own (`living_street`, `service`); their values are our choice and the file says so.
+The speed for each road class is in `config/road_speeds.csv`, with its source. Speeds are the legal limits for lorries (Reglamento General de Circulación, RGC, articles 48 and 50): the main fire engine, a tanker with a pump, is a lorry. Where an OSM class can be more than one legal road type, the higher limit is taken. Two classes have no legal limit of their own (`living_street`, `service`); their values are our choice and the file says so.
 
 **Effect.** Travel time is **understated** wherever the engine drives below the limit. Two exceptions: priority vehicles in an emergency may exceed the limits (RGC article 68), and a paved `track` is counted at the unpaved limit of 30 km/h. There the time may be overstated.
 
@@ -278,7 +278,7 @@ Urban speed limits in Spain changed quite recently. Until 2021, on most urban st
 
 ## Your data
 
-The speeds depend on a country's law, and ours is the same for the whole of Spain, so the speeds file will suit any Spanish municipality. But two places are worth looking at with our own territory in mind. If the municipality has many paved forest and field roads, the `track` exception weighs more than in Lena. And if the fire station drives light vehicles up to 3.5 tonnes, another column of the law applies to them: 120 km/h on autopista and autovía and 90 km/h on a conventional road [1]. This decision is written into assumption A7, not quietly edited in the file.
+The speeds depend on a country's law, and ours is the same for the whole of Spain, so the speeds file will suit any Spanish municipality. But two places are worth looking at with our own territory in mind. If the municipality has many paved forest and field roads, the `track` exception weighs more than in Lena. And if the fire station sends a vehicle that the law treats as a car or a pick-up, another column of the law applies to it: 120 km/h on autopista and autovía and 90 km/h on a conventional road [1]. This decision is written into assumption A7, not quietly edited in the file.
 
 ## Three questions to think about
 

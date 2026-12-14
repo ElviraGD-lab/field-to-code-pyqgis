@@ -8,7 +8,7 @@ We have two folders. `linereach_lena` is the workspace for Lena: the QGIS projec
 
 ## What we want to know
 
-Today two more documents appear in the tool folder. The first is the assumptions: every simplification we make, why, in which direction it shifts the answer, and which check can catch it. The second is the rules of checking: how we will check the result and what we count in advance as a failure. We write the second document now, while not a single layer has been downloaded, and put a date on it. Why this matters so much we go through in detail.
+Today two more documents appear in the tool folder. The first is the assumptions: every simplification we make, why, in which direction it shifts the answer, and which check can catch it. The second is the rules of checking: how we will check the result and what we count in advance as a failure. We write the second document now, before the data for the calculation are downloaded, and put a date on it. Why this matters so much we go through in detail.
 
 By the end of the lesson `linereach` will hold `docs/ASSUMPTIONS.md` and `CHECKS.md`.
 
@@ -138,7 +138,7 @@ Suppose we have calculated, opened the map and seen that there are 412 buildings
 Science has known this trap for a long time. Brian Nosek and colleagues, in the article "The preregistration revolution", write that mixing up the testing of predictions with the explanation of what has already been seen is dangerous, and that this error is hard to avoid because of ordinary biases of thinking, such as hindsight bias. And they propose a way out: define the research questions and the analysis plan before the results are seen. This is called preregistration [3].
 
 For us this means three things:
-- we write the rules of checking now, while not a single layer has been downloaded;
+- we write the rules of checking now, before the data for the calculation are downloaded;
 - for each rule, what counts as a failure is written down in advance;
 - the file carries a date, and the rules can be changed only openly: a record of the change with the date and the reason, and the result under both versions.
 
@@ -191,7 +191,9 @@ Then the main check, of the meaning. We go through the assumptions and for each 
 
 Almost every simplification has a check that can catch it. Where there is none, this is said plainly: A1 is our decision, and nothing will catch the difference between people and dwellings, because we do not count people. So no place where an error could hide is left unmarked. We also check the other way round: every rule of checking catches at least one assumption or a straightforward calculation error. For example, the totals check catches an error in the code where a building is counted twice or lost.
 
-Later, on 7 December 2026, still before the layers for the calculation were downloaded, the LineReach study, our study built on this tool, was preregistered in the open registry OSF: doi:10.17605/OSF.IO/2CF6X. It holds the questions of the LineReach study, the analysis plan and these rules of checking, and the link to the registration is in `CHECKS.md` of the LineReach repository [5].
+Later, on 7 December 2026, still before the layers for the calculation were downloaded, we preregistered our study, the LineReach study, in the open registry OSF: doi:10.17605/OSF.IO/2CF6X. It holds the questions of the LineReach study, the analysis plan and these rules of checking, and the link to the registration is in `CHECKS.md` of the LineReach repository [5].
+
+The registration also says what came before it. On 29 November 2026 we made a trial run on Lena with an early draft of the tool: we summed the lengths of the lines on two maps and counted the buildings near the lines by each of them. The band boundaries were chosen after that run. So in the LineReach study Lena is the case on which the tool is written and tuned, and the confirmation case is a second municipality, Cabrales: we do not open its lines, buildings or distances until a numbered version of the tool is ready. In the book the whole calculation is done anew, step by step.
 
 And the tree of the tool folder:
 

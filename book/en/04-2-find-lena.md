@@ -311,10 +311,10 @@ layer.selectedFeatureCount()
 Lena has turned yellow on the map: that is how QGIS shows selected features.
 
 ```{figure} ../images/ch04-02-lena-selected.png
-:alt: The municipalities layer, Lena selected in yellow. Unidades Administrativas 2026 CC-BY 4.0, Administración del Principado de Asturias
+:alt: The municipalities layer, Lena selected in yellow. Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN)
 :width: 80%
 
-The municipalities layer, Lena selected in yellow. Unidades Administrativas 2026 CC-BY 4.0, Administración del Principado de Asturias.
+The municipalities layer, Lena selected in yellow. Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN).
 ```
 
 We clear the selection:
@@ -363,7 +363,7 @@ We open a new file in the console editor (**New Editor**), type in the text and 
 # and select it on the map.
 # Run it from the Python Console editor (Run Script), with linereach_lena.qgz open
 # and the municipalities layer in the project.
-# Data: Unidades Administrativas 2026 CC-BY 4.0, Administración del Principado de Asturias.
+# Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN).
 
 
 def find_by_code(layer: QgsVectorLayer, code_field: str, code: int) -> QgsFeature:
@@ -471,7 +471,7 @@ len(codes), len(set(codes)), min(codes), max(codes)
 
 ## Data for this lesson
 
-Unidades Administrativas, the IDEAS WFS service, Principado de Asturias, CC BY 4.0 [6]. The attribution under a map or table: "Unidades Administrativas 2026 CC-BY 4.0, Administración del Principado de Asturias". For checking the codes: the official INE list of municipalities [5].
+Unidades Administrativas, the IDEAS WFS service, Principado de Asturias, CC BY 4.0 [6]. The attribution under a map or table: "Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN)". For checking the codes: the official INE list of municipalities [5].
 
 ## Did you know
 

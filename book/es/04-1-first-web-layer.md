@@ -261,7 +261,7 @@ El script comprueba primero si en el proyecto ya hay una capa con ese nombre: si
 # Load the municipalities of Asturias from the IDEAS web service (WFS)
 # and add them to the open QGIS project.
 # Run it from the Python Console editor (Run Script), with linereach_lena.qgz open.
-# Data: Unidades Administrativas 2026 CC-BY 4.0, Administración del Principado de Asturias.
+# Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN).
 
 # Take the data
 url = "https://sig.asturias.es/servicios/services/UnidadesAdministrativas/MapServer/WFSServer"
@@ -349,7 +349,7 @@ Unos 222 por 99 kilómetros. Es el marco en el que el servicio inscribe la capa,
 
 ## Datos de partida
 
-Unidades Administrativas, servicio WFS de IDEAS, Principado de Asturias. Licencia CC BY 4.0: se pueden usar para cualquier fin, con atribución de la fuente [6]. Atribución al pie del mapa o de la tabla: «Unidades Administrativas 2026 CC-BY 4.0, Administración del Principado de Asturias».
+Unidades Administrativas, servicio WFS de IDEAS, Principado de Asturias. Licencia CC BY 4.0: se pueden usar para cualquier fin, con atribución de la fuente [6]. Atribución al pie del mapa o de la tabla: «Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN)».
 
 ## Dato curioso
 
@@ -525,5 +525,5 @@ Las localidades el servicio las entrega como puntos, y son 6663. El bucle no ha 
 3. PyQGIS Developer Cookbook, Loading Layers: capas vectoriales, proveedores `WFS` y `memory`. <https://docs.qgis.org/4.4/en/docs/pyqgis_developer_cookbook/loadlayer.html>
 4. QGIS Python API 4.4, página principal: los módulos `core`, `gui`, `analysis`; la clase `QgisInterface`. <https://qgis.org/pyqgis/4.4/> ; <https://qgis.org/pyqgis/4.4/gui/QgisInterface.html>
 5. IDEAS, Infraestructura de Datos Espaciales de Asturias, «Servicios web»: el servicio «Unidades Administrativas - WFS» y el enlace a su catálogo. <https://ideas.asturias.es/recursos-y-productos/servicios-web> ; catálogo del servicio: <https://sig.asturias.es/servicios/services/UnidadesAdministrativas/MapServer/WFSServer?request=GetCapabilities&service=WFS>
-6. IDEAS, «Licencias y términos de uso»: CC BY 4.0 y la fórmula de atribución. <https://ideas.asturias.es/licencias-terminos-uso>
+6. IDEAS, «Licencias y términos de uso»: CC BY 4.0 y las palabras de la atribución, «Origen de los datos: Administración del Principado de Asturias». <https://ideas.asturias.es/licencias-terminos-uso> (consultado el 14.12.2026).
 7. Open Geospatial Consortium, Web Feature Service (WFS) Standard. <https://www.ogc.org/standards/wfs/>

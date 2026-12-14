@@ -147,7 +147,7 @@ Scripts use it with "import linereach_core as core".
 # Distance bands: LineReach settings, config/distance_bands.csv;
 # a band includes its lower boundary and excludes its upper one.
 # Road speeds: LineReach settings, config/road_speeds.csv: legal limits for
-# vehicles over 3,500 kg, Reglamento General de Circulacion, articles 48 and 50
+# lorries, Reglamento General de Circulacion, articles 48 and 50
 # (assumption A7). Road classes are OpenStreetMap 'highway' values.
 
 # Settings
@@ -677,6 +677,7 @@ core.is_near(2), core.is_near(3), core.is_near(None)
 ```
 
 ```
+<module 'linereach_core' from '.../scripts/linereach_core.py'>
 (True, False, False)
 ```
 
@@ -702,7 +703,7 @@ Tres edificios: a 4,2, 10,0 y 24,9 m, como antes.
 ['primary', 'primary_link', 'secondary', 'secondary_link', 'tertiary', 'tertiary_link', 'unclassified', 'road']
 ```
 
-Ocho clases. `items()` entrega los pares «clave — valor», y nos quedamos con aquellos cuyo valor es 80. Son todas las carreteras convencionales fuera de poblado: según el Reglamento General de Circulación, para un camión de más de 3,5 t el límite allí es de 80 km/h.
+Ocho clases. `items()` entrega los pares «clave — valor», y nos quedamos con aquellos cuyo valor es 80. Son todas las carreteras convencionales fuera de poblado: según el Reglamento General de Circulación, para un camión el límite allí es de 80 km/h.
 :::
 
 3. ¿Qué responderá `core.parse_voltage('400000;220000')` y por qué precisamente ese número?

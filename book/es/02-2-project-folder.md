@@ -66,7 +66,7 @@ El proyecto tiene un ajuste que conviene conocer desde el principio: cómo recue
 
 ## Preguntamos al proyecto por sí mismo
 
-Abrimos la Python Console (**Plugins → Python Console**) y le preguntamos al proyecto dónde está:
+Abrimos la Python Console (**Plugins → Python Console**) y le preguntamos al proyecto dónde está (las respuestas de esta lección son las nuestras [1]):
 
 ```python
 QgsProject.instance().fileName()

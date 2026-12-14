@@ -514,7 +514,7 @@ We open a new file in the console editor (**New Editor**), type in the text and 
 # Boundary of one municipality and the zones around it, saved to output/boundary.gpkg.
 # Run it from the Python Console editor (Run Script), with linereach_lena.qgz open
 # and the municipalities layer in the project.
-# Data: Unidades Administrativas 2026 CC-BY 4.0, Administración del Principado de Asturias.
+# Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN).
 # Margins: LineReach specification, section 3: lines 1 km, roads and fire stations 20 km.
 
 import math
@@ -677,10 +677,10 @@ boundary_geometry.buffer(20000, 5).area() / 1_000_000
 **With the mouse.** We turn on snapping (**Project → Snapping Options…**, the button with the magnet, **All Layers**), then the **Measure Line** tool (**View → Measure → Measure Line**). In the **Measure** window we choose the units **meters** and the **Cartesian** switch: we built the zone on the plane, so we measure on it. We click on the boundary of Lena on a straight stretch, then on the edge of the 1 km zone layer exactly opposite, and finish with a right-click.
 
 ```{figure} ../images/ch04-04-measure-1km.png
-:alt: The Measure window and the measurement line from the boundary of Lena to the edge of the 1 km zone: 1,000.000 m. Unidades Administrativas 2026 CC-BY 4.0, Administración del Principado de Asturias
+:alt: The Measure window and the measurement line from the boundary of Lena to the edge of the 1 km zone: 1,000.000 m. Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN)
 :width: 80%
 
-The **Measure** window and the measurement line from the boundary of Lena to the edge of the 1 km zone: 1,000.000 m. Unidades Administrativas 2026 CC-BY 4.0, Administración del Principado de Asturias.
+The **Measure** window and the measurement line from the boundary of Lena to the edge of the 1 km zone: 1,000.000 m. Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN).
 ```
 
 Along the shortest path on a straight stretch of the boundary it comes out at 1000 m. If the second click did not land exactly opposite, the number will be larger: on the slant it is further.
@@ -688,10 +688,10 @@ Along the shortest path on a straight stretch of the boundary it comes out at 10
 For the 20 km zone layer, exactly 20,000 m cannot be reached with the mouse. There are two reasons. Snapping takes the line from vertex to vertex, and that is rarely the shortest path. And the edge of the zone itself runs slightly closer than the margin at the rounded corners: the tool draws the arc with segments, and a segment cuts across the arc.
 
 ```{figure} ../images/ch04-04-measure-20km.png
-:alt: The measurement line from a vertex on the edge of the 20 km zone to a vertex of the boundary of Lena: 20,126.959 m. Unidades Administrativas 2026 CC-BY 4.0, Administración del Principado de Asturias
+:alt: The measurement line from a vertex on the edge of the 20 km zone to a vertex of the boundary of Lena: 20,126.959 m. Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN)
 :width: 80%
 
-The measurement line from a vertex on the edge of the 20 km zone to a vertex of the boundary of Lena: 20,126.959 m. Unidades Administrativas 2026 CC-BY 4.0, Administración del Principado de Asturias.
+The measurement line from a vertex on the edge of the 20 km zone to a vertex of the boundary of Lena: 20,126.959 m. Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN).
 ```
 
 How much a segment cuts, we work out ourselves. Five segments per quarter circle are 90° / 5 = 18° each. The ends of a segment lie on the circle, exactly at the margin from the corner of the boundary. The middle of the segment is closer to the corner: the distance to it is the margin multiplied by the cosine of half the angle, that is, of 9°. The function `math.cos` expects the angle in radians, and `math.radians` turns degrees into radians:

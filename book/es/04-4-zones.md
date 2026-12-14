@@ -514,7 +514,7 @@ Abrimos en el editor de la consola un archivo nuevo (**New Editor**), escribimos
 # Boundary of one municipality and the zones around it, saved to output/boundary.gpkg.
 # Run it from the Python Console editor (Run Script), with linereach_lena.qgz open
 # and the municipalities layer in the project.
-# Data: Unidades Administrativas 2026 CC-BY 4.0, Administración del Principado de Asturias.
+# Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN).
 # Margins: LineReach specification, section 3: lines 1 km, roads and fire stations 20 km.
 
 import math
@@ -677,10 +677,10 @@ boundary_geometry.buffer(20000, 5).area() / 1_000_000
 **Con el ratón.** Activamos el ajuste (snapping) (**Project → Snapping Options…**, el botón del imán, **All Layers**) y después la herramienta **Measure Line** (**View → Measure → Measure Line**). En la ventana **Measure** elegimos las unidades **meters** y la opción **Cartesian**: la zona la hemos construido en el plano, y en él medimos. Hacemos clic en el límite de Lena en un tramo recto, después en el borde de la capa de la zona de 1 km justo enfrente, y terminamos con un clic derecho.
 
 ```{figure} ../images/ch04-04-measure-1km.png
-:alt: Ventana Measure y línea de medición desde el límite de Lena hasta el borde de la zona de 1 km: 1000,000 m. Unidades Administrativas 2026 CC-BY 4.0, Administración del Principado de Asturias
+:alt: Ventana Measure y línea de medición desde el límite de Lena hasta el borde de la zona de 1 km: 1000,000 m. Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN)
 :width: 80%
 
-Ventana **Measure** y línea de medición desde el límite de Lena hasta el borde de la zona de 1 km: 1000,000 m. Unidades Administrativas 2026 CC-BY 4.0, Administración del Principado de Asturias.
+Ventana **Measure** y línea de medición desde el límite de Lena hasta el borde de la zona de 1 km: 1000,000 m. Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN).
 ```
 
 Por el camino más corto, en un tramo recto del límite, salen 1000 m. Si el segundo clic no ha caído justo enfrente, la cifra será mayor: en diagonal hay más distancia.
@@ -688,10 +688,10 @@ Por el camino más corto, en un tramo recto del límite, salen 1000 m. Si el seg
 En la capa de la zona de 20 km, exactamente 20 000 m con el ratón no salen. Hay dos razones. El ajuste lleva la línea de vértice a vértice, y eso rara vez es el camino más corto. Y el propio borde de la zona, en los redondeos, pasa un poco más cerca que el margen: la herramienta dibuja el arco con segmentos, y cada segmento recorta el arco.
 
 ```{figure} ../images/ch04-04-measure-20km.png
-:alt: Línea de medición desde un vértice del borde de la zona de 20 km hasta un vértice del límite de Lena: 20 126,959 m. Unidades Administrativas 2026 CC-BY 4.0, Administración del Principado de Asturias
+:alt: Línea de medición desde un vértice del borde de la zona de 20 km hasta un vértice del límite de Lena: 20 126,959 m. Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN)
 :width: 80%
 
-Línea de medición desde un vértice del borde de la zona de 20 km hasta un vértice del límite de Lena: 20 126,959 m. Unidades Administrativas 2026 CC-BY 4.0, Administración del Principado de Asturias.
+Línea de medición desde un vértice del borde de la zona de 20 km hasta un vértice del límite de Lena: 20 126,959 m. Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN).
 ```
 
 Cuánto recorta un segmento lo calculamos nosotros. Cinco segmentos por cuarto de circunferencia son 90° / 5 = 18° para cada uno. Los extremos del segmento están sobre la circunferencia, justo a la distancia del margen desde la esquina del límite. El punto medio del segmento está más cerca de la esquina: hasta él hay el margen multiplicado por el coseno de la mitad del ángulo, es decir, de 9°. La función `math.cos` espera el ángulo en radianes, y `math.radians` pasa los grados a radianes:

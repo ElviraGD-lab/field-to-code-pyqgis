@@ -246,7 +246,7 @@ max([int(row['Número de incidencias']) for row in rows])
 19
 ```
 
-En una fila hay hasta 19 incidencias: una fila es un día, un lugar y un tipo, no una incidencia. Por eso el número de filas y el número de incidencias son cosas distintas. El total es la suma de la columna:
+En una fila hay hasta 19 registros de incidencias: una fila es un día, un lugar y un tipo, no un registro. Por eso el número de filas y el número de registros son cosas distintas. El total es la suma de la columna:
 
 ```python
 sum([int(row['Número de incidencias']) for row in rows])
@@ -277,7 +277,7 @@ sum([int(row['Número de incidencias']) for row in lena_rows])
 617
 ```
 
-En Lena hay 617 incidencias en 584 filas. La comparación de textos es estricta:
+En Lena hay 617 registros de incidencias en 584 filas. La comparación de textos es estricta:
 
 ```python
 'Lena' == 'lena'
@@ -505,7 +505,7 @@ Fuente: Servicio de Emergencias del Principado de Asturias (SEPA) – 112 Asturi
 
 **Las sumas cuadran.** Cada registro de la tabla, una incidencia anotada con un tipo, está exactamente en una fila y en un municipio. Por eso tanto la suma por tipos como la suma por municipios tienen que dar el mismo total. Las dos han dado 35 461 registros. Las incidencias distintas son las mismas o menos: una incidencia pudo entrar con dos tipos, así que son entre 25 908 y 35 461. En Lena, la suma por tipos es 195 + 330 + 27 + 55 + 10 = 617. Es la misma cifra que la selección de filas de Lena de la pieza 3, obtenida por otro camino.
 
-**Las filas no son incidencias.** En Lena hay 584 filas y 617 incidencias. La diferencia son las filas en las que, en un mismo día, en un mismo lugar y del mismo tipo, hubo más de una incidencia. Si contáramos filas, a Lena se le «perderían» 33 incidencias.
+**Las filas no son registros de incidencias.** En Lena hay 584 filas y 617 registros. La diferencia son las filas en las que, en un mismo día, en un mismo lugar y del mismo tipo, hay más de un registro. Si contáramos filas, a Lena se le «perderían» 33 registros.
 
 ## Dato curioso
 
@@ -616,7 +616,7 @@ sum([int(row['Número de incidencias']) for row in day_rows])
 20
 ```
 
-Ese día hubo 259 incidencias en toda Asturias, y en Lena, 20 en 15 filas. La fecha la comparamos como texto en la forma en que está en la tabla, `'28/10/2018'`: aquí buscamos una coincidencia exacta, no un orden, y no hace falta reordenarla. Las condiciones de la selección van unidas con la palabra `and`: una fila entra en la lista solo si se cumplen las dos.
+De ese día hay 259 registros de incidencias en toda Asturias, y en Lena, 20 en 15 filas. La fecha la comparamos como texto en la forma en que está en la tabla, `'28/10/2018'`: aquí buscamos una coincidencia exacta, no un orden, y no hace falta reordenarla. Las condiciones de la selección van unidas con la palabra `and`: una fila entra en la lista solo si se cumplen las dos.
 :::
 
 2. Leer el archivo de intervalos con la función del núcleo `read_bands` y averiguar en qué intervalo cae un edificio a 50 m exactos y uno a 49,99 m.

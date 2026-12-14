@@ -541,7 +541,7 @@ and the last line reads `band None`. The gap in the settings did not pass silent
 
 ## Did you know
 
-The type `bool` is named after the English mathematician George Boole. Boole was largely self-taught; in 1849, without a university degree, he was appointed professor of mathematics at Queen's College in Cork, in Ireland, and in 1854 he published "An Investigation into the Laws of Thought" [9]. In this book Boole wrote logic as algebra: for him a statement is either true or false, and with such values we can calculate as with numbers. Before Boole, logic rested on a catalogue of valid forms of reasoning; he applied the methods of symbolic algebra to it [9], and a hundred years later the whole of digital technology grew out of this.
+The type `bool` is named after the English mathematician George Boole. Boole was largely self-taught; in 1849, without a university degree, he was appointed professor of mathematics at Queen's College in Cork, in Ireland, and in 1854 he published "An Investigation of the Laws of Thought" [9]. In this book Boole wrote logic as algebra: for him a statement is either true or false, and with such values we can calculate as with numbers. Before Boole, logic rested on a catalogue of valid forms of reasoning; he applied the methods of symbolic algebra to it [9], and a hundred years later the whole of digital technology grew out of this.
 
 In Python the link between `True`, `False` and counting is literal. `bool` is built as a kind of whole number [6]: `True` behaves like 1, `False` like 0.
 

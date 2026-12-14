@@ -189,6 +189,7 @@ split(self, /, sep=None, maxsplit=-1) unbound builtins.str method
 
       sep
         The separator used to split the string.
+    ...
 ```
 
 La primera línea de la descripción: «devuelve una lista con los trozos del texto, cortado por el separador sep». `sep` (separator) es nuestro `";"`. `str.split` significa «el método split del tipo str».
@@ -207,7 +208,7 @@ voltage_tag
 '30000;12000'
 ```
 
-La etiqueta sigue igual. El resultado de `split` solo existe mientras no lo guardemos en algún sitio, por eso lo hemos guardado con un nombre nuevo, `voltage_parts`. Así hemos conservado también la etiqueta original: en un informe siempre se puede mostrar qué había en los datos y qué ha salido después de descomponerlo.
+La etiqueta sigue igual. El resultado de `split` no se guarda solo en ningún sitio: si no lo guardamos con un nombre, se pierde. Por eso lo hemos guardado con un nombre nuevo, `voltage_parts`. Así hemos conservado también la etiqueta original: en un informe siempre se puede mostrar qué había en los datos y qué ha salido después de descomponerlo.
 
 ## Pieza 4. La lista y el índice dentro de ella
 
@@ -409,7 +410,7 @@ Y otra limitación, dicha con honestidad. La línea 189699061 no tiene ninguna e
 
 ## Dato curioso
 
-La etiqueta `30000;12000` parece rara hasta que se miran las etiquetas vecinas de la misma línea: `circuits = 2`, `cables = 6`. Son dos circuitos trifásicos independientes en los mismos apoyos, con tres conductores cada uno, que funcionan a tensiones distintas, 30 y 12 kV. Se construye así para no poner una segunda fila de apoyos: una sola calle, una sola ocupación de terreno y dos líneas. Para nuestra herramienta significa que un edificio bajo una línea así está junto a dos redes a la vez. Si la avería se produce en cualquiera de ellas, le afectará.
+La etiqueta `30000;12000` parece rara hasta que se miran las etiquetas vecinas de la misma línea: `circuits = 2`, `cables = 6`. Son dos circuitos trifásicos independientes en los mismos apoyos, con tres conductores cada uno, que funcionan a tensiones distintas, 30 y 12 kV. Para nuestra herramienta significa que un edificio bajo una línea así está junto a dos redes a la vez. Si la avería se produce en cualquiera de ellas, le afectará.
 
 ## Secretos del programador
 

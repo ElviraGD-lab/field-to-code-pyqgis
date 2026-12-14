@@ -15,7 +15,7 @@ But the file has only one distance. To check eight buildings at the band boundar
 
 ## What we want to know
 
-In Lena thousands of buildings stand near the lines, and the tool has to sort each of them into a band. So we need to be able to do two things. The first is to keep all the distances together, under one name. The second is to tell Python once: "do with each of them what you do with one". And at the end we sum up: how many buildings turned out to be closer than 25 metres, that is, in the first and second bands.
+In the real calculation there will be not seven buildings but as many as there are residential buildings in the municipality, and the tool has to sort each of them into a band. So we need to be able to do two things. The first is to keep all the distances together, under one name. The second is to tell Python once: "do with each of them what you do with one". And at the end we sum up: how many buildings turned out to be closer than 25 metres, that is, in the first and second bands.
 
 The new code again belongs to the core: a list of numbers in, a list of bands and one number, the total, out. No map is needed. The steps:
 
@@ -331,7 +331,7 @@ Now the short notation of a loop, the **list comprehension** [3]. It is a loop t
 [4.2, 10.0, 24.9, 25.0]
 ```
 
-By meaning it reads from right to left: "for each `d` in `distances_m`, if `d < 50.0`, put `d` into the new list". It is the same loop with a collector as in building block 3, only without the empty list at the start and without `append`. The part with `if` is optional. Without it, what stands before `for` goes into the list for each element:
+It reads starting from the middle: "for each `d` in `distances_m`, if `d < 50.0`, put `d` into the new list". It is the same loop with a collector as in building block 3, only without the empty list at the start and without `append`. The part with `if` is optional. Without it, what stands before `for` goes into the list for each element:
 
 ```python
 [d < 25.0 for d in distances_m]
@@ -657,15 +657,15 @@ In a list of seven elements the last number is 6, or `-1`.
 **A typo in a name.** For example, `distance` instead of `distance_m`:
 
 ```
-NameError: name 'distance' is not defined
+NameError: name 'distance' is not defined. Did you mean: 'distance_m'?
 ```
 
-That is: the name `distance` is not defined. Python knows only the names that have been given something.
+That is: the name `distance` is not defined. Python knows only the names that have been given something, and it suggests a similar one itself.
 
 **`None` in a list given to `min` or `sum`.** If `bands` contains `None` (a building with no band), then:
 
 ```
-TypeError: '<' not supported between instances of 'NoneType' and 'float'
+TypeError: '<' not supported between instances of 'NoneType' and 'int'
 ```
 
 for `min`, and

@@ -108,7 +108,7 @@ Un ejemplo. En el archivo de intervalos, en la segunda línea de intervalos, pon
 | qué pasa con un edificio a 12 m | cae en el intervalo equivocado, y nadie lo sabe | no hay cálculo mientras no se corrija el archivo |
 | cuánto cuesta encontrar el error | no se sabe: quizá nunca se encuentre | un minuto: abrir el archivo, línea 3 |
 
-Para una herramienta con la que se va a decidir adónde ir primero, la variante silenciosa es inadmisible. Por eso hoy no aprendemos a evitar los errores, sino a hacerlos **ruidosos y con dirección**.
+Para una herramienta que debe ayudar a decidir adónde ir primero, la variante silenciosa es inadmisible. Por eso hoy no aprendemos a evitar los errores, sino a hacerlos **ruidosos y con dirección**.
 
 Dónde irá el código nuevo: leer y aceptar el archivo de intervalos es una regla de la herramienta, no necesita el mapa, así que va al núcleo. Y la ruta del archivo de intervalos el script de comprobación la tomará del proyecto de QGIS.
 
@@ -376,7 +376,7 @@ if number > 1 and band["from_m"] != bands[number - 2]["to_m"]:
     raise ValueError(f"{where}: starts at {band['from_m']} m, but the band before ends at {bands[number - 2]['to_m']} m")
 ```
 
-`raise` detiene la función al momento, como `return`, solo que en lugar de dar una respuesta lanza un error. Las líneas de debajo no se ejecutan, y el cálculo entero tampoco.
+`raise` detiene la función al momento, como `return`, solo que en lugar de dar una respuesta lanza un error. Las líneas de debajo no se ejecutan, y el cálculo entero tampoco. En el ejemplo, `number` es el número de orden del intervalo, desde uno, y los puestos de la lista se cuentan desde cero; por eso el intervalo anterior es `bands[number - 2]`.
 
 Para que la anotación nombre la línea del archivo, hace falta el número de línea. Lo da la función integrada `enumerate`, «numerar» [5]:
 
@@ -456,7 +456,7 @@ import csv
 # Distance bands: read from the LineReach settings file config/distance_bands.csv;
 # a band includes its lower boundary and excludes its upper one.
 # Road speeds: LineReach settings, config/road_speeds.csv: legal limits for
-# vehicles over 3,500 kg, Reglamento General de Circulacion, articles 48 and 50
+# lorries, Reglamento General de Circulacion, articles 48 and 50
 # (assumption A7). Road classes are OpenStreetMap 'highway' values.
 
 # Settings
@@ -594,6 +594,7 @@ def segment_minutes(segment_km: float, speed_kmh: float | None) -> float | None:
 | `to_number(...)` para las tres columnas numéricas | texto → número, vacía → `None`, error → se detiene con la dirección |
 | `"band": int(band_number)` | el número llegó como texto `'1'`, `to_number` dio `1.0`, e `int` lo convierte en el entero `1`, como las claves de las etiquetas |
 | `bands.append({...})` | el intervalo, en forma de diccionario, va a la lista |
+| `if not bands: raise` | una lista vacía cuenta para Python como «no»: en el archivo no hay ningún intervalo y no hay con qué calcular |
 | el segundo bucle `for number, band in enumerate(bands, start=1):` | con la libreta ya leída entera, comprobamos la regla de los intervalos según la tabla de la pieza 4 |
 | `return bands` | aquí solo se llega si se han pasado todas las comprobaciones |
 
@@ -838,11 +839,14 @@ Todos los mensajes son de Python 3.12 dentro de QGIS 4.4.
 ```
 Traceback (most recent call last):
   File "<input>", line 1, in <module>
-  File "Untitled-2", line 13, in <module>
+  File ".../scripts/check_core.py", line 15, in <module>
+    bands = core.read_bands(bands_file)
+  File ".../scripts/linereach_core.py", line 78, in read_bands
+    with open(path, encoding="utf-8", newline="") as f:
 FileNotFoundError: [Errno 2] No such file or directory: '/Users/admin/projects/field-to-code-pyqgis-ru/linereach/config/distance_bands.csv'
 ```
 
-Comprobamos: si en la carpeta de la herramienta está la carpeta `config` y dentro `distance_bands.csv` (apartado «Preparación»); si la carpeta de la herramienta y la carpeta de trabajo están una al lado de la otra; si las carpetas y el archivo se llaman así; si está abierto el proyecto de QGIS `linereach_lena.qgz`, porque la dirección se monta a partir de él. `Untitled-2` en la segunda línea del rastro significa que se ejecutó un archivo sin guardar del editor, su copia temporal.
+Comprobamos: si en la carpeta de la herramienta está la carpeta `config` y dentro `distance_bands.csv` (apartado «Preparación»); si la carpeta de la herramienta y la carpeta de trabajo están una al lado de la otra; si las carpetas y el archivo se llaman así; si está abierto el proyecto de QGIS `linereach_lena.qgz`, porque la dirección se monta a partir de él.
 
 **En una celda no hay un número:**
 
@@ -883,7 +887,7 @@ Hacemos en la carpeta `config` una copia del archivo de intervalos con otro nomb
 1. ¿Por qué el núcleo se detiene en la celda `1O` en lugar de saltársela o poner 0?
 
 :::{dropdown} Respuesta
-Un límite saltado o sustituido por cero da intervalos falsos, y el cálculo parece normal. Nadie sabrá que un edificio ha caído donde no debía. Detenerse con la dirección cuesta un minuto de trabajo: abrir el archivo, corregir la línea. Para una herramienta con la que se decide adónde ir primero, un error silencioso es inadmisible.
+Un límite saltado o sustituido por cero da intervalos falsos, y el cálculo parece normal. Nadie sabrá que un edificio ha caído donde no debía. Detenerse con la dirección cuesta un minuto de trabajo: abrir el archivo, corregir la línea. Para una herramienta que debe ayudar a decidir adónde ir primero, un error silencioso es inadmisible.
 :::
 
 2. ¿Para qué atrapa `to_number` el `ValueError` si enseguida vuelve a lanzar un error?

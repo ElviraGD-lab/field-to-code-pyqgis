@@ -66,7 +66,7 @@ The project has one setting worth knowing from the very beginning: how it rememb
 
 ## Asking the project about itself
 
-We open the Python Console (**Plugins → Python Console**) and ask the project where it lies:
+We open the Python Console (**Plugins → Python Console**) and ask the project where it lies (the answers in this lesson are ours [1]):
 
 ```python
 QgsProject.instance().fileName()

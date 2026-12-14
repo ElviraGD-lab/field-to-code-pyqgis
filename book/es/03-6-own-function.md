@@ -403,7 +403,7 @@ El archivo completo:
 # Distance bands: LineReach settings, config/distance_bands.csv;
 # a band includes its lower boundary and excludes its upper one.
 # Road speeds: LineReach settings, config/road_speeds.csv: legal limits for
-# vehicles over 3,500 kg, Reglamento General de Circulacion, articles 48 and 50
+# lorries, Reglamento General de Circulacion, articles 48 and 50
 # (assumption A7). Road classes are OpenStreetMap 'highway' values.
 
 # Take the data
@@ -692,7 +692,7 @@ La palabra «función» llegó a la programación desde las matemáticas, donde 
 | positional argument (argumento posicional) | argumento que va a una casilla por su posición |
 | local name (nombre local) | nombre dentro de una función; fuera no existe |
 | docstring (cadena de documentación) | cadena entre comillas triples debajo de `def`; la muestra `help` |
-| type hint (anotación de tipo) | rótulo de la casilla y de la respuesta: `distance_m: float`, `-> int \| None`; Python no lo comprueba |
+| type hint (anotación de tipo) | rótulo de la casilla y de la respuesta: `distance_m: float`, `-> int \| None`; `dict[int \| None, int]` es un diccionario «intervalo → número de edificios»; Python no lo comprueba |
 | `nan` (not a number) | valor decimal especial «no es un número»; cualquier comparación con él responde «no» |
 | refactoring (refactorización) | reescritura del código sin cambiar sus respuestas |
 | pure function (función pura) | función cuya respuesta depende solo de la entrada y que no cambia nada a su alrededor |
@@ -818,5 +818,5 @@ Coincide: tres edificios, a 4,2, 10,0 y 24,9 m. El edificio justo a 25 m no cuen
 5. G. van Rossum, J. Lehtosalo, Ł. Langa, «PEP 484 — Type Hints»: las anotaciones están disponibles durante la ejecución del programa, pero los tipos no se comprueban. <https://peps.python.org/pep-0484/>
 6. Python Software Foundation, «Built-in Types», Union Type (`X | Y`, desde Python 3.10); PEP 604. <https://docs.python.org/3/library/stdtypes.html#types-union> ; <https://peps.python.org/pep-0604/>
 7. G. van Rossum, B. Warsaw, A. Coghlan, «PEP 8 — Style Guide for Python Code»: líneas en blanco y nombres de funciones. <https://peps.python.org/pep-0008/>
-8. M. Kuhn, «QGIS macOS builds for 3.44», lista de correo qgis-psc, 19.11.2025: la compilación de QGIS 3.44 para macOS lleva Python 3.12.11. <https://lists.osgeo.org/pipermail/qgis-psc/2025-November/010681.html>
+8. M. Kuhn, «QGIS macOS builds for 3.44», lista de correo qgis-psc, 19.11.2025: la compilación de QGIS 3.44 para macOS lleva Python 3.12.11. <https://lists.osgeo.org/pipermail/qgis-psc/2025-November/010680.html>
 9. Python Software Foundation, «PEP 257 — Docstring Conventions». <https://peps.python.org/pep-0257/>

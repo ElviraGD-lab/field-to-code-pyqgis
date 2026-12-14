@@ -49,7 +49,7 @@ Del depende de la tensión de la línea, pero no de la tensión con la que se la
 | 220 kV | 245 | 1,70 |
 | 400 kV | 420 | 2,80 |
 
-Las cifras están cotejadas con el texto de la norma que reproduce la guía del ministerio: tabla 1, págs. 2–3; tabla 15, pág. 49; apdo. 5.12.2, pág. 66 [2].
+Las cifras están cotejadas con el texto de la norma que reproduce la guía del ministerio: tabla 1, págs. 2–3; tabla 15, pág. 49; apdo. 5.12.2, págs. 66–67 [2].
 
 ## La idea de la lección: cómo lee Python una línea
 
@@ -500,7 +500,7 @@ print(round(0.5), round(1.5), round(2.5), round(3.5))
 0 2 2 4
 ```
 
-La idea es que así, en una suma grande, los errores de redondeo se compensan entre sí. 0,5 + 1,5 + 2,5 + 3,5 = 8; redondeando al par sale 0 + 2 + 2 + 4 = 8, mientras que «la mitad siempre hacia arriba» daría 1 + 2 + 3 + 4 = 10.
+`print` admite varios valores separados por comas y los imprime en una sola línea, separados por un espacio. La idea del redondeo al par es que así, en una suma grande, los errores de redondeo se compensan entre sí. 0,5 + 1,5 + 2,5 + 3,5 = 8; redondeando al par sale 0 + 2 + 2 + 4 = 8, mientras que «la mitad siempre hacia arriba» daría 1 + 2 + 3 + 4 = 10.
 
 ## Secretos del programador
 
@@ -672,7 +672,7 @@ La cadena se lee de izquierda a derecha, punto a punto, y cada movimiento es una
 ## Notas y fuentes
 
 1. Real Decreto 223/2008, de 15 de febrero, ITC-LAT 07 «Líneas aéreas con conductores desnudos»: apdo. 1.2, tabla 1; apdo. 5.2, tabla 15; apdo. 5.12.2. BOE-A-2008-5269, texto consolidado. <https://www.boe.es/eli/es/rd/2008/02/15/223/con> (consultado el 03.12.2026).
-2. Ministerio de Industria, «Guía Técnica de Aplicación ITC-LAT 07», edición 2, abril de 2019: texto de la norma con aclaraciones. Tabla 1, págs. 2–3; tabla 15, pág. 49; apdo. 5.12.2, pág. 66. <https://industria.gob.es/Calidad-Industrial/seguridadindustrial/instalacionesindustriales/lineas-alta-tension/Paginas/lineas-alta-tension.aspx> (cifras cotejadas el 04.12.2026).
+2. Ministerio de Industria, «Guía Técnica de Aplicación ITC-LAT 07», edición 2, abril de 2019: texto de la norma con aclaraciones. Tabla 1, págs. 2–3; tabla 15, pág. 49; apdo. 5.12.2, págs. 66–67. <https://industria.gob.es/Calidad-Industrial/seguridadindustrial/instalacionesindustriales/lineas-alta-tension/Paginas/lineas-alta-tension.aspx> (cifras cotejadas el 04.12.2026).
 3. Python Software Foundation, «The Python Tutorial», 3.1.1 Numbers. <https://docs.python.org/3/tutorial/introduction.html#numbers>
 4. Python Software Foundation, «The Python Tutorial», 15. Floating-Point Arithmetic: Issues and Limitations. <https://docs.python.org/3/tutorial/floatingpoint.html>
 5. Python Software Foundation, «Built-in Functions»: `max`, `min`, `round`, `type`, `print`, `help`. <https://docs.python.org/3/library/functions.html>

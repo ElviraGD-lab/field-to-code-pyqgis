@@ -1,7 +1,7 @@
 # Boundary of one municipality and the zones around it, saved to output/boundary.gpkg.
 # Run it from the Python Console editor (Run Script), with linereach_lena.qgz open
 # and the municipalities layer in the project.
-# Data: Unidades Administrativas 2026 CC-BY 4.0, Administración del Principado de Asturias.
+# Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN).
 # Margins: LineReach specification, section 3: lines 1 km, roads and fire stations 20 km.
 
 import math

@@ -1,7 +1,7 @@
 # Load the municipalities of Asturias from the IDEAS web service (WFS)
 # and add them to the open QGIS project.
 # Run it from the Python Console editor (Run Script), with linereach_lena.qgz open.
-# Data: Unidades Administrativas 2026 CC-BY 4.0, Administración del Principado de Asturias.
+# Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN).
 
 # Take the data
 url = "https://sig.asturias.es/servicios/services/UnidadesAdministrativas/MapServer/WFSServer"

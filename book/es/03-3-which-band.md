@@ -541,7 +541,7 @@ y en la última línea aparece `band None`. El hueco en la configuración no ha 
 
 ## Dato curioso
 
-El tipo `bool` lleva el nombre del matemático inglés George Boole. Boole fue casi autodidacta; en 1849, sin tener ningún título académico, lo nombraron profesor de matemáticas en el Queen's College de Cork, en Irlanda, y en 1854 publicó «An Investigation into the Laws of Thought» [9]. En ese libro, Boole escribió la lógica como un álgebra: para él, un enunciado es verdadero o falso, y con esos valores se puede calcular como con números. Antes de Boole, la lógica se basaba en un catálogo de formas correctas de razonar; él le aplicó los métodos del álgebra simbólica [9], y cien años después sobre eso creció toda la técnica digital.
+El tipo `bool` lleva el nombre del matemático inglés George Boole. Boole fue casi autodidacta; en 1849, sin tener ningún título académico, lo nombraron profesor de matemáticas en el Queen's College de Cork, en Irlanda, y en 1854 publicó «An Investigation of the Laws of Thought» [9]. En ese libro, Boole escribió la lógica como un álgebra: para él, un enunciado es verdadero o falso, y con esos valores se puede calcular como con números. Antes de Boole, la lógica se basaba en un catálogo de formas correctas de razonar; él le aplicó los métodos del álgebra simbólica [9], y cien años después sobre eso creció toda la técnica digital.
 
 Con el cálculo, la relación de `True` y `False` en Python es literal. `bool` está construido como una variante del número entero [6]: `True` se comporta como 1, y `False`, como 0.
 

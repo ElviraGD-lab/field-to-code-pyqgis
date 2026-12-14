@@ -91,7 +91,7 @@ Most rows push the answer down: in reality there are no fewer buildings by the l
 
 Suppose we first calculated, looked at the map, and only then thought up how to check it. Almost certainly we would pick the checks the map passes. Not out of dishonesty, but because we already know the answer and unwittingly adjust to it. That is why in science the plan of checking is written down in advance and then shown together with the result.
 
-We do the same. We write the rules of checking down now, when not a single layer has been downloaded, and we will save them so that the date of the record can be seen. There are six rules, and for each one it is said in advance what counts as a failure:
+We do the same. We write the rules of checking down now, before the data for the calculation are downloaded, and we will save them so that the date of the record can be seen. There are six rules, and for each one it is said in advance what counts as a failure:
 
 | What we check | How | What counts as a failure |
 |---|---|---|

@@ -295,7 +295,7 @@ We open a new file in the console editor (**New Editor**), type in the text and 
 # Area of one municipality, measured three ways, against the official figure.
 # Run it from the Python Console editor (Run Script), with linereach_lena.qgz open,
 # after the municipality search script (it provides find_by_code).
-# Data: Unidades Administrativas 2026 CC-BY 4.0, Administración del Principado de Asturias.
+# Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN).
 # Official area: SADEI, Evolución de la superficie municipal, 2026 (from IGN boundary lines,
 # ETRS89 Lambert Azimuthal Equal Area), Lena 318.196 km2.
 
@@ -368,7 +368,7 @@ Two methods agree with the official number to a thousandth of a square kilometre
 
 ## Data for this lesson
 
-- Boundary: Unidades Administrativas, the IDEAS WFS service, CC BY 4.0. Attribution: "Unidades Administrativas 2026 CC-BY 4.0, Administración del Principado de Asturias".
+- Boundary: Unidades Administrativas, the IDEAS WFS service, CC BY 4.0. Attribution: "Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN)".
 - Official area: SADEI, "Evolución de la superficie municipal", 2026, from IGN data [5]. The dataset is published by the Principado de Asturias in the national open data catalogue under the CC BY 4.0 licence: it can be used with attribution of the source [7].
 
 ## Did you know
@@ -410,7 +410,7 @@ Until 2020 the municipal areas in the SADEI table were taken from the Registro d
 
 ## Your data
 
-In the area script we change `municipality_code` to another INE code. We take the official area from the statistics service of the region or from IGN and write it into `official_km2`, with its source in a comment. The turning point lies about 180 km from the central meridian: there the reduction to 0.9996 and the stretching balance out, 0.9996 × (1 + 180² / (2 × 6371²)) ≈ 1. If the municipality is closer to the central meridian, the area in UTM will be smaller than the official one. If further away, larger. And on the ellipsoid, if the boundary is the same, the area should agree.
+In the area script we change `municipality_code` to our own INE code. We take the official area from the statistics service of the region or from IGN and write it into `official_km2`, with its source in a comment. The turning point lies about 180 km from the central meridian: there the reduction to 0.9996 and the stretching balance out, 0.9996 × (1 + 180² / (2 × 6371²)) ≈ 1. If the municipality is closer to the central meridian, the area in UTM will be smaller than the official one. If further away, larger. And on the ellipsoid, if the boundary is the same, the area should agree.
 
 ## Three questions to think about
 

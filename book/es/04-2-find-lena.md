@@ -311,10 +311,10 @@ layer.selectedFeatureCount()
 Lena se ha vuelto amarilla en el mapa: así muestra QGIS los objetos seleccionados.
 
 ```{figure} ../images/ch04-02-lena-selected.png
-:alt: Capa de municipios, con Lena seleccionada en amarillo. Unidades Administrativas 2026 CC-BY 4.0, Administración del Principado de Asturias
+:alt: Capa de municipios, con Lena seleccionada en amarillo. Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN)
 :width: 80%
 
-Capa de municipios, con Lena seleccionada en amarillo. Unidades Administrativas 2026 CC-BY 4.0, Administración del Principado de Asturias.
+Capa de municipios, con Lena seleccionada en amarillo. Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN).
 ```
 
 Quitamos la selección:
@@ -363,7 +363,7 @@ Abrimos en el editor de la consola un archivo nuevo (**New Editor**), escribimos
 # and select it on the map.
 # Run it from the Python Console editor (Run Script), with linereach_lena.qgz open
 # and the municipalities layer in the project.
-# Data: Unidades Administrativas 2026 CC-BY 4.0, Administración del Principado de Asturias.
+# Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN).
 
 
 def find_by_code(layer: QgsVectorLayer, code_field: str, code: int) -> QgsFeature:
@@ -471,7 +471,7 @@ len(codes), len(set(codes)), min(codes), max(codes)
 
 ## Datos de partida
 
-Unidades Administrativas, servicio WFS de IDEAS, Principado de Asturias, CC BY 4.0 [6]. Atribución al pie del mapa o de la tabla: «Unidades Administrativas 2026 CC-BY 4.0, Administración del Principado de Asturias». Para cotejar los códigos, la relación oficial de municipios del INE [5].
+Unidades Administrativas, servicio WFS de IDEAS, Principado de Asturias, CC BY 4.0 [6]. Atribución al pie del mapa o de la tabla: «Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN)». Para cotejar los códigos, la relación oficial de municipios del INE [5].
 
 ## Dato curioso
 

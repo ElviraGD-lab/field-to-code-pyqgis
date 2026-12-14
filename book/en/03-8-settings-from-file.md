@@ -108,7 +108,7 @@ An example. In the second band line of the bands file there is `1O` instead of `
 | what happens to a building at 12 m | it falls into the wrong band, and nobody knows | no calculation until the file is fixed |
 | what it costs to find the error | unknown: maybe it is never found | a minute: open the file, line 3 |
 
-For a tool by which people will decide where to drive first, the silent variant is unacceptable. So today we learn not to avoid errors but to make them **loud and with an address**.
+For a tool that is meant to help decide where to drive first, the silent variant is unacceptable. So today we learn not to avoid errors but to make them **loud and with an address**.
 
 Where the new code goes: reading and accepting the bands file is a rule of the tool, and it needs no map, so it goes into the core. And the check script will take the path to the bands file from the QGIS project.
 
@@ -376,7 +376,7 @@ if number > 1 and band["from_m"] != bands[number - 2]["to_m"]:
     raise ValueError(f"{where}: starts at {band['from_m']} m, but the band before ends at {bands[number - 2]['to_m']} m")
 ```
 
-`raise` stops the function at once, like `return`, only instead of an answer it raises an error. The lines below are not carried out, and neither is the whole calculation.
+`raise` stops the function at once, like `return`, only instead of an answer it raises an error. The lines below are not carried out, and neither is the whole calculation. In the example `number` is the number of the band in order, from one, while places in a list are counted from zero, so the previous band is `bands[number - 2]`.
 
 For the note to name the line of the file, we need the line number. It is given by the built-in function `enumerate`, "number them" [5]:
 
@@ -456,7 +456,7 @@ import csv
 # Distance bands: read from the LineReach settings file config/distance_bands.csv;
 # a band includes its lower boundary and excludes its upper one.
 # Road speeds: LineReach settings, config/road_speeds.csv: legal limits for
-# vehicles over 3,500 kg, Reglamento General de Circulacion, articles 48 and 50
+# lorries, Reglamento General de Circulacion, articles 48 and 50
 # (assumption A7). Road classes are OpenStreetMap 'highway' values.
 
 # Settings
@@ -594,6 +594,7 @@ def segment_minutes(segment_km: float, speed_kmh: float | None) -> float | None:
 | `to_number(...)` for the three numeric columns | text → number, empty → `None`, error → stop with an address |
 | `"band": int(band_number)` | the number came as the text `'1'`, `to_number` gave `1.0`, and `int` makes a whole `1` from it, like the keys of the labels |
 | `bands.append({...})` | the band, as a dictionary, goes into the list |
+| `if not bands: raise` | Python counts an empty list as "no": the file has no bands at all, there is nothing to calculate with |
 | the second loop `for number, band in enumerate(bands, start=1):` | the field book has been read in full; we check the band rule by the table of building block 4 |
 | `return bands` | we get here only if all the checks have passed |
 
@@ -838,11 +839,14 @@ All the messages are from Python 3.12 inside QGIS 4.4.
 ```
 Traceback (most recent call last):
   File "<input>", line 1, in <module>
-  File "Untitled-2", line 13, in <module>
+  File ".../scripts/check_core.py", line 15, in <module>
+    bands = core.read_bands(bands_file)
+  File ".../scripts/linereach_core.py", line 78, in read_bands
+    with open(path, encoding="utf-8", newline="") as f:
 FileNotFoundError: [Errno 2] No such file or directory: '/Users/admin/projects/field-to-code-pyqgis-ru/linereach/config/distance_bands.csv'
 ```
 
-We check: whether the tool folder has a folder `config` with `distance_bands.csv` in it ("Preparation"); whether the tool folder and the workspace lie side by side; whether the folders and the file have exactly these names; whether the QGIS project `linereach_lena.qgz` is open – the address is built from it. `Untitled-2` in the second line of the traceback means that an unsaved file from the editor was run, its temporary copy.
+We check: whether the tool folder has a folder `config` with `distance_bands.csv` in it ("Preparation"); whether the tool folder and the workspace lie side by side; whether the folders and the file have exactly these names; whether the QGIS project `linereach_lena.qgz` is open – the address is built from it.
 
 **A cell holds something that is not a number:**
 
@@ -883,7 +887,7 @@ In the folder `config` we make a copy of the bands file under another name, for 
 1. Why does the core stop on the cell `1O` instead of skipping it or putting 0?
 
 :::{dropdown} Answer
-A boundary that is skipped or replaced with zero gives wrong bands, while the calculation looks as usual. Nobody will know that a building fell into the wrong place. A stop with an address costs a minute of work: open the file, fix the line. For a tool by which people decide where to drive first, a silent error is unacceptable.
+A boundary that is skipped or replaced with zero gives wrong bands, while the calculation looks as usual. Nobody will know that a building fell into the wrong place. A stop with an address costs a minute of work: open the file, fix the line. For a tool that is meant to help decide where to drive first, a silent error is unacceptable.
 :::
 
 2. Why does `to_number` catch the `ValueError` if it raises the error again at once anyway?

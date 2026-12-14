@@ -10,7 +10,7 @@ Y en la carpeta de la herramienta, en `linereach/config`, hay dos archivos de co
 
 ## Qué queremos saber
 
-Para un informe, la lista `[1, 2, 2, 3, 4, 5, 5]` es incómoda: en Lena habrá miles de números así. Hace falta una tabla: intervalo y cuántos edificios hay en él. Una tabla en la que el valor se busca por su nombre hace falta también para la segunda tarea de la herramienta, el tiempo de viaje. La velocidad en un tramo de carretera depende de la clase de la carretera, y las velocidades por clase están en el archivo de velocidades. Por el nombre de la clase hay que encontrar la velocidad, y con la velocidad, calcular los minutos.
+Para un informe, la lista `[1, 2, 2, 3, 4, 5, 5]` es incómoda: en el cálculo de verdad habrá tantos números como edificios. Hace falta una tabla: intervalo y cuántos edificios hay en él. Una tabla en la que el valor se busca por su nombre hace falta también para la segunda tarea de la herramienta, el tiempo de viaje. La velocidad en un tramo de carretera depende de la clase de la carretera, y las velocidades por clase están en el archivo de velocidades. Por el nombre de la clase hay que encontrar la velocidad, y con la velocidad, calcular los minutos.
 
 Las dos tareas se resuelven con la misma herramienta de Python: el **diccionario**. El código vuelve a pertenecer al núcleo; no hace falta mapa. Los pasos:
 
@@ -31,7 +31,7 @@ Al terminar la lección, el archivo imprimirá la tabla `band 1 (under or beside
 
 No hace falta descargar nada: los dos archivos de configuración están en nuestra carpeta de la herramienta. Los abrimos en VS Code y copiamos los valores a mano en el código. El código que lee estos archivos por sí mismo aparecerá cuando el cálculo llegue ahí.
 
-Recordemos qué números hay en `road_speeds.csv`. Son los límites de velocidad de las normas de tráfico españolas para vehículos de más de 3,5 toneladas, según el tipo de vía. En cada fila, en la columna `source`, figura el artículo de la ley, y donde no hay ley, las palabras «none: our choice» [2][9]. El tiempo calculado con los límites es una estimación por defecto del tiempo real: así está anotado en el supuesto A7 [6]. Las clases de carretera son los valores de la etiqueta `highway` de OpenStreetMap: `primary` es una carretera principal; `tertiary`, una carretera entre pueblos; `track`, un camino de tierra para maquinaria agrícola y forestal [5].
+Recordemos qué números hay en `road_speeds.csv`. Son los límites de velocidad de las normas de tráfico españolas para camiones, según el tipo de vía. En cada fila, en la columna `source`, figura el artículo de la ley, y donde no hay ley, las palabras «none: our choice» [2][9]. El tiempo calculado con los límites es casi siempre un límite inferior del tiempo real; las dos excepciones están anotadas en el supuesto A7 [6]. Las clases de carretera son los valores de la etiqueta `highway` de OpenStreetMap: `primary` es una carretera principal; `tertiary`, una carretera entre pueblos; `track`, un camino de tierra para maquinaria agrícola y forestal [5].
 
 ## La idea de la lección: una tabla de consulta
 
@@ -492,7 +492,7 @@ El archivo completo:
 # Distance bands: LineReach settings, config/distance_bands.csv;
 # a band includes its lower boundary and excludes its upper one.
 # Road speeds: LineReach settings, config/road_speeds.csv: legal limits for
-# vehicles over 3,500 kg, Reglamento General de Circulacion, articles 48 and 50
+# lorries, Reglamento General de Circulacion, articles 48 and 50
 # (assumption A7). Road classes are OpenStreetMap 'highway' values.
 
 # Take the data
@@ -837,7 +837,7 @@ No hay punto y coma, `split` devuelve una lista de un solo trozo, `[0]` lo toma,
 ## Notas y fuentes
 
 1. LineReach, archivo de intervalos `config/distance_bands.csv`; para cotejar: <https://github.com/ElviraGD-lab/linereach/blob/main/config/distance_bands.csv>
-2. LineReach, archivo de velocidades `config/road_speeds.csv`: límites de velocidad para vehículos de más de 3,5 t, con la fuente de cada valor en la columna `source`; para cotejar: <https://github.com/ElviraGD-lab/linereach/blob/main/config/road_speeds.csv>
+2. LineReach, archivo de velocidades `config/road_speeds.csv`: límites de velocidad para camiones, con la fuente de cada valor en la columna `source`; para cotejar: <https://github.com/ElviraGD-lab/linereach/blob/main/config/road_speeds.csv>
 3. Python Software Foundation, «The Python Tutorial», 5.5 Dictionaries. <https://docs.python.org/3/tutorial/datastructures.html#dictionaries>
 4. Python Software Foundation, «Built-in Types», Mapping Types — dict (`get`, `items`, `values`). <https://docs.python.org/3/library/stdtypes.html> ; «The Python Tutorial», 5.6 Looping Techniques. <https://docs.python.org/3/tutorial/datastructures.html#looping-techniques>
 5. OpenStreetMap Wiki, Key:highway (valores `primary`, `tertiary`, `track`, `path`), consultado el 06.12.2026. <https://wiki.openstreetmap.org/wiki/Key:highway>

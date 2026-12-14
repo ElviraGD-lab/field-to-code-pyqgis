@@ -90,7 +90,7 @@ We open <https://github.com> in the browser and create an account: **Sign up**. 
 
 Straight away, one setting, about the email address. Every one of our commits records an address, and after a push it will be on GitHub. So as not to show a personal mailbox, GitHub provides a service address. We click our picture at the top right, then **Settings**, in the side menu **Emails**, and turn on **Keep my email addresses private** [3]. GitHub shows the service address in the same place. (from the documentation; on our computer this had been set up earlier)
 
-We write this address into the git settings. What stands in the quotes below is a pattern, not a ready value: `name@users.noreply.github.com` is replaced by the service address that GitHub showed us on the **Emails** page. If the service address is already recorded in git, we skip the command; what is recorded now is answered by `git config --global user.email`.
+We write this address into the git settings. What stands in the quotes below is a pattern, not a ready value: `name@users.noreply.github.com` is replaced by the service address that GitHub showed us on the **Emails** page. First we ask what is recorded now: `git config --global user.email`. If it is already the service address, we skip the command. If it is another address, which the other repositories need, we leave the general record alone: in the tool folder we run the same command without `--global`, and the service address will apply only in this repository.
 
 ```bash
 git config --global user.email "name@users.noreply.github.com"
@@ -117,13 +117,13 @@ We fill it in:
 | **Choose visibility** | **Private** instead of **Public** | for now only we can see the repository |
 | **Add README** | we leave it **Off** | we have our own tool description |
 | **Add .gitignore** | we leave **No .gitignore** | we have our own ignore file |
-| **Add license** | we leave **No license** | we will choose a licence ourselves |
+| **Add license** | we leave **No license** | we will add the licence file ourselves |
 
 We touch nothing else and press **Create repository**.
 
 **Why the repository is empty.** If GitHub itself puts a README there, a commit appears on the server that we do not have. The histories diverge, and the first push fails [1].
 
-**Why private.** In a public repository anyone can see all the files and the whole history. An open tool needs a licence: without one, nobody has the right to use it. We do not have a licence yet, so the repository is private. It can be made public later, in the settings.
+**Why private.** In a public repository anyone can see all the files and the whole history. An open tool needs a licence file: without it ordinary copyright applies, and nobody may copy or distribute the code [8]. The licence is named in the specification (GPL-2.0-or-later), but the file `LICENSE` is not in the repository yet, so for now it is private. It can be made public later, in the settings.
 
 After the repository is created, GitHub shows a page with its address [1]. We need the address that starts with `https://` and ends in `.git`:
 
@@ -499,7 +499,7 @@ We set up a repository on GitHub for any folder of our own that is already under
 3. Why did we create the repository on GitHub empty and private?
 
 :::{dropdown} Answer
-Empty, so that no commit appears on the server that we do not have: then the histories diverge and the first push fails. Private, because the tool does not have a licence yet, and a public repository shows everyone all the files and the whole history.
+Empty, so that no commit appears on the server that we do not have: then the histories diverge and the first push fails. Private, because the repository does not have the licence file yet, and a public repository shows everyone all the files and the whole history.
 :::
 
 ## Three exercises
@@ -576,3 +576,4 @@ sum([files == 1 for files in commits.values()])
 5. Pro Git, «Getting Started — About Version Control». <https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control> (accessed 13.12.2026).
 6. The git commands and answers were obtained by us on 13.12.2026: git 2.50.1 (Apple Git-155), macOS, VS Code 1.139.1. In the line `To …` the address of our repository is replaced by the general form of the address.
 7. GitHub Docs, «About remote repositories»: when working with an HTTPS address, what is entered at the password prompt is not the account password but a personal access token. <https://docs.github.com/en/get-started/git-basics/about-remote-repositories> (accessed 14.12.2026).
+8. GitHub Docs, «Licensing a repository»: without a licence ordinary copyright applies, and nobody may copy or distribute the code or make derivative works from it. <https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository> (accessed 14.12.2026).

@@ -246,7 +246,7 @@ max([int(row['Número de incidencias']) for row in rows])
 19
 ```
 
-One row holds up to 19 incidents: a row is a day, a place and a type, not one incident. So the number of rows and the number of incidents are different things. The total is the sum of the column:
+One row holds up to 19 records of incidents: a row is a day, a place and a type, not one record. So the number of rows and the number of records are different things. The total is the sum of the column:
 
 ```python
 sum([int(row['Número de incidencias']) for row in rows])
@@ -277,7 +277,7 @@ sum([int(row['Número de incidencias']) for row in lena_rows])
 617
 ```
 
-Lena has 617 incidents in 584 rows. The comparison of texts is strict:
+Lena has 617 records of incidents in 584 rows. The comparison of texts is strict:
 
 ```python
 'Lena' == 'lena'
@@ -505,7 +505,7 @@ Fuente: Servicio de Emergencias del Principado de Asturias (SEPA) – 112 Asturi
 
 **The sums agree.** Each record of the table, one incident entered under one type, stands in exactly one row and in one municipality. So both the sum by type and the sum by municipality must give the same total. Both gave 35,461 records. Distinct incidents are as many or fewer: one incident could be entered under two types, so there are between 25,908 and 35,461. In Lena the sum by type is 195 + 330 + 27 + 55 + 10 = 617. This is the same number as the selection of the Lena rows in building block 3, reached by another route.
 
-**Rows are not incidents.** Lena has 584 rows and 617 incidents. The difference comes from the rows where on one day, in one place and of one type there was more than one incident. If we had counted rows, Lena would have "lost" 33 incidents.
+**Rows are not records of incidents.** Lena has 584 rows and 617 records. The difference comes from the rows where on one day, in one place and of one type there is more than one record. If we had counted rows, Lena would have "lost" 33 records.
 
 ## Did you know
 
@@ -616,7 +616,7 @@ sum([int(row['Número de incidencias']) for row in day_rows])
 20
 ```
 
-That day there were 259 incidents across Asturias, and in Lena 20, in 15 rows. We compare the date as text in the form in which it stands in the table, `'28/10/2018'`: here we look for an exact match, not an order, and no reordering is needed. The conditions in the selection are joined by the word `and`: a row goes into the list only if both are true.
+For that day there are 259 records of incidents across Asturias, and in Lena 20, in 15 rows. We compare the date as text in the form in which it stands in the table, `'28/10/2018'`: here we look for an exact match, not an order, and no reordering is needed. The conditions in the selection are joined by the word `and`: a row goes into the list only if both are true.
 :::
 
 2. Read the bands file with the core function `read_bands` and find out which band a building at exactly 50 m and a building at 49.99 m fall into.

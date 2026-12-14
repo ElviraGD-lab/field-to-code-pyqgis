@@ -10,7 +10,7 @@ And in the tool folder, in `linereach/config`, there are two settings files: the
 
 ## What we want to know
 
-For a report the list `[1, 2, 2, 3, 4, 5, 5]` is awkward: in Lena there will be thousands of such numbers. We need a table: band – how many buildings are in it. The same kind of table, in which a person looks up a value by its name, is also needed for the tool's second task, travel time. The speed on a stretch of road depends on the class of the road, and the speeds by class are in the speeds file. From the name of the class we have to find the speed, and from the speed calculate the minutes.
+For a report the list `[1, 2, 2, 3, 4, 5, 5]` is awkward: in the real calculation there will be as many such numbers as buildings. We need a table: band – how many buildings are in it. The same kind of table, in which a person looks up a value by its name, is also needed for the tool's second task, travel time. The speed on a stretch of road depends on the class of the road, and the speeds by class are in the speeds file. From the name of the class we have to find the speed, and from the speed calculate the minutes.
 
 Both tasks use one and the same Python tool: the **dictionary**. The code again belongs to the core; no map is needed. The steps:
 
@@ -31,7 +31,7 @@ By the end of the lesson the file will print the table `band 1 (under or beside 
 
 Nothing needs to be downloaded: both settings files are in our tool folder. We open them in VS Code and copy the values into the code by hand. Code that reads such files by itself will appear when the calculation gets that far.
 
-We recall what the numbers in `road_speeds.csv` are. They are the speed limits of the Spanish road traffic regulations for vehicles heavier than 3.5 tonnes, by road type. Every line has an article of the law in the column `source`, and where there is no law, the words "none: our choice" [2][9]. A time calculated from the limits is a lower bound of the real time: this is written in assumption A7 [6]. The road classes are the values of the `highway` tag in OpenStreetMap: `primary` is a main road, `tertiary` a road between villages, `track` an unpaved road for farm and forest vehicles [5].
+We recall what the numbers in `road_speeds.csv` are. They are the speed limits of the Spanish road traffic regulations for trucks, by road type. Every line has an article of the law in the column `source`, and where there is no law, the words "none: our choice" [2][9]. A time calculated from the limits is almost always a lower bound of the real time; the two exceptions are written in assumption A7 [6]. The road classes are the values of the `highway` tag in OpenStreetMap: `primary` is a main road, `tertiary` a road between villages, `track` an unpaved road for farm and forest vehicles [5].
 
 ## The picture of the lesson: a look-up sheet
 
@@ -492,7 +492,7 @@ The whole file:
 # Distance bands: LineReach settings, config/distance_bands.csv;
 # a band includes its lower boundary and excludes its upper one.
 # Road speeds: LineReach settings, config/road_speeds.csv: legal limits for
-# vehicles over 3,500 kg, Reglamento General de Circulacion, articles 48 and 50
+# lorries, Reglamento General de Circulacion, articles 48 and 50
 # (assumption A7). Road classes are OpenStreetMap 'highway' values.
 
 # Take the data
@@ -837,7 +837,7 @@ There is no semicolon, so `split` returns a list of one piece, `[0]` takes it, `
 ## Notes and sources
 
 1. LineReach, bands file `config/distance_bands.csv`; for comparison: <https://github.com/ElviraGD-lab/linereach/blob/main/config/distance_bands.csv>
-2. LineReach, speeds file `config/road_speeds.csv`: speed limits for vehicles heavier than 3.5 t, the source of each value in the column `source`; for comparison: <https://github.com/ElviraGD-lab/linereach/blob/main/config/road_speeds.csv>
+2. LineReach, speeds file `config/road_speeds.csv`: speed limits for trucks, the source of each value in the column `source`; for comparison: <https://github.com/ElviraGD-lab/linereach/blob/main/config/road_speeds.csv>
 3. Python Software Foundation, «The Python Tutorial», 5.5 Dictionaries. <https://docs.python.org/3/tutorial/datastructures.html#dictionaries>
 4. Python Software Foundation, «Built-in Types», Mapping Types — dict (`get`, `items`, `values`). <https://docs.python.org/3/library/stdtypes.html> ; «The Python Tutorial», 5.6 Looping Techniques. <https://docs.python.org/3/tutorial/datastructures.html#looping-techniques>
 5. OpenStreetMap Wiki, Key:highway (the values `primary`, `tertiary`, `track`, `path`), accessed 06.12.2026. <https://wiki.openstreetmap.org/wiki/Key:highway>

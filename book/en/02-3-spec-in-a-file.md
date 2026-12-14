@@ -111,7 +111,7 @@ We go section by section. Each section is one decision, or a group of decisions,
 
 **8. Platform.** Which versions of QGIS the tool runs on and the two parts its code consists of: the core in plain Python, the rules that need no map, and the part that works with QGIS.
 
-**9. Acceptance.** When we will consider the tool finished. This gives an honest finish line: all checks passed on Lena, and the tool has run on two more municipalities without any change to the code.
+**9. Acceptance.** When we will consider the tool finished. This gives an honest finish line: all checks passed on Lena, and the tool has run on a second municipality, Cabrales, without any change to the code.
 
 The whole file `docs/SPEC.md` in the folder `linereach`:
 
@@ -192,7 +192,7 @@ The code has two layers. The **core** holds the rules and calculations that need
 
 ## 9. Acceptance
 
-Version 1.0 is accepted when every check in `CHECKS.md` has been run on Lena and reported, and the tool has run on Cabrales and one more municipality without any change to the code.
+Version 1.0 is accepted when every check in `CHECKS.md` has been run on Lena and reported, and the tool has run on Cabrales without any change to the code.
 ```
 
 We save: **Cmd+S** on macOS, **Ctrl+S** on Windows and Linux. Until the file is saved, its name on the tab has a white dot.
@@ -310,7 +310,7 @@ A code editor saves plain text, exactly the characters we typed. Word saves its 
 2. Why does the specification have an "Acceptance" section if the checks are already written down separately?
 
 :::{dropdown} Answer
-The checks say how we check the result. Acceptance says when the work is finished: all checks passed on Lena and the tool run on two more municipalities without any change to the code. Without acceptance there is no honest finish line, and the finishing touches can go on for ever.
+The checks say how we check the result. Acceptance says when the work is finished: all checks passed on Lena and the tool run on a second municipality, Cabrales, without any change to the code. Without acceptance there is no honest finish line, and the finishing touches can go on for ever.
 :::
 
 3. Why are the documents of the tool in `linereach` and not in `linereach_lena`?

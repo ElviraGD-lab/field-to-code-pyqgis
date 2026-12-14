@@ -111,7 +111,7 @@ Lo recorremos por apartados. Cada apartado es una decisión o un grupo de decisi
 
 **8. Platform.** En qué versiones de QGIS funciona la herramienta y de qué dos partes se compone el código: el núcleo en Python puro, las reglas sin mapa, y la parte que trabaja con QGIS.
 
-**9. Acceptance.** Cuándo daremos la herramienta por terminada. Así aparece una meta honesta: todas las comprobaciones superadas en Lena, y la herramienta ejecutada en otros dos municipios sin cambiar el código.
+**9. Acceptance.** Cuándo daremos la herramienta por terminada. Así aparece una meta honesta: todas las comprobaciones superadas en Lena, y la herramienta ejecutada en un segundo municipio, Cabrales, sin cambiar el código.
 
 El archivo `docs/SPEC.md` completo, en la carpeta `linereach`:
 
@@ -192,7 +192,7 @@ The code has two layers. The **core** holds the rules and calculations that need
 
 ## 9. Acceptance
 
-Version 1.0 is accepted when every check in `CHECKS.md` has been run on Lena and reported, and the tool has run on Cabrales and one more municipality without any change to the code.
+Version 1.0 is accepted when every check in `CHECKS.md` has been run on Lena and reported, and the tool has run on Cabrales without any change to the code.
 ```
 
 Guardamos: **Cmd+S** en macOS, **Ctrl+S** en Windows y Linux. Mientras el archivo no está guardado, junto a su nombre, en la pestaña, aparece un punto blanco.
@@ -310,7 +310,7 @@ El editor de código guarda texto plano, exactamente los caracteres que hemos te
 2. ¿Para qué el apartado «Acceptance» del pliego de condiciones, si las comprobaciones ya están escritas aparte?
 
 :::{dropdown} Respuesta
-Las comprobaciones dicen cómo comprobamos el resultado. La aceptación dice cuándo está terminado el trabajo: todas las comprobaciones superadas en Lena y la herramienta ejecutada en otros dos municipios sin cambiar el código. Sin aceptación no hay una meta honesta, y se puede seguir rematando sin fin.
+Las comprobaciones dicen cómo comprobamos el resultado. La aceptación dice cuándo está terminado el trabajo: todas las comprobaciones superadas en Lena y la herramienta ejecutada en un segundo municipio, Cabrales, sin cambiar el código. Sin aceptación no hay una meta honesta, y se puede seguir rematando sin fin.
 :::
 
 3. ¿Por qué los documentos de la herramienta están en `linereach` y no en `linereach_lena`?
@@ -348,7 +348,7 @@ QgsProject.instance().crs().authid()
 'EPSG:25830'
 ```
 
-Es ETRS89 / UTM zone 30N. Lena cae entera en esta proyección, y en ella una distancia en el mapa son metros sobre el terreno. En un sistema en grados, la «distancia» saldría en fracciones de grado, y ahí un metro en longitud no equivale a un metro en latitud.
+Es ETRS89 / UTM zone 30N. Lena cae entera en esta proyección, y en ella una distancia en el mapa son metros sobre el terreno. En un sistema en grados, la «distancia» saldría en fracciones de grado, y ahí un grado de longitud no son tantos metros como un grado de latitud.
 :::
 
 3. De las simplificaciones que hemos acordado, ¿cuáles subestiman el número de edificios junto a las líneas o su cercanía, y cuál lo sobrestima?

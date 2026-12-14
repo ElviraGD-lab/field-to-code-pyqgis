@@ -189,6 +189,7 @@ split(self, /, sep=None, maxsplit=-1) unbound builtins.str method
 
       sep
         The separator used to split the string.
+    ...
 ```
 
 The first line of the description: return a list of the pieces of the text, cut at the separator sep. `sep` (separator) is our `";"`. `str.split` means "the method split of the type str".
@@ -207,7 +208,7 @@ voltage_tag
 '30000;12000'
 ```
 
-The tag stayed as it was. The result of `split` exists only until we put it somewhere, so we stored it under a new name, `voltage_parts`. This is also what kept the original tag for us: in a report we can always show what was in the data and what came out after parsing.
+The tag stayed as it was. The result of `split` is not written anywhere by itself: if we do not store it under a name, it is lost. So we stored it under a new name, `voltage_parts`. This is also what kept the original tag for us: in a report we can always show what was in the data and what came out after parsing.
 
 ## Building block 4. A list and the number in it
 
@@ -409,7 +410,7 @@ And one more honest limitation. Line 189699061 has no `voltage` tag at all. Ther
 
 ## Did you know
 
-The tag `30000;12000` looks strange until we look at the neighbouring tags of the same line: `circuits = 2`, `cables = 6`. These are two independent three-phase circuits on the same towers, three conductors each, and they run at different voltages, 30 and 12 kV. Lines are built like this to avoid a second row of towers: one clearing, one strip of land taken, but two lines. For our tool it means that a building under such a line stands next to two networks at once. If a fault happens on either of them, it will affect the building.
+The tag `30000;12000` looks strange until we look at the neighbouring tags of the same line: `circuits = 2`, `cables = 6`. These are two independent three-phase circuits on the same towers, three conductors each, and they run at different voltages, 30 and 12 kV. For our tool it means that a building under such a line stands next to two networks at once. If a fault happens on either of them, it will affect the building.
 
 ## Programmer's secrets
 
