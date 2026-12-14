@@ -1,7 +1,5 @@
 ---
 title: "The history on GitHub"
-site:
-  hide_footer_links: true
 ---
 
 ## Where we left off
