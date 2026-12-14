@@ -471,7 +471,7 @@ fatal: repository 'https://github.com/…/' not found
 
 **GitHub отказал в первой отправке** — сообщение со словом `rejected`. Так бывает, если репозиторий на GitHub создан не пустым: в нём уже есть коммит, которого нет у нас [2]. Проще всего создать новый пустой репозиторий и записать его адрес.
 
-**Окно входа не появилось, а терминал спрашивает имя и пароль.** Пароль от учётной записи здесь не подходит. Закрываем запрос сочетанием **Ctrl+C** и повторяем `git push` в терминале VS Code. (по документации, на нашем компьютере не проверено)
+**Окно входа не появилось, а терминал спрашивает имя и пароль.** Пароль от учётной записи здесь не подходит [7]. Закрываем запрос сочетанием **Ctrl+C** и повторяем `git push` в терминале VS Code. (по документации, на нашем компьютере не проверено)
 
 ## Проверьте на своих данных
 
@@ -570,3 +570,4 @@ sum([files == 1 for files in commits.values()])
 4. Visual Studio Code, «Working with GitHub in VS Code». <https://code.visualstudio.com/docs/sourcecontrol/github> (открыто 13.12.2026).
 5. Pro Git, «Getting Started — About Version Control». <https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control> (открыто 13.12.2026).
 6. Команды и ответы git получены у нас 13.12.2026: git 2.50.1 (Apple Git-155), macOS, VS Code 1.139.1. В строке `To …` вместо адреса нашего репозитория записан общий вид адреса.
+7. GitHub Docs, «About remote repositories»: при работе по адресу HTTPS на запрос пароля вводят не пароль учётной записи, а personal access token. <https://docs.github.com/en/get-started/git-basics/about-remote-repositories> (открыто 14.12.2026).

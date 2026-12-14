@@ -186,7 +186,7 @@ The building layer stays with whoever runs the tool. Publications carry only tot
 
 ## 8. Platform
 
-QGIS 3.44 and 4.x. Developed and verified on 4.4, the first long-term release of the 4 series, and checked on 3.44, the long-term release that most organisations run until the 4 series enters the long-term channel. A Processing algorithm packaged as a plugin, with no Python dependencies beyond QGIS. Code under Apache-2.0.
+QGIS 3.44 and 4.x. Developed and verified on 4.4, the first long-term release of the 4 series, and checked on 3.44, the long-term release that most organisations run until the 4 series enters the long-term channel. A Processing algorithm packaged as a plugin, with no Python dependencies beyond QGIS. Code under GPL-2.0-or-later.
 
 The code has two layers. The **core** holds the rules and calculations that need no map (the regulatory strip, distance bands, voltage parsing, settings, the urgency matrix); it is plain Python with no QGIS imports, so it is tested on its own. The **QGIS layer** reads layers, measures geometry, builds the road graph, writes the outputs and provides the algorithm and the plugin.
 
