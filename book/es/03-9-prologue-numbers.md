@@ -560,7 +560,7 @@ Falta `delimiter=";"`.
 
 **`ValueError: too many values to unpack`** o **`not enough values to unpack`** en la línea con `split("/")`: la fecha no está escrita como día/mes/año. En la tabla del 112 no hay filas así. Si aparece el error, es que el archivo es otro.
 
-**`ModuleNotFoundError: No module named 'linereach_core'`**: el script del prólogo no se ha guardado en `scripts`, junto al núcleo, o se ha ejecutado sin guardar.
+**`ModuleNotFoundError: No module named 'linereach_core'`**: el script del prólogo no se ha guardado en `scripts`, junto al núcleo, o se ha ejecutado sin guardar. Si el núcleo ya está en memoria, el script sin guardar se detiene con otro mensaje: `spec not found for the module 'linereach_core'`.
 
 ## Tus datos
 

@@ -423,7 +423,7 @@ El script lo ejecutamos con el botón **Run Script** del editor de la consola. Q
 
 **Primera consecuencia.** El script de comprobación y el núcleo están en la misma carpeta `scripts`, así que, al ejecutar el script de comprobación, el núcleo se encuentra solo. Las dos líneas de `scripts_folder` no hacen falta en el script de comprobación: solo hacen falta en la consola.
 
-**Segunda consecuencia, menos evidente.** Si el script tiene cambios sin guardar, QGIS no ejecuta nuestro archivo, sino una copia temporal en la carpeta temporal del sistema [7]. Desde esa carpeta no se ve el núcleo:
+**Segunda consecuencia, menos evidente.** Si el script tiene cambios sin guardar, QGIS no ejecuta nuestro archivo, sino una copia temporal en la carpeta temporal del sistema [7]. Desde esa carpeta no se ve el núcleo. Si en esta sesión de QGIS el núcleo todavía no se ha importado, sale:
 
 ```
 ModuleNotFoundError: No module named 'linereach_core'
@@ -586,6 +586,14 @@ Comprobamos por orden:
 - en la consola: si en esta sesión se han ejecutado las dos líneas de `scripts_folder` y si el proyecto está abierto;
 - con **Run Script**: si el script de comprobación está guardado y si está en la misma carpeta que el núcleo;
 - si hay una errata en el nombre (`import linereach_cor` da el mismo mensaje).
+
+**El script se ha ejecutado sin guardar y el núcleo ya está en memoria:**
+
+```
+ModuleNotFoundError: spec not found for the module 'linereach_core'
+```
+
+Se detiene en la línea `importlib.reload(core)`. El núcleo se importó antes en esta sesión, por eso `import` ha pasado, pero `reload` busca de nuevo el archivo del núcleo y desde la carpeta temporal no lo encuentra. La causa es la misma que la del mensaje de arriba: el script no está guardado. Guardamos y ejecutamos otra vez.
 
 **Errata en el nombre de la función con `from … import`:**
 

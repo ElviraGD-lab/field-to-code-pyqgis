@@ -423,7 +423,7 @@ We run the script with the **Run Script** button in the console editor. What hap
 
 **The first consequence.** The check script and the core lie in the same folder, `scripts`, so when the check script runs, the core is found by itself. The two lines with `scripts_folder` are not needed in the check script: they are needed only in the console.
 
-**The second consequence, less obvious.** If the script has unsaved changes, QGIS runs not our file but a temporary copy of it in the system's temporary folder [7]. From that folder the core cannot be seen:
+**The second consequence, less obvious.** If the script has unsaved changes, QGIS runs not our file but a temporary copy of it in the system's temporary folder [7]. From that folder the core cannot be seen. If the core has not yet been imported in this QGIS session, we get:
 
 ```
 ModuleNotFoundError: No module named 'linereach_core'
@@ -586,6 +586,14 @@ We check, in order:
 - in the console: whether the two lines with `scripts_folder` have been run in this session, and whether the project is open;
 - at **Run Script**: whether the check script is saved, and whether it lies in the same folder as the core;
 - whether there is a typo in the name (`import linereach_cor` gives the same message).
+
+**The script was run unsaved, and the core is already in memory:**
+
+```
+ModuleNotFoundError: spec not found for the module 'linereach_core'
+```
+
+It stops at the line `importlib.reload(core)`. The core was imported earlier in this session, so `import` passed, but `reload` looks for the core file again and does not find it from the temporary folder. The cause is the same as for the message above: the script is not saved. We save it and run it again.
 
 **A typo in the function name with `from … import`:**
 

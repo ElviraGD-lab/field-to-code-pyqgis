@@ -560,7 +560,7 @@ ValueError: sepa_112_trees_powerlines_2012_2026.csv: the columns must be ['Fecha
 
 **`ValueError: too many values to unpack`** or **`not enough values to unpack`** on the line with `split("/")`: a date is not written as day/month/year. The 112 table has no such rows. If the error appears, the file is a different one.
 
-**`ModuleNotFoundError: No module named 'linereach_core'`**: the prologue script was saved somewhere other than `scripts`, next to the core, or was run unsaved.
+**`ModuleNotFoundError: No module named 'linereach_core'`**: the prologue script was saved somewhere other than `scripts`, next to the core, or was run unsaved. If the core is already in memory, an unsaved script stops with another message: `spec not found for the module 'linereach_core'`.
 
 ## Your data
 

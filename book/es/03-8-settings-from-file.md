@@ -399,12 +399,16 @@ Traceback (most recent call last):
   File "<input>", line 1, in <module>
   File ".../scripts/check_core.py", line 15, in <module>
     bands = core.read_bands(bands_file)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File ".../scripts/linereach_core.py", line 91, in read_bands
     "from_m": to_number(row["from_m"], where),
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File ".../scripts/linereach_core.py", line 69, in to_number
     raise ValueError(f"{where}: '{text}' is not a number") from None
 ValueError: distance_bands.csv, line 3: '1O' is not a number
 ```
+
+Los signos `^^^` debajo de una línea de código señalan qué parte de ella se estaba ejecutando cuando se produjo el error.
 
 **Se lee de abajo arriba** [4]:
 
@@ -841,8 +845,10 @@ Traceback (most recent call last):
   File "<input>", line 1, in <module>
   File ".../scripts/check_core.py", line 15, in <module>
     bands = core.read_bands(bands_file)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File ".../scripts/linereach_core.py", line 78, in read_bands
     with open(path, encoding="utf-8", newline="") as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 FileNotFoundError: [Errno 2] No such file or directory: '/Users/admin/projects/field-to-code-pyqgis-ru/linereach/config/distance_bands.csv'
 ```
 
