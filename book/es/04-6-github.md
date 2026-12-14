@@ -473,7 +473,7 @@ Cotejamos la dirección de `git remote -v` con la de la página del repositorio.
 
 **GitHub ha rechazado el primer envío**: un mensaje con la palabra `rejected`. Pasa si el repositorio de GitHub no se creó vacío: ya tiene un commit que nosotros no tenemos [2]. Lo más sencillo es crear un repositorio nuevo vacío y anotar su dirección.
 
-**No ha aparecido la ventana de inicio de sesión, y el terminal pide nombre y contraseña.** La contraseña de la cuenta aquí no sirve. Cerramos la petición con **Ctrl+C** y repetimos `git push` en el terminal de VS Code. (según la documentación; no lo hemos comprobado en nuestro ordenador)
+**No ha aparecido la ventana de inicio de sesión, y el terminal pide nombre y contraseña.** La contraseña de la cuenta aquí no sirve [7]. Cerramos la petición con **Ctrl+C** y repetimos `git push` en el terminal de VS Code. (según la documentación; no lo hemos comprobado en nuestro ordenador)
 
 ## Tus datos
 
@@ -572,3 +572,4 @@ sum([files == 1 for files in commits.values()])
 4. Visual Studio Code, «Working with GitHub in VS Code». <https://code.visualstudio.com/docs/sourcecontrol/github> (consultado el 13.12.2026).
 5. Pro Git, «Getting Started — About Version Control». <https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control> (consultado el 13.12.2026).
 6. Las órdenes y las respuestas de git las obtuvimos el 13.12.2026: git 2.50.1 (Apple Git-155), macOS, VS Code 1.139.1. En la línea `To …`, en lugar de la dirección de nuestro repositorio, se ha escrito la forma general de la dirección.
+7. GitHub Docs, «About remote repositories»: al trabajar con una dirección HTTPS, cuando se pide la contraseña no se escribe la contraseña de la cuenta, sino un personal access token. <https://docs.github.com/en/get-started/git-basics/about-remote-repositories> (consultado el 14.12.2026).

@@ -473,7 +473,7 @@ We compare the address in `git remote -v` with the address on the repository pag
 
 **GitHub refused the first push** – a message with the word `rejected`. This happens if the repository on GitHub was not created empty: it already has a commit that we do not [2]. The simplest thing is to create a new empty repository and record its address.
 
-**No sign-in window appeared, and the terminal asks for a user name and password.** The account password does not work here. We close the prompt with **Ctrl+C** and repeat `git push` in the VS Code terminal. (from the documentation, not tested on our computer)
+**No sign-in window appeared, and the terminal asks for a user name and password.** The account password does not work here [7]. We close the prompt with **Ctrl+C** and repeat `git push` in the VS Code terminal. (from the documentation, not tested on our computer)
 
 ## Your data
 
@@ -572,3 +572,4 @@ sum([files == 1 for files in commits.values()])
 4. Visual Studio Code, «Working with GitHub in VS Code». <https://code.visualstudio.com/docs/sourcecontrol/github> (accessed 13.12.2026).
 5. Pro Git, «Getting Started — About Version Control». <https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control> (accessed 13.12.2026).
 6. The git commands and answers were obtained by us on 13.12.2026: git 2.50.1 (Apple Git-155), macOS, VS Code 1.139.1. In the line `To …` the address of our repository is replaced by the general form of the address.
+7. GitHub Docs, «About remote repositories»: when working with an HTTPS address, what is entered at the password prompt is not the account password but a personal access token. <https://docs.github.com/en/get-started/git-basics/about-remote-repositories> (accessed 14.12.2026).
