@@ -560,7 +560,7 @@ ValueError: sepa_112_trees_powerlines_2012_2026.csv: the columns must be ['Fecha
 
 **`ValueError: too many values to unpack`** или **`not enough values to unpack`** на строке с `split("/")`: дата записана не как день/месяц/год. В таблице 112 таких строк нет. Если ошибка появилась, значит, файл другой.
 
-**`ModuleNotFoundError: No module named 'linereach_core'`**: скрипт пролога сохранён не в `scripts`, рядом с ядром, или запущен несохранённым.
+**`ModuleNotFoundError: No module named 'linereach_core'`**: скрипт пролога сохранён не в `scripts`, рядом с ядром, или запущен несохранённым. Если ядро уже в памяти, несохранённый скрипт остановится с другим сообщением: `spec not found for the module 'linereach_core'`.
 
 ## Проверьте на своих данных
 
