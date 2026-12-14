@@ -98,4 +98,4 @@ You can write questions and ideas there too.
 4. QGIS, download page: <https://qgis.org/download/>
 5. Apache 2.0 licence: <https://www.apache.org/licenses/LICENSE-2.0>
 6. CC BY 4.0 licence: <https://creativecommons.org/licenses/by/4.0/>
-7. GPL licence, version 2: <https://www.gnu.org/licenses/old-licenses/gpl-2.0.html>
+7. GPL licence, version 2 or later (GPL-2.0-or-later), the text on the SPDX page: <https://spdx.org/licenses/GPL-2.0-or-later.html> (accessed 15.12.2026).
