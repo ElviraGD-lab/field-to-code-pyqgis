@@ -186,6 +186,9 @@ fatal: The current branch main has no upstream branch.
 To push the current branch and set the remote as upstream, use
 
     git push --set-upstream origin main
+
+To have this happen automatically for branches without a tracking
+upstream, see 'push.autoSetupRemote' in 'git help config'.
 ```
 
 Адрес git теперь знает. Но он не знает, с какой веткой на GitHub связана наша `main`. В первый раз это говорят явно. Короткая запись `--set-upstream` — `-u`:
@@ -214,7 +217,7 @@ branch 'main' set up to track 'origin/main'.
 
 | Строка | Что значит |
 |---|---|
-| `To <https://github.com/…>` | куда отправлено |
+| `To https://github.com/…` | куда отправлено |
 | `* [new branch]      main -> main` | на GitHub создана ветка `main` из нашей `main` |
 | `branch 'main' set up to track 'origin/main'` | связь запомнена: дальше хватит `git push` |
 
