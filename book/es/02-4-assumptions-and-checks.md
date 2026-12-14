@@ -183,7 +183,7 @@ Después, la comprobación principal, de contenido. Recorremos los supuestos y, 
 |---|---|
 | A1, la norma como contexto | no hace falta: es una decisión |
 | A2, trazo en lugar de conductor | distancias sobre la ortofoto |
-| A3, error de posición | distancias sobre la ortofoto; además, los mapas se comparan entre sí: es la primera pregunta del estudio, no una regla de comprobación |
+| A3, error de posición | distancias sobre la ortofoto; además, los mapas se comparan entre sí: es la primera pregunta de LineReach study, no una regla de comprobación |
 | A4, no toda línea es aérea | distancias sobre la ortofoto: donde está la línea no hay apoyos |
 | A5, las viviendas no son personas | viviendas frente al recuento oficial: atrapa los huecos del catastro, pero no la diferencia entre personas y viviendas |
 | A6, el tiempo como estimación por defecto | tiempo de viaje |
@@ -191,7 +191,7 @@ Después, la comprobación principal, de contenido. Recorremos los supuestos y, 
 
 Casi cada simplificación tiene una comprobación que puede atraparla. Donde no la hay, se dice claramente: A1 es una decisión nuestra, y la diferencia entre personas y viviendas no la atrapará nada, porque no contamos personas. Por tanto, ningún sitio donde un error pueda esconderse se ha quedado sin señalar. Lo comprobamos también en sentido contrario: cada regla de comprobación atrapa al menos un supuesto o un error directo de cálculo. Por ejemplo, las sumas atrapan un error del código cuando un edificio se cuenta dos veces o se pierde.
 
-Más tarde, el 7 de diciembre de 2026, antes aún de descargar las capas para el cálculo, el estudio hecho con esta herramienta se registró de antemano en el registro abierto OSF: doi:10.17605/OSF.IO/2CF6X. Allí están las preguntas del estudio, el plan de cálculo y estas reglas de comprobación, y el enlace al registro está en el `CHECKS.md` del repositorio de LineReach [5].
+Más tarde, el 7 de diciembre de 2026, antes aún de descargar las capas para el cálculo, LineReach study, nuestro estudio hecho con esta herramienta, se registró de antemano en el registro abierto OSF: doi:10.17605/OSF.IO/2CF6X. Allí están las preguntas de LineReach study, el plan de cálculo y estas reglas de comprobación, y el enlace al registro está en el `CHECKS.md` del repositorio de LineReach [5].
 
 Y el árbol de la carpeta de la herramienta:
 

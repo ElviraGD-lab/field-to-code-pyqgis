@@ -183,7 +183,7 @@ Then the main check, of the meaning. We go through the assumptions and for each 
 |---|---|
 | A1, the regulation as context | none needed: it is a decision |
 | A2, the stroke instead of the conductor | distances on the orthophoto |
-| A3, positional error | distances on the orthophoto; besides, the maps are compared with each other: this is the first question of the study, not a rule of checking |
+| A3, positional error | distances on the orthophoto; besides, the maps are compared with each other: this is the first question of the LineReach study, not a rule of checking |
 | A4, not every line is overhead | distances on the orthophoto: no poles where the line is |
 | A5, dwellings are not people | dwellings against the official count: it catches gaps in the cadastre, but not the difference between people and dwellings |
 | A6, time is a lower bound | travel time |
@@ -191,7 +191,7 @@ Then the main check, of the meaning. We go through the assumptions and for each 
 
 Almost every simplification has a check that can catch it. Where there is none, this is said plainly: A1 is our decision, and nothing will catch the difference between people and dwellings, because we do not count people. So no place where an error could hide is left unmarked. We also check the other way round: every rule of checking catches at least one assumption or a straightforward calculation error. For example, the totals check catches an error in the code where a building is counted twice or lost.
 
-Later, on 7 December 2026, still before the layers for the calculation were downloaded, the study built on this tool was preregistered in the open registry OSF: doi:10.17605/OSF.IO/2CF6X. It holds the research questions, the analysis plan and these rules of checking, and the link to the registration is in `CHECKS.md` of the LineReach repository [5].
+Later, on 7 December 2026, still before the layers for the calculation were downloaded, the LineReach study, our study built on this tool, was preregistered in the open registry OSF: doi:10.17605/OSF.IO/2CF6X. It holds the questions of the LineReach study, the analysis plan and these rules of checking, and the link to the registration is in `CHECKS.md` of the LineReach repository [5].
 
 And the tree of the tool folder:
 
