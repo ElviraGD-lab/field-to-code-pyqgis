@@ -83,7 +83,7 @@ Obra derivada de BTN <date> CC-BY 4.0 ign.es
 Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, <year>)
 ```
 
-У одного слоя этой службы, границ муниципалитетов, в описании назван ещё один правообладатель: Instituto Geográfico Nacional [11]. Когда на карте или в расчёте есть эти границы, к подписи добавляем: `límites municipales: Instituto Geográfico Nacional (IGN)`.
+У одного слоя этой службы, границ муниципалитетов, в описании назван ещё один правообладатель: Instituto Geográfico Nacional [11]. Когда на карте или в расчёте есть эти границы, к подписи добавляем: `límites municipales: Instituto Geográfico Nacional (IGN)`. Даты последнего обновления эта служба не называет, поэтому вместо неё пишем год, в котором взяли данные.
 
 ## Вид второй: подпись и «дальше на тех же условиях» (ODbL)
 

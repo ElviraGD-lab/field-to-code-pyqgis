@@ -351,6 +351,8 @@ layer.extent().width() / 1000, layer.extent().height() / 1000
 
 Unidades Administrativas, служба WFS IDEAS, Principado de Asturias. Лицензия CC BY 4.0: использовать можно для любых целей, с подписью источника [6]. Подпись под картой или таблицей: «Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN)».
 
+Подписи на картах и в таблицах этого урока ведут к владельцу данных: Administración del Principado de Asturias, <https://www.asturias.es/>.
+
 ## Это интересно
 
 Служба, с которой мы сегодня взяли слой, — часть инфраструктуры пространственных данных Asturias, IDEAS. Такие службы по общим стандартам ведут государственные ведомства по всей Европе, поэтому один и тот же код с другим `url` и `typename` возьмёт слой у другой службы. В «Проверьте на своих данных» — как найти своё.

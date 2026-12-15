@@ -99,6 +99,8 @@ btn_file.exists()
 True
 ```
 
+Подписи на картах и в таблицах этого урока ведут к владельцу данных: Administración del Principado de Asturias, <https://www.asturias.es/>.
+
 ## Картина урока: от всей Испании к нашей зоне
 
 ```
@@ -422,6 +424,8 @@ for feature in lines_btn.getFeatures():
 ```
 {'01': 126.9, '02': 4.8, '03': 32.0, '04': 58.1}
 ```
+
+Фигурные скобки с парой «ключ: значение» и словом `for` внутри собирают новый словарь, так же как квадратные собирают список: для каждой пары из `length_km`, по порядку кодов, код остаётся ключом, а километры округляются до одного знака.
 
 | Класс | Длина в зоне |
 |---|---|
@@ -834,7 +838,7 @@ round(221.8 - 202.5, 1)
 
 ## Источники
 
-1. Instituto Geográfico Nacional, «Especificaciones de la Base Topográfica Nacional (BTN)»: точность положения, с. 5; класс 0710 L «Línea eléctrica», коды поля `TENSI_0710` и правило о подземных участках, с. 145–146. <https://www.ign.es/resources/docs/IGNCnig/BTN/ESPBTN.pdf> (открыто 13.12.2026).
+1. Instituto Geográfico Nacional, «Especificaciones de la Base Topográfica Nacional (BTN)»: точность положения, с. 4–5; класс 0710 L «Línea eléctrica», коды поля `TENSI_0710` и правило о подземных участках, с. 145–146. <https://www.ign.es/resources/docs/IGNCnig/BTN/ESPBTN.pdf> (открыто 13.12.2026).
 2. Centro de Descargas del CNIG, BTN: темы, форматы, лицензия. <https://centrodedescargas.cnig.es/CentroDescargas/btn> (открыто 14.12.2026).
 3. LineReach study, регистрация на OSF, план анализа, раздел 10 «Prior knowledge of the data». <https://doi.org/10.17605/OSF.IO/2CF6X>
 4. QGIS User Guide 4.4, Processing algorithms: Reproject layer, Clip, Extract by location. <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectorgeneral.html> ; <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectoroverlay.html> ; <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectorselection.html> (открыто 14.12.2026).

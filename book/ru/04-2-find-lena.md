@@ -473,6 +473,8 @@ len(codes), len(set(codes)), min(codes), max(codes)
 
 Unidades Administrativas, служба WFS IDEAS, Principado de Asturias, CC BY 4.0 [6]. Подпись под картой или таблицей: «Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN)». Для сверки кодов — официальный перечень муниципалитетов INE [5].
 
+Подписи на картах и в таблицах этого урока ведут к владельцу данных: Administración del Principado de Asturias, <https://www.asturias.es/>.
+
 ## Это интересно
 
 Кодами INE пользуются почти все испанские открытые данные о муниципалитетах: перепись, кадастр, налоговая статистика. Но не все. В таблице 112 кода нет, только название. Поэтому, когда мы будем сводить вызовы 112 с границами, понадобится отдельная таблица соответствия «название в 112 → код INE». В третьем задании видно, сколько названий в ней придётся проверить руками.

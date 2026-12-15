@@ -371,6 +371,8 @@ LENA (33033)
 - Граница: Unidades Administrativas, служба WFS IDEAS, CC BY 4.0. Подпись: «Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN)».
 - Официальная площадь: SADEI, «Evolución de la superficie municipal», 2026, по данным IGN [5]. Набор опубликован Principado de Asturias в национальном каталоге открытых данных с лицензией CC BY 4.0: использовать можно, указывая источник [7].
 
+Подписи на картах и в таблицах этого урока ведут к владельцу данных: Administración del Principado de Asturias, <https://www.asturias.es/>.
+
 ## Это интересно
 
 До 2020 года площади муниципалитетов в таблице SADEI брались из Registro de Entidades Locales. В нём рядом жили измерения, сделанные в трёх разных геодезических системах и проекциях: каждое число обновлялось, только когда IGN менял границу муниципалитета. С 2020 года SADEI пересчитывает все площади одним способом, в одной равновеликой проекции [5]. Наш урок в маленьком масштабе показывает, зачем это понадобилось: одна и та же граница даёт разную площадь в разных проекциях. Поэтому у научного числа всегда указывают способ, которым оно получено.

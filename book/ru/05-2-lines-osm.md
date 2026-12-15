@@ -50,7 +50,7 @@ OpenStreetMap устроен иначе, чем BTN. У BTN был слой ли
 Проверка урока:
 - в файле линий два слоя, `lines_btn` и `lines_osm`;
 - слой `lines_osm` в EPSG:25830, и ни одна линия не выходит за зону 1 км;
-- длина линий внутри границы Lena совпадает с числом из регистрации LineReach study.
+- длина линий внутри границы Lena совпадает с числом из регистрации LineReach study или близка к нему: на выгрузке другого дня возможна разница.
 
 ## Данные урока
 
@@ -116,6 +116,8 @@ hashlib.md5(osm_file.read_bytes()).hexdigest()
 | `.hexdigest()` | отдаёт сумму текстом из цифр и букв |
 
 Откроем на странице Geofabrik ссылку **.md5** и сравним строку с нашей. У нас совпало. Если строки разные, файл скачался не полностью: скачиваем заново.
+
+Подписи на картах и в таблицах этого урока ведут к владельцу данных: Administración del Principado de Asturias, <https://www.asturias.es/>; OpenStreetMap, <https://www.openstreetmap.org/copyright>.
 
 ## Картина урока: от всех линий Asturias к проводам у Lena
 
@@ -204,7 +206,7 @@ first.attributes()
 
 ## Кирпичик 2. Теги
 
-У объекта OpenStreetMap может быть сколько угодно тегов. Сделать поле для каждого нельзя: ключей тысячи. Поэтому GDAL делает поля для нескольких самых частых ключей, а все остальные теги складывает в одно текстовое поле `other_tags` [2]:
+У объекта OpenStreetMap может быть сколько угодно тегов. Сделать поле для каждого нельзя: ключей тысячи. Поэтому GDAL делает поля только для ключей из своего файла настроек `osmconf.ini`, а все остальные теги складывает в одно текстовое поле `other_tags` [2]:
 
 ```python
 first["other_tags"]
@@ -339,6 +341,22 @@ cables.featureCount()
 ```
 
 В Asturias на карте 340 кабелей. В расчёт они не идут, и это число стоит записать рядом с результатом.
+
+Допущение A4 не берёт ещё один случай: линию, у которой стоит тег `location=underground`, «под землёй». Спросим, есть ли такие среди наших 3169:
+
+```python
+underground = [feature for feature in power_lines.getFeatures() if QgsHstoreUtils.parse(feature["other_tags"]).get("location") == "underground"]
+```
+
+```python
+len(underground)
+```
+
+```
+0
+```
+
+В Asturias таких линий нет. В другом месте они могут быть, поэтому в скрипт это условие мы запишем.
 
 ## Кирпичик 4. Перепроецировать и обрезать
 
@@ -524,6 +542,7 @@ for feature in lines_osm.getFeatures():
 Соберём всё в скрипт линий OSM. Что в нём нового по сравнению с консолью:
 
 - **Ядро подключено обычной строкой** `import linereach_core as core`. Скрипт лежит в той же папке `scripts`, что и ядро. Когда мы нажимаем **Run Script**, QGIS сам показывает Python папку запущенного файла, поэтому строка с `sys.path` в скрипте не нужна.
+- **Второе условие отбора:** линии с тегом `location=underground` не берём (допущение A4). В Asturias таких нет, но скрипт должен работать и там, где они есть.
 - **Проверка тегов:** у каждой линии результата значение `power` — одно из двух разрешённых.
 - **Результат дописывается в файл линий.** В `lines.gpkg` уже лежит слой `lines_btn`. С `OVERWRITE: False` он останется на месте, а рядом появится `lines_osm`.
 
@@ -543,7 +562,7 @@ from qgis.core import QgsProject, QgsVectorLayer
 import linereach_core as core
 
 # Take the data
-power_values = ["line", "minor_line"]    # overhead lines in OpenStreetMap; power=cable is not taken
+power_values = ["line", "minor_line"]    # overhead lines in OpenStreetMap; power=cable and location=underground are not taken
 target_crs = "EPSG:25830"                # ETRS89 / UTM zone 30N, metres
 
 project = QgsProject.instance()
@@ -568,7 +587,8 @@ if "other_tags" not in osm.fields().names():
 print(f"{osm.name()}: {osm.crs().authid()}, fields {len(osm.fields())}")
 
 # Select
-expression = """hstore_to_map("other_tags")['power'] IN ('line', 'minor_line')"""
+expression = """hstore_to_map("other_tags")['power'] IN ('line', 'minor_line')
+    AND coalesce(hstore_to_map("other_tags")['location'], '') <> 'underground'"""
 power_lines = processing.run("native:extractbyexpression", {
     "INPUT": osm,
     "EXPRESSION": expression,
@@ -656,6 +676,7 @@ else:
 | Строка | Что делает |
 |---|---|
 | `import linereach_core as core` | подключает ядро под коротким именем `core` |
+| `coalesce(..., '') <> 'underground'` | `<>` — «не равно». У линии без тега `location` значения нет, и сравнение «нет значения» с текстом не даёт ни «да», ни «нет»: такая линия выпала бы из отбора. `coalesce` подставляет вместо «нет значения» пустой текст, и линия остаётся |
 | `if voltage_tag:` | тег есть и не пустой? |
 | `feature["power"] not in power_values` | значение `power` не входит в список разрешённых |
 | `sorted([key for key in length_km if key is not None])` | ключи словаря без `None`, по возрастанию: `None` с числами не сравнить, поэтому его печатаем отдельно |
@@ -847,7 +868,7 @@ odd_tags
 
 **В словаре счёта оказались лишние ключи**, например `'01'` и `'02'` рядом с `'line'`. Имя словаря осталось от прежнего расчёта, и новый счёт дописался к старому. Заводим словарь заново, пустым, и повторяем цикл.
 
-**`power_lines.featureCount()` отвечает `0`.** Ошибка в выражении: перепутаны кавычки. Имя поля в двойных, текст в одинарных. Проверяем `QgsExpression(expression).hasParserError()`.
+**`power_lines.featureCount()` отвечает `0`.** Скорее всего, в выражении перепутаны кавычки. `hasParserError()` здесь не поможет: для QGIS запись правильная, просто `"line"` в двойных кавычках он считает именем поля, а не текстом. Сверяем кавычки по таблице: имя поля в двойных, текст в одинарных.
 
 **`SyntaxError` в строке с выражением.** Текст выражения начат одной парой кавычек, а внутри встретились такие же. Берём тройные кавычки `"""`.
 
