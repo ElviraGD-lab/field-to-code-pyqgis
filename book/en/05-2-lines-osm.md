@@ -72,7 +72,7 @@ We open the page of the Asturias extract: <https://download.geofabrik.de/europe/
 On the page we need three things:
 
 - the link **asturias-latest.osm.pbf**: this is the file itself, about 35 MB;
-- the phrase next to it saying up to which moment the OpenStreetMap data in the file were collected. We write this date down: it goes into the data register;
+- the phrase next to it saying up to which moment the OpenStreetMap data in the file were collected. On the page it reads "… hours ago": we hover the mouse over these words, and the browser shows the exact date and time. We write this date down: it goes into the data register;
 - the link **.md5** next to the file: the checksum with which we will check the download.
 
 We download the file and put it into the folder `data` of the workspace, without changing its name. We call this file the **OSM file** until the end of the book.

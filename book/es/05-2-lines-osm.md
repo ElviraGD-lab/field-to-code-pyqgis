@@ -72,7 +72,7 @@ Abrimos la página del extracto de Asturias: <https://download.geofabrik.de/euro
 En la página nos hacen falta tres cosas:
 
 - el enlace **asturias-latest.osm.pbf**: es el propio archivo, de unos 35 MB;
-- la frase que hay a su lado sobre hasta qué momento se han reunido en el archivo los datos de OpenStreetMap. Esa fecha la anotamos: irá al registro de datos;
+- la frase que hay a su lado sobre hasta qué momento se han reunido en el archivo los datos de OpenStreetMap. En la página aparece como «… hours ago»: ponemos el ratón sobre esas palabras y el navegador muestra la fecha y la hora exactas. Esa fecha la anotamos: irá al registro de datos;
 - el enlace **.md5** junto al archivo: la suma de comprobación con la que comprobaremos lo descargado.
 
 Descargamos el archivo y lo ponemos en la carpeta `data` de la carpeta de trabajo, sin cambiarle el nombre. A este archivo lo llamamos **archivo OSM** hasta el final del libro.
