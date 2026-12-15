@@ -351,6 +351,8 @@ About 222 by 99 kilometres. This is the frame the service declares for the layer
 
 Unidades Administrativas, the IDEAS WFS service, Principado de Asturias. Licence CC BY 4.0: it can be used for any purpose, with attribution of the source [6]. The attribution under a map or table: "Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN)".
 
+The attributions on the maps and tables of this lesson lead to the holder of the data: Administración del Principado de Asturias, <https://www.asturias.es/>.
+
 ## Did you know
 
 The service from which we took the layer today is part of the spatial data infrastructure of Asturias, IDEAS. Services like this are run to common standards by public agencies all over Europe, so the same code with another `url` and `typename` will take a layer from another service. "Your data" shows how to find one's own.

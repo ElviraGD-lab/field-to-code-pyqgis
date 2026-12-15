@@ -371,6 +371,8 @@ Two methods agree with the official number to a thousandth of a square kilometre
 - Boundary: Unidades Administrativas, the IDEAS WFS service, CC BY 4.0. Attribution: "Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN)".
 - Official area: SADEI, "Evolución de la superficie municipal", 2026, from IGN data [5]. The dataset is published by the Principado de Asturias in the national open data catalogue under the CC BY 4.0 licence: it can be used with attribution of the source [7].
 
+The attributions on the maps and tables of this lesson lead to the holder of the data: Administración del Principado de Asturias, <https://www.asturias.es/>.
+
 ## Did you know
 
 Until 2020 the municipal areas in the SADEI table were taken from the Registro de Entidades Locales. In it, measurements made in three different geodetic systems and projections lived side by side: each number was updated only when IGN changed the boundary of a municipality. Since 2020 SADEI recalculates all the areas in one way, in one equal-area projection [5]. Our lesson shows on a small scale why this was needed: the same boundary gives a different area in different projections. That is why a scientific number always comes with the method by which it was obtained.

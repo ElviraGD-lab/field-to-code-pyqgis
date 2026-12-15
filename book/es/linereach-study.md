@@ -24,9 +24,9 @@ De ahí que haya tan pocos trabajos así. Los datos cerrados no se pueden estudi
 
 Lo que lo distingue de un ejercicio de aprendizaje no es la dificultad, sino las reglas. Nosotros tenemos cinco:
 
-- **Una pregunta que todavía no tiene respuesta.** No hemos encontrado ningún trabajo que compare entre sí los mapas abiertos de estas líneas con una precisión de metros y muestre cómo cambia el número de viviendas junto a las líneas según el mapa que se elija [1].
+- **Una pregunta que todavía no tiene respuesta.** No hemos encontrado ningún trabajo que compare entre sí los mapas abiertos de estas líneas con una precisión de metros y muestre cómo cambia el número de viviendas junto a las líneas según el mapa que se elija [1]. De momento la búsqueda no ha sido sistemática (diciembre de 2026); la búsqueda sistemática la haremos antes del artículo.
 - **El plan, escrito antes que los datos.** Qué comparamos, cómo calculamos y qué consideraremos una respuesta está decidido de antemano.
-- **Primero nos comprobamos a nosotros mismos.** En Lena construimos la herramienta y aprendemos. La prueba será Cabrales: sus líneas, edificios y distancias no los hemos abierto, y la herramienta terminada pasará por allí sin un solo cambio.
+- **Primero nos comprobamos a nosotros mismos.** En Lena construimos la herramienta y aprendemos. La prueba será Cabrales: sus líneas, edificios y distancias no los hemos abierto, y la herramienta terminada tiene que pasar por allí sin un solo cambio; si hace falta alguno, lo anotaremos como un fallo de la comprobación.
 - **Se publica cualquier resultado.** Tanto el que esperábamos como el que no.
 - **El trabajo se puede repetir.** Los datos son abiertos, y cada paso está escrito en este libro.
 
@@ -44,9 +44,9 @@ Las preguntas son tres:
 
 - Hasta qué punto coinciden entre sí los tres mapas abiertos: dónde están en ellos las líneas y qué longitud tienen.
 - Hasta qué punto el número de viviendas a menos de 25 metros de una línea depende del mapa que se tome.
-- Cuánto cambia ese número si las líneas se desplazan dentro de la precisión del propio mapa.
+- Cuánto cambia ese número si las líneas se desplazan dentro de la precisión declarada de la BTN.
 
-Y una hipótesis, que comprobaremos una sola vez, en los 78 municipios de Asturias. Donde es mayor la proporción de viviendas junto a las líneas, el 112 recibe más llamadas por árboles sobre los conductores, conductores y apoyos caídos y cortes de luz.
+Y una hipótesis, que comprobaremos una sola vez, en los 78 municipios de Asturias. Donde es mayor la proporción de viviendas junto a las líneas, el 112 recibe más llamadas por cada mil viviendas por árboles sobre los conductores, conductores y apoyos caídos y cortes de luz.
 
 ## Qué no dirá el estudio
 

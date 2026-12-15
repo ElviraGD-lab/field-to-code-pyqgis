@@ -50,7 +50,7 @@ El código nuevo pertenece a la capa de QGIS. El núcleo hoy no lo cambiamos, si
 La comprobación de la lección:
 - en el archivo de líneas hay dos capas, `lines_btn` y `lines_osm`;
 - la capa `lines_osm` está en EPSG:25830, y ninguna línea se sale de la zona de 1 km;
-- la longitud de las líneas dentro del límite de Lena coincide con la cifra del registro del LineReach study.
+- la longitud de las líneas dentro del límite de Lena coincide con la cifra del registro del LineReach study o se le acerca: con un extracto de otro día puede haber diferencia.
 
 ## Datos de partida
 
@@ -116,6 +116,8 @@ Lo leemos de dentro hacia fuera:
 | `.hexdigest()` | entrega la suma como texto de cifras y letras |
 
 Abrimos en la página de Geofabrik el enlace **.md5** y comparamos la cadena con la nuestra. A nosotros nos ha coincidido. Si las cadenas son distintas, el archivo no se ha descargado entero: lo descargamos de nuevo.
+
+Las atribuciones de los mapas y las tablas de esta lección remiten al titular de los datos: Administración del Principado de Asturias, <https://www.asturias.es/>; OpenStreetMap, <https://www.openstreetmap.org/copyright>.
 
 ## La idea de la lección: de todas las líneas de Asturias a los cables junto a Lena
 
@@ -204,7 +206,7 @@ El primer objeto es una carretera. Tiene relleno el campo `highway`, y en el úl
 
 ## Pieza 2. Las etiquetas
 
-Un objeto de OpenStreetMap puede tener tantas etiquetas como se quiera. No se puede hacer un campo para cada una: hay miles de claves. Por eso GDAL hace campos para unas pocas claves de las más frecuentes, y todas las demás etiquetas las mete en un solo campo de texto, `other_tags` [2]:
+Un objeto de OpenStreetMap puede tener tantas etiquetas como se quiera. No se puede hacer un campo para cada una: hay miles de claves. Por eso GDAL hace campos solo para las claves de su archivo de configuración `osmconf.ini`, y todas las demás etiquetas las mete en un solo campo de texto, `other_tags` [2]:
 
 ```python
 first["other_tags"]
@@ -339,6 +341,22 @@ cables.featureCount()
 ```
 
 En el mapa de Asturias hay 340 cables. No entran en el cálculo, y conviene anotar esta cifra junto al resultado.
+
+El supuesto A4 deja fuera un caso más: la línea que lleva la etiqueta `location=underground`, «bajo tierra». Preguntamos si hay alguna entre nuestras 3169:
+
+```python
+underground = [feature for feature in power_lines.getFeatures() if QgsHstoreUtils.parse(feature["other_tags"]).get("location") == "underground"]
+```
+
+```python
+len(underground)
+```
+
+```
+0
+```
+
+En Asturias no hay ninguna. En otro lugar puede haberlas, así que en el script dejaremos escrita esta condición.
 
 ## Pieza 4. Reproyectar y recortar
 
@@ -524,6 +542,7 @@ En la BTN había cuatro clases; aquí, nueve valores exactos. OpenStreetMap cono
 Lo reunimos todo en el script de líneas OSM. Qué tiene de nuevo respecto a la consola:
 
 - **El núcleo se importa con una línea normal**, `import linereach_core as core`. El script está en la misma carpeta `scripts` que el núcleo. Cuando pulsamos **Run Script**, QGIS le muestra por sí mismo a Python la carpeta del archivo ejecutado, así que en el script no hace falta la línea de `sys.path`.
+- **La segunda condición de la selección:** las líneas con la etiqueta `location=underground` no se toman (supuesto A4). En Asturias no hay ninguna, pero el script tiene que funcionar también donde las haya.
 - **La comprobación de las etiquetas:** en cada línea del resultado, el valor de `power` es uno de los dos permitidos.
 - **El resultado se añade al archivo de líneas.** En `lines.gpkg` ya está la capa `lines_btn`. Con `OVERWRITE: False` se queda en su sitio, y a su lado aparece `lines_osm`.
 
@@ -543,7 +562,7 @@ from qgis.core import QgsProject, QgsVectorLayer
 import linereach_core as core
 
 # Take the data
-power_values = ["line", "minor_line"]    # overhead lines in OpenStreetMap; power=cable is not taken
+power_values = ["line", "minor_line"]    # overhead lines in OpenStreetMap; power=cable and location=underground are not taken
 target_crs = "EPSG:25830"                # ETRS89 / UTM zone 30N, metres
 
 project = QgsProject.instance()
@@ -568,7 +587,8 @@ if "other_tags" not in osm.fields().names():
 print(f"{osm.name()}: {osm.crs().authid()}, fields {len(osm.fields())}")
 
 # Select
-expression = """hstore_to_map("other_tags")['power'] IN ('line', 'minor_line')"""
+expression = """hstore_to_map("other_tags")['power'] IN ('line', 'minor_line')
+    AND coalesce(hstore_to_map("other_tags")['location'], '') <> 'underground'"""
 power_lines = processing.run("native:extractbyexpression", {
     "INPUT": osm,
     "EXPRESSION": expression,
@@ -656,6 +676,7 @@ Las líneas que no se leen a la primera:
 | Línea | Qué hace |
 |---|---|
 | `import linereach_core as core` | importa el núcleo con el nombre corto `core` |
+| `coalesce(..., '') <> 'underground'` | `<>` es «distinto de». Una línea sin la etiqueta `location` no tiene valor, y comparar «sin valor» con un texto no da ni «sí» ni «no»: esa línea se caería de la selección. `coalesce` pone un texto vacío en lugar de «sin valor», y la línea se queda |
 | `if voltage_tag:` | ¿hay etiqueta y no está vacía? |
 | `feature["power"] not in power_values` | el valor de `power` no está en la lista de permitidos |
 | `sorted([key for key in length_km if key is not None])` | las claves del diccionario sin `None`, en orden creciente: `None` no se puede comparar con números, así que lo imprimimos aparte |
@@ -847,7 +868,7 @@ Una línea de 3169, y no está en nuestra zona. Para ella, el núcleo responder�
 
 **En el diccionario de la cuenta han aparecido claves de más**, por ejemplo `'01'` y `'02'` junto a `'line'`. El nombre del diccionario venía de un cálculo anterior, y la cuenta nueva se ha sumado a la antigua. Creamos de nuevo el diccionario, vacío, y repetimos el bucle.
 
-**`power_lines.featureCount()` responde `0`.** Un error en la expresión: las comillas están cambiadas. El nombre del campo, entre dobles; el texto, entre simples. Comprobamos `QgsExpression(expression).hasParserError()`.
+**`power_lines.featureCount()` responde `0`.** Lo más probable es que en la expresión las comillas estén cambiadas. `hasParserError()` aquí no ayuda: para QGIS la expresión está bien escrita, solo que `"line"` entre comillas dobles lo toma por el nombre de un campo y no por un texto. Cotejamos las comillas con la tabla: el nombre del campo, entre dobles; el texto, entre simples.
 
 **`SyntaxError` en la línea de la expresión.** El texto de la expresión se ha abierto con un par de comillas, y dentro aparecen otras iguales. Usamos comillas triples, `"""`.
 

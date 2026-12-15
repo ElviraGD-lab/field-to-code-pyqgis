@@ -424,7 +424,7 @@ ValueError: distance_bands.csv, line 3: '1O' is not a number   <- 1. WHAT went w
 2. **La línea de encima dice dónde se detuvo**: la función `to_number`, línea 69 del núcleo.
 3. **Más arriba, quién llamó a quién**: a `to_number` la llamó `read_bands`, y a esta, el script de comprobación en la línea 15.
 
-La primera línea del rastro, `File "<input>", line 1`, es la línea auxiliar `exec(...)` con la que QGIS ejecuta el script. Los números de línea pueden salir distintos en cada caso, por ejemplo si en el núcleo está `is_near`. Las líneas con las marcas `^^^^`, que Python 3.12 dibuja bajo la parte de la línea que se estaba ejecutando, las hemos quitado aquí para abreviar.
+La primera línea del rastro, `File "<input>", line 1`, es la línea auxiliar `exec(...)` con la que QGIS ejecuta el script. Los números de línea pueden salir distintos en cada caso, por ejemplo si en el núcleo está `is_near`. En el esquema de abajo las líneas con las marcas `^^^` se han omitido para abreviar.
 
 Si no hubiéramos atrapado el error de `float`, en la última línea estaría `could not convert string to float: '1O'`: qué está mal se entiende, pero dónde, no. Todo el trabajo de la pieza 3 sirve para que la primera línea que leemos del rastro responda a la vez al «qué» y al «dónde».
 

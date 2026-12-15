@@ -473,6 +473,8 @@ len(codes), len(set(codes)), min(codes), max(codes)
 
 Unidades Administrativas, servicio WFS de IDEAS, Principado de Asturias, CC BY 4.0 [6]. Atribución al pie del mapa o de la tabla: «Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN)». Para cotejar los códigos, la relación oficial de municipios del INE [5].
 
+Las atribuciones de los mapas y las tablas de esta lección remiten al titular de los datos: Administración del Principado de Asturias, <https://www.asturias.es/>.
+
 ## Dato curioso
 
 Los códigos INE los usan casi todos los datos abiertos españoles sobre municipios: el censo, el catastro, la estadística tributaria. Pero no todos. En la tabla del 112 no hay código, solo el nombre. Por eso, cuando juntemos las llamadas al 112 con los límites, hará falta una tabla de correspondencia aparte, «nombre en el 112 → código INE». En el tercer ejercicio se ve cuántos nombres habrá que comprobar en ella a mano.

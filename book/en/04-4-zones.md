@@ -72,6 +72,8 @@ The check of the lesson:
 
 We measure distances in EPSG:25830, in metres. The stretching of this projection in Lena is 0.025% of length: over a kilometre that is 25 centimetres, over 20 kilometres 5 metres. For a frame inside which we only select data, this changes nothing.
 
+The attributions on the maps and tables of this lesson lead to the holder of the data: Administración del Principado de Asturias, <https://www.asturias.es/>.
+
 ## The picture of the lesson: the tool window and its record in code
 
 We recall how Buffer is run with the mouse. We open the tool window. It has fields: the input layer, the distance, where to write the result. We fill them in, press **Run**, and get a new layer.

@@ -24,9 +24,9 @@ Hence the rarity of such work. Closed data cannot be studied, and it is unclear 
 
 It differs from a training exercise not in difficulty but in its rules. We have five:
 
-- **A question that has no answer yet.** We have not found any work that compares open maps of such lines with each other to within metres and shows how the number of homes near lines changes with the choice of map [1].
+- **A question that has no answer yet.** We have not found any work that compares open maps of such lines with each other to within metres and shows how the number of homes near lines changes with the choice of map [1]. So far our search has not been systematic (December 2026); we will do a systematic search before the paper.
 - **The plan is written down before the data.** What we compare, how we calculate and what will count as the answer are decided in advance.
-- **We check ourselves first.** On Lena we build the tool and learn. The proof will be Cabrales: we have not opened its lines, buildings or distances, and the finished tool will run there without a single edit.
+- **We check ourselves first.** On Lena we build the tool and learn. The proof will be Cabrales: we have not opened its lines, buildings or distances, and the finished tool has to run there without a single edit; if an edit is needed, we will record it as a failure of the check.
 - **Any result is published.** Both the one we expected and the one we did not.
 - **The work can be repeated.** The data are open, and every step is written down in this book.
 
@@ -44,9 +44,9 @@ There are three questions:
 
 - How far the three open maps agree with each other: where the lines are on them and how long they are.
 - How far the number of dwellings closer than 25 metres to a line depends on which map is used.
-- How far this number changes if the lines are shifted within the accuracy of the map itself.
+- How far this number changes if the lines are shifted within the stated accuracy of BTN.
 
-And one hypothesis, which we will test once, on all 78 municipalities of Asturias. Where the share of dwellings near lines is larger, the 112 service receives more calls about trees on wires, fallen wires and towers, and power cuts.
+And one hypothesis, which we will test once, on all 78 municipalities of Asturias. Where the share of dwellings near lines is larger, the 112 service receives more calls per thousand dwellings about trees on wires, fallen wires and towers, and power cuts.
 
 ## What the study will not say
 

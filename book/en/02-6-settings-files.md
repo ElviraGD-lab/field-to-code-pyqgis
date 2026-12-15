@@ -98,15 +98,15 @@ There are three questions here, and we answer them in turn.
 
 ### Question one: the speed of which vehicle?
 
-**In short:** we calculate the time for the main fire engine, a truck with water and a pump, and take the truck speed limits for it.
+**In short:** we calculate the time for the main fire engine, a lorry with water and a pump, and take the lorry speed limits for it.
 
-Spanish law divides speed limits by type of vehicle: cars have their column, buses theirs, and trucks and vans theirs, which is the lowest [1]. Fire engines vary: under the European standard EN 1846-1 they are divided into classes by mass, the light class starts at 3 tonnes, the medium goes up to 16 tonnes, the heavy is over 16 tonnes [6]. We calculate the time for the main one, a tanker with a pump. It is a truck, and for it the "trucks" column applies. This is our choice: if the station sends a vehicle that the law treats as a car, its limits are higher. We will write the choice into the assumption.
+Spanish law divides speed limits by type of vehicle: cars have their column, buses theirs, and lorries and vans theirs, which is the lowest [1]. Fire engines vary: under the European standard EN 1846-1 they are divided into classes by mass, the light class starts at 3 tonnes, the medium goes up to 16 tonnes, the heavy is over 16 tonnes [6]. We calculate the time for the main one, a tanker with a pump. It is a lorry, and for it the "lorries" column applies. This is our choice: if the station sends a vehicle that the law treats as a car, its limits are higher. We will write the choice into the assumption.
 
 ### Question two: where to take the speed from?
 
 **In short:** from the speed limits of the Reglamento General de Circulación (RGC); the real speed is no higher than the limit, so the time from the limits is a lower bound.
 
-First, one more picture to correct. A speed limit is not the speed at which a vehicle travels. It is an upper bound: faster is not allowed, slower is allowed and often necessary. On a mountain road in Lena a truck will go noticeably below the limit.
+First, one more picture to correct. A speed limit is not the speed at which a vehicle travels. It is an upper bound: faster is not allowed, slower is allowed and often necessary. On a mountain road in Lena a lorry will go noticeably below the limit.
 
 But it is exactly this that makes the limit convenient for us. We have already promised to calculate the travel time as a lower bound (assumption A6). If on every road we put a speed no lower than the real one, the time comes out no greater than the real one. That is, a lower bound, as promised.
 
@@ -117,9 +117,9 @@ But it is exactly this that makes the limit convenient for us. We have already p
 
 For building A the time is almost right. For building B it is understated, and we know which way the error goes. An error with a known direction, as we agreed, is knowledge too.
 
-The limits themselves are written in the RGC, in the BOE consolidated text [1]. For trucks outside built-up areas, article 48.1.a:
+The limits themselves are written in the RGC, in the BOE consolidated text [1]. For lorries outside built-up areas, article 48.1.a:
 
-| Road type | Limit for trucks |
+| Road type | Limit for lorries |
 |---|---|
 | autopista and autovía | 90 km/h |
 | conventional road (convencional) | 80 km/h |
@@ -135,7 +135,7 @@ In built-up areas, article 50.1, the limits are the same for all vehicles:
 
 These urban limits appeared in 2020: they were introduced by Real Decreto 970/2020 and have applied since 11 May 2021 [1][2].
 
-And one honest proviso. A fire engine on a call is a priority vehicle. Article 68 of the RGC allows such vehicles, on their own responsibility and provided they endanger nobody, to depart from the rules of title II [1]. Speed belongs to this title. So by law a fire engine may drive faster than the limit. Where it really does, our time is greater than the real one and is no longer a lower bound. A heavy truck on the mountain roads of Lena is unlikely to drive faster than the limit often, but this is our judgement, not a measurement. So it goes into the assumption, and the robustness check will recalculate the time with higher speeds as well.
+And one honest proviso. A fire engine on a call is a priority vehicle. Article 68 of the RGC allows such vehicles, on their own responsibility and provided they endanger nobody, to depart from the rules of title II [1]. Speed belongs to this title. So by law a fire engine may drive faster than the limit. Where it really does, our time is greater than the real one and is no longer a lower bound. A heavy lorry on the mountain roads of Lena is unlikely to drive faster than the limit often, but this is our judgement, not a measurement. So it goes into the assumption, and the robustness check will recalculate the time with higher speeds as well.
 
 ### Question three: what road type does an OpenStreetMap class correspond to?
 
@@ -216,7 +216,7 @@ And the last check, one road by hand. A `tertiary` stretch 2.4 km long at 80 km/
 2.4 / 80 * 60 = 1.8 minutes
 ```
 
-Kilometres divided by kilometres per hour give hours, and multiplying by 60 gives minutes. If the truck went 40 km/h there, it would come to 3.6 minutes. Our time is smaller, as a lower bound should be.
+Kilometres divided by kilometres per hour give hours, and multiplying by 60 gives minutes. If the lorry went 40 km/h there, it would come to 3.6 minutes. Our time is smaller, as a lower bound should be.
 
 The tree of the tool folder is now:
 

@@ -72,6 +72,8 @@ La comprobación de la lección:
 
 Las distancias las calculamos en EPSG:25830, en metros. El estiramiento de esta proyección en Lena es del 0,025 % de la longitud: en un kilómetro son 25 centímetros, y en 20 kilómetros, 5 metros. Para un marco dentro del cual solo seleccionamos datos, eso no cambia nada.
 
+Las atribuciones de los mapas y las tablas de esta lección remiten al titular de los datos: Administración del Principado de Asturias, <https://www.asturias.es/>.
+
 ## La idea de la lección: la ventana de la herramienta y su escritura en código
 
 Recordemos cómo se ejecuta Buffer con el ratón. Abrimos la ventana de la herramienta. En ella hay campos: la capa de entrada, la distancia, dónde escribir el resultado. Los rellenamos, pulsamos **Run** y obtenemos una capa nueva.

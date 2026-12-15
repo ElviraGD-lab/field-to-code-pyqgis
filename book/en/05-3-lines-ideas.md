@@ -6,7 +6,7 @@ site:
 
 ## Where we left off
 
-The lines file holds two layers: the BTN lines (57 features, 221.8 km) and the OpenStreetMap lines (132 features, 231.0 km). Both maps are recent. There is also a third one, a regional map: the topographic map of Asturias at 1:5000. It is older, but more detailed. We promised to take it on one condition: if its licence allows it.
+The lines file holds two layers: the BTN lines (57 features, 221.8 km) and the OpenStreetMap lines (132 features, 231.0 km). Both maps are recent. There is also a third one, a regional map: the topographic map of Asturias at 1:5000. It is older, but more detailed. The tool calculates with two maps, and the third is needed by the LineReach study: its plan compares three. The plan also sets a condition: the third map is taken only if its licence allows it.
 
 The files and layers of the lesson. Two names are new, and that is what we will call them until the end of the book:
 
@@ -59,7 +59,7 @@ The check of the lesson:
 
 ### First, the licence
 
-In our data register this source carries a note: take it only after the licence has been confirmed for the layer itself. We look for the confirmation with the owner, in the description of the service.
+This source is not in the data register yet: we will enter it today, once the licence is confirmed for the layer itself. We look for the confirmation with the owner, in the description of the service.
 
 We open the page of the layer in the browser: <https://sig.asturias.es/servicios/rest/services/ServiciosInstalaciones/MapServer/6> [1]. It has three lines we need:
 
@@ -76,6 +76,8 @@ Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Lín
 ```
 
 The service gives no date of last update for this layer: its description holds only the year of the aerial survey, 2003 [1]. That is the one we write. The condition is met; we take the layer.
+
+The attributions on the maps and tables of this lesson lead to the holder of the data: Administración del Principado de Asturias, <https://www.asturias.es/>; OpenStreetMap, <https://www.openstreetmap.org/copyright>.
 
 ## The picture of the lesson: ask for everything, or ask for our own part
 
@@ -190,9 +192,9 @@ len(received), ideas.featureCount()
 (1000, 11138)
 ```
 
-Exactly one thousand arrived, out of eleven thousand. This is that very number from the page of the layer, `MaxRecordCount`: the service gives no more than 1000 features per request. The rest it did not hand over, and it said nothing about it.
+Exactly one thousand arrived, out of eleven thousand. This is that very number from the page of the layer, `MaxRecordCount`: the service gives no more than 1000 features per request. The rest it did not hand over. In its answer the service writes both numbers: how many features match (11,138) and how many it returned (1000); that is where the layer knows its 11,138 from. But QGIS did not show us this difference: neither an error nor a warning.
 
-So the first attempt clipped by the zone not the map but a random piece of it. 200.4 km is the length of those lines of the zone that happened to fall into the first thousand.
+So the first attempt clipped by the zone not the map but its first thousand lines by number. 200.4 km is the length of those lines of the zone that happened to fall into the first thousand.
 
 **In short:** the number of features in a layer and the number of features that arrived are different numbers. We always compare them when the data come from a service.
 
@@ -505,12 +507,12 @@ lines_ideas: 381 features, 252.5 km
 
 ## Recording it in the data register
 
-We open the tool folder `linereach` in VS Code, the file `docs/DATA.md`. There are four edits.
+We open the tool folder `linereach` in VS Code, the file `docs/DATA.md`. This source is not in the register yet, so we add four lines and update the version line. MTA05 in the first of them is the short name of the map, Mapa Topográfico de Asturias 1:5.000.
 
-In the first table, in the D3b row, we replace the last cell: instead of the words saying that the licence needs to be confirmed, we write that it is confirmed and how we know. Instead of `<date>`, the day on which we read the description of the service:
+In the first table, "Sources", after the D3 row we add the D3b row. We write the licence as the service itself states it, and instead of `<date>` we put the day on which we read its description:
 
 ```markdown
-CC BY 4.0, as the service itself states (`AccessConstraints` of its WFS capabilities: "CC BY 4.0 Principado de Asturias"; read on <date>)
+| D3b | IDEAS, Principado de Asturias: power lines of the 1:5000 topographic map of Asturias (MTA05), flight of 2003 | overhead lines | IDEAS, WFS service "Servicios e Instalaciones", layer `Líneas_eléctricas` | CC BY 4.0, as the service itself states (`AccessConstraints` of its WFS capabilities: "CC BY 4.0 Principado de Asturias"; read on <date>) |
 ```
 
 To the "Attribution" section we add a line:
@@ -519,13 +521,13 @@ To the "Attribution" section we add a line:
 - D3b: `Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Líneas eléctricas, Mapa Topográfico de Asturias 1:5.000, vuelo 2003)`, linked to [asturias.es](https://www.asturias.es/)
 ```
 
-In the section of conditions we replace the D3b line:
+To the "Conditions" section we add the D3b line:
 
 ```markdown
-- **D3b.** Licence confirmed for this layer before the first download. The service returns at most 1,000 features per request: the layer is read by the rectangle of the zone, and the number of features received is checked against that limit.
+- **D3b.** Licence confirmed for this layer before the download for the tool. The service returns at most 1,000 features per request: the layer is read by the rectangle of the zone, and the number of features received is checked against that limit.
 ```
 
-In the "Downloads" table we replace the D3b row; instead of `<date>`, the day of the download:
+To the "Downloads" table, after the D3 row, we add the D3b row; instead of `<date>`, the day of the download:
 
 ```markdown
 | D3b | IDEAS WFS, `ServiciosInstalaciones:Líneas_eléctricas`, read by the rectangle of the 1 km zone | flight of 2003 | <date> | 609 features in the rectangle, 381 inside the zone, EPSG:25830; the result is kept in `output/lines.gpkg` of the workspace, not in this folder |
@@ -555,7 +557,7 @@ git push
 
 ## Did you know
 
-The limit of a thousand features is not a fault of the service but its protection: without it, a single "give me everything" request could tie up the server for a long time. Many services have such a limit, each its own. What is bad is something else: an answer with a cut-off list looks exactly like a complete one. That is why the number on the page of the layer, `MaxRecordCount`, is worth reading before the first request, not after a strange result.
+The limit of a thousand features is not a fault of the service but its protection: without it, a single "give me everything" request could tie up the server for a long time. Many services have such a limit, each its own. What is bad is something else: in QGIS a layer with a cut-off list looks exactly like a complete one. That is why the number on the page of the layer, `MaxRecordCount`, is worth reading before the first request, not after a strange result.
 
 ## Programmer's secrets
 
@@ -602,7 +604,7 @@ This layer exists only in Asturias. In another region of Spain we look for the g
 1. Why did the first attempt give no error, although it lost a fifth of the lines?
 
 :::{dropdown} Answer
-From the point of view of the service everything went right: it was asked, and it handed over as many as it gives per request. From the point of view of QGIS too: it received features and clipped them. Neither of them knows that we expected all 11,138. Only someone who compares the number of features promised with the number that arrived can notice the loss.
+From the point of view of the service everything went right: it was asked, and it handed over as many as it gives per request. From the point of view of QGIS too: it received features and clipped them. The service even wrote in its answer that it returned 1000 of 11,138, but QGIS did not show us that. Only someone who compares the number of features promised with the number that arrived can notice the loss.
 :::
 
 2. Why was there no such trap with the municipalities?

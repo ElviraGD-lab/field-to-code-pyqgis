@@ -83,7 +83,7 @@ The same licence, CC BY 4.0, is used by IDEAS, the spatial data infrastructure o
 Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, <year>)
 ```
 
-One layer of this service, the municipal boundaries, names another holder in its description: the Instituto Geográfico Nacional [11]. When these boundaries are on the map or in the calculation, we add to the attribution: `límites municipales: Instituto Geográfico Nacional (IGN)`.
+One layer of this service, the municipal boundaries, names another holder in its description: the Instituto Geográfico Nacional [11]. When these boundaries are on the map or in the calculation, we add to the attribution: `límites municipales: Instituto Geográfico Nacional (IGN)`. This service gives no date of last update, so in its place we write the year in which we took the data.
 
 ## Kind two: attribution and "onwards on the same terms" (ODbL)
 

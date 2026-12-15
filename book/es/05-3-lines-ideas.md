@@ -6,7 +6,7 @@ site:
 
 ## Dónde lo dejamos
 
-En el archivo de líneas hay dos capas: las líneas de la BTN (57 objetos, 221,8 km) y las líneas de OpenStreetMap (132 objetos, 231,0 km). Los dos mapas son actuales. Hay además un tercero, regional: el mapa topográfico de Asturias a escala 1:5000. Es más antiguo, pero más detallado. Prometimos tomarlo con una condición: si su licencia lo permitía.
+En el archivo de líneas hay dos capas: las líneas de la BTN (57 objetos, 221,8 km) y las líneas de OpenStreetMap (132 objetos, 231,0 km). Los dos mapas son actuales. Hay además un tercero, regional: el mapa topográfico de Asturias a escala 1:5000. Es más antiguo, pero más detallado. La herramienta calcula con dos mapas, y el tercero lo necesita LineReach study: en su plan se comparan tres. Allí mismo está la condición: el tercer mapa se toma solo si su licencia lo permite.
 
 Los archivos y las capas de la lección. Dos nombres son nuevos, y así los llamaremos hasta el final del libro:
 
@@ -59,7 +59,7 @@ La comprobación de la lección:
 
 ### Primero, la licencia
 
-En nuestro registro de datos, esta fuente tiene una anotación: tomarla solo después de confirmar la licencia de la propia capa. La confirmación la buscamos en el dueño, en la descripción del servicio.
+En el registro de datos esta fuente todavía no está: la anotaremos hoy, cuando confirmemos la licencia de la propia capa. La confirmación la buscamos en el dueño, en la descripción del servicio.
 
 Abrimos en el navegador la página de la capa: <https://sig.asturias.es/servicios/rest/services/ServiciosInstalaciones/MapServer/6> [1]. En ella hay tres líneas que nos hacen falta:
 
@@ -76,6 +76,8 @@ Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Lín
 ```
 
 El servicio no da una fecha de última actualización para esta capa: en su descripción solo está el año del vuelo, 2003 [1]. Ese es el que escribimos. La condición se cumple: tomamos la capa.
+
+Las atribuciones de los mapas y las tablas de esta lección remiten al titular de los datos: Administración del Principado de Asturias, <https://www.asturias.es/>; OpenStreetMap, <https://www.openstreetmap.org/copyright>.
 
 ## La idea de la lección: pedirlo todo o pedir lo nuestro
 
@@ -190,9 +192,9 @@ len(received), ideas.featureCount()
 (1000, 11138)
 ```
 
-Han llegado exactamente mil de once mil. Es la misma cifra de la página de la capa, `MaxRecordCount`: el servicio no entrega más de 1000 objetos por petición. Los demás no los ha entregado, y no ha dicho nada.
+Han llegado exactamente mil de once mil. Es la misma cifra de la página de la capa, `MaxRecordCount`: el servicio no entrega más de 1000 objetos por petición. Los demás no los ha entregado. En su respuesta el servicio escribe las dos cifras: cuántos objetos cumplen la petición (11 138) y cuántos ha entregado (1000); de ahí sabe la capa sus 11 138. Pero QGIS no nos ha mostrado esa diferencia: ni un error ni un aviso.
 
-Por tanto, el primer intento no recortó por la zona el mapa, sino un trozo cualquiera de él. Los 200,4 km son la longitud de las líneas de la zona que tuvieron la suerte de caer entre las mil primeras.
+Por tanto, el primer intento no recortó por la zona el mapa, sino sus mil primeras líneas por número. Los 200,4 km son la longitud de las líneas de la zona que tuvieron la suerte de caer entre las mil primeras.
 
 **En pocas palabras:** el número de objetos de una capa y el número de objetos que han llegado son números distintos. Los cotejamos siempre que los datos vienen de un servicio.
 
@@ -505,12 +507,12 @@ lines_ideas: 381 features, 252.5 km
 
 ## Anotamos en el registro de datos
 
-Abrimos en VS Code la carpeta de la herramienta `linereach`, el archivo `docs/DATA.md`. Hay cuatro cambios.
+Abrimos en VS Code la carpeta de la herramienta `linereach`, el archivo `docs/DATA.md`. Esta fuente todavía no está en el registro, así que añadimos cuatro líneas y actualizamos la línea de la versión. MTA05, en la primera de ellas, es el nombre abreviado del mapa, Mapa Topográfico de Asturias 1:5.000.
 
-En la primera tabla, en la fila D3b, sustituimos la última celda: en lugar de las palabras que decían que había que confirmar la licencia, escribimos que está confirmada y de dónde se sabe. En lugar de `<date>`, el día en que leímos la descripción del servicio:
+En la primera tabla, «Sources», después de la fila D3 añadimos la fila D3b. La licencia la escribimos tal como la da el propio servicio y, en lugar de `<date>`, ponemos el día en que leímos su descripción:
 
 ```markdown
-CC BY 4.0, as the service itself states (`AccessConstraints` of its WFS capabilities: "CC BY 4.0 Principado de Asturias"; read on <date>)
+| D3b | IDEAS, Principado de Asturias: power lines of the 1:5000 topographic map of Asturias (MTA05), flight of 2003 | overhead lines | IDEAS, WFS service "Servicios e Instalaciones", layer `Líneas_eléctricas` | CC BY 4.0, as the service itself states (`AccessConstraints` of its WFS capabilities: "CC BY 4.0 Principado de Asturias"; read on <date>) |
 ```
 
 En el apartado «Attribution» añadimos una línea:
@@ -519,13 +521,13 @@ En el apartado «Attribution» añadimos una línea:
 - D3b: `Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Líneas eléctricas, Mapa Topográfico de Asturias 1:5.000, vuelo 2003)`, linked to [asturias.es](https://www.asturias.es/)
 ```
 
-En el apartado de las condiciones sustituimos la línea D3b:
+En el apartado «Conditions» añadimos la línea D3b:
 
 ```markdown
-- **D3b.** Licence confirmed for this layer before the first download. The service returns at most 1,000 features per request: the layer is read by the rectangle of the zone, and the number of features received is checked against that limit.
+- **D3b.** Licence confirmed for this layer before the download for the tool. The service returns at most 1,000 features per request: the layer is read by the rectangle of the zone, and the number of features received is checked against that limit.
 ```
 
-En la tabla «Downloads» sustituimos la fila D3b; en lugar de `<date>`, el día de la descarga:
+En la tabla «Downloads», después de la fila D3, añadimos la fila D3b; en lugar de `<date>`, el día de la descarga:
 
 ```markdown
 | D3b | IDEAS WFS, `ServiciosInstalaciones:Líneas_eléctricas`, read by the rectangle of the 1 km zone | flight of 2003 | <date> | 609 features in the rectangle, 381 inside the zone, EPSG:25830; the result is kept in `output/lines.gpkg` of the workspace, not in this folder |
@@ -555,7 +557,7 @@ git push
 
 ## Dato curioso
 
-El límite de mil objetos no es un fallo del servicio, sino su protección: sin él, una sola petición de «dámelo todo» podría tener ocupado el servidor mucho tiempo. Muchos servicios tienen un límite así, y cada uno el suyo. Lo malo es otra cosa: una respuesta con la lista cortada tiene exactamente el mismo aspecto que una completa. Por eso la cifra de la página de la capa, `MaxRecordCount`, conviene leerla antes de la primera petición, y no después de un resultado raro.
+El límite de mil objetos no es un fallo del servicio, sino su protección: sin él, una sola petición de «dámelo todo» podría tener ocupado el servidor mucho tiempo. Muchos servicios tienen un límite así, y cada uno el suyo. Lo malo es otra cosa: en QGIS, una capa con la lista cortada tiene exactamente el mismo aspecto que una completa. Por eso la cifra de la página de la capa, `MaxRecordCount`, conviene leerla antes de la primera petición, y no después de un resultado raro.
 
 ## Secretos del programador
 
@@ -602,7 +604,7 @@ Esta capa solo existe en Asturias. En otra región de España buscamos el servic
 1. ¿Por qué el primer intento no dio ningún error, si perdió la quinta parte de las líneas?
 
 :::{dropdown} Respuesta
-Para el servicio, todo salió bien: se le preguntó, y entregó lo que entrega por petición. Para QGIS, también: recibió los objetos y los recortó. Ninguno de los dos sabe que esperábamos las 11 138. Solo puede notar la pérdida quien coteje el número de objetos prometidos con el de los que han llegado.
+Para el servicio, todo salió bien: se le preguntó, y entregó lo que entrega por petición. Para QGIS, también: recibió los objetos y los recortó. El servicio incluso escribió en su respuesta que entregaba 1000 de 11 138, pero QGIS no nos lo mostró. Solo puede notar la pérdida quien coteje el número de objetos prometidos con el de los que han llegado.
 :::
 
 2. ¿Por qué con los municipios no hubo esta trampa?

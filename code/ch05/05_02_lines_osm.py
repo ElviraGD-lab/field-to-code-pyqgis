@@ -11,7 +11,7 @@ from qgis.core import QgsProject, QgsVectorLayer
 import linereach_core as core
 
 # Take the data
-power_values = ["line", "minor_line"]    # overhead lines in OpenStreetMap; power=cable is not taken
+power_values = ["line", "minor_line"]    # overhead lines in OpenStreetMap; power=cable and location=underground are not taken
 target_crs = "EPSG:25830"                # ETRS89 / UTM zone 30N, metres
 
 project = QgsProject.instance()
@@ -36,7 +36,8 @@ if "other_tags" not in osm.fields().names():
 print(f"{osm.name()}: {osm.crs().authid()}, fields {len(osm.fields())}")
 
 # Select
-expression = """hstore_to_map("other_tags")['power'] IN ('line', 'minor_line')"""
+expression = """hstore_to_map("other_tags")['power'] IN ('line', 'minor_line')
+    AND coalesce(hstore_to_map("other_tags")['location'], '') <> 'underground'"""
 power_lines = processing.run("native:extractbyexpression", {
     "INPUT": osm,
     "EXPRESSION": expression,

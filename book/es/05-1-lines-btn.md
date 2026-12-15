@@ -99,6 +99,8 @@ btn_file.exists()
 True
 ```
 
+Las atribuciones de los mapas y las tablas de esta lección remiten al titular de los datos: Administración del Principado de Asturias, <https://www.asturias.es/>.
+
 ## La idea de la lección: de toda España a nuestra zona
 
 ```
@@ -422,6 +424,8 @@ for feature in lines_btn.getFeatures():
 ```
 {'01': 126.9, '02': 4.8, '03': 32.0, '04': 58.1}
 ```
+
+Las llaves con un par «clave: valor» y la palabra `for` dentro montan un diccionario nuevo, igual que los corchetes montan una lista: para cada par de `length_km`, por orden de códigos, el código queda como clave y los kilómetros se redondean a un decimal.
 
 | Clase | Longitud en la zona |
 |---|---|
@@ -834,7 +838,7 @@ En el anillo de 1 km de anchura alrededor de Lena hay 19,3 km de líneas de la B
 
 ## Notas y fuentes
 
-1. Instituto Geográfico Nacional, «Especificaciones de la Base Topográfica Nacional (BTN)»: precisión de posición, pág. 5; clase 0710 L «Línea eléctrica», códigos del campo `TENSI_0710` y regla sobre los tramos subterráneos, págs. 145–146. <https://www.ign.es/resources/docs/IGNCnig/BTN/ESPBTN.pdf> (consultado el 13.12.2026).
+1. Instituto Geográfico Nacional, «Especificaciones de la Base Topográfica Nacional (BTN)»: precisión de posición, págs. 4–5; clase 0710 L «Línea eléctrica», códigos del campo `TENSI_0710` y regla sobre los tramos subterráneos, págs. 145–146. <https://www.ign.es/resources/docs/IGNCnig/BTN/ESPBTN.pdf> (consultado el 13.12.2026).
 2. Centro de Descargas del CNIG, BTN: temas, formatos, licencia. <https://centrodedescargas.cnig.es/CentroDescargas/btn> (consultado el 14.12.2026).
 3. LineReach study, registro en OSF, plan de análisis, apartado 10 «Prior knowledge of the data». <https://doi.org/10.17605/OSF.IO/2CF6X>
 4. QGIS User Guide 4.4, Processing algorithms: Reproject layer, Clip, Extract by location. <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectorgeneral.html> ; <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectoroverlay.html> ; <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectorselection.html> (consultado el 14.12.2026).

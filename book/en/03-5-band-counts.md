@@ -31,7 +31,7 @@ By the end of the lesson the file will print the table `band 1 (under or beside 
 
 Nothing needs to be downloaded: both settings files are in our tool folder. We open them in VS Code and copy the values into the code by hand. Code that reads such files by itself will appear when the calculation gets that far.
 
-We recall what the numbers in `road_speeds.csv` are. They are the speed limits of the Spanish road traffic regulations for trucks, by road type. Every line has an article of the law in the column `source`, and where there is no law, the words "none: our choice" [2][9]. A time calculated from the limits is almost always a lower bound of the real time; the two exceptions are written in assumption A7 [6]. The road classes are the values of the `highway` tag in OpenStreetMap: `primary` is a main road, `tertiary` a road between villages, `track` an unpaved road for farm and forest vehicles [5].
+We recall what the numbers in `road_speeds.csv` are. They are the speed limits of the Spanish road traffic regulations for lorries, by road type. Every line has an article of the law in the column `source`, and where there is no law, the words "none: our choice" [2][9]. A time calculated from the limits is almost always a lower bound of the real time; the two exceptions are written in assumption A7 [6]. The road classes are the values of the `highway` tag in OpenStreetMap: `primary` is a main road, `tertiary` a road between villages, `track` an unpaved road for farm and forest vehicles [5].
 
 ## The picture of the lesson: a look-up sheet
 
@@ -837,7 +837,7 @@ There is no semicolon, so `split` returns a list of one piece, `[0]` takes it, `
 ## Notes and sources
 
 1. LineReach, bands file `config/distance_bands.csv`; for comparison: <https://github.com/ElviraGD-lab/linereach/blob/main/config/distance_bands.csv>
-2. LineReach, speeds file `config/road_speeds.csv`: speed limits for trucks, the source of each value in the column `source`; for comparison: <https://github.com/ElviraGD-lab/linereach/blob/main/config/road_speeds.csv>
+2. LineReach, speeds file `config/road_speeds.csv`: speed limits for lorries, the source of each value in the column `source`; for comparison: <https://github.com/ElviraGD-lab/linereach/blob/main/config/road_speeds.csv>
 3. Python Software Foundation, «The Python Tutorial», 5.5 Dictionaries. <https://docs.python.org/3/tutorial/datastructures.html#dictionaries>
 4. Python Software Foundation, «Built-in Types», Mapping Types — dict (`get`, `items`, `values`). <https://docs.python.org/3/library/stdtypes.html> ; «The Python Tutorial», 5.6 Looping Techniques. <https://docs.python.org/3/tutorial/datastructures.html#looping-techniques>
 5. OpenStreetMap Wiki, Key:highway (the values `primary`, `tertiary`, `track`, `path`), accessed 06.12.2026. <https://wiki.openstreetmap.org/wiki/Key:highway>

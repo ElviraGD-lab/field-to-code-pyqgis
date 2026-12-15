@@ -351,6 +351,8 @@ Unos 222 por 99 kilómetros. Es el marco en el que el servicio inscribe la capa,
 
 Unidades Administrativas, servicio WFS de IDEAS, Principado de Asturias. Licencia CC BY 4.0: se pueden usar para cualquier fin, con atribución de la fuente [6]. Atribución al pie del mapa o de la tabla: «Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN)».
 
+Las atribuciones de los mapas y las tablas de esta lección remiten al titular de los datos: Administración del Principado de Asturias, <https://www.asturias.es/>.
+
 ## Dato curioso
 
 El servicio del que hemos tomado hoy la capa forma parte de la infraestructura de datos espaciales de Asturias, IDEAS. Servicios así, con estándares comunes, los mantienen organismos públicos de toda Europa, así que el mismo código, con otros `url` y `typename`, tomará una capa de otro servicio. En «Tus datos» está cómo encontrar el nuestro.

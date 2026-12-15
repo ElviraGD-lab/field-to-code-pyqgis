@@ -473,6 +473,8 @@ len(codes), len(set(codes)), min(codes), max(codes)
 
 Unidades Administrativas, the IDEAS WFS service, Principado de Asturias, CC BY 4.0 [6]. The attribution under a map or table: "Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN)". For checking the codes: the official INE list of municipalities [5].
 
+The attributions on the maps and tables of this lesson lead to the holder of the data: Administración del Principado de Asturias, <https://www.asturias.es/>.
+
 ## Did you know
 
 INE codes are used by almost all Spanish open data about municipalities: the census, the cadastre, tax statistics. But not by all. The 112 table has no code, only the name. So when we bring the 112 calls together with the boundaries, we will need a separate concordance table "name in 112 → INE code". The third exercise shows how many names in it will have to be checked by hand.

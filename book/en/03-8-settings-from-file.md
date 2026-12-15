@@ -424,7 +424,7 @@ ValueError: distance_bands.csv, line 3: '1O' is not a number   <- 1. WHAT went w
 2. **The line above it says where it stopped**: the function `to_number`, line 69 of the core.
 3. **Higher up is who called whom**: `to_number` was called by `read_bands`, and that was called by the check script on line 15.
 
-The first line of the traceback, `File "<input>", line 1`, is the service line `exec(...)` with which QGIS runs the script. Line numbers may be different on another computer, for example if the core has `is_near`. The lines with `^^^^` marks that Python 3.12 draws under the part of the line being carried out we have removed here, to keep it short.
+The first line of the traceback, `File "<input>", line 1`, is the service line `exec(...)` with which QGIS runs the script. Line numbers may be different on another computer, for example if the core has `is_near`. In the scheme below the lines with the `^^^` marks are left out, to keep it short.
 
 If we had not caught the `float` error, the last line would read `could not convert string to float: '1O'`: what is wrong is clear, but not where. The whole work of building block 3 is there so that the very first line of the traceback we read answers both "what" and "where".
 

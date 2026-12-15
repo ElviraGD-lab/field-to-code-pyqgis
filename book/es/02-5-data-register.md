@@ -83,7 +83,7 @@ La misma licencia, CC BY 4.0, la usa también IDEAS, la infraestructura de datos
 Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, <year>)
 ```
 
-Una capa de este servicio, la de los límites municipales, nombra en su descripción a otro titular: el Instituto Geográfico Nacional [11]. Cuando en el mapa o en el cálculo están esos límites, añadimos a la atribución: `límites municipales: Instituto Geográfico Nacional (IGN)`.
+Una capa de este servicio, la de los límites municipales, nombra en su descripción a otro titular: el Instituto Geográfico Nacional [11]. Cuando en el mapa o en el cálculo están esos límites, añadimos a la atribución: `límites municipales: Instituto Geográfico Nacional (IGN)`. Este servicio no da una fecha de última actualización, así que en su lugar escribimos el año en que tomamos los datos.
 
 ## Segundo tipo: atribución y «en las mismas condiciones» (ODbL)
 

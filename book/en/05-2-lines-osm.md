@@ -50,7 +50,7 @@ The new code belongs to the QGIS layer. We do not change the core today; instead
 The check of the lesson:
 - the lines file holds two layers, `lines_btn` and `lines_osm`;
 - the layer `lines_osm` is in EPSG:25830, and no line goes outside the 1 km zone;
-- the length of the lines inside the boundary of Lena matches the number from the registration of the LineReach study.
+- the length of the lines inside the boundary of Lena matches the number from the registration of the LineReach study or is close to it: with an extract from another day there may be a difference.
 
 ## Data for this lesson
 
@@ -116,6 +116,8 @@ We read it from the inside out:
 | `.hexdigest()` | gives the sum as text of digits and letters |
 
 We open the **.md5** link on the Geofabrik page and compare its string with ours. Ours matched. If the strings differ, the file did not download completely: we download it again.
+
+The attributions on the maps and tables of this lesson lead to the holder of the data: Administración del Principado de Asturias, <https://www.asturias.es/>; OpenStreetMap, <https://www.openstreetmap.org/copyright>.
 
 ## The picture of the lesson: from all the lines of Asturias to the wires near Lena
 
@@ -204,7 +206,7 @@ The first feature is a road. It has the field `highway` filled in, and the last 
 
 ## Building block 2. Tags
 
-An OpenStreetMap feature can have any number of tags. A field for each is impossible: there are thousands of keys. So GDAL makes fields for a few of the most frequent keys, and puts all the other tags into one text field, `other_tags` [2]:
+An OpenStreetMap feature can have any number of tags. A field for each is impossible: there are thousands of keys. So GDAL makes fields only for the keys listed in its settings file `osmconf.ini`, and puts all the other tags into one text field, `other_tags` [2]:
 
 ```python
 first["other_tags"]
@@ -339,6 +341,22 @@ cables.featureCount()
 ```
 
 In Asturias there are 340 cables on the map. They do not go into the calculation, and this number is worth recording next to the result.
+
+Assumption A4 leaves out one more case: a line that carries the tag `location=underground`. We ask whether there are any among our 3169:
+
+```python
+underground = [feature for feature in power_lines.getFeatures() if QgsHstoreUtils.parse(feature["other_tags"]).get("location") == "underground"]
+```
+
+```python
+len(underground)
+```
+
+```
+0
+```
+
+There are none in Asturias. Elsewhere there may be, so we will write this condition into the script.
 
 ## Building block 4. Reproject and clip
 
@@ -524,6 +542,7 @@ BTN had four classes; here there are nine exact values. OpenStreetMap knows the 
 We put everything together in the OSM lines script. What is new in it compared with the console:
 
 - **The core is imported with an ordinary line**, `import linereach_core as core`. The script lies in the same folder `scripts` as the core. When we press **Run Script**, QGIS itself shows Python the folder of the file being run, so the line with `sys.path` is not needed in the script.
+- **The second condition of the selection:** lines with the tag `location=underground` are not taken (assumption A4). There are none in Asturias, but the script has to work where there are some too.
 - **A check of the tags:** every line of the result has a `power` value that is one of the two allowed ones.
 - **The result is added to the lines file.** `lines.gpkg` already holds the layer `lines_btn`. With `OVERWRITE: False` it stays in place, and `lines_osm` appears next to it.
 
@@ -543,7 +562,7 @@ from qgis.core import QgsProject, QgsVectorLayer
 import linereach_core as core
 
 # Take the data
-power_values = ["line", "minor_line"]    # overhead lines in OpenStreetMap; power=cable is not taken
+power_values = ["line", "minor_line"]    # overhead lines in OpenStreetMap; power=cable and location=underground are not taken
 target_crs = "EPSG:25830"                # ETRS89 / UTM zone 30N, metres
 
 project = QgsProject.instance()
@@ -568,7 +587,8 @@ if "other_tags" not in osm.fields().names():
 print(f"{osm.name()}: {osm.crs().authid()}, fields {len(osm.fields())}")
 
 # Select
-expression = """hstore_to_map("other_tags")['power'] IN ('line', 'minor_line')"""
+expression = """hstore_to_map("other_tags")['power'] IN ('line', 'minor_line')
+    AND coalesce(hstore_to_map("other_tags")['location'], '') <> 'underground'"""
 power_lines = processing.run("native:extractbyexpression", {
     "INPUT": osm,
     "EXPRESSION": expression,
@@ -656,6 +676,7 @@ The lines that do not read at once:
 | Line | What it does |
 |---|---|
 | `import linereach_core as core` | imports the core under the short name `core` |
+| `coalesce(..., '') <> 'underground'` | `<>` means "not equal". A line without the tag `location` has no value, and comparing "no value" with a text gives neither "yes" nor "no": such a line would drop out of the selection. `coalesce` puts an empty text in place of "no value", and the line stays |
 | `if voltage_tag:` | is there a tag, and is it not empty? |
 | `feature["power"] not in power_values` | the value of `power` is not in the list of allowed values |
 | `sorted([key for key in length_km if key is not None])` | the keys of the dictionary without `None`, in ascending order: `None` cannot be compared with numbers, so we print it separately |
@@ -847,7 +868,7 @@ One line out of 3169, and it is not in our zone. For it the core would answer 24
 
 **The counting dictionary has extra keys**, for example `'01'` and `'02'` next to `'line'`. The name of the dictionary was left over from an earlier calculation, and the new count was added to the old one. We start the dictionary again, empty, and repeat the loop.
 
-**`power_lines.featureCount()` answers `0`.** An error in the expression: the quotes are mixed up. The field name goes in double quotes, text in single quotes. We check `QgsExpression(expression).hasParserError()`.
+**`power_lines.featureCount()` answers `0`.** Most likely the quotes in the expression are mixed up. `hasParserError()` does not help here: for QGIS the expression is written correctly, it simply takes `"line"` in double quotes for a field name, not a text. We compare the quotes with the table: the field name in double quotes, text in single quotes.
 
 **`SyntaxError` in the line with the expression.** The text of the expression was started with one pair of quotes, and the same kind appeared inside. We use triple quotes `"""`.
 

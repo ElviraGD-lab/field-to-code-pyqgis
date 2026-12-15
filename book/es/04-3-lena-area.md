@@ -371,6 +371,8 @@ Dos de las vías coinciden con la cifra oficial hasta la milésima de kilómetro
 - El límite: Unidades Administrativas, servicio WFS de IDEAS, CC BY 4.0. Atribución: «Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN)».
 - La superficie oficial: SADEI, «Evolución de la superficie municipal», 2026, con datos del IGN [5]. El conjunto lo ha publicado el Principado de Asturias en el catálogo nacional de datos abiertos con la licencia CC BY 4.0: se puede usar citando la fuente [7].
 
+Las atribuciones de los mapas y las tablas de esta lección remiten al titular de los datos: Administración del Principado de Asturias, <https://www.asturias.es/>.
+
 ## Dato curioso
 
 Hasta 2020, las superficies municipales de la tabla de SADEI se tomaban del Registro de Entidades Locales. En él convivían mediciones hechas en tres sistemas geodésicos y proyecciones distintos: cada cifra solo se actualizaba cuando el IGN cambiaba el límite del municipio. Desde 2020, SADEI recalcula todas las superficies de una sola manera, en una sola proyección equivalente [5]. Nuestra lección muestra a pequeña escala por qué hizo falta: un mismo límite da superficies distintas en proyecciones distintas. Por eso, junto a una cifra científica siempre se indica el método con que se ha obtenido.

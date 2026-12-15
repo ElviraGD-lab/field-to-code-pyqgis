@@ -711,7 +711,7 @@ Three buildings: 4.2, 10.0 and 24.9 m, as before.
 ['primary', 'primary_link', 'secondary', 'secondary_link', 'tertiary', 'tertiary_link', 'unclassified', 'road']
 ```
 
-Eight classes. `items()` gives the "key – value" pairs, and we keep those where the value is 80. These are all the conventional roads outside built-up areas: under the Reglamento General de Circulación the limit for a truck there is 80 km/h.
+Eight classes. `items()` gives the "key – value" pairs, and we keep those where the value is 80. These are all the conventional roads outside built-up areas: under the Reglamento General de Circulación the limit for a lorry there is 80 km/h.
 :::
 
 3. What will `core.parse_voltage('400000;220000')` answer, and why exactly this number?
