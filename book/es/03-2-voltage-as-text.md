@@ -410,7 +410,7 @@ Y otra limitación, dicha con honestidad. La línea 189699061 no tiene ninguna e
 
 ## Dato curioso
 
-La etiqueta `30000;12000` parece rara hasta que se miran las etiquetas vecinas de la misma línea: `circuits = 2`, `cables = 6`. Son dos circuitos trifásicos independientes en los mismos apoyos, con tres conductores cada uno, que funcionan a tensiones distintas, 30 y 12 kV. Para nuestra herramienta significa que un edificio bajo una línea así está junto a dos redes a la vez. Si la avería se produce en cualquiera de ellas, le afectará.
+La etiqueta `30000;12000` parece rara hasta que se miran las etiquetas vecinas de la misma línea: `circuits = 2`, `cables = 6`. Son dos circuitos trifásicos independientes en los mismos apoyos, con tres conductores cada uno, que funcionan a tensiones distintas, 30 y 12 kV. Para nuestra herramienta significa que un edificio bajo una línea así está junto a dos circuitos a la vez. De cuál de ellos se alimenta, y si se alimenta de alguno, el mapa no lo dice: la herramienta solo habla de lo que está cerca.
 
 ## Secretos del programador
 

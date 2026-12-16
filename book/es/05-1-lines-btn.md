@@ -688,7 +688,7 @@ git push
 
 ## Dato curioso
 
-En la descripción de la BTN se declara la precisión de posición de los objetos: un error cuadrático medio de 3 m y un máximo de 5 m [1]. De ahí sale nuestro primer intervalo de distancia, de 0 a 10 metros: es el doble del error máximo. Un edificio que en el mapa está a 8 metros de una línea puede estar sobre el terreno a 3 o a 13. Esta fuente no puede decirlo con más precisión, y no hacemos como si pudiera.
+En la especificación de la BTN se declara la precisión de posición de los puntos claramente identificables: un error cuadrático medio de 3 m y un máximo de 5 m [1]; en las líneas, sobre todo en el bosque, el error probablemente es mayor. De ahí sale nuestro primer intervalo de distancia, de 0 a 10 metros: es el doble del error máximo. Un edificio que en el mapa está a 8 metros de una línea puede estar sobre el terreno a 3 o a 13. Esta fuente no puede decirlo con más precisión, y no hacemos como si pudiera.
 
 ## Secretos del programador
 
@@ -838,7 +838,7 @@ En el anillo de 1 km de anchura alrededor de Lena hay 19,3 km de líneas de la B
 
 ## Notas y fuentes
 
-1. Instituto Geográfico Nacional, «Especificaciones de la Base Topográfica Nacional (BTN)»: precisión de posición, págs. 4–5; clase 0710 L «Línea eléctrica», códigos del campo `TENSI_0710` y regla sobre los tramos subterráneos, págs. 145–146. <https://www.ign.es/resources/docs/IGNCnig/BTN/ESPBTN.pdf> (consultado el 13.12.2026).
+1. Instituto Geográfico Nacional, «Base Topográfica Nacional (BTN). Puntos de interés de la Base Topográfica Nacional (BTN-POI). Especificaciones»: apartado 4.1, precisión de posición de puntos claramente identificables, págs. 4–5; clase 0710 L «Línea eléctrica», códigos del campo `TENSI_0710` y regla sobre los tramos subterráneos, págs. 145–146. <https://www.ign.es/resources/docs/IGNCnig/BTN/ESPBTN.pdf> (consultado el 13.12.2026).
 2. Centro de Descargas del CNIG, BTN: temas, formatos, licencia. <https://centrodedescargas.cnig.es/CentroDescargas/btn> (consultado el 14.12.2026).
 3. LineReach study, registro en OSF, plan de análisis, apartado 10 «Prior knowledge of the data». <https://doi.org/10.17605/OSF.IO/2CF6X>
 4. QGIS User Guide 4.4, Processing algorithms: Reproject layer, Clip, Extract by location. <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectorgeneral.html> ; <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectoroverlay.html> ; <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectorselection.html> (consultado el 14.12.2026).

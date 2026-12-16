@@ -486,7 +486,7 @@ print(round(strip_400kv - strip_220kv, 2))
 
 Ручной расчёт совпал с кодом. Но в задании сказано «5 метров для **всех** линий до 220 кВ», а мы посчитали три. Проверять каждую строку не нужно, достаточно посмотреть, как устроена таблица 15: Del в ней растёт вместе с напряжением, от 0,08 м при Us = 3,6 кВ до 1,70 м при Us = 245 кВ [2, стр. 49]. Значит, у любой линии до 220 кВ Del не больше 1,70, сумма 3,3 + Del не больше 5,0, и `max` всегда выберет пять. Линия 220 кВ — самый трудный случай, и раз она дала ровно 5,0, все линии ниже тоже дают 5,0.
 
-Осталось сравнить разницу с точностью карты. По спецификации базы BTN института IGN средняя квадратическая ошибка положения объектов — 3 метра, наибольшая — 5 метров [7]. Разница по норме между линиями 220 и 400 кВ, 1,1 метра, почти втрое меньше средней ошибки того, где линия нарисована. Утверждение задания проверено нашим кодом, и решение раскладывать дома по интервалам стоит на числах.
+Осталось сравнить разницу с точностью карты. По спецификации базы BTN института IGN средняя квадратическая ошибка положения чётко опознаваемых точек — 3 метра, наибольшая — 5 метров [7]; у линий она, скорее всего, больше. Разница по норме между линиями 220 и 400 кВ, 1,1 метра, почти втрое меньше средней ошибки того, где линия нарисована. Утверждение задания проверено нашим кодом, и решение раскладывать дома по интервалам стоит на числах.
 
 ## Это интересно
 
@@ -677,4 +677,4 @@ EPSG:25830
 4. Python Software Foundation, «The Python Tutorial», 15. Floating-Point Arithmetic: Issues and Limitations. <https://docs.python.org/3/tutorial/floatingpoint.html>
 5. Python Software Foundation, «Built-in Functions»: `max`, `min`, `round`, `type`, `print`, `help`. <https://docs.python.org/3/library/functions.html>
 6. PEP 8 — Style Guide for Python Code, «Naming Conventions». <https://peps.python.org/pep-0008/#naming-conventions>
-7. Instituto Geográfico Nacional, «Base Topográfica Nacional (BTN). Especificaciones», п. 4.1. <https://www.ign.es/resources/docs/IGNCnig/BTN/ESPBTN.pdf> (открыто 02.12.2026).
+7. Instituto Geográfico Nacional, «Base Topográfica Nacional (BTN). Puntos de interés de la Base Topográfica Nacional (BTN-POI). Especificaciones», п. 4.1. <https://www.ign.es/resources/docs/IGNCnig/BTN/ESPBTN.pdf> (открыто 02.12.2026).

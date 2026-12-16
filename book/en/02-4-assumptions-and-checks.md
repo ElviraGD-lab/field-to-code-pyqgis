@@ -49,7 +49,7 @@ We go through them one by one. All of them grew out of decisions we have already
 
 **A2. Distance to the stroke on the map, not to the outermost conductor.** This is the example from the section above. Closeness is understated.
 
-**A3. A line on the map is drawn with an error of a few metres.** According to the BTN database specification, the root mean square positional error is 3 metres and the maximum is 5 metres. How accurate OpenStreetMap is here we will find out when we compare it with BTN. The decisions that grew out of this: we take both maps, the first band is 10 metres wide, twice the maximum BTN error, and we show a completeness map. How it shifts the answer: a building right at a band boundary may in reality be in the neighbouring band. In which direction cannot be said in advance.
+**A3. A line on the map is drawn with an error of a few metres.** According to the BTN database specification, the root mean square positional error of clearly identifiable points is 3 metres and the maximum is 5 metres. For lines, above all in forest, the error is probably larger: towers under the canopy are harder to see, and where the route is lost, BTN ends the line at the last visible tower. How accurate OpenStreetMap is here we will find out when we compare it with BTN. The decisions that grew out of this: we take both maps, the first band is 10 metres wide, twice the maximum BTN error, and we show a completeness map. How it shifts the answer: a building right at a band boundary may in reality be in the neighbouring band. In which direction cannot be said in advance.
 
 **A4. Not every line on the map is overhead.** Here we rely on how the maps themselves describe lines. In the BTN specification a power line is a set of conductors on towers or poles for transmitting electricity, and if a line goes underground, the underground stretch is not mapped [1]. In OpenStreetMap overhead lines are marked with the tags `power=line` and `power=minor_line`, and insulated cables with the tag `power=cable`, which by default implies `location=underground` [2]. We do not take cables with `power=cable` or with `location=underground`. But a map can lag behind reality: a line has been put underground, but the map still shows it as overhead. Then extra buildings will appear next to it. Closeness is overstated, most often in village centres.
 
@@ -305,7 +305,7 @@ The real distance lies between 22 − 5 = 17 and 22 + 5 = 27 metres. So the buil
 
 ## Notes and sources
 
-1. Instituto Geográfico Nacional, «Base Topográfica Nacional (BTN). Especificaciones», entity 0710L «Línea eléctrica», pp. 145–146. <https://www.ign.es/resources/docs/IGNCnig/BTN/ESPBTN.pdf>
+1. Instituto Geográfico Nacional, «Base Topográfica Nacional (BTN). Puntos de interés de la Base Topográfica Nacional (BTN-POI). Especificaciones», entity 0710L «Línea eléctrica», pp. 145–146. <https://www.ign.es/resources/docs/IGNCnig/BTN/ESPBTN.pdf>
 2. OpenStreetMap Wiki, Tag:power=cable (and the links from it to power=line and power=minor_line). <https://wiki.openstreetmap.org/wiki/Tag:power%3Dcable>
 3. B. A. Nosek, C. R. Ebersole, A. C. DeHaven, D. T. Mellor, «The preregistration revolution», Proceedings of the National Academy of Sciences 115 (11), 2600–2606, 2018. <https://doi.org/10.1073/pnas.1708274114>
 4. Real Decreto 223/2008, ITC-LAT 07: section 5.2, table 15, and section 5.12.2. BOE-A-2008-5269, consolidated text. <https://www.boe.es/eli/es/rd/2008/02/15/223/con>

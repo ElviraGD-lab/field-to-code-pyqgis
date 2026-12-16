@@ -486,7 +486,7 @@ We calculate the same thing by hand:
 
 The calculation by hand agrees with the code. But the specification says "5 metres for **all** lines up to 220 kV", and we calculated three. There is no need to check every row; it is enough to look at how table 15 is built: Del in it grows with the voltage, from 0.08 m at Us = 3.6 kV to 1.70 m at Us = 245 kV [2, p. 49]. So for any line up to 220 kV, Del is no more than 1.70, the sum 3.3 + Del is no more than 5.0, and `max` always picks five. The 220 kV line is the hardest case, and since it gave exactly 5.0, all lines below it give 5.0 too.
 
-What remains is to compare the difference with the accuracy of the map. According to the specification of the BTN database of the IGN, the root mean square positional error of features is 3 metres, and the maximum is 5 metres [7]. The difference under the regulation between 220 and 400 kV lines, 1.1 metres, is almost three times smaller than the mean error of where the line is drawn. The claim in the specification has been checked by our code, and the decision to sort buildings into distance bands rests on numbers.
+What remains is to compare the difference with the accuracy of the map. According to the specification of the BTN database of the IGN, the root mean square positional error of clearly identifiable points is 3 metres, and the maximum is 5 metres [7]; for lines it is probably larger. The difference under the regulation between 220 and 400 kV lines, 1.1 metres, is almost three times smaller than the mean error of where the line is drawn. The claim in the specification has been checked by our code, and the decision to sort buildings into distance bands rests on numbers.
 
 ## Did you know
 
@@ -677,4 +677,4 @@ We read the chain from left to right along the dots, and each move is a function
 4. Python Software Foundation, «The Python Tutorial», 15. Floating-Point Arithmetic: Issues and Limitations. <https://docs.python.org/3/tutorial/floatingpoint.html>
 5. Python Software Foundation, «Built-in Functions»: `max`, `min`, `round`, `type`, `print`, `help`. <https://docs.python.org/3/library/functions.html>
 6. PEP 8 — Style Guide for Python Code, «Naming Conventions». <https://peps.python.org/pep-0008/#naming-conventions>
-7. Instituto Geográfico Nacional, «Base Topográfica Nacional (BTN). Especificaciones», § 4.1. <https://www.ign.es/resources/docs/IGNCnig/BTN/ESPBTN.pdf> (accessed 02.12.2026).
+7. Instituto Geográfico Nacional, «Base Topográfica Nacional (BTN). Puntos de interés de la Base Topográfica Nacional (BTN-POI). Especificaciones», § 4.1. <https://www.ign.es/resources/docs/IGNCnig/BTN/ESPBTN.pdf> (accessed 02.12.2026).

@@ -16,3 +16,4 @@ Whatever a check shows is a result of the project, including a failure.
 ## Changes to these rules
 
 - 29 November 2026: the tool got its own repository, and the rules moved there. The version in force, with the record of every later change, is `CHECKS.md` in https://github.com/ElviraGD-lab/linereach. This file stays here unchanged above this line, because the date of its first commit (19 November 2026) is the proof that the rules came before the results.
+- 16 December 2026: the rules in force have dated entries in `CHECKS.md` of https://github.com/ElviraGD-lab/linereach that concern this file too: the clarification of 15 December 2026 (and its correction of 16 December 2026) about which data were on disk before 19 November 2026, and the sample sizes and failure thresholds fixed on 16 December 2026. The text above this list stays unchanged.

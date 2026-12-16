@@ -183,7 +183,7 @@ La regla «en `data/` no se modifica nada» conviene cumplirla a rajatabla, aunq
 
 ## Tus datos
 
-Creamos una carpeta igual para nuestro municipio: `linereach_` y su nombre en alfabeto latino, en minúsculas, sin espacios ni acentos. Si el municipio está en otro huso UTM, el sistema de referencia de coordenadas del proyecto será otro: para la parte occidental de España, EPSG:25829 (ETRS89 / UTM zone 29N); para la oriental, EPSG:25831 (zone 31N). Ejecutamos el mismo archivo `02_02_project.py`. En la tercera línea debe aparecer el código de nuestro sistema de referencia de coordenadas.
+Creamos una carpeta igual para nuestro municipio: `linereach_` y su nombre en alfabeto latino, en minúsculas, sin espacios ni acentos. El sistema de referencia lo tomamos del que usa nuestra región para sus datos oficiales, no del que corresponde a la longitud. En Asturias es EPSG:25830 para toda la región, también para los municipios occidentales, al oeste de 6° O. En otras regiones puede ser EPSG:25829 (ETRS89 / UTM zone 29N), como en Galicia, o EPSG:25831 (zone 31N), como en Catalunya. Ejecutamos el mismo archivo `02_02_project.py`. En la tercera línea debe aparecer el código de nuestro sistema de referencia de coordenadas.
 
 ## Tres preguntas para pensar
 

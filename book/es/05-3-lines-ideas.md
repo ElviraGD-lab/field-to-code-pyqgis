@@ -73,7 +73,7 @@ La licencia la da el servicio en su descripción general: en ella figura «CC BY
 Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Líneas eléctricas, Mapa Topográfico de Asturias 1:5.000, vuelo 2003)
 ```
 
-El servicio no da una fecha de última actualización para esta capa: en su descripción solo está el año del vuelo, 2003 [1]. Ese es el que escribimos. La condición se cumple: tomamos la capa.
+El servicio no da una fecha de última actualización para esta capa: en su descripción solo está el año del vuelo, 2003 [1]. Ese es el que escribimos. La condición se cumple: tomamos la capa. Las cifras de esta lección se obtuvieron del servicio el 14.12.2026. El servicio está vivo: si actualizan sus datos, sus cifras pueden ser otras, y no será un error del código.
 
 Las atribuciones de los mapas y las tablas de esta lección remiten al titular de los datos: Administración del Principado de Asturias, <https://www.asturias.es/>; OpenStreetMap, <https://www.openstreetmap.org/copyright>.
 

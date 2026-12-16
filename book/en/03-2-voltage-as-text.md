@@ -410,7 +410,7 @@ And one more honest limitation. Line 189699061 has no `voltage` tag at all. Ther
 
 ## Did you know
 
-The tag `30000;12000` looks strange until we look at the neighbouring tags of the same line: `circuits = 2`, `cables = 6`. These are two independent three-phase circuits on the same towers, three conductors each, and they run at different voltages, 30 and 12 kV. For our tool it means that a building under such a line stands next to two networks at once. If a fault happens on either of them, it will affect the building.
+The tag `30000;12000` looks strange until we look at the neighbouring tags of the same line: `circuits = 2`, `cables = 6`. These are two independent three-phase circuits on the same towers, three conductors each, and they run at different voltages, 30 and 12 kV. For our tool it means that a building under such a line stands next to two circuits at once. Which of them feeds it, and whether either does, the map cannot tell: the tool only speaks about what is near.
 
 ## Programmer's secrets
 

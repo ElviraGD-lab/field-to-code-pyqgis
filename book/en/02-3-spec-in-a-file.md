@@ -154,7 +154,7 @@ Buildings and lines are taken inside the municipality (lines also 1 km around it
 
 ## 4. Calculation
 
-1. **Distance.** For each residential building, the distance from its wall to the nearest line, in metres, in a projected CRS (EPSG:25830 for peninsular Spain). When two line sources are given, the distance to the nearest line in either source is used, and the source is recorded.
+1. **Distance.** For each residential building, the distance from its wall to the nearest line, in metres, in a projected CRS: the one in which the region publishes its official data, a setting of the run (EPSG:25830 for Asturias). When two line sources are given, the distance to the nearest line in either source is used, and the source is recorded.
 2. **Distance band.** The distance is placed in a band from `distance_bands.csv`. A band includes its lower boundary and excludes its upper one (`from_m <= distance < to_m`), so a building exactly on a boundary falls into the farther band and every building falls into exactly one band; the last band has no upper boundary. Bands, not a regulatory strip, are the basis of comparison.
 3. **Dwellings.** The number of dwellings of each building, from the buildings layer.
 4. **Travel time.** The time for a fire engine to drive from the nearest station to the building along free roads, by day (all stations) and by night (stations staffed 24 h). It is a lower bound: no call handling, no turnout, no snow, no fallen trees.

@@ -183,7 +183,7 @@ The rule "nothing in `data/` is edited" is worth keeping strictly, even when we 
 
 ## Your data
 
-We set up the same kind of folder for our own municipality: `linereach_` followed by its name in Latin letters, in lower case, without spaces or accents. If the municipality lies in another UTM zone, the project's coordinate reference system will be different: for the western part of Spain it is EPSG:25829 (ETRS89 / UTM zone 29N), for the eastern part EPSG:25831 (zone 31N). We run the same file `02_02_project.py`. The third line should show the code of our own coordinate reference system.
+We set up the same kind of folder for our own municipality: `linereach_` followed by its name in Latin letters, in lower case, without spaces or accents. We take the coordinate reference system in which our own region publishes its official data, not the one that follows from longitude. In Asturias that is EPSG:25830 for the whole region, including the western municipalities beyond 6° W. Elsewhere it may be EPSG:25829 (ETRS89 / UTM zone 29N), as in Galicia, or EPSG:25831 (zone 31N), as in Catalunya. We run the same file `02_02_project.py`. The third line should show the code of our own coordinate reference system.
 
 ## Three questions to think about
 

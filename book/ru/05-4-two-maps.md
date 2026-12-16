@@ -134,7 +134,7 @@ OSM   (no line here at all)
 
 Кода в этом кирпичике нет. Нужно договориться о числе.
 
-Если бы обе карты были идеальны, одна и та же линия лежала бы на них точка в точку, и «рядом» значило бы «в нуле метров». Но карты неточны, и насколько именно, говорит сама BTN. В её спецификации записана точность положения объектов: средняя квадратическая ошибка 3 метра, наибольшая 5 метров [3]. То есть линия на карте BTN может лежать до 5 метров в стороне от настоящей.
+Если бы обе карты были идеальны, одна и та же линия лежала бы на них точка в точку, и «рядом» значило бы «в нуле метров». Но карты неточны, и насколько именно, говорит сама BTN. В её спецификации записана точность положения чётко опознаваемых точек: средняя квадратическая ошибка 3 метра, наибольшая 5 метров [3]. Отдельной цифры для линий там нет, поэтому берём эту как ориентир: линия на карте BTN может лежать в нескольких метрах в стороне от настоящей, и 5 метров — разумный первый допуск.
 
 Отсюда первое число: **5 метров**. Если линия OpenStreetMap проходит не дальше 5 метров от линии BTN, это расхождение можно целиком объяснить неточностью BTN. Скорее всего, это одна и та же линия.
 
@@ -888,13 +888,13 @@ QgsProject.instance().addMapLayer(btn_near_osm)
 Откроем в VS Code папку инструмента `linereach`, файл `docs/ASSUMPTIONS.md`, раздел A3. Его первый абзац сейчас такой:
 
 ```markdown
-BTN specification, section 4.1: root mean square error 3 m, maximum 5 m. The accuracy of OpenStreetMap here is not known until it is compared with BTN.
+BTN specification, section 4.1: root mean square error 3 m, maximum 5 m, measured on clearly identifiable points; for lines, above all in forest, the error is probably larger. The accuracy of OpenStreetMap here is not known until it is compared with BTN.
 ```
 
 Заменим его целиком. Вместо `<date>` пишем день, когда считали:
 
 ```markdown
-BTN specification, section 4.1: root mean square error 3 m, maximum 5 m. OpenStreetMap states no accuracy. Compared in Lena on <date>, inside the 1 km zone, with a point every 5 m of line: 83.0 % of the length of the BTN lines has an OpenStreetMap line within 5 m and 86.9 % within 10 m; 80.2 % and 84.4 % of the OpenStreetMap length has a BTN line that near. Each map has lines that the other lacks: 29 km of BTN and 36 km of OpenStreetMap have no line of the other map within 10 m. Lena is exploratory in the registered plan of the study (section 10); these figures are not a confirmatory result.
+BTN specification, section 4.1: root mean square error 3 m, maximum 5 m, measured on clearly identifiable points; for lines, above all in forest, the error is probably larger. OpenStreetMap states no accuracy. Compared in Lena on <date>, inside the 1 km zone, with a point every 5 m of line: 83.0 % of the length of the BTN lines has an OpenStreetMap line within 5 m and 86.9 % within 10 m; 80.2 % and 84.4 % of the OpenStreetMap length has a BTN line that near. Each map has lines that the other lacks: 29 km of BTN and 36 km of OpenStreetMap have no line of the other map within 10 m. Lena is exploratory in the registered plan of the study (section 10); these figures are not a confirmatory result.
 ```
 
 Наверху файла обновим строку версии: `Version 0.3` и сегодняшняя дата. Сохраним файл.
@@ -1059,6 +1059,6 @@ print(f"{within_10 / len(nearest_m) * 100:.1f} %")
 
 1. LineReach study, регистрация на OSF, план анализа, раздел 8.3 «Source agreement (RQ1)»: точки через 5 м, допуски 5 и 10 м, в обе стороны; раздел 10: Lena — разведочный муниципалитет, Cabrales — проверочный. <https://doi.org/10.17605/OSF.IO/2CF6X>
 2. QGIS User Guide 4.4, Processing algorithms: Points along geometry, Buffer; Clip. <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectorgeometry.html> ; <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectoroverlay.html> (открыто 15.12.2026).
-3. Instituto Geográfico Nacional, «Especificaciones de la Base Topográfica Nacional (BTN)»: точность положения, с. 4–5. <https://www.ign.es/resources/docs/IGNCnig/BTN/ESPBTN.pdf>
+3. Instituto Geográfico Nacional, «Base Topográfica Nacional (BTN). Puntos de interés de la Base Topográfica Nacional (BTN-POI). Especificaciones»: раздел 4.1, точность положения чётко опознаваемых точек, с. 4–5. <https://www.ign.es/resources/docs/IGNCnig/BTN/ESPBTN.pdf>
 4. M. F. Goodchild, G. J. Hunter, «A simple positional accuracy measure for linear features», International Journal of Geographical Information Science, 11(3), 1997, с. 299–306. <https://doi.org/10.1080/136588197242419>
 5. Ответы кода получены у нас 15.12.2026 в QGIS 4.4.0 (Python 3.12.11, macOS) на слоях файла линий: BTN выпуска 26.06.2026 и выгрузка OpenStreetMap с данными до 13.12.2026.

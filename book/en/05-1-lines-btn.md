@@ -688,7 +688,7 @@ git push
 
 ## Did you know
 
-The BTN specification states the positional accuracy of its features: a root mean square error of 3 m, a maximum of 5 m [1]. This is where our first distance band, from 0 to 10 metres, comes from: it is twice the maximum error. A home that stands 8 metres from a line on the map may on the ground stand 3 metres away, or 13. This source cannot say anything more precise, and we do not pretend it can.
+The BTN specification states the positional accuracy of clearly identifiable points: a root mean square error of 3 m, a maximum of 5 m [1]; for lines, above all in forest, the error is probably larger. This is where our first distance band, from 0 to 10 metres, comes from: it is twice the maximum error. A home that stands 8 metres from a line on the map may on the ground stand 3 metres away, or 13. This source cannot say anything more precise, and we do not pretend it can.
 
 ## Programmer's secrets
 
@@ -838,7 +838,7 @@ In the ring 1 km wide around Lena lie 19.3 km of BTN lines. These lines stand ou
 
 ## Notes and sources
 
-1. Instituto Geográfico Nacional, «Especificaciones de la Base Topográfica Nacional (BTN)»: positional accuracy, pp. 4–5; class 0710 L «Línea eléctrica», the codes of the field `TENSI_0710` and the rule on underground sections, pp. 145–146. <https://www.ign.es/resources/docs/IGNCnig/BTN/ESPBTN.pdf> (accessed 13.12.2026).
+1. Instituto Geográfico Nacional, «Base Topográfica Nacional (BTN). Puntos de interés de la Base Topográfica Nacional (BTN-POI). Especificaciones»: section 4.1, positional accuracy of clearly identifiable points, pp. 4–5; class 0710 L «Línea eléctrica», the codes of the field `TENSI_0710` and the rule on underground sections, pp. 145–146. <https://www.ign.es/resources/docs/IGNCnig/BTN/ESPBTN.pdf> (accessed 13.12.2026).
 2. Centro de Descargas del CNIG, BTN: themes, formats, licence. <https://centrodedescargas.cnig.es/CentroDescargas/btn> (accessed 14.12.2026).
 3. LineReach study, registration on OSF, analysis plan, section 10 «Prior knowledge of the data». <https://doi.org/10.17605/OSF.IO/2CF6X>
 4. QGIS User Guide 4.4, Processing algorithms: Reproject layer, Clip, Extract by location. <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectorgeneral.html> ; <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectoroverlay.html> ; <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectorselection.html> (accessed 14.12.2026).

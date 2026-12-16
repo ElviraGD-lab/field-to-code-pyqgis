@@ -73,7 +73,7 @@ The service names its licence in its general description: it says "CC BY 4.0 Pri
 Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Líneas eléctricas, Mapa Topográfico de Asturias 1:5.000, vuelo 2003)
 ```
 
-The service gives no date of last update for this layer: its description holds only the year of the aerial survey, 2003 [1]. That is the one we write. The condition is met; we take the layer.
+The service gives no date of last update for this layer: its description holds only the year of the aerial survey, 2003 [1]. That is the one we write. The condition is met; we take the layer. The numbers in this lesson were obtained from the service on 14.12.2026. The service is live: if its data are updated, your numbers may differ, and that is not an error in the code.
 
 The attributions on the maps and tables of this lesson lead to the holder of the data: Administración del Principado de Asturias, <https://www.asturias.es/>; OpenStreetMap, <https://www.openstreetmap.org/copyright>.
 
