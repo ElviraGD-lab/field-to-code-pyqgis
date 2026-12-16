@@ -44,6 +44,7 @@ project:
         - file: es/05-1-lines-btn.md
         - file: es/05-2-lines-osm.md
         - file: es/05-3-lines-ideas.md
+        - file: es/05-4-two-maps.md
     - title: English
       children:
         - file: en/index.md
@@ -77,6 +78,7 @@ project:
         - file: en/05-1-lines-btn.md
         - file: en/05-2-lines-osm.md
         - file: en/05-3-lines-ideas.md
+        - file: en/05-4-two-maps.md
     - title: Русский
       children:
         - file: ru/index.md

@@ -47,3 +47,4 @@ El libro se está escribiendo ahora: las lecciones nuevas van saliendo a medida 
 - [Las líneas de la BTN](05-1-lines-btn.md)
 - [Las líneas de OpenStreetMap](05-2-lines-osm.md)
 - [El tercer mapa: las líneas de IDEAS](05-3-lines-ideas.md)
+- [¿Coinciden dos mapas?](05-4-two-maps.md)

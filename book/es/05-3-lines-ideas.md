@@ -1,7 +1,5 @@
 ---
 title: "El tercer mapa: las líneas de IDEAS"
-site:
-  hide_footer_links: true
 ---
 
 ## Dónde lo dejamos

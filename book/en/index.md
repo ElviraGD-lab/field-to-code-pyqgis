@@ -49,3 +49,4 @@ The book is being written now: new lessons appear as the project moves forward. 
 - [BTN lines](05-1-lines-btn.md)
 - [OpenStreetMap lines](05-2-lines-osm.md)
 - [The third map: IDEAS lines](05-3-lines-ideas.md)
+- [Do two maps agree?](05-4-two-maps.md)
