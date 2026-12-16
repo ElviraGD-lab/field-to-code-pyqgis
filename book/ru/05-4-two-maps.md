@@ -621,7 +621,7 @@ for limit in [1, 5, 10, 25, 100, 1000]:
 
 До 5 метров доля растёт быстро: от 44,8 % до 83,0 %. Это первый случай, одна и та же линия, нарисованная чуть по-разному.
 
-От 5 до 10 метров прибавка маленькая, 3,9 процентного пункта. А дальше доля почти стоит: от 10 до 25 метров прибавилось 2,2 пункта, от 25 до 100 ещё 1,9.
+От 5 до 10 метров прибавка маленькая: 38 573 − 36 870 = 1703 точки из 44 396, это 3,8 процентного пункта. А дальше доля почти стоит: от 10 до 25 метров прибавилось 2,2 пункта, от 25 до 100 ещё 1,9.
 
 Что это значит? Если бы карты расходились из-за сдвига, то при допуске побольше они бы «сошлись». Этого не происходит. Те 13 % длины, что не попали в 10 метров, в большинстве не попадают и в 100. Это второй случай: линии там не сдвинуты, на OpenStreetMap их просто нет.
 
@@ -743,7 +743,9 @@ back_5 / len(nearest_back), back_10 / len(nearest_back)
 - У каждой карты есть своё: 29 километров знает только BTN, 36 километров знает только OpenStreetMap.
 - Ни одна карта не содержит другую целиком. Если взять только одну, часть линий будет потеряна.
 
-Вот почему инструмент берёт обе карты и считает ближайшую линию любой из них. Сегодня это решение впервые подтверждено числом.
+Вот почему инструмент берёт обе карты и считает ближайшую линию любой из них. Сегодня у этого решения есть число, посчитанное нашим кодом.
+
+Это разведочный счёт. До регистрации плана мы уже делали на Lena пробный расчёт, поэтому по плану LineReach study её числа доказательством не считаются [1]. Проверкой станет Cabrales: его данные мы до тех пор не открываем.
 
 Одна оговорка, и она важная. Мы сравнили карты между собой, а не с землёй. Мы не знаем, какая из них права там, где они расходятся: линия может быть настоящей и пропущенной на второй карте, а может быть давно снесённой и оставшейся на первой.
 
@@ -877,7 +879,7 @@ QgsProject.instance().addMapLayer(btn_near_osm)
 Карта проекта QGIS: граница Lena и линии BTN двух цветов: зелёные части подтверждаются картой OpenStreetMap в пределах 10 метров, красные части видны там, где на OpenStreetMap такой линии нет. Obra derivada de BTN 2026 CC-BY 4.0 ign.es; © OpenStreetMap contributors; Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN).
 ```
 
-Слой `btn_near_osm_10m` живёт в памяти и исчезнет вместе с QGIS. Чтобы проект не запомнил пустое имя, уберём его: правой кнопкой по слою → **Remove Layer…**. Включим обратно `lines_osm` и `lines_ideas` и сохраним проект: **Project → Save**.
+Слой `btn_near_osm_10m` живёт в памяти: его объекты исчезнут вместе с QGIS, а в сохранённом проекте останется одно имя слоя без объектов. Чтобы этого не было, уберём его: правой кнопкой по слою → **Remove Layer…**. Включим обратно `lines_osm` и `lines_ideas` и сохраним проект: **Project → Save**.
 
 ## Записываем в допущения
 
@@ -892,7 +894,7 @@ BTN specification, section 4.1: root mean square error 3 m, maximum 5 m. The acc
 Заменим его целиком. Вместо `<date>` пишем день, когда считали:
 
 ```markdown
-BTN specification, section 4.1: root mean square error 3 m, maximum 5 m. OpenStreetMap states no accuracy. Compared in Lena on <date>, inside the 1 km zone, with a point every 5 m of line: 83.0 % of the length of the BTN lines has an OpenStreetMap line within 5 m and 86.9 % within 10 m; 80.2 % and 84.4 % of the OpenStreetMap length has a BTN line that near. Each map has lines that the other lacks: 29 km of BTN and 36 km of OpenStreetMap have no line of the other map within 10 m.
+BTN specification, section 4.1: root mean square error 3 m, maximum 5 m. OpenStreetMap states no accuracy. Compared in Lena on <date>, inside the 1 km zone, with a point every 5 m of line: 83.0 % of the length of the BTN lines has an OpenStreetMap line within 5 m and 86.9 % within 10 m; 80.2 % and 84.4 % of the OpenStreetMap length has a BTN line that near. Each map has lines that the other lacks: 29 km of BTN and 36 km of OpenStreetMap have no line of the other map within 10 m. Lena is exploratory in the registered plan of the study (section 10); these figures are not a confirmatory result.
 ```
 
 Наверху файла обновим строку версии: `Version 0.3` и сегодняшняя дата. Сохраним файл.
@@ -921,7 +923,7 @@ git push
 
 ## Это интересно
 
-Способ с полосой придумали не мы. В 1997 году Майкл Гудчайлд и Гэри Хантер предложили мерить точность линии на карте именно так: построить полосу вокруг более точной линии и посчитать, какая доля длины проверяемой линии в неё попала [4]. С тех пор так сравнивают дороги, реки и береговые линии. Разница с нашим случаем одна: у них была «точная» карта и «проверяемая». У нас ни одна из двух не назначена точной, поэтому мы считаем в обе стороны.
+Способ с полосой придумали не мы. В 1997 году Майкл Гудчайлд и Гэри Хантер предложили мерить точность линии на карте именно так: построить полосу вокруг более точной линии и посчитать, какая доля длины проверяемой линии в неё попала [4]. Разница с нашим случаем одна: у них была «точная» карта и «проверяемая». У нас ни одна из двух не назначена точной, поэтому мы считаем в обе стороны.
 
 ## Секреты программиста
 
@@ -959,11 +961,11 @@ git push
 
 **В `nearest_m` вдвое больше чисел, чем точек.** Цикл запущен второй раз, а список перед этим не был заведён заново. Выполняем `nearest_m = []` и повторяем цикл.
 
-**Доля больше единицы.** Число точек одной карты поделили на число точек другой. `within_10` делим на `len(nearest_m)`, а `back_10` — на `len(nearest_back)`.
+**Доли другие: около 0,83 и 0,88 вместо 0,869 и 0,844.** Число точек одной карты поделили на число точек другой. `within_10` делим на `len(nearest_m)`, а `back_10` — на `len(nearest_back)`.
 
 **Все расстояния огромные, тысячи и миллионы.** Один из слоёв не в метрах. Проверяем `crs().authid()` у обоих: должно быть `'EPSG:25830'`.
 
-**После открытия проекта QGIS говорит о слое без данных.** В проекте остался `btn_near_osm_10m` из памяти. Убираем его и сохраняем проект.
+**После открытия проекта в списке слоёв есть `btn_near_osm_10m`, а на карте его линий нет.** Проект сохранили вместе со слоем из памяти: имя осталось, объектов нет. Убираем слой и сохраняем проект.
 
 ## Проверьте на своих данных
 
@@ -1055,7 +1057,7 @@ print(f"{within_10 / len(nearest_m) * 100:.1f} %")
 
 ## Источники
 
-1. LineReach study, регистрация на OSF, план анализа, раздел 8.3 «Source agreement (RQ1)»: точки через 5 м, допуски 5 и 10 м, в обе стороны. <https://doi.org/10.17605/OSF.IO/2CF6X>
+1. LineReach study, регистрация на OSF, план анализа, раздел 8.3 «Source agreement (RQ1)»: точки через 5 м, допуски 5 и 10 м, в обе стороны; раздел 10: Lena — разведочный муниципалитет, Cabrales — проверочный. <https://doi.org/10.17605/OSF.IO/2CF6X>
 2. QGIS User Guide 4.4, Processing algorithms: Points along geometry, Buffer; Clip. <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectorgeometry.html> ; <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectoroverlay.html> (открыто 15.12.2026).
 3. Instituto Geográfico Nacional, «Especificaciones de la Base Topográfica Nacional (BTN)»: точность положения, с. 4–5. <https://www.ign.es/resources/docs/IGNCnig/BTN/ESPBTN.pdf>
 4. M. F. Goodchild, G. J. Hunter, «A simple positional accuracy measure for linear features», International Journal of Geographical Information Science, 11(3), 1997, с. 299–306. <https://doi.org/10.1080/136588197242419>
