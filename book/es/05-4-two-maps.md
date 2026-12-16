@@ -306,7 +306,7 @@ sum(feature.geometry().length() for feature in lines_btn.getFeatures()) / 1000
 221.84793353212825
 ```
 
-221,98 frente a 221,85: una diferencia de 130 metros en 222 kilómetros. Se acumula en los extremos de las líneas: cada una de las 57 líneas tiene un punto justo al principio y un tramo final sin punto. Para nuestra cuenta es un 0,06 %, seis centésimas por ciento.
+221,98 frente a 221,85: una diferencia de 130 metros en 222 kilómetros. Se acumula en los extremos de las líneas: cada una de las 57 líneas tiene un punto justo al principio y un tramo final sin punto. Para nuestra cuenta son seis centésimas por ciento.
 
 **En pocas palabras:** la capa `points_btn` son las líneas de la BTN estaquilladas cada 5 metros. Un punto responde de 5 metros de línea. Por eso la proporción de puntos es la proporción de la longitud.
 
