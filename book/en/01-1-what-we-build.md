@@ -39,7 +39,7 @@ Next, the word "close". The simplest thing would be to take the distance from th
 
 The words "overhead lines" make us admit honestly what we do not know. In open data a line is just a stroke on a map, and whether it runs on towers or lies underground is not always recorded. We cannot fix that. So the specification says directly: the tool does not claim that every line on the map is overhead.
 
-We take the word "help" to mean the firefighters. Other services come too, but fire stations have permanent addresses from which a route can be calculated, and to begin with that is enough.
+We take the word "help" to mean the firefighters. Other services come too, but fire stations have permanent addresses from which a route can be calculated, and to begin with that is enough. Why not the crews of the electricity network, who repair the line? Their bases are not published, while the addresses of fire stations are. And trees fallen on roads and conductors are exactly what people call 112 about, and firefighters are sent to those calls.
 
 And the last, "how long". This is the time by road from the nearest fire station to the building, separately by day and by night, because not all stations work at night. Such a time is almost always smaller than the real one: we calculate only the road itself, without taking the call and assembling the crew, without snow and fallen trees. The few cases where it may come out longer we will record in the assumptions. So in the specification it is called a lower bound, and it must not be passed off as the arrival time.
 
@@ -68,7 +68,7 @@ Here one rule matters more than any list: everything that depends on the place c
 
 So as input the tool receives layers: the municipality boundary; the power lines, one layer or several; the residential buildings with the number of dwellings; the roads with the road class; the fire stations with their working hours; and, if needed, the sub-areas – any layer of polygons into which the municipality is divided. And three settings files as well: the speeds by road class, the boundaries of the distance bands and the urgency matrix.
 
-Buildings and lines we take inside the municipality, and lines also for a kilometre around it: a line beyond the boundary may turn out to be closer to a building than the lines inside. Roads and fire stations we take with a margin of 20 kilometres, because the nearest station and the fastest road may well turn out to be in the neighbouring municipality [1].
+Buildings and lines we take inside the municipality, and lines also for a kilometre around it: a line beyond the boundary may turn out to be closer to a building than the lines inside. Roads and fire stations we take with a margin of 20 kilometres, because the nearest station and the fastest road may well turn out to be in the neighbouring municipality [1]. But we take only the stations of the service responsible for our municipality: a station of the neighbouring region may be nearer by road and still not be the one sent to us.
 
 Why such strictness? For the simplest check there can be: run the tool on another municipality and not touch the code. If something has to be edited, then Lena is still somewhere inside.
 

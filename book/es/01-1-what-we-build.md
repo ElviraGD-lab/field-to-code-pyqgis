@@ -39,7 +39,7 @@ Después viene la palabra «cerca». Lo más sencillo sería tomar la distancia 
 
 Las palabras «líneas aéreas» nos obligan a reconocer con honestidad lo que no sabemos. En los datos abiertos, una línea es simplemente un trazo en el mapa, y si va sobre apoyos o está enterrada no siempre consta. No podemos arreglarlo. Por eso en el pliego de condiciones se dice claramente: la herramienta no afirma que cada línea del mapa sea aérea.
 
-La palabra «ayuda» la entendemos como los bomberos. Acuden también otros servicios, pero los parques de bomberos tienen direcciones fijas desde las que se puede calcular el trayecto, y para empezar es suficiente.
+La palabra «ayuda» la entendemos como los bomberos. Acuden también otros servicios, pero los parques de bomberos tienen direcciones fijas desde las que se puede calcular el trayecto, y para empezar es suficiente. ¿Por qué no las brigadas de la red eléctrica, que reparan la línea? Sus bases no están publicadas, y las direcciones de los parques de bomberos sí. Y los árboles caídos sobre carreteras y conductores son justo el motivo de las llamadas al 112, y a esas llamadas acuden los bomberos.
 
 Y lo último: «cuánto tarda». Es el tiempo por carretera desde el parque de bomberos más cercano hasta el edificio, por separado de día y de noche, porque de noche no funcionan todos los parques. Este tiempo casi siempre es menor que el real: calculamos solo el trayecto, sin la recepción de la llamada ni la salida de la dotación, sin nieve ni árboles caídos. Los pocos casos en que puede salir mayor los anotaremos en los supuestos. Por eso en el pliego de condiciones se llama estimación por defecto, y no se puede presentar como tiempo de llegada.
 
@@ -68,7 +68,7 @@ Aquí hay una regla que pesa más que cualquier lista: todo lo que depende del l
 
 Por eso la herramienta recibe como entrada capas: el límite del municipio; las líneas eléctricas, una capa o varias; los edificios residenciales con su número de viviendas; las carreteras con su clase; los parques de bomberos con su horario; y, si hace falta, las subáreas: cualquier capa de polígonos en que se divida el municipio. Y además tres archivos de configuración: las velocidades por clase de carretera, los límites de los intervalos de distancia y la matriz de urgencia.
 
-Los edificios y las líneas los tomamos dentro del municipio, y las líneas, además, en un kilómetro alrededor: una línea al otro lado del límite puede quedar más cerca de un edificio que las de dentro. Las carreteras y los parques de bomberos los tomamos con un margen de 20 kilómetros, porque el parque más cercano y la carretera más rápida pueden estar perfectamente en el municipio vecino [1].
+Los edificios y las líneas los tomamos dentro del municipio, y las líneas, además, en un kilómetro alrededor: una línea al otro lado del límite puede quedar más cerca de un edificio que las de dentro. Las carreteras y los parques de bomberos los tomamos con un margen de 20 kilómetros, porque el parque más cercano y la carretera más rápida pueden estar perfectamente en el municipio vecino [1]. Pero tomamos solo los parques del servicio responsable de nuestro municipio: un parque de la región vecina puede estar más cerca por carretera y no tener que acudir aquí.
 
 ¿Para qué tanto rigor? Para la comprobación más sencilla que existe: ejecutar la herramienta en otro municipio sin tocar el código. Si hay que corregir algo, es que en algún sitio de dentro se ha quedado Lena.
 
