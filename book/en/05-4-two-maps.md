@@ -623,7 +623,7 @@ This table shows the main thing.
 
 Up to 5 metres the share grows fast: from 44.8% to 83.0%. This is the first case, the same line drawn slightly differently.
 
-From 5 to 10 metres the gain is small, 3.9 percentage points. And beyond that the share almost stands still: from 10 to 25 metres it gained 2.2 points, from 25 to 100 another 1.9.
+From 5 to 10 metres the gain is small: 38,573 − 36,870 = 1,703 points out of 44,396, that is 3.8 percentage points. And beyond that the share almost stands still: from 10 to 25 metres it gained 2.2 points, from 25 to 100 another 1.9.
 
 What does this mean? If the maps disagreed because of a shift, they would "come together" with a somewhat larger tolerance. That does not happen. Most of the 13% of the length that did not fall within 10 metres does not fall within 100 either. This is the second case: the lines there are not shifted; OpenStreetMap simply does not have them.
 
@@ -745,7 +745,9 @@ What the table says:
 - Each map has something of its own: 29 kilometres are known only to BTN, 36 kilometres only to OpenStreetMap.
 - Neither map contains the other completely. If we take only one, some lines will be lost.
 
-That is why the tool takes both maps and counts the nearest line of either. Today this decision is confirmed by a number for the first time.
+That is why the tool takes both maps and counts the nearest line of either. Today this decision has a number behind it, calculated with our own code.
+
+This is an exploratory count. Before the plan was registered we had already made a trial run on Lena, so in the plan of the LineReach study its numbers do not count as proof [1]. The test will be Cabrales: until then we do not open its data.
 
 One caveat, and an important one. We compared the maps with each other, not with the ground. We do not know which of them is right where they disagree: a line may be real and missed on the second map, or it may have been taken down long ago and remain on the first.
 
@@ -879,7 +881,7 @@ The green is the BTN lines confirmed by the OpenStreetMap map. The red that rema
 The map of the QGIS project: the boundary of Lena and the BTN lines in two colours: the green parts are confirmed by the OpenStreetMap map within 10 metres, the red parts show where OpenStreetMap has no such line. Obra derivada de BTN 2026 CC-BY 4.0 ign.es; © OpenStreetMap contributors; Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN).
 ```
 
-The layer `btn_near_osm_10m` lives in memory and will disappear together with QGIS. So that the project does not remember an empty name, we remove it: right-click the layer → **Remove Layer…**. We switch `lines_osm` and `lines_ideas` back on and save the project: **Project → Save**.
+The layer `btn_near_osm_10m` lives in memory: its features will disappear together with QGIS, and the saved project would keep only the name of the layer, with no features. To avoid that, we remove it: right-click the layer → **Remove Layer…**. We switch `lines_osm` and `lines_ideas` back on and save the project: **Project → Save**.
 
 ## Recording it in the assumptions
 
@@ -894,7 +896,7 @@ BTN specification, section 4.1: root mean square error 3 m, maximum 5 m. The acc
 We replace it entirely. Instead of `<date>` we write the day on which we calculated:
 
 ```markdown
-BTN specification, section 4.1: root mean square error 3 m, maximum 5 m. OpenStreetMap states no accuracy. Compared in Lena on <date>, inside the 1 km zone, with a point every 5 m of line: 83.0 % of the length of the BTN lines has an OpenStreetMap line within 5 m and 86.9 % within 10 m; 80.2 % and 84.4 % of the OpenStreetMap length has a BTN line that near. Each map has lines that the other lacks: 29 km of BTN and 36 km of OpenStreetMap have no line of the other map within 10 m.
+BTN specification, section 4.1: root mean square error 3 m, maximum 5 m. OpenStreetMap states no accuracy. Compared in Lena on <date>, inside the 1 km zone, with a point every 5 m of line: 83.0 % of the length of the BTN lines has an OpenStreetMap line within 5 m and 86.9 % within 10 m; 80.2 % and 84.4 % of the OpenStreetMap length has a BTN line that near. Each map has lines that the other lacks: 29 km of BTN and 36 km of OpenStreetMap have no line of the other map within 10 m. Lena is exploratory in the registered plan of the study (section 10); these figures are not a confirmatory result.
 ```
 
 At the top of the file we update the version line: `Version 0.3` and today's date. We save the file.
@@ -923,7 +925,7 @@ git push
 
 ## Did you know
 
-The strip method was not invented by us. In 1997 Michael Goodchild and Gary Hunter proposed measuring the accuracy of a line on a map in exactly this way: build a strip around the more accurate line and count what share of the length of the line being tested falls into it [4]. Since then roads, rivers and coastlines have been compared like this. Our case differs in one thing: they had an "accurate" map and a "tested" one. For us neither of the two is designated as accurate, so we count in both directions.
+The strip method was not invented by us. In 1997 Michael Goodchild and Gary Hunter proposed measuring the accuracy of a line on a map in exactly this way: build a strip around the more accurate line and count what share of the length of the line being tested falls into it [4]. Our case differs in one thing: they had an "accurate" map and a "tested" one. For us neither of the two is designated as accurate, so we count in both directions.
 
 ## Programmer's secrets
 
@@ -961,11 +963,11 @@ The strip method was not invented by us. In 1997 Michael Goodchild and Gary Hunt
 
 **`nearest_m` holds twice as many numbers as there are points.** The loop was run a second time, and the list was not started again before it. We run `nearest_m = []` and repeat the loop.
 
-**A share larger than one.** The number of points of one map was divided by the number of points of the other. `within_10` is divided by `len(nearest_m)`, and `back_10` by `len(nearest_back)`.
+**The shares are different: about 0.83 and 0.88 instead of 0.869 and 0.844.** The number of points of one map was divided by the number of points of the other. `within_10` is divided by `len(nearest_m)`, and `back_10` by `len(nearest_back)`.
 
 **All the distances are huge, thousands and millions.** One of the layers is not in metres. We check `crs().authid()` for both: it should be `'EPSG:25830'`.
 
-**After the project is opened, QGIS reports a layer with no data.** The project still holds `btn_near_osm_10m` from memory. We remove it and save the project.
+**After the project is opened, `btn_near_osm_10m` is in the list of layers, but its lines are not on the map.** The project was saved together with the layer from memory: the name remained, the features did not. We remove the layer and save the project.
 
 ## Your data
 
@@ -1057,7 +1059,7 @@ print(f"{within_10 / len(nearest_m) * 100:.1f} %")
 
 ## Notes and sources
 
-1. LineReach study, registration on OSF, analysis plan, section 8.3 «Source agreement (RQ1)»: points every 5 m, tolerances of 5 and 10 m, in both directions. <https://doi.org/10.17605/OSF.IO/2CF6X>
+1. LineReach study, registration on OSF, analysis plan, section 8.3 «Source agreement (RQ1)»: points every 5 m, tolerances of 5 and 10 m, in both directions; section 10: Lena is the exploratory municipality, Cabrales the confirmation case. <https://doi.org/10.17605/OSF.IO/2CF6X>
 2. QGIS User Guide 4.4, Processing algorithms: Points along geometry, Buffer; Clip. <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectorgeometry.html> ; <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectoroverlay.html> (accessed 15.12.2026).
 3. Instituto Geográfico Nacional, «Especificaciones de la Base Topográfica Nacional (BTN)»: positional accuracy, pp. 4–5. <https://www.ign.es/resources/docs/IGNCnig/BTN/ESPBTN.pdf>
 4. M. F. Goodchild, G. J. Hunter, «A simple positional accuracy measure for linear features», International Journal of Geographical Information Science, 11(3), 1997, pp. 299–306. <https://doi.org/10.1080/136588197242419>

@@ -623,7 +623,7 @@ En esta tabla se ve lo principal.
 
 Hasta 5 metros, la proporción crece deprisa: del 44,8 % al 83,0 %. Es el primer caso: una misma línea, dibujada de forma un poco distinta.
 
-De 5 a 10 metros, el aumento es pequeño, 3,9 puntos porcentuales. Y a partir de ahí la proporción casi no se mueve: de 10 a 25 metros aumenta 2,2 puntos, y de 25 a 100, otros 1,9.
+De 5 a 10 metros, el aumento es pequeño: 38 573 − 36 870 = 1703 puntos de 44 396, es decir, 3,8 puntos porcentuales. Y a partir de ahí la proporción casi no se mueve: de 10 a 25 metros aumenta 2,2 puntos, y de 25 a 100, otros 1,9.
 
 ¿Qué significa? Si los mapas discreparan por un desplazamiento, con una tolerancia algo mayor «coincidirían». No es lo que pasa. Ese 13 % de la longitud que no entra en 10 metros, en su mayoría tampoco entra en 100. Es el segundo caso: ahí las líneas no están desplazadas; en OpenStreetMap, sencillamente, no están.
 
@@ -745,7 +745,9 @@ Qué dice la tabla:
 - Cada mapa tiene lo suyo: 29 kilómetros solo los conoce la BTN, y 36 kilómetros, solo OpenStreetMap.
 - Ningún mapa contiene entero al otro. Si se toma uno solo, se pierde una parte de las líneas.
 
-Por eso la herramienta toma los dos mapas y calcula la línea más cercana de cualquiera de ellos. Hoy esta decisión se confirma por primera vez con un número.
+Por eso la herramienta toma los dos mapas y calcula la línea más cercana de cualquiera de ellos. Hoy esta decisión tiene detrás un número calculado con nuestro código.
+
+Es un cálculo exploratorio. Antes de registrar el plan ya habíamos hecho en Lena un cálculo de prueba, y por eso, en el plan del LineReach study, sus cifras no cuentan como prueba [1]. La comprobación será Cabrales: hasta entonces no abrimos sus datos.
 
 Una salvedad, y es importante. Hemos comparado los mapas entre sí, no con el terreno. No sabemos cuál de los dos tiene razón donde discrepan: una línea puede ser real y faltar en el otro mapa, o puede haberse desmantelado hace tiempo y seguir en el primero.
 
@@ -879,7 +881,7 @@ Lo verde son las líneas de la BTN confirmadas por el mapa de OpenStreetMap. Lo 
 Mapa del proyecto de QGIS: el límite de Lena y las líneas de la BTN en dos colores: las partes verdes quedan confirmadas por el mapa de OpenStreetMap a no más de 10 metros, y las partes rojas se ven donde esa línea no está en OpenStreetMap. Obra derivada de BTN 2026 CC-BY 4.0 ign.es; © OpenStreetMap contributors; Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN).
 ```
 
-La capa `btn_near_osm_10m` vive en memoria y desaparecerá con QGIS. Para que el proyecto no recuerde un nombre vacío, la quitamos: botón derecho en la capa → **Remove Layer…**. Volvemos a encender `lines_osm` y `lines_ideas` y guardamos el proyecto: **Project → Save**.
+La capa `btn_near_osm_10m` vive en memoria: sus objetos desaparecerán con QGIS, y en el proyecto guardado quedaría solo el nombre de la capa, sin objetos. Para evitarlo, la quitamos: botón derecho en la capa → **Remove Layer…**. Volvemos a encender `lines_osm` y `lines_ideas` y guardamos el proyecto: **Project → Save**.
 
 ## Lo anotamos en los supuestos
 
@@ -894,7 +896,7 @@ BTN specification, section 4.1: root mean square error 3 m, maximum 5 m. The acc
 Lo sustituimos entero. En lugar de `<date>` escribimos el día en que calculamos:
 
 ```markdown
-BTN specification, section 4.1: root mean square error 3 m, maximum 5 m. OpenStreetMap states no accuracy. Compared in Lena on <date>, inside the 1 km zone, with a point every 5 m of line: 83.0 % of the length of the BTN lines has an OpenStreetMap line within 5 m and 86.9 % within 10 m; 80.2 % and 84.4 % of the OpenStreetMap length has a BTN line that near. Each map has lines that the other lacks: 29 km of BTN and 36 km of OpenStreetMap have no line of the other map within 10 m.
+BTN specification, section 4.1: root mean square error 3 m, maximum 5 m. OpenStreetMap states no accuracy. Compared in Lena on <date>, inside the 1 km zone, with a point every 5 m of line: 83.0 % of the length of the BTN lines has an OpenStreetMap line within 5 m and 86.9 % within 10 m; 80.2 % and 84.4 % of the OpenStreetMap length has a BTN line that near. Each map has lines that the other lacks: 29 km of BTN and 36 km of OpenStreetMap have no line of the other map within 10 m. Lena is exploratory in the registered plan of the study (section 10); these figures are not a confirmatory result.
 ```
 
 Arriba del archivo actualizamos la línea de la versión: `Version 0.3` y la fecha de hoy. Guardamos el archivo.
@@ -923,7 +925,7 @@ git push
 
 ## Dato curioso
 
-El método de la franja no lo hemos inventado nosotros. En 1997, Michael Goodchild y Gary Hunter propusieron medir así la precisión de una línea de un mapa: construir una franja alrededor de la línea más precisa y calcular qué parte de la longitud de la línea que se comprueba cae dentro de ella [4]. Desde entonces se comparan así carreteras, ríos y líneas de costa. Con nuestro caso hay una sola diferencia: ellos tenían un mapa «preciso» y otro «que se comprueba». Nosotros no hemos declarado preciso a ninguno de los dos, así que calculamos en los dos sentidos.
+El método de la franja no lo hemos inventado nosotros. En 1997, Michael Goodchild y Gary Hunter propusieron medir así la precisión de una línea de un mapa: construir una franja alrededor de la línea más precisa y calcular qué parte de la longitud de la línea que se comprueba cae dentro de ella [4]. Con nuestro caso hay una sola diferencia: ellos tenían un mapa «preciso» y otro «que se comprueba». Nosotros no hemos declarado preciso a ninguno de los dos, así que calculamos en los dos sentidos.
 
 ## Secretos del programador
 
@@ -961,11 +963,11 @@ El método de la franja no lo hemos inventado nosotros. En 1997, Michael Goodchi
 
 **En `nearest_m` hay el doble de números que de puntos.** El bucle se ha ejecutado por segunda vez, y antes no se ha vuelto a crear la lista. Ejecutamos `nearest_m = []` y repetimos el bucle.
 
-**Una proporción mayor que uno.** Se ha dividido el número de puntos de un mapa por el número de puntos del otro. `within_10` se divide por `len(nearest_m)`, y `back_10`, por `len(nearest_back)`.
+**Las proporciones son otras: cerca de 0,83 y 0,88 en lugar de 0,869 y 0,844.** Se ha dividido el número de puntos de un mapa por el número de puntos del otro. `within_10` se divide por `len(nearest_m)`, y `back_10`, por `len(nearest_back)`.
 
 **Todas las distancias son enormes, miles y millones.** Una de las capas no está en metros. Comprobamos `crs().authid()` en las dos: tiene que ser `'EPSG:25830'`.
 
-**Al abrir el proyecto, QGIS habla de una capa sin datos.** En el proyecto se ha quedado `btn_near_osm_10m`, que estaba en memoria. La quitamos y guardamos el proyecto.
+**Al abrir el proyecto, `btn_near_osm_10m` está en la lista de capas, pero sus líneas no están en el mapa.** El proyecto se guardó junto con la capa de memoria: quedó el nombre, y los objetos, no. Quitamos la capa y guardamos el proyecto.
 
 ## Tus datos
 
@@ -1057,7 +1059,7 @@ print(f"{within_10 / len(nearest_m) * 100:.1f} %")
 
 ## Notas y fuentes
 
-1. LineReach study, registro en OSF, plan de análisis, apartado 8.3 «Source agreement (RQ1)»: puntos cada 5 m, tolerancias de 5 y 10 m, en los dos sentidos. <https://doi.org/10.17605/OSF.IO/2CF6X>
+1. LineReach study, registro en OSF, plan de análisis, apartado 8.3 «Source agreement (RQ1)»: puntos cada 5 m, tolerancias de 5 y 10 m, en los dos sentidos; apartado 10: Lena es el municipio exploratorio, y Cabrales, el caso de confirmación. <https://doi.org/10.17605/OSF.IO/2CF6X>
 2. QGIS User Guide 4.4, Processing algorithms: Points along geometry, Buffer; Clip. <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectorgeometry.html> ; <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectoroverlay.html> (consultado el 15.12.2026).
 3. Instituto Geográfico Nacional, «Especificaciones de la Base Topográfica Nacional (BTN)»: precisión de posición, págs. 4–5. <https://www.ign.es/resources/docs/IGNCnig/BTN/ESPBTN.pdf>
 4. M. F. Goodchild, G. J. Hunter, «A simple positional accuracy measure for linear features», International Journal of Geographical Information Science, 11(3), 1997, págs. 299–306. <https://doi.org/10.1080/136588197242419>
