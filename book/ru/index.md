@@ -51,3 +51,4 @@ site:
 - [Линии BTN](05-1-lines-btn.md)
 - [Линии OpenStreetMap](05-2-lines-osm.md)
 - [Третья карта: линии IDEAS](05-3-lines-ideas.md)
+- [Совпадают ли две карты](05-4-two-maps.md)

@@ -1,5 +1,7 @@
 ---
 title: "Do two maps agree?"
+site:
+  hide_footer_links: true
 ---
 
 ## Where we left off

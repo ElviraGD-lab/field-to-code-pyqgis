@@ -112,6 +112,7 @@ project:
         - file: ru/05-1-lines-btn.md
         - file: ru/05-2-lines-osm.md
         - file: ru/05-3-lines-ideas.md
+        - file: ru/05-4-two-maps.md
 site:
   template: book-theme
   options:

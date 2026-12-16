@@ -1,7 +1,5 @@
 ---
 title: "The third map: IDEAS lines"
-site:
-  hide_footer_links: true
 ---
 
 ## Where we left off
