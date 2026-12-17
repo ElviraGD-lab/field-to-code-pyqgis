@@ -6,15 +6,18 @@ Blocks:
   2. words from a private list in text files and commit messages (the list is kept
      as SHA-256 prefixes, so the words themselves do not appear in the repository);
   3. commit trailers that add co-authors;
-  4. a commit author other than the owner's GitHub address.
+  4. a commit author other than the owner's GitHub address;
+  5. on the owner's computer: any file identical to a file received on request.
 
 Usage:
   python3 .githooks/guard.py            check staged files and the author (pre-commit)
   python3 .githooks/guard.py --all      check every tracked file (publishing workflow)
   python3 .githooks/guard.py --msg F    check the commit message in file F (commit-msg)
   python3 .githooks/guard.py --log R    check the messages of the commits in range R
+  python3 .githooks/guard.py --dir D    check every file in folder D (no git needed)
 """
 import hashlib
+import os
 import re
 import subprocess
 import sys
@@ -35,6 +38,33 @@ def git(*args):
     return subprocess.run(["git", *args], capture_output=True).stdout
 
 
+# Files received on request may not enter any repository. Checked only on the owner's
+# computer, where the folders exist; one file is published with permission (SHA-256 below).
+PROTECTED_DIRS = [os.path.expanduser("~/geodata/pajares/data/received"),
+                  os.path.expanduser("~/geodata/pajares/data/restricted")]
+PUBLISHED_WITH_PERMISSION = {"4d9284d22c24471165e1af2bd80f72f6340c844b9fc2b10b5ff205e77c4f893f"}
+_protected = None
+
+
+def protected_hashes():
+    global _protected
+    if _protected is None:
+        _protected = {}
+        for top in PROTECTED_DIRS:
+            for dirpath, _, files in os.walk(top):
+                for f in files:
+                    if f == ".DS_Store":
+                        continue
+                    p = os.path.join(dirpath, f)
+                    try:
+                        h = hashlib.sha256(open(p, "rb").read()).hexdigest()
+                    except OSError:
+                        continue
+                    if h not in PUBLISHED_WITH_PERMISSION:
+                        _protected[h] = os.path.relpath(p, os.path.dirname(top))
+    return _protected
+
+
 def private_words(text):
     found = []
     for n, line in enumerate(text.splitlines(), 1):
@@ -48,6 +78,9 @@ def check_file(name, data):
     problems = []
     if METADATA.search(data):
         problems.append(f"{name}: embedded C2PA metadata (clean the file before committing)")
+    source = protected_hashes().get(hashlib.sha256(data).hexdigest())
+    if source:
+        problems.append(f"{name}: identical to a file received on request ({source}); see REGISTER")
     if b"\0" not in data[:8000]:
         text = data.decode("utf-8", errors="replace")
         for n, w in private_words(text):
@@ -73,6 +106,13 @@ def main(argv):
         for sha in git("rev-list", argv[1]).decode().split():
             msg = git("log", "-1", "--format=%B", sha).decode("utf-8", "replace")
             problems += check_message(msg, f"commit {sha[:7]}")
+    elif argv[:1] == ["--dir"]:
+        for dirpath, dirs, files in os.walk(argv[1]):
+            dirs[:] = [d for d in dirs if d != ".git"]
+            for f in files:
+                if f != ".DS_Store":
+                    p = os.path.join(dirpath, f)
+                    problems += check_file(os.path.relpath(p, argv[1]), open(p, "rb").read())
     elif argv[:1] == ["--all"]:
         for name in git("ls-files", "-z").decode("utf-8", "replace").split("\0"):
             if name:
