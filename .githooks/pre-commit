@@ -13,6 +13,13 @@
 # escaped by git. Images and other binary files are skipped: random bytes can
 # look like Cyrillic when decoded as UTF-8.
 
+# Embedded file metadata, private words and the commit author: see guard.py.
+if [ "$1" = "--all" ]; then
+  python3 .githooks/guard.py --all || exit 1
+else
+  python3 .githooks/guard.py || exit 1
+fi
+
 if [ "$1" = "--all" ]; then
   list_cmd="git ls-files -z"
   show_prefix="HEAD:"

@@ -1,0 +1,3 @@
+#!/bin/sh
+# Commit message guard: no co-author trailers and no words from the private list (see guard.py).
+exec python3 .githooks/guard.py --msg "$1"
