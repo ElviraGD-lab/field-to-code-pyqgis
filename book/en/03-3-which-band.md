@@ -668,7 +668,7 @@ In case of a typo in the settings. If there is a gap between the boundaries, for
 3. How is `=` different from `==`?
 
 :::{dropdown} Answer
-`=` is a command: "store the value on the right under the name on the left". `==` is a question: "are the values on the left and on the right equal?"; the answer to it is `True` or `False`. Only a question can stand in the question of an if statement, so `if distance_m = 25.0:` is a syntax error.
+`=` is a command: "store the value on the right under the name on the left". `==` is a question: "are the values on the left and on the right equal?"; the answer to it is `True` or `False`. Only a question can stand in the condition of an if statement, so `if distance_m = 25.0:` is a syntax error.
 :::
 
 ## Three exercises

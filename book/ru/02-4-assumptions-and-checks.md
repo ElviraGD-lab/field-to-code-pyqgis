@@ -88,7 +88,7 @@ Open data gives one line per route, close to its axis. The conductors hang on cr
 
 ## A3. A mapped line is a few metres off its real position
 
-BTN specification, section 4.1: root mean square error 3 m, maximum 5 m. The accuracy of OpenStreetMap here is not known until it is compared with BTN.
+BTN specification, section 4.1: root mean square error 3 m, maximum 5 m, measured on clearly identifiable points; for lines, above all in forest, the error is probably larger. The accuracy of OpenStreetMap here is not known until it is compared with BTN.
 
 **Decision.** Both sources are used and the nearest line of either counts; the first band is 0–10 m, twice the maximum BTN error; the completeness map (output 5) shows where the sources disagree.
 
@@ -193,7 +193,7 @@ None yet.
 
 Позже, 7 декабря 2026 года, ещё до скачивания слоёв для расчёта, мы заранее зарегистрировали наше исследование, LineReach study, в открытом реестре OSF: doi:10.17605/OSF.IO/2CF6X. Там записаны вопросы LineReach study, план расчёта и эти правила проверки, а ссылка на регистрацию стоит в `CHECKS.md` репозитория LineReach [5].
 
-В регистрации сказано и то, что было до неё. 29 ноября 2026 года мы сделали пробный расчёт ранним черновиком инструмента на Lena: сложили длины линий на двух картах и посчитали здания у линий по каждой из них. Границы интервалов выбраны после этого расчёта. Поэтому Lena в LineReach study — случай, на котором инструмент пишется и настраивается, а проверочный случай — второй муниципалитет, Cabrales: его линии, здания и расстояния мы не открываем, пока не готова версия инструмента с номером. В книге весь расчёт делается заново, шаг за шагом.
+В регистрации сказано и то, что было до неё. 29 ноября 2026 года мы сделали пробный расчёт ранним черновиком инструмента на Lena: сложили длины линий на двух картах, посчитали, какая доля линий одной карты лежит рядом с линиями другой, и посчитали здания у линий по каждой из них. Границы интервалов выбраны после этого расчёта. Допуски для сравнения карт, 5 и 10 метров, мы взяли из точности BTN, но когда их записывали в регистрацию, доли совпадения при них уже были известны. Поэтому и сравнение карт на Lena — разведочное. Поэтому Lena в LineReach study — случай, на котором инструмент пишется и настраивается, а проверочный случай — второй муниципалитет, Cabrales: его линии, здания и расстояния мы не открываем, пока не готова версия инструмента с номером. В книге весь расчёт делается заново, шаг за шагом.
 
 И дерево папки инструмента:
 

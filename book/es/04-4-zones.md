@@ -991,7 +991,7 @@ residential: 20 km at 50 km/h -> 24 min
 track: 20 km at 30 km/h -> 40 min
 ```
 
-La longitud dividida entre la velocidad da horas, y multiplicada por 60, minutos; `:.0f` imprime el número sin decimales. Por una carretera principal, 20 km son un cuarto de hora. Por tanto, el margen de 20 km abarca los parques de bomberos que están a unos 15 minutos del límite por una buena carretera, y es una estimación por defecto del tiempo: con los límites de velocidad.
+La longitud dividida entre la velocidad da horas, y multiplicada por 60, minutos; `:.0f` imprime el número sin decimales. Por una carretera principal, 20 km son un cuarto de hora. Por tanto, el margen de 20 km abarca los parques de bomberos que están a unos 15 minutos del límite por una buena carretera, y es un límite inferior del tiempo: con los límites de velocidad.
 :::
 
 ## Notas y fuentes

@@ -104,11 +104,11 @@ La ley española divide los límites de velocidad por tipo de vehículo: los tur
 
 ### Segunda pregunta: ¿de dónde tomar la velocidad?
 
-**En pocas palabras:** de los límites de velocidad del Reglamento General de Circulación (RGC); la velocidad real no es mayor que el límite, así que el tiempo calculado con los límites es una estimación por defecto.
+**En pocas palabras:** de los límites de velocidad del Reglamento General de Circulación (RGC); la velocidad real no es mayor que el límite, así que el tiempo calculado con los límites es un límite inferior.
 
 Primero corregimos otra idea. Un límite de velocidad no es la velocidad a la que va el vehículo. Es un límite superior: más rápido no se puede; más despacio, sí, y a menudo hace falta. En una carretera de montaña de Lena, un camión irá bastante más despacio que el límite.
 
-Pero precisamente eso hace que el límite nos resulte cómodo. El tiempo de viaje ya habíamos prometido calcularlo como estimación por defecto (supuesto A6). Si en cada carretera ponemos una velocidad no menor que la real, el tiempo no saldrá mayor que el real. Es decir, será una estimación por defecto, como prometimos.
+Pero precisamente eso hace que el límite nos resulte cómodo. El tiempo de viaje ya habíamos prometido calcularlo como límite inferior (supuesto A6). Si en cada carretera ponemos una velocidad no menor que la real, el tiempo no saldrá mayor que el real. Es decir, será un límite inferior, como prometimos.
 
 | Carretera | Velocidad real | Velocidad en el archivo | Tiempo según el archivo |
 |---|---|---|---|
@@ -135,7 +135,7 @@ En poblado, artículo 50.1, los límites son iguales para todos los vehículos:
 
 Estos límites urbanos aparecieron en 2020: los introdujo el Real Decreto 970/2020, y están en vigor desde el 11 de mayo de 2021 [1][2].
 
-Y una salvedad honesta. Un vehículo de bomberos en servicio de urgencia es un vehículo prioritario. El artículo 68 del RGC permite a estos vehículos, bajo su responsabilidad y siempre que no pongan en peligro a nadie, apartarse de las normas del título II [1]. La velocidad entra en ese título. Por tanto, según la ley, un vehículo de bomberos puede ir más rápido que el límite. Donde realmente lo hace, nuestro tiempo es mayor que el real, y ya no es una estimación por defecto. Es poco probable que un camión pesado vaya a menudo más rápido que el límite por las carreteras de montaña de Lena, pero eso es un juicio nuestro, no una medida. Por eso irá al supuesto, y la comprobación de robustez recalculará el tiempo también con velocidades más altas.
+Y una salvedad honesta. Un vehículo de bomberos en servicio de urgencia es un vehículo prioritario. El artículo 68 del RGC permite a estos vehículos, bajo su responsabilidad y siempre que no pongan en peligro a nadie, apartarse de las normas del título II [1]. La velocidad entra en ese título. Por tanto, según la ley, un vehículo de bomberos puede ir más rápido que el límite. Donde realmente lo hace, nuestro tiempo es mayor que el real, y ya no es un límite inferior. Es poco probable que un camión pesado vaya a menudo más rápido que el límite por las carreteras de montaña de Lena, pero eso es un juicio nuestro, no una medida. Por eso irá al supuesto, y la comprobación de robustez recalculará el tiempo también con velocidades más altas.
 
 ### Tercera pregunta: ¿qué tipo de vía corresponde a cada clase de OpenStreetMap?
 
@@ -143,7 +143,7 @@ Y una salvedad honesta. Un vehículo de bomberos en servicio de urgencia es un v
 
 Las carreteras las tomamos de OpenStreetMap, y cada una tiene la etiqueta `highway` con su clase: `motorway`, `primary`, `tertiary`, `residential`… La descripción de esta etiqueta dice claramente que el valor indica el papel y la importancia de la carretera en la red, y que las clasificaciones oficiales sirven de orientación, pero no suelen coincidir exactamente con las clases de OSM [3]. Por tanto, pasar una clase de OSM a un tipo de vía de la ley solo se puede hacer con una decisión nuestra.
 
-Para que la decisión no sea arbitraria, adoptamos una sola regla: **si una clase de OSM puede corresponder a dos tipos jurídicos, tomamos el de límite más alto.** Así, el tiempo sigue siendo en todas partes una estimación por defecto.
+Para que la decisión no sea arbitraria, adoptamos una sola regla: **si una clase de OSM puede corresponder a dos tipos jurídicos, tomamos el de límite más alto.** Así, el tiempo sigue siendo en todas partes un límite inferior.
 
 Recorremos las clases:
 
@@ -216,7 +216,7 @@ Y la última comprobación, con una carretera, a mano. Un tramo `tertiary` de 2,
 2.4 / 80 * 60 = 1.8 minutes
 ```
 
-Los kilómetros divididos entre kilómetros por hora dan horas; multiplicadas por 60, minutos. Si el camión fuera allí a 40 km/h, saldrían 3,6 minutos. Nuestro tiempo es menor, como corresponde a una estimación por defecto.
+Los kilómetros divididos entre kilómetros por hora dan horas; multiplicadas por 60, minutos. Si el camión fuera allí a 40 km/h, saldrían 3,6 minutos. Nuestro tiempo es menor, como corresponde a un límite inferior.
 
 El árbol de la carpeta de la herramienta queda ahora así:
 
@@ -282,7 +282,7 @@ Las velocidades dependen de la ley del país, y la nuestra es una sola para toda
 
 ## Tres preguntas para pensar
 
-1. ¿Por qué el tiempo de viaje calculado con los límites de velocidad es una estimación por defecto?
+1. ¿Por qué el tiempo de viaje calculado con los límites de velocidad es un límite inferior?
 
 :::{dropdown} Respuesta
 Porque la velocidad real en una carretera no es mayor que el límite, y en las carreteras estrechas y de montaña es bastante menor. El tiempo es la longitud dividida entre la velocidad: cuanto mayor es la velocidad, menor es el tiempo. Por tanto, el tiempo calculado con los límites no es mayor que el real. Hay dos excepciones, y están anotadas en A7: un vehículo prioritario puede ir más rápido que el límite, y un `track` asfaltado lo calculamos a 30 km/h.
@@ -305,7 +305,7 @@ Porque cada velocidad se toma de un sitio, y la relación «número – de dónd
 1. El trayecto del parque de bomberos al edificio va por 6 km de `primary` y 1,5 km de `residential`. Calcular el tiempo de viaje con nuestro archivo de velocidades.
 
 :::{dropdown} Respuesta
-`primary`, 80 km/h: 6 / 80 × 60 = 4,5 minutos. `residential`, 50 km/h: 1,5 / 50 × 60 = 1,8 minutos. En total, 6,3 minutos. Es una estimación por defecto: en la realidad, lo más probable es que se tarde más.
+`primary`, 80 km/h: 6 / 80 × 60 = 4,5 minutos. `residential`, 50 km/h: 1,5 / 50 × 60 = 1,8 minutos. En total, 6,3 minutos. Es un límite inferior: en la realidad, lo más probable es que se tarde más.
 :::
 
 2. Con el archivo `distance_bands.csv` y la regla «el límite inferior entra, el superior no»: ¿en qué intervalo caerá un edificio justo a 25 metros? ¿Y justo a 100?

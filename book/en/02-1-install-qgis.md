@@ -155,7 +155,7 @@ Here "our own data" is our own computer. We run all four lines in the console â€
 1. Why did we choose QGIS 4.4 if the download page recommends 3.44 to those for whom stability matters?
 
 :::{dropdown} Answer
-Because the book teaches QGIS 4, and the plugin at the end of the book will work in QGIS 4. And 4.4 is the first long-term release of the 4 series, which will officially become the long-term release from March 2027 and stay with users longest. Learning on 3.44 would mean relearning later. The price of the choice is possible errors in the first months, which will be fixed in 4.4.1 and later.
+Because the book teaches QGIS 4, and the plugin at the end of the book will work in QGIS 4. And 4.4 is the version of the 4 series that moves to the long-term channel on 26 March 2027 and will stay with users longest. Learning on 3.44 would mean relearning later. The price of the choice is possible errors in the first months, which will be fixed in 4.4.1 and later.
 :::
 
 2. Why ask QGIS for the profile path with code if it can be found in the file browser?

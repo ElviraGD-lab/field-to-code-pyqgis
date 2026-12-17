@@ -36,13 +36,13 @@ Today we need these files. The last two do not exist yet; we create them in this
 
 ## What we want to know
 
-The prologue of the book opens with a number: from 15 June 2012 to 19 November 2026 the table of the 112 service of Asturias holds 35,461 incidents involving trees and lines, in all 78 municipalities of the region. We took this number from the service's reply. Today we recount it ourselves, from the service's own table, and on the way find out how many such records there are in our municipality, Lena.
+The prologue of the book opens with a number: from 15 June 2012 to 19 November 2026 the table of the 112 service of Asturias holds 35,461 records of incidents involving trees and lines, in all 78 municipalities of the region. We took this number from the service's reply. Today we recount it ourselves, from the service's own table, and on the way find out how many such records there are in our municipality, Lena.
 
 Why count what the service has already counted? It is the same check as always: a number the book stands on has to agree when worked out a second way. Besides, the 112 table is the first real large file in the book: 32,847 rows, not six as in the bands file. It shows what happens with data that someone else prepared.
 
 The code of this lesson is not part of the tool: LineReach does not read the 112 table. So this is a one-off script, and by the rule of the workspace its name starts with the lesson number: `03_09_prologue_numbers.py`. It imports the core in the same way as the check script, to take `to_number` from it.
 
-The check of the lesson: the prologue script prints 35,461 incidents in 78 municipalities, from 2012-06-15 to 2026-11-19. The sums by type and by municipality agree with the total.
+The check of the lesson: the prologue script prints 35,461 records of incidents in 78 municipalities, from 2012-06-15 to 2026-11-19. The sums by type and by municipality agree with the total.
 
 ## Preparation: getting the 112 table
 
@@ -501,9 +501,9 @@ Fuente: Servicio de Emergencias del Principado de Asturias (SEPA) – 112 Asturi
 
 ## Checking the result a second way
 
-**Against the official number.** In its reply to our request the 112 service gave 35,461 incidents in 78 municipalities for 15.06.2012–19.11.2026 [1]. The prologue script gave the same 35,461, the same 78 and the same period. The number of the prologue agrees with the data.
+**Against the official number.** In its reply to our request the 112 service gave 35,461 records of incidents in 78 municipalities for 15.06.2012–19.11.2026 [1]. The prologue script gave the same 35,461, the same 78 and the same period. The number of the prologue agrees with the data.
 
-**One warning.** The series is not uniform over the years. For 2012 (from 15 June) the table has 39 incidents, for 2013 940, and after that between 1,490 and 4,048 a year. It seems the way of recording changed in the first years. So growth from year to year cannot be read as growth in falling trees, and years are best compared from 2014 on.
+**One warning.** The series is not uniform over the years. For 2012 (from 15 June) the table has 39 records, for 2013 940, and after that between 1,490 and 4,048 a year. It seems the way of recording changed in the first years. So growth from year to year cannot be read as growth in falling trees, and years are best compared from 2014 on.
 
 **The sums agree.** Each record of the table, one incident entered under one type, stands in exactly one row and in one municipality. So both the sum by type and the sum by municipality must give the same total. Both gave 35,461 records. Distinct incidents are as many or fewer: one incident could be entered under two types, so there are between 25,908 and 35,461. In Lena the sum by type is 195 + 330 + 27 + 55 + 10 = 617. This is the same number as the selection of the Lena rows in building block 3, reached by another route.
 
@@ -658,7 +658,7 @@ core.segment_minutes(6, core.road_speeds_kmh['primary'])
 4.5
 ```
 
-For `primary` the speed is 80 km/h: 6 / 80 × 60 = 4.5 minutes. This is a lower bound: on a real road a lorry goes no faster than the limit.
+For `primary` the speed is 80 km/h: 6 / 80 × 60 = 4.5 minutes. This is almost always a lower bound: on a real road a lorry usually goes slower than the limit; the exceptions are in assumption A7.
 :::
 
 ## Notes and sources

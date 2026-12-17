@@ -155,7 +155,7 @@ Aquí, los «datos propios» son nuestro propio ordenador. Ejecutamos en la cons
 1. ¿Por qué elegimos QGIS 4.4 si la página de descarga recomienda la 3.44 a quienes les importa la estabilidad?
 
 :::{dropdown} Respuesta
-Porque el libro enseña QGIS 4, y el complemento del final del libro funcionará en QGIS 4. Y la 4.4 es la primera versión de largo plazo de la serie 4, que desde marzo de 2027 lo será oficialmente y que más tiempo seguirá instalada. Aprender con la 3.44 supondría tener que volver a aprender después. El precio de la elección son los posibles errores de los primeros meses, que se corregirán en la 4.4.1 y siguientes.
+Porque el libro enseña QGIS 4, y el complemento del final del libro funcionará en QGIS 4. Y la 4.4 es la versión de la serie 4 que el 26 de marzo de 2027 pasará al canal de versiones de largo plazo y que más tiempo seguirá instalada. Aprender con la 3.44 supondría tener que volver a aprender después. El precio de la elección son los posibles errores de los primeros meses, que se corregirán en la 4.4.1 y siguientes.
 :::
 
 2. ¿Para qué preguntarle a QGIS por código la ruta al perfil, si se puede encontrar en el explorador de archivos?

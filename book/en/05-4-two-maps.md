@@ -87,7 +87,7 @@ Here the maps really disagree. One of them knows the line, the other does not.
 
 We need a number that tells the first case from the second. We take this one: **what share of the length of one map's lines has a line of the other map nearby**. The word "nearby" will have to be defined exactly, as a number of metres. We deal with this number in the first building block.
 
-We are not inventing the method today: it was written into the plan of the LineReach study in advance, before the calculation [1].
+We are not inventing the method today: it was written into the plan of the LineReach study in advance [1].
 
 The lesson has four questions:
 
@@ -156,7 +156,7 @@ distance from a place on BTN to the nearest line of OSM:
 
 We note that whatever falls within 5 metres also falls within 10. So the number for 10 metres is never smaller than the number for 5.
 
-Both tolerances were written into the plan of the LineReach study before the calculation [1]. This matters: if a tolerance is chosen after seeing the result, it is easy to choose the one that makes the result look better.
+Both tolerances were written into the plan of the LineReach study [1], and both come from the accuracy of BTN, not from the numbers. This matters: if a tolerance is chosen after seeing the result, it is easy to choose the one that makes the result look better.
 
 **In short:** for us "nearby" means "no more than 5 metres" and "no more than 10 metres". We calculate for both.
 

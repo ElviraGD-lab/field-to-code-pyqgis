@@ -69,7 +69,7 @@ Así, 25 metros es el tercer intervalo; exactamente 100 metros, el quinto; y cad
 
 ## Dos mapas de líneas: qué ganamos y qué perdemos
 
-Las líneas eléctricas están en dos mapas abiertos, OpenStreetMap y BTN, y no sabemos de antemano si muestran la misma red. Puede que alguna línea solo la conozca uno de los mapas. Por eso, para cada edificio buscaremos la línea más cercana en cualquiera de los dos mapas y anotaremos en cuál ha aparecido.
+Las líneas eléctricas de toda España están en dos mapas abiertos, OpenStreetMap y BTN (para Asturias hay además un tercero, regional, que compararemos aparte), y no sabemos de antemano si muestran la misma red. Puede que alguna línea solo la conozca uno de los mapas. Por eso, para cada edificio buscaremos la línea más cercana en cualquiera de los dos mapas y anotaremos en cuál ha aparecido.
 
 Esta decisión tiene dos caras, y conviene ver las dos. Perdemos menos edificios: una línea que se le ha escapado a un mapa puede aparecer en el otro. Pero también podemos añadir de más. Si en uno de los mapas ha quedado una línea que ya no existe, o un cable subterráneo está dibujado como línea aérea, junto a ella aparecerán edificios «de más» [3, A4]. Donde los mapas discrepan no lo escondemos, sino que lo mostramos en un mapa de completitud aparte. Son lugares que merece la pena comprobar sobre el terreno. Cuánto discrepan los mapas aquí, en Lena, lo sabremos cuando los descarguemos y los comparemos.
 
@@ -126,7 +126,7 @@ Las reglas de comprobación, los supuestos y la configuración se guardan junto 
 | Dadd | distancia adicional a Del para que una persona o un objeto no se acerque al conductor a menos de Del; 3,3 m |
 | Us | tensión más elevada de la red, según la cual se elige Del (24 kV para una línea de 20 kV) |
 | bias | sesgo: error sistemático, un desplazamiento de la respuesta siempre hacia el mismo lado |
-| lower bound | estimación por defecto: el valor real no es menor que este |
+| lower bound | límite inferior: el valor real no es menor que este |
 | half-open interval | intervalo semiabierto: el límite inferior entra en él y el superior no: `from_m <= d < to_m` |
 | pre-registration | registro previo: reglas de comprobación escritas antes del cálculo |
 

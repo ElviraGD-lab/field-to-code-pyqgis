@@ -88,7 +88,7 @@ Open data gives one line per route, close to its axis. The conductors hang on cr
 
 ## A3. A mapped line is a few metres off its real position
 
-BTN specification, section 4.1: root mean square error 3 m, maximum 5 m. The accuracy of OpenStreetMap here is not known until it is compared with BTN.
+BTN specification, section 4.1: root mean square error 3 m, maximum 5 m, measured on clearly identifiable points; for lines, above all in forest, the error is probably larger. The accuracy of OpenStreetMap here is not known until it is compared with BTN.
 
 **Decision.** Both sources are used and the nearest line of either counts; the first band is 0–10 m, twice the maximum BTN error; the completeness map (output 5) shows where the sources disagree.
 
@@ -193,7 +193,7 @@ Almost every simplification has a check that can catch it. Where there is none, 
 
 Later, on 7 December 2026, still before the layers for the calculation were downloaded, we preregistered our study, the LineReach study, in the open registry OSF: doi:10.17605/OSF.IO/2CF6X. It holds the questions of the LineReach study, the analysis plan and these rules of checking, and the link to the registration is in `CHECKS.md` of the LineReach repository [5].
 
-The registration also says what came before it. On 29 November 2026 we made a trial run on Lena with an early draft of the tool: we summed the lengths of the lines on two maps and counted the buildings near the lines by each of them. The band boundaries were chosen after that run. So in the LineReach study Lena is the case on which the tool is written and tuned, and the confirmation case is a second municipality, Cabrales: we do not open its lines, buildings or distances until a numbered version of the tool is ready. In the book the whole calculation is done anew, step by step.
+The registration also says what came before it. On 29 November 2026 we made a trial run on Lena with an early draft of the tool: we summed the lengths of the lines on two maps, computed what share of the lines of one map lies near the lines of the other, and counted the buildings near the lines by each of them. The band boundaries were chosen after that run. The tolerances for comparing the maps, 5 and 10 metres, we took from the accuracy of BTN, but when they were registered the shares of agreement at them were already known. So the comparison of the maps in Lena is exploratory too. So in the LineReach study Lena is the case on which the tool is written and tuned, and the confirmation case is a second municipality, Cabrales: we do not open its lines, buildings or distances until a numbered version of the tool is ready. In the book the whole calculation is done anew, step by step.
 
 And the tree of the tool folder:
 

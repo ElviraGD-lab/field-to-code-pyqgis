@@ -86,7 +86,7 @@ El libro se escribe a medida que avanza el trabajo, así que tendrá errores, y 
 
 Puedes comunicar un error en el repositorio del libro abriendo un issue. Nos ayuda que escribas cuatro cosas: en qué página y en qué idioma; qué está mal exactamente —una frase, una cifra o una línea de código—; cómo debería ser, si lo sabes; y, si el código no se ejecuta, el propio código, el texto completo del error de la Python Console, tu sistema operativo y tu versión de QGIS (**Help → About**).
 
-Las correcciones las aceptamos mediante issue, no mediante pull request. El motivo es sencillo: las páginas en español y en inglés salen de un mismo texto de origen. Si se corrige el texto de origen, las dos páginas siguen siendo iguales; si se corrige solo una, se separan.
+Las correcciones las aceptamos mediante issue, no mediante pull request. El motivo es sencillo: las páginas en los tres idiomas tienen que seguir siendo iguales. El texto ruso es el original, y cada corrección la hacemos a la vez en los tres idiomas; si se corrige solo una página, se separan.
 
 Tus preguntas e ideas también puedes escribirlas ahí.
 

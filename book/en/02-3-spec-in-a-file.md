@@ -246,7 +246,7 @@ We also look at both folders in the home folder. The tool folder so far holds on
 
 And one last check, this time of the meaning. We take each of the six outputs in the specification and find in section 2 the user who needs it. Then we take each input in section 3 and find the step of the calculation in section 4 that uses it. If something has no partner, it is either superfluous or forgotten, and we correct the specification now, while that is cheap.
 
-Our specification and version plan are also in the LineReach repository, and our own files can be compared with them [8].
+Our specification and version plan are also in the LineReach repository, and our own files can be compared with them [8]. The files there are newer than the samples of the lesson: since 16.12.2026 travel time (version 0.3) comes before the grid of zones (0.4), and the specification names the stations of the responsible service and the thresholds of the checks.
 
 ## Did you know
 

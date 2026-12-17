@@ -12,12 +12,12 @@ Open an issue: <https://github.com/ElviraGD-lab/field-to-code-pyqgis/issues/new>
 
 Please include:
 
-1. **The page:** the link to the lesson, and the language (Spanish or English).
+1. **The page:** the link to the lesson, and the language (Spanish, English or Russian).
 2. **What is wrong:** quote the sentence, the number or the line of code.
 3. **What it should be,** if you know.
 4. **For code that does not run:** the exact code you ran, the full error message from the Python Console, your operating system and your QGIS version (**Help → About**).
 
-**Corrections go through issues, not pull requests.** Both language versions of the book are kept in step from one source text. If we change the source, the Spanish and the English pages stay the same. A pull request to one page would make them drift apart.
+**Corrections go through issues, not pull requests.** The three language versions of the book are kept in step: the Russian text is the original, and every correction is made in all three languages at once. A pull request to one page would make them drift apart.
 
 Questions about the content and ideas for the book are welcome as issues too.
 
@@ -33,12 +33,12 @@ Abre una incidencia (*issue*): <https://github.com/ElviraGD-lab/field-to-code-py
 
 Indica, por favor:
 
-1. **La página:** el enlace a la lección y el idioma (español o inglés).
+1. **La página:** el enlace a la lección y el idioma (español, inglés o ruso).
 2. **Qué está mal:** copia la frase, el número o la línea de código.
 3. **Cómo debería ser,** si lo sabes.
 4. **Si el código no funciona:** el código exacto que ejecutaste, el mensaje de error completo de la consola de Python, tu sistema operativo y tu versión de QGIS (**Help → About**).
 
-**Las correcciones se hacen con incidencias, no con *pull requests*.** Las dos versiones del libro salen de un mismo texto de origen. Si corregimos el origen, las páginas en español y en inglés siguen siendo iguales; un *pull request* a una sola página haría que se separaran.
+**Las correcciones se hacen con incidencias, no con *pull requests*.** Las tres versiones del libro se mantienen iguales: el texto ruso es el original, y cada corrección se hace a la vez en los tres idiomas. Un *pull request* a una sola página haría que se separaran.
 
 También son bienvenidas como incidencias las preguntas sobre el contenido y las ideas para el libro.
 

@@ -87,7 +87,7 @@ Aquí los mapas discrepan de verdad. Uno de ellos conoce la línea, y el otro, n
 
 Nos hace falta un número que distinga el primer caso del segundo. Tomaremos este: **qué parte de la longitud de las líneas de un mapa tiene cerca una línea del otro mapa**. La palabra «cerca» habrá que definirla con exactitud, con un número de metros. De ese número nos ocuparemos en la primera pieza.
 
-El método no nos lo inventamos hoy: está escrito en el plan del LineReach study de antemano, antes del cálculo [1].
+El método no nos lo inventamos hoy: está escrito en el plan del LineReach study de antemano [1].
 
 Las preguntas de la lección son cuatro:
 
@@ -156,7 +156,7 @@ distance from a place on BTN to the nearest line of OSM:
 
 Fijémonos: lo que cae en 5 metros cae también en 10. Por eso el número para 10 metros nunca es menor que el número para 5.
 
-Las dos tolerancias están escritas en el plan del LineReach study antes del cálculo [1]. Es importante: si la tolerancia se elige después de ver el resultado, es fácil elegir la que deja el resultado más bonito.
+Las dos tolerancias están escritas en el plan del LineReach study [1], y las dos salen de la precisión de la BTN, no de las cifras. Es importante: si la tolerancia se elige después de ver el resultado, es fácil elegir la que deja el resultado más bonito.
 
 **En pocas palabras:** para nosotros, «cerca» significa «a no más de 5 metros» y «a no más de 10 metros». Calculamos para las dos.
 

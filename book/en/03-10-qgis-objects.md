@@ -947,7 +947,7 @@ sum(by_year.values())
 617
 ```
 
-The sum by year equals the Lena total from the prologue script, 617 records. Lena has fewer rows, 584: one row can hold several records. Each record is counted in exactly one year. The year 2018 stands out, with 98 records. Twenty of them fall on a single day, 28 October 2018, the day of the early snow in the prologue. 2012 and 2026 cannot be compared with the others: the table begins on 15 June 2012 and ends on 19 November 2026. And these are records of calls, not verified damage. Fuente: Servicio de Emergencias del Principado de Asturias (SEPA) – 112 Asturias. Extracción de 19/11/2026.
+The sum by year equals the Lena total from the prologue script, 617 records. Lena has fewer rows, 584: one row can hold several records. Each record is counted in exactly one year. The year 2018 stands out, with 98 records. Twenty of them fall on a single day, 28 October 2018, the day of the early snow in the prologue. 2012 and 2013 cannot be compared with the others: it seems records were kept differently in the first years, and 2012 and 2026 are also incomplete: the table begins on 15 June 2012 and ends on 19 November 2026. And these are records of calls, not verified damage. Fuente: Servicio de Emergencias del Principado de Asturias (SEPA) – 112 Asturias. Extracción de 19/11/2026.
 :::
 
 3. How many minutes does it take to drive 1.5 km along a street of class `residential`? We work it out with the core function `segment_minutes` and the speed from the dictionary of speeds, rounded to one decimal. What does the function answer for the class `footway`, and why?

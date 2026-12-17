@@ -12,7 +12,7 @@ Todo lo que sabe el archivo lo hemos escrito en él a mano: las cifras de la tab
 
 La herramienta necesita la tensión para decir junto a qué línea están los edificios: una línea de 400 kV sobre apoyos de gran porte o una línea de distribución de 12 kV que cruza el pueblo. Son redes distintas y empresas distintas. Por tanto, de la etiqueta de OSM hay que obtener un número en kilovoltios.
 
-La dificultad está en que la etiqueta puede llevar más de una tensión. En una línea de Lena figura `30000;12000`: de los mismos apoyos cuelgan dos líneas de tensión distinta. Hoy aprendemos a convertir una anotación así en el número 30,0 kV y, por el camino, entendemos cómo trabaja Python con el texto.
+La dificultad está en que la etiqueta puede llevar más de una tensión. En una línea de Lena figura `30000;12000`: de los mismos apoyos cuelgan dos circuitos de tensión distinta. Hoy aprendemos a convertir una anotación así en el número 30,0 kV y, por el camino, entendemos cómo trabaja Python con el texto.
 
 Los pasos son los mismos que en todo el libro:
 
@@ -35,7 +35,7 @@ Cada línea de OpenStreetMap es una **way** (en inglés, «vía»): una polilín
 |---|---|---|
 | 192643724 | `"400000"` | línea de 400 kV de Red Eléctrica de España |
 | 190088587 | `"132000"` | línea de 132 kV |
-| 1071447457 | `"30000;12000"` | dos líneas en los mismos apoyos, de 30 y 12 kV |
+| 1071447457 | `"30000;12000"` | dos circuitos en los mismos apoyos, de 30 y 12 kV |
 | 189699061 | sin etiqueta | la tensión no está anotada |
 
 Las comillas de la tabla las hemos puesto nosotros: así las escribe Python para indicar que el valor es texto. En la página de OpenStreetMap el valor de la etiqueta aparece sin comillas, pero también allí es texto, no un número. Los valores se tomaron el 04.12.2026 [1]. El mapa se edita a diario, así que dentro de un mes estas líneas pueden tener otra cosa.

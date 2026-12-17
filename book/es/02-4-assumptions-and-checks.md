@@ -55,7 +55,7 @@ Los recorremos uno a uno. Todos han salido de decisiones que ya hemos tomado.
 
 **A5. Las viviendas no son personas.** El catastro conoce el número de viviendas, no el de habitantes. En una vivienda corriente vive una familia, así que las personas suelen ser más que las viviendas: en el conjunto de España, 1,8 habitantes por vivienda [6]. Las casas vacías y las de veraneo restan personas, y las residencias de mayores y los hoteles suman. En parte de los edificios puede no estar anotado el número de viviendas. Cuántos son lo contaremos cuando descarguemos el catastro. Lo atrapará la comprobación de viviendas: la comparación con un recuento oficial independiente.
 
-**A6. El tiempo de viaje es una estimación por defecto.** Carreteras libres, una sola velocidad por clase de carretera, sin tiempo de recepción de la llamada ni de salida de la dotación. Todavía no hay reglas de sentido único. El edificio se une a la carretera más cercana en línea recta. Con temporal, el tiempo real es mayor y parte de las carreteras está cortada. El tiempo está subestimado.
+**A6. El tiempo de viaje es un límite inferior.** Carreteras libres, una sola velocidad por clase de carretera, sin tiempo de recepción de la llamada ni de salida de la dotación. Todavía no hay reglas de sentido único. El edificio se une a la carretera más cercana en línea recta. Con temporal, el tiempo real es mayor y parte de las carreteras está cortada. El tiempo está subestimado.
 
 **A7. Las velocidades en las carreteras son una configuración.** La velocidad de cada clase de carretera está en un archivo de configuración, y cada valor llevará indicada su fuente. Donde no hay fuente, el archivo lo dice tal cual. Lo atrapará la comprobación de robustez: el recálculo con otras velocidades.
 
@@ -88,7 +88,7 @@ Open data gives one line per route, close to its axis. The conductors hang on cr
 
 ## A3. A mapped line is a few metres off its real position
 
-BTN specification, section 4.1: root mean square error 3 m, maximum 5 m. The accuracy of OpenStreetMap here is not known until it is compared with BTN.
+BTN specification, section 4.1: root mean square error 3 m, maximum 5 m, measured on clearly identifiable points; for lines, above all in forest, the error is probably larger. The accuracy of OpenStreetMap here is not known until it is compared with BTN.
 
 **Decision.** Both sources are used and the nearest line of either counts; the first band is 0–10 m, twice the maximum BTN error; the completeness map (output 5) shows where the sources disagree.
 
@@ -186,14 +186,14 @@ Después, la comprobación principal, de contenido. Recorremos los supuestos y, 
 | A3, error de posición | distancias sobre la ortofoto; además, los mapas se comparan entre sí: es la primera pregunta de LineReach study, no una regla de comprobación |
 | A4, no toda línea es aérea | distancias sobre la ortofoto: donde está la línea no hay apoyos |
 | A5, las viviendas no son personas | viviendas frente al recuento oficial: atrapa los huecos del catastro, pero no la diferencia entre personas y viviendas |
-| A6, el tiempo como estimación por defecto | tiempo de viaje |
+| A6, el tiempo como límite inferior | tiempo de viaje |
 | A7, las velocidades como configuración | robustez |
 
 Casi cada simplificación tiene una comprobación que puede atraparla. Donde no la hay, se dice claramente: A1 es una decisión nuestra, y la diferencia entre personas y viviendas no la atrapará nada, porque no contamos personas. Por tanto, ningún sitio donde un error pueda esconderse se ha quedado sin señalar. Lo comprobamos también en sentido contrario: cada regla de comprobación atrapa al menos un supuesto o un error directo de cálculo. Por ejemplo, las sumas atrapan un error del código cuando un edificio se cuenta dos veces o se pierde.
 
 Más tarde, el 7 de diciembre de 2026, antes aún de descargar las capas para el cálculo, registramos de antemano nuestro estudio, LineReach study, en el registro abierto OSF: doi:10.17605/OSF.IO/2CF6X. Allí están las preguntas de LineReach study, el plan de cálculo y estas reglas de comprobación, y el enlace al registro está en el `CHECKS.md` del repositorio de LineReach [5].
 
-El registro dice también lo que hubo antes. El 29 de noviembre de 2026 hicimos un cálculo de prueba en Lena con un borrador temprano de la herramienta: sumamos las longitudes de las líneas en dos mapas y contamos los edificios junto a las líneas según cada uno. Los límites de los intervalos se eligieron después de ese cálculo. Por eso, en LineReach study, Lena es el caso en el que la herramienta se escribe y se ajusta, y el caso de confirmación es un segundo municipio, Cabrales: sus líneas, edificios y distancias no los abrimos hasta que esté lista una versión numerada de la herramienta. En el libro, todo el cálculo se hace de nuevo, paso a paso.
+El registro dice también lo que hubo antes. El 29 de noviembre de 2026 hicimos un cálculo de prueba en Lena con un borrador temprano de la herramienta: sumamos las longitudes de las líneas en dos mapas, calculamos qué parte de las líneas de un mapa está cerca de las líneas del otro y contamos los edificios junto a las líneas según cada uno. Los límites de los intervalos se eligieron después de ese cálculo. Las tolerancias para comparar los mapas, 5 y 10 metros, las tomamos de la precisión de la BTN, pero cuando se registraron ya se conocían las proporciones de coincidencia con ellas. Por eso también la comparación de los mapas en Lena es exploratoria. Por eso, en LineReach study, Lena es el caso en el que la herramienta se escribe y se ajusta, y el caso de confirmación es un segundo municipio, Cabrales: sus líneas, edificios y distancias no los abrimos hasta que esté lista una versión numerada de la herramienta. En el libro, todo el cálculo se hace de nuevo, paso a paso.
 
 Y el árbol de la carpeta de la herramienta:
 

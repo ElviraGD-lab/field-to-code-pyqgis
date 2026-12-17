@@ -36,13 +36,13 @@ Hoy nos hacen falta estos archivos. Los dos últimos todavía no existen: los cr
 
 ## Qué queremos saber
 
-El prólogo del libro empieza con una cifra: la tabla del servicio 112 Asturias, entre el 15 de junio de 2012 y el 19 de noviembre de 2026, tiene 35 461 incidencias en las que había árboles y líneas de por medio, en los 78 municipios de la región. Esa cifra la tomamos de la respuesta del servicio. Hoy la volvemos a contar nosotros, a partir de su propia tabla, y de paso averiguamos cuántos registros de ese tipo hay en nuestro municipio, Lena.
+El prólogo del libro empieza con una cifra: la tabla del servicio 112 Asturias, entre el 15 de junio de 2012 y el 19 de noviembre de 2026, tiene 35 461 registros de incidencias en las que había árboles y líneas de por medio, en los 78 municipios de la región. Esa cifra la tomamos de la respuesta del servicio. Hoy la volvemos a contar nosotros, a partir de su propia tabla, y de paso averiguamos cuántos registros de ese tipo hay en nuestro municipio, Lena.
 
 ¿Para qué contar lo que el servicio ya ha contado? Es la comprobación de siempre: una cifra sobre la que se apoya el libro tiene que cuadrar por una segunda vía. Además, la tabla del 112 es el primer archivo grande de verdad del libro: 32 847 filas, no seis como en el archivo de intervalos. Con él se ve lo que pasa con unos datos que no ha preparado uno mismo.
 
 El código de la lección no forma parte de la herramienta: LineReach no lee la tabla del 112. Por eso es un script de un solo uso y, según la regla de la carpeta de trabajo, su nombre empieza por el número de la lección: `03_09_prologue_numbers.py`. Importa el núcleo igual que el script de comprobación, para tomar de él `to_number`.
 
-La comprobación de la lección: el script del prólogo imprime 35 461 incidencias en 78 municipios, del 2012-06-15 al 2026-11-19. Las sumas por tipos y por municipios cuadran con el total.
+La comprobación de la lección: el script del prólogo imprime 35 461 registros de incidencias en 78 municipios, del 2012-06-15 al 2026-11-19. Las sumas por tipos y por municipios cuadran con el total.
 
 ## Preparación: tomamos la tabla del 112
 
@@ -501,9 +501,9 @@ Fuente: Servicio de Emergencias del Principado de Asturias (SEPA) – 112 Asturi
 
 ## Comprobamos el resultado por una segunda vía
 
-**Frente a la cifra oficial.** El servicio 112, en su respuesta a nuestra solicitud, dio 35 461 incidencias en 78 municipios en el periodo 15.06.2012–19.11.2026 [1]. El script del prólogo ha dado las mismas 35 461, los mismos 78 y el mismo periodo. La cifra del prólogo cuadra con los datos.
+**Frente a la cifra oficial.** El servicio 112, en su respuesta a nuestra solicitud, dio 35 461 registros de incidencias en 78 municipios en el periodo 15.06.2012–19.11.2026 [1]. El script del prólogo ha dado las mismas 35 461, los mismos 78 y el mismo periodo. La cifra del prólogo cuadra con los datos.
 
-**Una advertencia.** La serie no es homogénea por años. En 2012 (desde el 15 de junio) la tabla tiene 39 incidencias; en 2013, 940; y después, entre 1 490 y 4 048 al año. Parece que en los primeros años cambió la forma de registrar. Por eso el aumento por años no se puede leer como un aumento de las caídas de árboles, y los años conviene compararlos a partir de 2014.
+**Una advertencia.** La serie no es homogénea por años. En 2012 (desde el 15 de junio) la tabla tiene 39 registros; en 2013, 940; y después, entre 1 490 y 4 048 al año. Parece que en los primeros años cambió la forma de registrar. Por eso el aumento por años no se puede leer como un aumento de las caídas de árboles, y los años conviene compararlos a partir de 2014.
 
 **Las sumas cuadran.** Cada registro de la tabla, una incidencia anotada con un tipo, está exactamente en una fila y en un municipio. Por eso tanto la suma por tipos como la suma por municipios tienen que dar el mismo total. Las dos han dado 35 461 registros. Las incidencias distintas son las mismas o menos: una incidencia pudo entrar con dos tipos, así que son entre 25 908 y 35 461. En Lena, la suma por tipos es 195 + 330 + 27 + 55 + 10 = 617. Es la misma cifra que la selección de filas de Lena de la pieza 3, obtenida por otro camino.
 
@@ -658,7 +658,7 @@ core.segment_minutes(6, core.road_speeds_kmh['primary'])
 4.5
 ```
 
-Para `primary`, la velocidad es de 80 km/h: 6 / 80 × 60 = 4,5 minutos. Es una estimación por defecto: por una carretera real, el camión no va más rápido que el límite.
+Para `primary`, la velocidad es de 80 km/h: 6 / 80 × 60 = 4,5 minutos. Casi siempre es un límite inferior: por una carretera real, el camión suele ir más despacio que el límite; las excepciones están en el supuesto A7.
 :::
 
 ## Notas y fuentes

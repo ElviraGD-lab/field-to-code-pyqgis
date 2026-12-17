@@ -101,7 +101,7 @@ Lo recorremos por apartados. Cada apartado es una decisión o un grupo de decisi
 
 **3. Inputs.** Todo lo que depende del lugar llega desde fuera. Una tabla: qué recibe la herramienta, en qué forma y de dónde suele salir en España. Aquí también están los tres archivos de configuración. Todavía no existe ninguno: dos los escribiremos pronto, y la matriz de urgencia, cuando tengamos el tiempo de viaje. Debajo de la tabla, el margen alrededor del municipio: las líneas, un kilómetro; las carreteras y los parques de bomberos, 20 kilómetros.
 
-**4. Calculation.** Seis pasos de cálculo, en orden: la distancia desde la fachada hasta la línea más cercana en metros, el intervalo según la regla «el límite inferior entra», las viviendas, el tiempo de viaje de día y de noche como estimación por defecto, la clase de urgencia y los tramos de línea.
+**4. Calculation.** Seis pasos de cálculo, en orden: la distancia desde la fachada hasta la línea más cercana en metros, el intervalo según la regla «el límite inferior entra», las viviendas, el tiempo de viaje de día y de noche como límite inferior, la clase de urgencia y los tramos de línea.
 
 **5. Outputs.** Seis resultados: qué, en qué formato y para quién.
 
@@ -246,7 +246,7 @@ Miramos también las dos carpetas dentro de la carpeta personal. En la carpeta d
 
 Y una última comprobación, ya de contenido. Tomamos del pliego de condiciones cada uno de los seis resultados y buscamos en el apartado 2 el usuario que lo necesita. Después tomamos cada entrada del apartado 3 y buscamos el paso de cálculo del apartado 4 que la usa. Si algo no encuentra pareja, es que sobra o se ha olvidado, y corregimos el pliego ahora, que todavía sale barato.
 
-Nuestro pliego de condiciones y nuestro plan de versiones están también en el repositorio de LineReach, y se pueden cotejar con los archivos propios [8].
+Nuestro pliego de condiciones y nuestro plan de versiones están también en el repositorio de LineReach, y se pueden cotejar con los archivos propios [8]. Allí los archivos son más recientes que los modelos de la lección: desde el 16.12.2026 el tiempo de viaje (versión 0.3) va antes que la malla de zonas (0.4), y el pliego incluye los parques del servicio responsable y los umbrales de las comprobaciones.
 
 ## Dato curioso
 
@@ -354,7 +354,7 @@ Es ETRS89 / UTM zone 30N. Lena cae entera en esta proyección, y en ella una dis
 3. De las simplificaciones que hemos acordado, ¿cuáles subestiman el número de edificios junto a las líneas o su cercanía, y cuál lo sobrestima?
 
 :::{dropdown} Respuesta
-Lo subestiman dos. La distancia la medimos hasta el trazo del mapa y no hasta el conductor extremo, así que en realidad los edificios están más cerca. Y una línea que no recoge ninguno de los dos mapas no dará ni un edificio. Lo sobrestima una: un cable subterráneo dibujado como línea aérea añadirá edificios a los que la línea no amenaza. Por eso, en conjunto, nuestras cifras son una estimación por defecto: «por lo menos, tantos».
+Lo subestiman dos. La distancia la medimos hasta el trazo del mapa y no hasta el conductor extremo, así que en realidad los edificios están más cerca. Y una línea que no recoge ninguno de los dos mapas no dará ni un edificio. Lo sobrestima una: un cable subterráneo dibujado como línea aérea añadirá edificios a los que la línea no amenaza. Por eso, en conjunto, nuestras cifras son un límite inferior: «por lo menos, tantos».
 :::
 
 ## Notas y fuentes

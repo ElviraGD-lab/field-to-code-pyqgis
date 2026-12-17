@@ -69,7 +69,7 @@ Then 25 metres is the third band, exactly 100 metres is the fifth, and every bui
 
 ## Two maps of lines: what we gain and what we lose
 
-Power lines are on two open maps, OpenStreetMap and BTN, and we do not know in advance whether they show the same network. Some line may be known to only one map. So for each building we will look for the nearest line on either of the two maps and record which one it was found on.
+Power lines across Spain are on two open maps, OpenStreetMap and BTN (for Asturias there is also a third, regional one, which we compare separately), and we do not know in advance whether they show the same network. Some line may be known to only one map. So for each building we will look for the nearest line on either of the two maps and record which one it was found on.
 
 This decision has two sides, and both are worth seeing. We lose fewer buildings: a line missed by one map may turn up on the other. But we may also add things that should not be there. If one of the maps still has a line that no longer exists, or an underground cable drawn as an overhead line, "extra" buildings will appear next to it [3, A4]. Where the maps disagree we do not hide it but show it on a separate completeness map. These are places worth checking on the ground. How much the maps disagree here in Lena we will find out when we download and compare them.
 

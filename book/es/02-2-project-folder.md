@@ -237,5 +237,5 @@ En EPSG:4326 las coordenadas son grados de latitud y longitud, y la distancia sa
 
 1. Las respuestas del código y los mensajes de error los obtuvimos el 02.12.2026 en QGIS 4.4.0 (Python de QGIS, macOS, procesador Intel): respuestas vacías del proyecto sin guardar; tras guardarlo, la ruta al archivo, la carpeta de trabajo, `EPSG:25830`, `ETRS89 / UTM zone 30N`; rutas relativas por defecto; contenido del archivo comprimido `.qgz`; textos de los dos errores `AttributeError`.
 2. QGIS Python API, clase `QgsProject`. <https://qgis.org/pyqgis/4.4/core/QgsProject.html>
-3. Registro EPSG: EPSG:25830, ETRS89 / UTM zone 30N. <https://epsg.io/25830>
+3. Registro EPSG: EPSG:25830, ETRS89 / UTM zone 30N. <https://epsg.org/crs_25830/ETRS89-UTM-zone-30N.html>
 4. QGIS User Guide, «QGIS File Formats»: el archivo QGZ es un archivo zip con los archivos QGS y QGD; QGD es una base de datos SQLite con los datos auxiliares del proyecto. <https://docs.qgis.org/4.4/en/docs/user_manual/appendices/qgis_file_formats.html>

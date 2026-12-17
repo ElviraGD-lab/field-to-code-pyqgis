@@ -12,7 +12,7 @@ Everything the file knows we wrote into it by hand: numbers from the regulation'
 
 The tool needs the voltage to say which line the buildings stand next to: a 400 kV line on powerful towers or a 12 kV distribution line running through a village. These are different networks and different companies. So from the OSM tag we have to get a number in kilovolts.
 
-The difficulty is that the tag may hold more than one voltage. One line in Lena has `30000;12000` recorded: two lines of different voltage hang on the same towers. Today we learn to turn such a record into the number 30.0 kV, and along the way we see how Python works with text.
+The difficulty is that the tag may hold more than one voltage. One line in Lena has `30000;12000` recorded: two circuits of different voltage hang on the same towers. Today we learn to turn such a record into the number 30.0 kV, and along the way we see how Python works with text.
 
 The steps are the same as throughout the book:
 
@@ -35,7 +35,7 @@ Every line in OpenStreetMap is a **way**: a polyline with a number and a set of 
 |---|---|---|
 | 192643724 | `"400000"` | 400 kV line, operator Red Eléctrica de España |
 | 190088587 | `"132000"` | 132 kV line |
-| 1071447457 | `"30000;12000"` | two lines on the same towers, 30 and 12 kV |
+| 1071447457 | `"30000;12000"` | two circuits on the same towers, 30 and 12 kV |
 | 189699061 | no tag | voltage not recorded |
 
 We put the quotation marks in the table ourselves: this is how Python writes a value to show that it is text. On the OpenStreetMap page the tag value is shown without quotation marks, but there too it is text, not a number. The values were taken on 04.12.2026 [1]. The map is edited every day, so a month from now these lines may have something else recorded.

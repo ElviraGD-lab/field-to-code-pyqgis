@@ -668,7 +668,7 @@ Por si hay una errata en la configuración. Si entre los límites queda un hueco
 3. ¿En qué se diferencia `=` de `==`?
 
 :::{dropdown} Respuesta
-`=` es una orden: «guarda el valor de la derecha con el nombre de la izquierda». `==` es una pregunta: «¿son iguales los valores de la izquierda y de la derecha?», y su respuesta es `True` o `False`. En la pregunta de una bifurcación solo puede ir una pregunta, por eso `if distance_m = 25.0:` es un error de sintaxis.
+`=` es una orden: «guarda el valor de la derecha con el nombre de la izquierda». `==` es una pregunta: «¿son iguales los valores de la izquierda y de la derecha?», y su respuesta es `True` o `False`. En la condición de una bifurcación solo puede ir una pregunta, por eso `if distance_m = 25.0:` es un error de sintaxis.
 :::
 
 ## Tres ejercicios

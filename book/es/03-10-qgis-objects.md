@@ -947,7 +947,7 @@ sum(by_year.values())
 617
 ```
 
-La suma por años es igual al total de Lena del script del prólogo, 617 registros. Las filas de Lena son menos, 584: una fila puede contener varios registros. Cada registro cuenta exactamente en un año. Destaca 2018, con 98 registros. Veinte de ellos son de un solo día, el 28 de octubre de 2018, el día de la nevada temprana del prólogo. 2012 y 2026 no se pueden comparar con los demás: la tabla empieza el 15 de junio de 2012 y termina el 19 de noviembre de 2026. Y son registros de llamadas, no daños comprobados. Fuente: Servicio de Emergencias del Principado de Asturias (SEPA) – 112 Asturias. Extracción de 19/11/2026.
+La suma por años es igual al total de Lena del script del prólogo, 617 registros. Las filas de Lena son menos, 584: una fila puede contener varios registros. Cada registro cuenta exactamente en un año. Destaca 2018, con 98 registros. Veinte de ellos son de un solo día, el 28 de octubre de 2018, el día de la nevada temprana del prólogo. 2012 y 2013 no se pueden comparar con los demás: parece que en los primeros años se registraba de otra manera, y 2012 y 2026 además están incompletos: la tabla empieza el 15 de junio de 2012 y termina el 19 de noviembre de 2026. Y son registros de llamadas, no daños comprobados. Fuente: Servicio de Emergencias del Principado de Asturias (SEPA) – 112 Asturias. Extracción de 19/11/2026.
 :::
 
 3. ¿Cuántos minutos se tarda en recorrer 1,5 km por una calle de clase `residential`? Calcularlo con la función del núcleo `segment_minutes` y la velocidad del diccionario de velocidades, redondeando a las décimas. ¿Qué responderá la función para la clase `footway`, y por qué?

@@ -86,7 +86,7 @@ The book is written as the work goes on, so there will be errors in it, and we v
 
 You can report an error in the book's repository by opening an issue. It helps us if you write four things: on which page and in which language; what exactly is wrong – a phrase, a number or a line of code; what it should be, if you know; and, if code does not run, the code itself, the full text of the error from the Python Console, your operating system and your QGIS version (**Help → About**).
 
-We accept corrections through an issue, not through a pull request. The reason is simple: the Spanish and the English pages are produced from one source text. If the source text is corrected, both pages stay the same, and if only one of them is corrected, they drift apart.
+We accept corrections through an issue, not through a pull request. The reason is simple: the pages in the three languages must stay the same. The Russian text is the original, and every correction is made in all three languages at once; if only one page is corrected, they drift apart.
 
 You can write questions and ideas there too.
 
