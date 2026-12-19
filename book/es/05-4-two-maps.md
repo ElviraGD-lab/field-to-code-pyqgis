@@ -1,7 +1,5 @@
 ---
 title: "¿Coinciden dos mapas?"
-site:
-  hide_footer_links: true
 ---
 
 ## Dónde lo dejamos
