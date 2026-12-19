@@ -125,6 +125,12 @@ project:
         - file: ru/05-2-lines-osm.md
         - file: ru/05-3-lines-ideas.md
         - file: ru/05-4-two-maps.md
+        - file: ru/05-5-spatial-index.md
+        - file: ru/05-6-three-maps.md
+        - file: ru/05-7-voltage-classes.md
+        - file: ru/05-8-residential-buildings.md
+        - file: ru/05-9-parishes.md
+        - file: ru/06-1-distance.md
 site:
   template: book-theme
   options:
