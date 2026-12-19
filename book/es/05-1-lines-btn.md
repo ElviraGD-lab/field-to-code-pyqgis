@@ -99,7 +99,7 @@ btn_file.exists()
 True
 ```
 
-Las atribuciones de los mapas y las tablas de esta lección remiten al titular de los datos: Administración del Principado de Asturias, <https://www.asturias.es/>.
+Las atribuciones de los mapas y las tablas de esta lección remiten a los titulares de los datos: las líneas de la BTN, al Instituto Geográfico Nacional, <https://www.ign.es/>; el límite de Lena, a la Administración del Principado de Asturias, <https://www.asturias.es/>.
 
 ## La idea de la lección: de toda España a nuestra zona
 

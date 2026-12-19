@@ -99,7 +99,7 @@ btn_file.exists()
 True
 ```
 
-The attributions on the maps and tables of this lesson lead to the holder of the data: Administración del Principado de Asturias, <https://www.asturias.es/>.
+The attributions on the maps and tables of this lesson lead to the holders of the data: the BTN lines to the Instituto Geográfico Nacional, <https://www.ign.es/>; the boundary of Lena to the Administración del Principado de Asturias, <https://www.asturias.es/>.
 
 ## The picture of the lesson: from all of Spain to our zone
 

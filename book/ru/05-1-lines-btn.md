@@ -99,7 +99,7 @@ btn_file.exists()
 True
 ```
 
-Подписи на картах и в таблицах этого урока ведут к владельцу данных: Administración del Principado de Asturias, <https://www.asturias.es/>.
+Подписи на картах и в таблицах этого урока ведут к владельцам данных: линии BTN — к Instituto Geográfico Nacional, <https://www.ign.es/>, граница Lena — к Administración del Principado de Asturias, <https://www.asturias.es/>.
 
 ## Картина урока: от всей Испании к нашей зоне
 
