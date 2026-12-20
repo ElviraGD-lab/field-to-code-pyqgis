@@ -567,11 +567,11 @@ sum([files == 1 for files in commits.values()])
 
 ## Notes and sources
 
-1. GitHub Docs, «Adding locally hosted code to GitHub»: a new repository without a README, licence or `.gitignore`; `git remote add origin`, `git remote -v`, `git push -u origin main`. <https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github> (accessed 13.12.2026).
-2. Pro Git, «Git Basics — Working with Remotes». <https://git-scm.com/book/en/v2/Git-Basics-Working-with-Remotes> (accessed 13.12.2026).
-3. GitHub Docs, «Setting your commit email address». <https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-personal-account-on-github/managing-email-preferences/setting-your-commit-email-address> (accessed 13.12.2026).
-4. Visual Studio Code, «Working with GitHub in VS Code». <https://code.visualstudio.com/docs/sourcecontrol/github> (accessed 13.12.2026).
-5. Pro Git, «Getting Started — About Version Control». <https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control> (accessed 13.12.2026).
+1. GitHub Docs, "Adding locally hosted code to GitHub": a new repository without a README, licence or `.gitignore`; `git remote add origin`, `git remote -v`, `git push -u origin main`. <https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github> (accessed 13.12.2026).
+2. Pro Git, "Git Basics — Working with Remotes". <https://git-scm.com/book/en/v2/Git-Basics-Working-with-Remotes> (accessed 13.12.2026).
+3. GitHub Docs, "Setting your commit email address". <https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-personal-account-on-github/managing-email-preferences/setting-your-commit-email-address> (accessed 13.12.2026).
+4. Visual Studio Code, "Working with GitHub in VS Code". <https://code.visualstudio.com/docs/sourcecontrol/github> (accessed 13.12.2026).
+5. Pro Git, "Getting Started — About Version Control". <https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control> (accessed 13.12.2026).
 6. The git commands and answers were obtained by us on 13.12.2026: git 2.50.1 (Apple Git-155), macOS, VS Code 1.139.1. In the line `To …` the address of our repository is replaced by the general form of the address.
-7. GitHub Docs, «About remote repositories»: when working with an HTTPS address, what is entered at the password prompt is not the account password but a personal access token. <https://docs.github.com/en/get-started/git-basics/about-remote-repositories> (accessed 14.12.2026).
-8. GitHub Docs, «Licensing a repository»: without a licence ordinary copyright applies, and nobody may copy or distribute the code or make derivative works from it. <https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository> (accessed 14.12.2026).
+7. GitHub Docs, "About remote repositories": when working with an HTTPS address, what is entered at the password prompt is not the account password but a personal access token. <https://docs.github.com/en/get-started/git-basics/about-remote-repositories> (accessed 14.12.2026).
+8. GitHub Docs, "Licensing a repository": without a licence ordinary copyright applies, and nobody may copy or distribute the code or make derivative works from it. <https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository> (accessed 14.12.2026).

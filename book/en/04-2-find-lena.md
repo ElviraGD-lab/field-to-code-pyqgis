@@ -667,4 +667,4 @@ Two of 78. In the 112 table the article stands in brackets after the name, while
 3. PyQGIS Developer Cookbook, Expressions, Filtering and Calculating Values. <https://docs.qgis.org/4.4/en/docs/pyqgis_developer_cookbook/expressions.html>
 4. INE, Relación de municipios y sus códigos por provincias: the municipality code has five digits, the first two for the province, the other three for the municipality. <https://ine.es/daco/daco42/codmun/codmun00i.htm>
 5. INE, Relación de municipios y sus códigos por provincias a 01-01-2026, file diccionario26.xlsx: CPRO 33, CMUN 008, Cabrales; CMUN 033, Lena. <https://www.ine.es/daco/daco42/codmun/diccionario26.xlsx>
-6. IDEAS, «Licencias y términos de uso»: CC BY 4.0. <https://ideas.asturias.es/licencias-terminos-uso>
+6. IDEAS, "Licencias y términos de uso": CC BY 4.0. <https://ideas.asturias.es/licencias-terminos-uso>

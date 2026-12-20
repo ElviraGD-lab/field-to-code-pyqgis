@@ -69,7 +69,7 @@ La comprobación de la lección: en el archivo de parroquias hay 24 parroquias, 
 | Parroquias de Lena | IDEAS, Principado de Asturias: servicio de mapas «UnidadesAdministrativas», capa «Parroquias» | el estado del servicio el día de la consulta | EPSG:25830 (así se lo pedimos al servicio) | la consulta, más abajo |
 | Edificios residenciales | capa de edificios residenciales del archivo de edificios | edición del catastro del 21.08.2026 | EPSG:25830 | ya está en el proyecto de QGIS |
 
-La capa de parroquias, según su descripción, está hecha para la estadística y no es un límite oficial; se revisa una vez al año [1]. Para nuestro trabajo es justo lo que hace falta: sumamos viviendas por partes del municipio, no decidimos de quién es el terreno. La licencia del servicio es CC BY 4.0, y la atribución es la misma que la del límite:
+La capa de parroquias, según su descripción, está hecha para la estadística y no es un límite oficial; se revisa una vez al año [1]. Para nuestro trabajo es justo lo que hace falta: sumamos viviendas por partes del municipio, no decidimos de quién es el terreno. La licencia del servicio es CC BY 4.0, y la atribución es la misma que la del límite, pero sin la mención al IGN: el titular de la capa Parroquias es el propio Principado [1]:
 
 ```
 Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026)
@@ -650,10 +650,10 @@ len([f for f in buildings.getFeatures() if pola.intersects(f.geometry())]), sum(
 Los totales se ven también en el mapa. Coloreamos la capa de parroquias por el campo `sum`: doble clic en la capa `parishes`, pestaña **Symbology**, en lugar de **Single Symbol** elegimos **Graduated**, en **Value**, `sum`, y pulsamos **Classify** y **OK**. Las etiquetas: pestaña **Labels**, **Single Labels**, en **Value**, `sum`.
 
 ```{figure} ../images/ch05-09-parishes.png
-:alt: La capa de parroquias de Lena en el proyecto de QGIS; el color y la etiqueta de cada parroquia son su número de viviendas (campo `sum`); alrededor, la zona de 1 km y las líneas de los tres mapas. Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21; Obra derivada de BTN 2026 CC-BY 4.0 ign.es; © OpenStreetMap contributors
+:alt: La capa de parroquias de Lena en el proyecto de QGIS; el color y la etiqueta de cada parroquia son su número de viviendas (campo `sum`); alrededor, la zona de 1 km y las líneas de los tres mapas. Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Líneas eléctricas, Mapa Topográfico de Asturias 1:5.000, vuelo 2003); límites municipales: Instituto Geográfico Nacional (IGN); Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21; Obra derivada de BTN 2026 CC-BY 4.0 ign.es; © OpenStreetMap contributors
 :width: 80%
 
-La capa de parroquias de Lena en el proyecto de QGIS; el color y la etiqueta de cada parroquia son su número de viviendas (campo `sum`); alrededor, la zona de 1 km y las líneas de los tres mapas. Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21; Obra derivada de BTN 2026 CC-BY 4.0 ign.es; © OpenStreetMap contributors.
+La capa de parroquias de Lena en el proyecto de QGIS; el color y la etiqueta de cada parroquia son su número de viviendas (campo `sum`); alrededor, la zona de 1 km y las líneas de los tres mapas. Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Líneas eléctricas, Mapa Topográfico de Asturias 1:5.000, vuelo 2003); límites municipales: Instituto Geográfico Nacional (IGN); Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21; Obra derivada de BTN 2026 CC-BY 4.0 ign.es; © OpenStreetMap contributors.
 ```
 
 ## Anotamos la consulta en el registro de datos

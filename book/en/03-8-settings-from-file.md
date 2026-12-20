@@ -992,9 +992,9 @@ In the last place stands `None`: for the fifth band the column `to_m` in the ban
 
 ## Notes and sources
 
-1. Python Software Foundation, «pathlib — Object-oriented filesystem paths». <https://docs.python.org/3/library/pathlib.html>
-2. Python Software Foundation, «csv — CSV File Reading and Writing»: `DictReader`, opening a file with `newline=''`. <https://docs.python.org/3/library/csv.html>
-3. Python Software Foundation, «The Python Tutorial», 7.2 Reading and Writing Files: `with` closes the file even if an error happened inside. <https://docs.python.org/3/tutorial/inputoutput.html#reading-and-writing-files>
-4. Python Software Foundation, «The Python Tutorial», 8. Errors and Exceptions: `try` / `except`, `raise`, an exception inside an exception and `from None`. <https://docs.python.org/3/tutorial/errors.html>
-5. Python Software Foundation, «Built-in Functions»: `enumerate`, `float`. <https://docs.python.org/3/library/functions.html>
+1. Python Software Foundation, "pathlib — Object-oriented filesystem paths". <https://docs.python.org/3/library/pathlib.html>
+2. Python Software Foundation, "csv — CSV File Reading and Writing": `DictReader`, opening a file with `newline=''`. <https://docs.python.org/3/library/csv.html>
+3. Python Software Foundation, "The Python Tutorial", 7.2 Reading and Writing Files: `with` closes the file even if an error happened inside. <https://docs.python.org/3/tutorial/inputoutput.html#reading-and-writing-files>
+4. Python Software Foundation, "The Python Tutorial", 8. Errors and Exceptions: `try` / `except`, `raise`, an exception inside an exception and `from None`. <https://docs.python.org/3/tutorial/errors.html>
+5. Python Software Foundation, "Built-in Functions": `enumerate`, `float`. <https://docs.python.org/3/library/functions.html>
 6. LineReach, settings file `config/distance_bands.csv` and the tool's specification `docs/SPEC.md` (section 4, the band rule). <https://github.com/ElviraGD-lab/linereach>

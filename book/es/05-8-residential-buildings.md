@@ -68,7 +68,7 @@ La comprobación de la lección: el número de edificios residenciales de la cap
 | Edificios de Lena: contorno, uso, número de viviendas | Dirección General del Catastro, conjunto INSPIRE Buildings | edición del 21.08.2026 | EPSG:25830 | servicio de descarga del catastro; lo descargamos más abajo |
 | Límite de Lena | capa del límite del archivo de límites | nuestro archivo | EPSG:25830 | ya está en el proyecto de QGIS |
 
-Las condiciones del catastro están en el registro de datos. Para nosotros importan tres: los resultados se pueden mostrar, los archivos originales no se pueden distribuir de ninguna forma, y nuestro resultado no se puede llamar «información catastral» [2]. La licencia no exige atribución, pero aun así citamos la fuente, de forma que se vea que es un resultado nuestro hecho con datos del catastro:
+Las condiciones del catastro están en el registro de datos. Para nosotros importan tres: los resultados se pueden mostrar, los archivos originales no se pueden distribuir de ninguna forma, y nuestro resultado no se puede llamar «información catastral» [2]. La licencia por sí misma no exige atribución, pero en el canal ATOM cada conjunto lleva una condición: mencionar a la Dirección General del Catastro como autora y titular de la información [10]. Por eso citamos la fuente de forma que se vea que es un resultado nuestro hecho con datos del catastro:
 
 ```
 Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21
@@ -82,7 +82,7 @@ El canal de la provincia de Asturias está en la dirección:
 
 <https://www.catastro.hacienda.gob.es/INSPIRE/buildings/33/ES.SDGC.bu.atom_33.xml>
 
-El número `33` de la dirección es el número de la provincia. Abrimos esta dirección en el navegador. El navegador mostrará un texto con etiquetas entre ángulos: así es el XML. Buscamos en él Lena (**Cmd+F** en macOS, **Ctrl+F** en Windows y Linux) por el código `33033`. Es el mismo código de cinco cifras de Lena con el que buscamos su límite.
+El número `33` de la dirección es el número de la provincia. Abrimos esta dirección en el navegador. El navegador mostrará un texto con etiquetas entre ángulos: así es el XML. Buscamos en él Lena (**Cmd+F** en macOS, **Ctrl+F** en Windows y Linux) por el código `33033`. En Lena, el código del canal del catastro coincide con el código del INE con el que buscamos su límite. No siempre es así: Oviedo (código del INE 33044) figura en el canal como `33900-OVIEDO` [10].
 
 Lena tiene en el canal tres líneas que nos hacen falta:
 
@@ -818,7 +818,7 @@ El catastro actualiza sus conjuntos INSPIRE dos veces al año [1]. Por eso, en c
 
 ## Tus datos
 
-Para otro municipio de España, en el script de edificios cambia una línea, `municipality_code`. Primero buscamos la provincia: su número son las dos primeras cifras del código del municipio, y el mismo número va en la dirección del canal en lugar de `33`. En el canal buscamos nuestro código, miramos la fecha de edición y descargamos el ZIP en `data`.
+Para otro municipio de España, en el script de edificios cambia una línea, `municipality_code`. El número de la dirección del canal es el número de la gerencia territorial del catastro, que no siempre es el de la provincia. En Asturias hay dos: 33 (Oviedo) y 52 (Gijón: Carreño, Colunga, Gijón, Gozón y Villaviciosa). Todas aparecen en el canal general <https://www.catastro.hacienda.gob.es/INSPIRE/buildings/ES.SDGC.BU.atom.xml>. En el canal de nuestra gerencia buscamos el municipio por su nombre y tomamos el código del canal: en el catastro no siempre coincide con el del INE. Miramos la fecha de edición y descargamos el ZIP en `data`.
 
 Merece la pena mirar tres líneas de las que imprime el script.
 
@@ -909,9 +909,10 @@ round(boundary_geometry.area() / 1_000_000, 1)
 1. Dirección General del Catastro, «Servicios INSPIRE de Cartografía Catastral»: ATOM de Edificios (BU), descarga por conjuntos completos de cada municipio, actualización dos veces al año. <https://www.catastro.hacienda.gob.es/webinspire/index.html> ; canal de la provincia 33: <https://www.catastro.hacienda.gob.es/INSPIRE/buildings/33/ES.SDGC.bu.atom_33.xml> (consultado el 18.12.2026; entrada «33033-LENA buildings», updated 2026-08-21).
 2. Dirección General del Catastro, «Licencia de acceso y uso de los servicios y conjuntos de datos INSPIRE de la Dirección General del Catastro», versión 1.0, julio de 2016. <https://www.catastro.hacienda.gob.es/webinspire/documentos/Licencia.pdf>
 3. GDAL documentation, «GDAL Virtual File Systems»: `/vsizip/`. <https://gdal.org/en/stable/user/virtual_file_systems.html> (consultado el 18.12.2026).
-4. P. Gómez Domínguez, «Conjunto de datos de edificios (BU) en la Dirección General del Catastro», JIIDE 2017: los valores del campo `currentUse`. <https://www.idee.es/resources/presentaciones/JIIDE17/Apresentacoes_JIIDE2017_Conjunto_datos_edificios_BU_en_la_Direccion_General_del_Catastro_Pablo_Gomez_Dominguez.pdf>
+4. P. Gómez, A. Velasco, J. M. Olivares, F. Serrano (Dirección General del Catastro), «Conjunto de datos de edificios (BU) en la Dirección General del Catastro», JIIDE 2017: los valores del campo `currentUse`. <https://www.idee.es/resources/presentaciones/JIIDE17/Apresentacoes_JIIDE2017_Conjunto_datos_edificios_BU_en_la_Direccion_General_del_Catastro_Pablo_Gomez_Dominguez.pdf>
 5. LineReach study, registro en OSF: plan de análisis, apartado 11 (edificios: uso residencial; un edificio residencial sin viviendas se queda y aporta cero). <https://doi.org/10.17605/OSF.IO/2CF6X>
 6. Las respuestas del código las obtuvimos el 18.12.2026 en QGIS 4.4.0 (macOS) con el archivo del catastro de Lena de la edición del 21.08.2026 y con el archivo de límites.
 7. Gobierno del Principado de Asturias, SITPA-IDEAS, servicio «UnidadesAdministrativas», capa «Concejos», descripción de la capa (Copyright Text: Instituto Geográfico Nacional). <https://sig.asturias.es/servicios/rest/services/UnidadesAdministrativas/MapServer/layers> (consultado el 18.12.2026).
 8. QGIS User Guide 4.4, Processing algorithms, Vector geometry: Promote to multipart; Vector table: Retain fields. <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectorgeometry.html> ; <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectortable.html> (consultado el 18.12.2026).
 9. QGIS Python API 4.4, `QgsVectorLayer.aggregate`. <https://qgis.org/pyqgis/4.4/core/QgsVectorLayer.html> (consultado el 18.12.2026).
+10. Dirección General del Catastro, canales ATOM de edificios (BU): gerencia territorial 33 (Oviedo), campo `rights` («…as long as that the D. G. of the Cadastre (Ministry of Finance) is mentioned as author and owner of the information»), entradas `33033-LENA` y `33900-OVIEDO`; canal general con todas las gerencias. <https://www.catastro.hacienda.gob.es/INSPIRE/buildings/33/ES.SDGC.bu.atom_33.xml> ; <https://www.catastro.hacienda.gob.es/INSPIRE/buildings/ES.SDGC.BU.atom.xml> (consultado el 20.12.2026).

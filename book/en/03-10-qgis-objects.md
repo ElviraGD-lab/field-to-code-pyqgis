@@ -977,9 +977,9 @@ The class `footway` (a footpath) is not in the dictionary of speeds, `get` retur
 ## Notes and sources
 
 1. The answers of the code and the error messages were obtained by us on 10.12.2026 in QGIS 4.4.0 (Python 3.12.11, macOS). Object addresses (`0x...`) and paths differ from computer to computer.
-2. Python Software Foundation, «The Python Tutorial», 9. Classes, 9.3 A First Look at Classes: class syntax, `__init__`, attributes, methods, `self` as a convention. <https://docs.python.org/3/tutorial/classes.html>
-3. Python Software Foundation, «dataclasses — Data Classes»: the decorator `@dataclass`, the generated methods `__init__`, display and comparison; type annotations are not checked. <https://docs.python.org/3/library/dataclasses.html>
-4. Python Software Foundation, «code — Interpreter base classes»: `InteractiveInterpreter`, the namespace with `__name__ = '__console__'`. <https://docs.python.org/3/library/code.html>
+2. Python Software Foundation, "The Python Tutorial", 9. Classes, 9.3 A First Look at Classes: class syntax, `__init__`, attributes, methods, `self` as a convention. <https://docs.python.org/3/tutorial/classes.html>
+3. Python Software Foundation, "dataclasses — Data Classes": the decorator `@dataclass`, the generated methods `__init__`, display and comparison; type annotations are not checked. <https://docs.python.org/3/library/dataclasses.html>
+4. Python Software Foundation, "code — Interpreter base classes": `InteractiveInterpreter`, the namespace with `__name__ = '__console__'`. <https://docs.python.org/3/library/code.html>
 5. QGIS Python API 4.4, class `QgsProject`, method `instance()`. <https://qgis.org/pyqgis/4.4/core/QgsProject.html>
 6. QGIS Python API 4.4, class `QgsVectorLayer`: `isValid()`, `name()`, `crs()`, `featureCount()`. <https://qgis.org/pyqgis/4.4/core/QgsVectorLayer.html>
 7. PyQGIS Developer Cookbook, Using Vector Layers, Memory provider. <https://docs.qgis.org/4.4/en/docs/pyqgis_developer_cookbook/vector.html>

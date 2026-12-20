@@ -94,7 +94,7 @@ There are no new data: we work with the BTN lines layer (release of 26.06.2026) 
 
 In OpenStreetMap the key `power=line` can have a refinement `line`: the value `busbar` is a busbar, and `bay` is a bay that connects an incoming circuit to the busbars [3]. Both are wires inside a substation, not lines between towers. In the registration log of the LineReach study we recorded that we do not take such wires, and that we give their number in the report [5].
 
-Where do we look for this key? All the tags of a line except `power` and `voltage` sit in the field `other_tags` as one piece of text. We look at one line:
+Where do we look for this key? The tags that have no field of their own in the layer sit in the field `other_tags` as one piece of text. The OSM lines script copied `power` and `voltage` into fields of their own, but they also stayed in `other_tags`. We look at one line:
 
 ```python
 lines_osm.getFeature(2)["other_tags"]
@@ -239,7 +239,7 @@ core.parse_voltage("12000;30000")
 12.0
 ```
 
-Still 12. Python read the module once, at `import`, and keeps the old version in memory. To make it read the file again, we need `importlib.reload`:
+Still 12. Python read the module once, at `import`, and keeps the old version in memory. To make it read the file again, we need the familiar `importlib.reload`:
 
 ```python
 import importlib
@@ -286,7 +286,7 @@ ValueError: invalid literal for int() with base 10: 'medium'
 
 The function stops: `int` cannot make a number out of the word `medium`. That is right. The core must not silently invent a voltage. But the code that calls the core for all the lines should not stop at the first such line: it should collect all the unreadable values and show them.
 
-For this there are `try` and `except`: "try; if such-and-such an error happens, do this":
+For this we have the familiar pair `try` and `except`: "try; if such-and-such an error happens, do this":
 
 ```python
 unreadable = []
@@ -805,7 +805,7 @@ The same towers can carry several circuits of different voltages. OpenStreetMap 
 
 ## Programmer's secrets
 
-**Better not to trust the order when we do not have to.** The rule "largest first" is followed by people, while `max` is followed by Python. Code that takes the largest itself does not make a mistake, even when the mapper did.
+**We do not rely on the order when we can do without it.** The rule "largest first" is followed by people, while `max` is followed by Python. Code that takes the largest itself does not make a mistake, even when the mapper did.
 
 **The core stops, the caller decides.** `parse_voltage` honestly stops on the word `medium`. The decision "do not stop, collect them in a list" is taken by the code that goes through the whole layer, with `try` / `except`. That way the rule stays strict and the report stays complete.
 
@@ -820,8 +820,6 @@ The same towers can carry several circuits of different voltages. OpenStreetMap 
 | voltage class | a group of lines by voltage; in BTN, the codes 01–04 |
 | circuit (of a line) | one three-phase line on towers; the same towers can carry several |
 | busbar, bay (`line=busbar`, `line=bay`) | wires inside a substation, not lines between towers |
-| `try` / `except ValueError` | try to carry something out; if a `ValueError` happens, do something else and go on |
-| `importlib.reload(module)` | read a module from its file again after an edit |
 | `zip(list1, list2)` | go through two lists in pairs: first with first, second with second |
 | `getFeature(number)` | a feature of a layer by its number |
 | `text in other_text` | whether the first text is inside the second: `True` or `False` |

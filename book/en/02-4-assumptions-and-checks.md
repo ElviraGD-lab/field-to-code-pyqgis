@@ -305,9 +305,9 @@ The real distance lies between 22 − 5 = 17 and 22 + 5 = 27 metres. So the buil
 
 ## Notes and sources
 
-1. Instituto Geográfico Nacional, «Base Topográfica Nacional (BTN). Puntos de interés de la Base Topográfica Nacional (BTN-POI). Especificaciones», entity 0710L «Línea eléctrica», pp. 145–146. <https://www.ign.es/resources/docs/IGNCnig/BTN/ESPBTN.pdf>
+1. Instituto Geográfico Nacional, "Base Topográfica Nacional (BTN). Puntos de interés de la Base Topográfica Nacional (BTN-POI). Especificaciones", entity 0710L "Línea eléctrica", pp. 145–146. <https://www.ign.es/resources/docs/IGNCnig/BTN/ESPBTN.pdf>
 2. OpenStreetMap Wiki, Tag:power=cable (and the links from it to power=line and power=minor_line). <https://wiki.openstreetmap.org/wiki/Tag:power%3Dcable>
-3. B. A. Nosek, C. R. Ebersole, A. C. DeHaven, D. T. Mellor, «The preregistration revolution», Proceedings of the National Academy of Sciences 115 (11), 2600–2606, 2018. <https://doi.org/10.1073/pnas.1708274114>
+3. B. A. Nosek, C. R. Ebersole, A. C. DeHaven, D. T. Mellor, "The preregistration revolution", Proceedings of the National Academy of Sciences 115 (11), 2600–2606, 2018. <https://doi.org/10.1073/pnas.1708274114>
 4. Real Decreto 223/2008, ITC-LAT 07: section 5.2, table 15, and section 5.12.2. BOE-A-2008-5269, consolidated text. <https://www.boe.es/eli/es/rd/2008/02/15/223/con>
 5. LineReach, assumptions (`docs/ASSUMPTIONS.md`) and rules of checking (`CHECKS.md`), for comparison. <https://github.com/ElviraGD-lab/linereach>
 6. INE, Population and Housing Census 2021, press release of 30.06.2023 (English version): 47,400,798 inhabitants and 26,623,708 dwellings on 1 January 2021, that is, 1.78 inhabitants per dwelling. <https://www.ine.es/en/prensa/censo_2021_jun_en.pdf>

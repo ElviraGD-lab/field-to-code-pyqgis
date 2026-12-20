@@ -111,11 +111,11 @@ By the way, we do not give the layer with every building to anyone outside anywa
 
 **In short:** results may be shown, the original files must not be handed out, and the result must not be passed off as the cadastre.
 
-The cadastre's INSPIRE data have their own licence: «Licencia de acceso y uso de los servicios y conjuntos de datos INSPIRE de la Dirección General del Catastro», version 1.0, July 2016 [7]. Three of its conditions matter for us.
+The cadastre's INSPIRE data have their own licence: "Licencia de acceso y uso de los servicios y conjuntos de datos INSPIRE de la Dirección General del Catastro", version 1.0, July 2016 [7]. Three of its conditions matter for us.
 
 1. **Transformed information may be used, commercially too.** The licence allows public and commercial use of information that has been transformed. There is a transformation when the result is a different work [7]. A table of dwellings by distance band is a different work.
 2. **The original files must not be handed out.** Neither on the internet nor in any other way, as long as they have not been transformed [7]. So the ZIP archive of Lena's buildings will never go into the tool folder or the repository.
-3. **The result must not be called the cadastre.** New products must not present themselves as products of the cadastre. The licence says directly what this means: they must not be called «cartografía catastral», «información catastral» or similar words that could mislead [7].
+3. **The result must not be called the cadastre.** New products must not present themselves as products of the cadastre. The licence says directly what this means: they must not be called "cartografía catastral", "información catastral" or similar words that could mislead [7].
 
 This licence does not require attribution; its text has no such condition [7]. But we will name the source anyway: without it the calculation cannot be checked. Only we will name it so that it is clear that this is our result from cadastre data, not the cadastre itself.
 
@@ -313,7 +313,7 @@ Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unid
 Derived from Dirección General del Catastro, INSPIRE Buildings, <date>
 ```
 
-The cadastre is not visible in the figure, but the number of dwellings was taken from it, so we name the source. At the same time we never call the figure «información catastral».
+The cadastre is not visible in the figure, but the number of dwellings was taken from it, so we name the source. At the same time we never call the figure "información catastral".
 :::
 
 2. A building on the BTN map stands 4 metres from a line, and the line may be up to 5 metres off its real place. Which bands can the building really be in?
@@ -342,14 +342,14 @@ A space is needed after the hashes and after the hyphen; otherwise the first lin
 
 ## Notes and sources
 
-1. OpenStreetMap, «Copyright and License»: the data are under the Open Database License (ODbL). <https://www.openstreetmap.org/copyright> (accessed 06.12.2026).
-2. OpenStreetMap Foundation, «Licence/Attribution Guidelines»: the form and place of attribution. <https://osmfoundation.org/wiki/Licence/Attribution_Guidelines> (accessed 06.12.2026).
-3. OpenStreetMap Foundation, «Licence and Legal FAQ»: Derivative Database, Produced Work, public use. <https://osmfoundation.org/wiki/Licence/Licence_and_Legal_FAQ> (accessed 06.12.2026).
-4. Instituto Geográfico Nacional, «Licencia de los productos y servicios de datos geográficos producidos por el IGN…»: CC BY 4.0, the attribution formula, «Obra derivada de», the attribution of a service from `<AccessConstraints>`. <https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf> (accessed 06.12.2026).
+1. OpenStreetMap, "Copyright and License": the data are under the Open Database License (ODbL). <https://www.openstreetmap.org/copyright> (accessed 06.12.2026).
+2. OpenStreetMap Foundation, "Licence/Attribution Guidelines": the form and place of attribution. <https://osmfoundation.org/wiki/Licence/Attribution_Guidelines> (accessed 06.12.2026).
+3. OpenStreetMap Foundation, "Licence and Legal FAQ": Derivative Database, Produced Work, public use. <https://osmfoundation.org/wiki/Licence/Licence_and_Legal_FAQ> (accessed 06.12.2026).
+4. Instituto Geográfico Nacional, "Licencia de los productos y servicios de datos geográficos producidos por el IGN…": CC BY 4.0, the attribution formula, "Obra derivada de", the attribution of a service from `<AccessConstraints>`. <https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf> (accessed 06.12.2026).
 5. Orden FOM/2807/2015, de 18 de diciembre, por la que se aprueba la política de difusión pública de la información geográfica generada por la Dirección General del Instituto Geográfico Nacional. BOE núm. 309, 26.12.2015. <https://www.boe.es/boe/dias/2015/12/26/pdfs/BOE-A-2015-14129.pdf>
-6. IDEAS, Principado de Asturias, «Licencias y términos de uso»: CC BY 4.0, the words "Origen de los datos: Administración del Principado de Asturias" and the date of the last update. <https://ideas.asturias.es/licencias-terminos-uso> (accessed 14.12.2026).
-7. Dirección General del Catastro, «Licencia de acceso y uso de los servicios y conjuntos de datos INSPIRE de la Dirección General del Catastro», versión 1.0, julio 2016. <https://www.catastro.hacienda.gob.es/webinspire/documentos/Licencia.pdf> (accessed 06.12.2026).
+6. IDEAS, Principado de Asturias, "Licencias y términos de uso": CC BY 4.0, the words "Origen de los datos: Administración del Principado de Asturias" and the date of the last update. <https://ideas.asturias.es/licencias-terminos-uso> (accessed 14.12.2026).
+7. Dirección General del Catastro, "Licencia de acceso y uso de los servicios y conjuntos de datos INSPIRE de la Dirección General del Catastro", versión 1.0, julio 2016. <https://www.catastro.hacienda.gob.es/webinspire/documentos/Licencia.pdf> (accessed 06.12.2026).
 8. IGN, WMS map service of PNOA orthophotos (`pnoa-ma`), service description (GetCapabilities): `<AccessConstraints>CC BY 4.0 scne.es</AccessConstraints>`. <https://www.ign.es/wms-inspire/pnoa-ma?request=GetCapabilities&service=WMS> (accessed 06.12.2026).
-9. GitHub Flavored Markdown Spec, section «Links». <https://github.github.com/gfm/#links>
+9. GitHub Flavored Markdown Spec, section "Links". <https://github.github.com/gfm/#links>
 10. LineReach, data register (`docs/DATA.md`), for comparison. <https://github.com/ElviraGD-lab/linereach>
-11. IDEAS, service «Unidades Administrativas», description of the layer «Concejos»: holder, Instituto Geográfico Nacional (IGN). <https://sig.asturias.es/servicios/rest/services/UnidadesAdministrativas/MapServer/2> (accessed 14.12.2026).
+11. IDEAS, service "Unidades Administrativas", description of the layer "Concejos": holder, Instituto Geográfico Nacional (IGN). <https://sig.asturias.es/servicios/rest/services/UnidadesAdministrativas/MapServer/2> (accessed 14.12.2026).

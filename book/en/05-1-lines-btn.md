@@ -99,7 +99,7 @@ btn_file.exists()
 True
 ```
 
-The attributions on the maps and tables of this lesson lead to the holders of the data: the BTN lines to the Instituto Geográfico Nacional, <https://www.ign.es/>; the boundary of Lena to the Administración del Principado de Asturias, <https://www.asturias.es/>.
+The attributions on the maps and tables of this lesson lead to the holders of the data: the BTN lines to the Instituto Geográfico Nacional, <https://www.ign.es/>; the boundary of Lena to the Administración del Principado de Asturias, <https://www.asturias.es/> (Unidades Administrativas service), and to the Instituto Geográfico Nacional (the municipal boundary lines themselves).
 
 ## The picture of the lesson: from all of Spain to our zone
 
@@ -838,8 +838,8 @@ In the ring 1 km wide around Lena lie 19.3 km of BTN lines. These lines stand ou
 
 ## Notes and sources
 
-1. Instituto Geográfico Nacional, «Base Topográfica Nacional (BTN). Puntos de interés de la Base Topográfica Nacional (BTN-POI). Especificaciones»: section 4.1, positional accuracy of clearly identifiable points, pp. 4–5; class 0710 L «Línea eléctrica», the codes of the field `TENSI_0710` and the rule on underground sections, pp. 145–146. <https://www.ign.es/resources/docs/IGNCnig/BTN/ESPBTN.pdf> (accessed 13.12.2026).
+1. Instituto Geográfico Nacional, "Base Topográfica Nacional (BTN). Puntos de interés de la Base Topográfica Nacional (BTN-POI). Especificaciones": section 4.1, positional accuracy of clearly identifiable points, pp. 4–5; class 0710 L "Línea eléctrica", the codes of the field `TENSI_0710` and the rule on underground sections, pp. 145–146. <https://www.ign.es/resources/docs/IGNCnig/BTN/ESPBTN.pdf> (accessed 13.12.2026).
 2. Centro de Descargas del CNIG, BTN: themes, formats, licence. <https://centrodedescargas.cnig.es/CentroDescargas/btn> (accessed 14.12.2026).
-3. LineReach study, registration on OSF, analysis plan, section 10 «Prior knowledge of the data». <https://doi.org/10.17605/OSF.IO/2CF6X>
+3. LineReach study, registration on OSF, analysis plan, section 10 "Prior knowledge of the data". <https://doi.org/10.17605/OSF.IO/2CF6X>
 4. QGIS User Guide 4.4, Processing algorithms: Reproject layer, Clip, Extract by location. <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectorgeneral.html> ; <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectoroverlay.html> ; <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectorselection.html> (accessed 14.12.2026).
 5. The answers of the code were obtained by us on 14.12.2026 in QGIS 4.4.0 (Python 3.12.11, macOS), on the BTN file of the release of 26.06.2026, downloaded the same day.

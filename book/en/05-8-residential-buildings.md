@@ -68,7 +68,7 @@ The check of the lesson: the number of residential buildings in the saved layer 
 | Buildings of Lena: outline, use, number of dwellings | Dirección General del Catastro, INSPIRE Buildings dataset | release of 21.08.2026 | EPSG:25830 | cadastre download service; we download it below |
 | Lena boundary | boundary layer from the boundaries file | our file | EPSG:25830 | already in the QGIS project |
 
-The cadastre's conditions are in the data register. Three matter to us: the results may be shown, the original files may not be redistributed in any form, and our result may not be called «información catastral» [2]. The licence does not require attribution, but we cite the source anyway, so that it is clear this is our result made from cadastre data:
+The cadastre's conditions are in the data register. Three matter to us: the results may be shown, the original files may not be redistributed in any form, and our result may not be called "información catastral" [2]. The licence itself does not require attribution, but the ATOM feed states a condition for every dataset: the Dirección General del Catastro is to be mentioned as author and owner of the information [10]. So we cite the source in a way that makes clear this is our result made from cadastre data:
 
 ```
 Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21
@@ -82,7 +82,7 @@ The feed for the province of Asturias is at:
 
 <https://www.catastro.hacienda.gob.es/INSPIRE/buildings/33/ES.SDGC.bu.atom_33.xml>
 
-The number `33` in the address is the province number. We open this address in the browser. The browser shows text with tags in angle brackets: that is what XML looks like. We search it for Lena (**Cmd+F** on macOS, **Ctrl+F** on Windows and Linux) by the code `33033`. It is the same five-digit Lena code we used to find its boundary.
+The number `33` in the address is the province number. We open this address in the browser. The browser shows text with tags in angle brackets: that is what XML looks like. We search it for Lena (**Cmd+F** on macOS, **Ctrl+F** on Windows and Linux) by the code `33033`. For Lena, the code in the cadastre feed is the same as the INE code we used to find its boundary. That is not always so: Oviedo (INE code 33044) appears in the feed as `33900-OVIEDO` [10].
 
 Lena has three lines in the feed that we need:
 
@@ -818,7 +818,7 @@ The cadastre updates its INSPIRE datasets twice a year [1]. That is why, on ever
 
 ## Your data
 
-For another municipality in Spain, one line of the buildings script changes, `municipality_code`. First find the province: its number is the first two digits of the municipality code, and the same number goes into the feed address instead of `33`. In the feed, look for your code, note the release date and download the ZIP into `data`.
+For another municipality in Spain, one line of the buildings script changes, `municipality_code`. The number in the feed address is the number of the cadastre's territorial office, which is not always the province. Asturias has two: 33 (Oviedo) and 52 (Gijón: Carreño, Colunga, Gijón, Gozón and Villaviciosa). All offices are listed in the general feed <https://www.catastro.hacienda.gob.es/INSPIRE/buildings/ES.SDGC.BU.atom.xml>. In the feed of your office, look for the municipality by name and take the code from the feed: in the cadastre it is not always the INE code. Note the release date and download the ZIP into `data`.
 
 Three lines of the script's printout are worth a look.
 
@@ -906,12 +906,13 @@ round(boundary_geometry.area() / 1_000_000, 1)
 
 ## Notes and sources
 
-1. Dirección General del Catastro, «Servicios INSPIRE de Cartografía Catastral»: Buildings (BU) ATOM, download of complete datasets for each municipality, updated twice a year. <https://www.catastro.hacienda.gob.es/webinspire/index.html> ; feed for province 33: <https://www.catastro.hacienda.gob.es/INSPIRE/buildings/33/ES.SDGC.bu.atom_33.xml> (accessed 18.12.2026; entry «33033-LENA buildings», updated 2026-08-21).
-2. Dirección General del Catastro, «Licencia de acceso y uso de los servicios y conjuntos de datos INSPIRE de la Dirección General del Catastro», version 1.0, July 2016. <https://www.catastro.hacienda.gob.es/webinspire/documentos/Licencia.pdf>
-3. GDAL documentation, «GDAL Virtual File Systems»: `/vsizip/`. <https://gdal.org/en/stable/user/virtual_file_systems.html> (accessed 18.12.2026).
-4. P. Gómez Domínguez, «Conjunto de datos de edificios (BU) en la Dirección General del Catastro», JIIDE 2017: the values of the `currentUse` field. <https://www.idee.es/resources/presentaciones/JIIDE17/Apresentacoes_JIIDE2017_Conjunto_datos_edificios_BU_en_la_Direccion_General_del_Catastro_Pablo_Gomez_Dominguez.pdf>
+1. Dirección General del Catastro, "Servicios INSPIRE de Cartografía Catastral": Buildings (BU) ATOM, download of complete datasets for each municipality, updated twice a year. <https://www.catastro.hacienda.gob.es/webinspire/index.html> ; feed for province 33: <https://www.catastro.hacienda.gob.es/INSPIRE/buildings/33/ES.SDGC.bu.atom_33.xml> (accessed 18.12.2026; entry "33033-LENA buildings", updated 2026-08-21).
+2. Dirección General del Catastro, "Licencia de acceso y uso de los servicios y conjuntos de datos INSPIRE de la Dirección General del Catastro", version 1.0, July 2016. <https://www.catastro.hacienda.gob.es/webinspire/documentos/Licencia.pdf>
+3. GDAL documentation, "GDAL Virtual File Systems": `/vsizip/`. <https://gdal.org/en/stable/user/virtual_file_systems.html> (accessed 18.12.2026).
+4. P. Gómez, A. Velasco, J. M. Olivares, F. Serrano (Dirección General del Catastro), "Conjunto de datos de edificios (BU) en la Dirección General del Catastro", JIIDE 2017: the values of the `currentUse` field. <https://www.idee.es/resources/presentaciones/JIIDE17/Apresentacoes_JIIDE2017_Conjunto_datos_edificios_BU_en_la_Direccion_General_del_Catastro_Pablo_Gomez_Dominguez.pdf>
 5. LineReach study, OSF registration: analysis plan, section 11 (buildings: residential use; a residential building without dwellings stays and contributes zero). <https://doi.org/10.17605/OSF.IO/2CF6X>
 6. Code answers obtained by us on 18.12.2026 in QGIS 4.4.0 (macOS) with the Lena cadastre archive, release of 21.08.2026, and the boundaries file.
-7. Gobierno del Principado de Asturias, SITPA-IDEAS, service «UnidadesAdministrativas», layer «Concejos», layer description (Copyright Text: Instituto Geográfico Nacional). <https://sig.asturias.es/servicios/rest/services/UnidadesAdministrativas/MapServer/layers> (accessed 18.12.2026).
+7. Gobierno del Principado de Asturias, SITPA-IDEAS, service "UnidadesAdministrativas", layer "Concejos", layer description (Copyright Text: Instituto Geográfico Nacional). <https://sig.asturias.es/servicios/rest/services/UnidadesAdministrativas/MapServer/layers> (accessed 18.12.2026).
 8. QGIS User Guide 4.4, Processing algorithms, Vector geometry: Promote to multipart; Vector table: Retain fields. <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectorgeometry.html> ; <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectortable.html> (accessed 18.12.2026).
 9. QGIS Python API 4.4, `QgsVectorLayer.aggregate`. <https://qgis.org/pyqgis/4.4/core/QgsVectorLayer.html> (accessed 18.12.2026).
+10. Dirección General del Catastro, ATOM feeds of buildings (BU): territorial office 33 (Oviedo), field `rights` ("…as long as that the D. G. of the Cadastre (Ministry of Finance) is mentioned as author and owner of the information"), entries `33033-LENA` and `33900-OVIEDO`; general feed with all offices. <https://www.catastro.hacienda.gob.es/INSPIRE/buildings/33/ES.SDGC.bu.atom_33.xml> ; <https://www.catastro.hacienda.gob.es/INSPIRE/buildings/ES.SDGC.BU.atom.xml> (accessed 20.12.2026).

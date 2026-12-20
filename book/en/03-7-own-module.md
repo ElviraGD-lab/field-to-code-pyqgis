@@ -730,11 +730,11 @@ core.parse_voltage('400000;220000')
 
 ## Notes and sources
 
-1. Python Software Foundation, «The Python Tutorial», 6. Modules: More on Modules (a module is imported once per session, `importlib.reload`); Executing modules as scripts (`__name__ == "__main__"`). <https://docs.python.org/3/tutorial/modules.html>
+1. Python Software Foundation, "The Python Tutorial", 6. Modules: More on Modules (a module is imported once per session, `importlib.reload`); Executing modules as scripts (`__name__ == "__main__"`). <https://docs.python.org/3/tutorial/modules.html>
 2. Same, 6.1.2 The Module Search Path: where Python looks for modules, `sys.path`. <https://docs.python.org/3/tutorial/modules.html#the-module-search-path>
-3. Python Software Foundation, «importlib», `importlib.reload`. <https://docs.python.org/3/library/importlib.html#importlib.reload>
-4. G. van Rossum, B. Warsaw, A. Coghlan, «PEP 8 — Style Guide for Python Code»: Package and Module Names. <https://peps.python.org/pep-0008/#package-and-module-names>
-5. Python Software Foundation, «code — Interpreter base classes», `InteractiveInterpreter`: the name of the working namespace `'__console__'`. <https://docs.python.org/3/library/code.html>
+3. Python Software Foundation, "importlib", `importlib.reload`. <https://docs.python.org/3/library/importlib.html#importlib.reload>
+4. G. van Rossum, B. Warsaw, A. Coghlan, "PEP 8 — Style Guide for Python Code": Package and Module Names. <https://peps.python.org/pep-0008/#package-and-module-names>
+5. Python Software Foundation, "code — Interpreter base classes", `InteractiveInterpreter`: the name of the working namespace `'__console__'`. <https://docs.python.org/3/library/code.html>
 6. QGIS, source code of the Python console, branch `release-4_4`, `python/console/console_sci.py`, method `runFile`: the script's folder is added to `sys.path` for the duration of the run. <https://github.com/qgis/QGIS/blob/release-4_4/python/console/console_sci.py>
 7. QGIS, `python/console/console_editor.py`, branch `release-4_4`, methods `runScriptCode` and `createTempFile`: an unsaved script is run from a temporary file. <https://github.com/qgis/QGIS/blob/release-4_4/python/console/console_editor.py>
-8. G. van Rossum, D. Goodger, «PEP 257 — Docstring Conventions»: the module docstring. <https://peps.python.org/pep-0257/>
+8. G. van Rossum, D. Goodger, "PEP 257 — Docstring Conventions": the module docstring. <https://peps.python.org/pep-0257/>

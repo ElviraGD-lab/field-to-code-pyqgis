@@ -671,10 +671,10 @@ We read the chain from left to right along the dots, and each move is a function
 
 ## Notes and sources
 
-1. Real Decreto 223/2008, de 15 de febrero, ITC-LAT 07 «Líneas aéreas con conductores desnudos»: § 1.2, table 1; § 5.2, table 15; § 5.12.2. BOE-A-2008-5269, consolidated text. <https://www.boe.es/eli/es/rd/2008/02/15/223/con> (accessed 03.12.2026).
-2. Ministerio de Industria, «Guía Técnica de Aplicación ITC-LAT 07», edition 2, April 2019: the text of the regulation with explanations. Table 1 on pp. 2–3, table 15 on p. 49, § 5.12.2 on pp. 66–67. <https://industria.gob.es/Calidad-Industrial/seguridadindustrial/instalacionesindustriales/lineas-alta-tension/Paginas/lineas-alta-tension.aspx> (numbers checked 04.12.2026).
-3. Python Software Foundation, «The Python Tutorial», 3.1.1 Numbers. <https://docs.python.org/3/tutorial/introduction.html#numbers>
-4. Python Software Foundation, «The Python Tutorial», 15. Floating-Point Arithmetic: Issues and Limitations. <https://docs.python.org/3/tutorial/floatingpoint.html>
-5. Python Software Foundation, «Built-in Functions»: `max`, `min`, `round`, `type`, `print`, `help`. <https://docs.python.org/3/library/functions.html>
-6. PEP 8 — Style Guide for Python Code, «Naming Conventions». <https://peps.python.org/pep-0008/#naming-conventions>
-7. Instituto Geográfico Nacional, «Base Topográfica Nacional (BTN). Puntos de interés de la Base Topográfica Nacional (BTN-POI). Especificaciones», § 4.1. <https://www.ign.es/resources/docs/IGNCnig/BTN/ESPBTN.pdf> (accessed 02.12.2026).
+1. Real Decreto 223/2008, de 15 de febrero, ITC-LAT 07 "Líneas aéreas con conductores desnudos": § 1.2, table 1; § 5.2, table 15; § 5.12.2. BOE-A-2008-5269, consolidated text. <https://www.boe.es/eli/es/rd/2008/02/15/223/con> (accessed 03.12.2026).
+2. Ministerio de Industria, "Guía Técnica de Aplicación ITC-LAT 07", edition 2, April 2019: the text of the regulation with explanations. Table 1 on pp. 2–3, table 15 on p. 49, § 5.12.2 on pp. 66–67. <https://industria.gob.es/Calidad-Industrial/seguridadindustrial/instalacionesindustriales/lineas-alta-tension/Paginas/lineas-alta-tension.aspx> (numbers checked 04.12.2026).
+3. Python Software Foundation, "The Python Tutorial", 3.1.1 Numbers. <https://docs.python.org/3/tutorial/introduction.html#numbers>
+4. Python Software Foundation, "The Python Tutorial", 15. Floating-Point Arithmetic: Issues and Limitations. <https://docs.python.org/3/tutorial/floatingpoint.html>
+5. Python Software Foundation, "Built-in Functions": `max`, `min`, `round`, `type`, `print`, `help`. <https://docs.python.org/3/library/functions.html>
+6. PEP 8 — Style Guide for Python Code, "Naming Conventions". <https://peps.python.org/pep-0008/#naming-conventions>
+7. Instituto Geográfico Nacional, "Base Topográfica Nacional (BTN). Puntos de interés de la Base Topográfica Nacional (BTN-POI). Especificaciones", § 4.1. <https://www.ign.es/resources/docs/IGNCnig/BTN/ESPBTN.pdf> (accessed 02.12.2026).

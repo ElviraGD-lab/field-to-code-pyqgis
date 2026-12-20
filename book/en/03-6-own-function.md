@@ -811,12 +811,12 @@ It agrees: three buildings, at 4.2, 10.0 and 24.9 m. The building exactly at 25 
 
 ## Notes and sources
 
-1. Python Software Foundation, «The Python Tutorial», Defining Functions. <https://docs.python.org/3/tutorial/controlflow.html#defining-functions>
-2. Python Software Foundation, «The Python Tutorial», Default Argument Values and Keyword Arguments. <https://docs.python.org/3/tutorial/controlflow.html#default-argument-values> ; <https://docs.python.org/3/tutorial/controlflow.html#keyword-arguments>
-3. Python Software Foundation, «The Python Tutorial», Documentation Strings and Function Annotations. <https://docs.python.org/3/tutorial/controlflow.html#documentation-strings> ; <https://docs.python.org/3/tutorial/controlflow.html#function-annotations>
-4. Python Software Foundation, «The Python Language Reference», The return statement. <https://docs.python.org/3/reference/simple_stmts.html#the-return-statement>
-5. G. van Rossum, J. Lehtosalo, Ł. Langa, «PEP 484 — Type Hints»: the hints are available while the program runs, but the types are not checked. <https://peps.python.org/pep-0484/>
-6. Python Software Foundation, «Built-in Types», Union Type (`X | Y`, from Python 3.10); PEP 604. <https://docs.python.org/3/library/stdtypes.html#types-union> ; <https://peps.python.org/pep-0604/>
-7. G. van Rossum, B. Warsaw, A. Coghlan, «PEP 8 — Style Guide for Python Code»: blank lines and function names. <https://peps.python.org/pep-0008/>
-8. M. Kuhn, «QGIS macOS builds for 3.44», qgis-psc mailing list, 19.11.2025: the QGIS 3.44 build for macOS has Python 3.12.11. <https://lists.osgeo.org/pipermail/qgis-psc/2025-November/010680.html>
-9. Python Software Foundation, «PEP 257 — Docstring Conventions». <https://peps.python.org/pep-0257/>
+1. Python Software Foundation, "The Python Tutorial", Defining Functions. <https://docs.python.org/3/tutorial/controlflow.html#defining-functions>
+2. Python Software Foundation, "The Python Tutorial", Default Argument Values and Keyword Arguments. <https://docs.python.org/3/tutorial/controlflow.html#default-argument-values> ; <https://docs.python.org/3/tutorial/controlflow.html#keyword-arguments>
+3. Python Software Foundation, "The Python Tutorial", Documentation Strings and Function Annotations. <https://docs.python.org/3/tutorial/controlflow.html#documentation-strings> ; <https://docs.python.org/3/tutorial/controlflow.html#function-annotations>
+4. Python Software Foundation, "The Python Language Reference", The return statement. <https://docs.python.org/3/reference/simple_stmts.html#the-return-statement>
+5. G. van Rossum, J. Lehtosalo, Ł. Langa, "PEP 484 — Type Hints": the hints are available while the program runs, but the types are not checked. <https://peps.python.org/pep-0484/>
+6. Python Software Foundation, "Built-in Types", Union Type (`X | Y`, from Python 3.10); PEP 604. <https://docs.python.org/3/library/stdtypes.html#types-union> ; <https://peps.python.org/pep-0604/>
+7. G. van Rossum, B. Warsaw, A. Coghlan, "PEP 8 — Style Guide for Python Code": blank lines and function names. <https://peps.python.org/pep-0008/>
+8. M. Kuhn, "QGIS macOS builds for 3.44", qgis-psc mailing list, 19.11.2025: the QGIS 3.44 build for macOS has Python 3.12.11. <https://lists.osgeo.org/pipermail/qgis-psc/2025-November/010680.html>
+9. Python Software Foundation, "PEP 257 — Docstring Conventions". <https://peps.python.org/pep-0257/>

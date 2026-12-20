@@ -72,4 +72,4 @@ From here on the study has one name in the book: the **LineReach study**. Wherev
 
 ## Notes and sources
 
-1. LineReach study, registration on OSF: «Open power-line data and dwellings near overhead lines in Asturias: study protocol and analysis plan», the registered file is version 0.2 (date in the file: 8 December 2026; the OSF record is dated 7 December 2026, UTC). <https://doi.org/10.17605/OSF.IO/2CF6X>
+1. LineReach study, registration on OSF: "Open power-line data and dwellings near overhead lines in Asturias: study protocol and analysis plan", the registered file is version 0.2 (date in the file: 8 December 2026; the OSF record is dated 7 December 2026, UTC). <https://doi.org/10.17605/OSF.IO/2CF6X>

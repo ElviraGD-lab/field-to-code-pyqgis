@@ -664,8 +664,8 @@ For `primary` the speed is 80 km/h: 6 / 80 × 60 = 4.5 minutes. This is almost a
 ## Notes and sources
 
 1. Servicio de Emergencias del Principado de Asturias (SEPA) – 112 Asturias, reply to a request for access to information, 24.11.2026: the number of incidents by day, municipality, locality and type, 15.06.2012–19.11.2026. Attribution: "Fuente: Servicio de Emergencias del Principado de Asturias (SEPA) – 112 Asturias. Extracción de 19/11/2026." An unchanged copy in the book's repository and a description of the file (number of rows, separator, BOM, how to read the numbers, differences in names, checksum): <https://github.com/ElviraGD-lab/field-to-code-pyqgis/blob/main/data/README.md>
-2. Python Software Foundation, «csv — CSV File Reading and Writing»: `DictReader`, `fieldnames`, the parameter `delimiter`. <https://docs.python.org/3/library/csv.html>
-3. Python Software Foundation, «codecs — Codec registry and base classes», section Encodings and Unicode: the encoding `utf-8-sig` and the BOM mark. <https://docs.python.org/3/library/codecs.html#encodings-and-unicode>
-4. Python Software Foundation, «The Python Language Reference», 6.10.1 Value comparisons: texts are compared character by character, lexicographically. <https://docs.python.org/3/reference/expressions.html#value-comparisons>
-5. Python Software Foundation, «datetime», `date.isoformat`: a date in the form `YYYY-MM-DD` (ISO 8601). <https://docs.python.org/3/library/datetime.html#datetime.date.isoformat>
-6. Python Software Foundation, «The Python Tutorial», 5.3 Tuples and Sequences: sequence unpacking. <https://docs.python.org/3/tutorial/datastructures.html#tuples-and-sequences>
+2. Python Software Foundation, "csv — CSV File Reading and Writing": `DictReader`, `fieldnames`, the parameter `delimiter`. <https://docs.python.org/3/library/csv.html>
+3. Python Software Foundation, "codecs — Codec registry and base classes", section Encodings and Unicode: the encoding `utf-8-sig` and the BOM mark. <https://docs.python.org/3/library/codecs.html#encodings-and-unicode>
+4. Python Software Foundation, "The Python Language Reference", 6.10.1 Value comparisons: texts are compared character by character, lexicographically. <https://docs.python.org/3/reference/expressions.html#value-comparisons>
+5. Python Software Foundation, "datetime", `date.isoformat`: a date in the form `YYYY-MM-DD` (ISO 8601). <https://docs.python.org/3/library/datetime.html#datetime.date.isoformat>
+6. Python Software Foundation, "The Python Tutorial", 5.3 Tuples and Sequences: sequence unpacking. <https://docs.python.org/3/tutorial/datastructures.html#tuples-and-sequences>

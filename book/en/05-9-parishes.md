@@ -66,10 +66,10 @@ The check of the lesson: the parishes file has 24 parishes, and the sum of dwell
 
 | What | Source | Version | Coordinate reference system | Where to get it |
 |---|---|---|---|---|
-| Parishes of Lena | IDEAS, Principado de Asturias: map service «UnidadesAdministrativas», layer «Parroquias» | the state of the service on the day of the query | EPSG:25830 (that is how we ask the service for it) | the query below |
+| Parishes of Lena | IDEAS, Principado de Asturias: map service "UnidadesAdministrativas", layer "Parroquias" | the state of the service on the day of the query | EPSG:25830 (that is how we ask the service for it) | the query below |
 | Residential buildings | residential buildings layer from the buildings file | cadastre release of 21.08.2026 | EPSG:25830 | already in the QGIS project |
 
-The parishes layer, according to its description, is made for statistics and is not an official boundary; it is revised once a year [1]. For our task this is just what we need: we add up dwellings by parts of the municipality, we do not decide whose land is whose. The service's licence is CC BY 4.0, and the attribution is the same as for the boundary:
+The parishes layer, according to its description, is made for statistics and is not an official boundary; it is revised once a year [1]. For our task this is just what we need: we add up dwellings by parts of the municipality, we do not decide whose land is whose. The service's licence is CC BY 4.0, and the attribution is the same as for the boundary, only without the mention of the IGN: the holder of the Parroquias layer is the Principado itself [1]:
 
 ```
 Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026)
@@ -89,7 +89,7 @@ First we look at the parishes layer itself. We open in the browser:
 
 <https://sig.asturias.es/servicios/rest/services/UnidadesAdministrativas/MapServer/3>
 
-This is the page of layer number 3 of the service «UnidadesAdministrativas». On it:
+This is the page of layer number 3 of the service "UnidadesAdministrativas". On it:
 
 | What is on the page | What the parishes have there |
 |---|---|
@@ -650,10 +650,10 @@ len([f for f in buildings.getFeatures() if pola.intersects(f.geometry())]), sum(
 The totals can be seen on the map too. We colour the parishes layer by the field `sum`: double-click the layer `parishes`, tab **Symbology**, instead of **Single Symbol** choose **Graduated**, in **Value** `sum`, press **Classify** and **OK**. Labels: tab **Labels**, **Single Labels**, in **Value** `sum`.
 
 ```{figure} ../images/ch05-09-parishes.png
-:alt: The parishes layer of Lena in the QGIS project; the colour and the label of each parish give its number of dwellings (field `sum`); around it, the 1 km zone and the lines of the three maps. Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21; Obra derivada de BTN 2026 CC-BY 4.0 ign.es; © OpenStreetMap contributors
+:alt: The parishes layer of Lena in the QGIS project; the colour and the label of each parish give its number of dwellings (field `sum`); around it, the 1 km zone and the lines of the three maps. Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Líneas eléctricas, Mapa Topográfico de Asturias 1:5.000, vuelo 2003); límites municipales: Instituto Geográfico Nacional (IGN); Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21; Obra derivada de BTN 2026 CC-BY 4.0 ign.es; © OpenStreetMap contributors
 :width: 80%
 
-The parishes layer of Lena in the QGIS project; the colour and the label of each parish give its number of dwellings (field `sum`); around it, the 1 km zone and the lines of the three maps. Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21; Obra derivada de BTN 2026 CC-BY 4.0 ign.es; © OpenStreetMap contributors.
+The parishes layer of Lena in the QGIS project; the colour and the label of each parish give its number of dwellings (field `sum`); around it, the 1 km zone and the lines of the three maps. Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Líneas eléctricas, Mapa Topográfico de Asturias 1:5.000, vuelo 2003); límites municipales: Instituto Geográfico Nacional (IGN); Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21; Obra derivada de BTN 2026 CC-BY 4.0 ign.es; © OpenStreetMap contributors.
 ```
 
 ## Recording the query in the data register
@@ -688,7 +688,7 @@ git push
 
 ## Did you know
 
-Parishes in Asturias are not only church districts. The layer description says that it shows «entidades colectivas de población», collective population units, and in Asturias these are precisely the parishes. The map is kept by the regional statistics office SADEI, which revises it once a year together with its statistics [1]. That is why we too take the parishes from the service on every run instead of keeping an old copy.
+Parishes in Asturias are not only church districts. The layer description says that it shows "entidades colectivas de población", collective population units, and in Asturias these are precisely the parishes. The map is kept by the regional statistics office SADEI, which revises it once a year together with its statistics [1]. That is why we too take the parishes from the service on every run instead of keeping an old copy.
 
 ## Programmer's secrets
 
@@ -811,9 +811,9 @@ The same: the parish map is fitted to the same municipal boundary.
 
 ## Notes and sources
 
-1. Gobierno del Principado de Asturias, SITPA-IDEAS, service «UnidadesAdministrativas»: layer «Parroquias», layer description (statistical map, not an official boundary; revised every year; compiled by SADEI; Copyright Text: CC-BY 4.0, Administración del Principado de Asturias). <https://sig.asturias.es/servicios/rest/services/UnidadesAdministrativas/MapServer/3> ; <https://sig.asturias.es/servicios/rest/services/UnidadesAdministrativas/MapServer/layers> (accessed 19.12.2026).
+1. Gobierno del Principado de Asturias, SITPA-IDEAS, service "UnidadesAdministrativas": layer "Parroquias", layer description (statistical map, not an official boundary; revised every year; compiled by SADEI; Copyright Text: CC-BY 4.0, Administración del Principado de Asturias). <https://sig.asturias.es/servicios/rest/services/UnidadesAdministrativas/MapServer/3> ; <https://sig.asturias.es/servicios/rest/services/UnidadesAdministrativas/MapServer/layers> (accessed 19.12.2026).
 2. Python 3, module `urllib.parse`, function `urlencode`. <https://docs.python.org/3/library/urllib.parse.html#urllib.parse.urlencode> (accessed 19.12.2026).
 3. QGIS User Guide 4.4, Processing algorithms, Vector general: Join attributes by location; Join attributes by field value. <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectorgeneral.html> (accessed 19.12.2026).
 4. QGIS User Guide 4.4, Processing algorithms, Vector analysis: Statistics by categories. <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectoranalysis.html> (accessed 19.12.2026).
-5. Esri, ArcGIS REST API, «Query (Map Service/Layer)»: parameters `where`, `outFields`, `outSR`, `f`, `returnCountOnly`. <https://developers.arcgis.com/rest/services-reference/enterprise/query-map-service-layer/> (accessed 19.12.2026).
+5. Esri, ArcGIS REST API, "Query (Map Service/Layer)": parameters `where`, `outFields`, `outSR`, `f`, `returnCountOnly`. <https://developers.arcgis.com/rest/services-reference/enterprise/query-map-service-layer/> (accessed 19.12.2026).
 6. Code answers obtained by us on 19.12.2026 in QGIS 4.4.0 (macOS) on the residential buildings layer (cadastre, release of 21.08.2026) and the IDEAS service answer of the same day.

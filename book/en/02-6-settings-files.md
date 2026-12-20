@@ -325,7 +325,7 @@ The speeds file, yes: it is our own file, its numbers are taken from the law, an
 1. Real Decreto 1428/2003, Reglamento General de Circulación, consolidated text: articles 48 (speed limits outside built-up areas, 48.1.a and 48.1.f), 50 (urban streets and travesías), 68 (priority vehicles). BOE-A-2003-23514. <https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514> (accessed 06.12.2026).
 2. Real Decreto 970/2020, de 10 de noviembre, por el que se modifican el Reglamento General de Circulación y el Reglamento General de Vehículos. BOE-A-2020-13969. <https://www.boe.es/eli/es/rd/2020/11/10/970>
 3. OpenStreetMap Wiki, Key:highway: the value shows the role and importance of the road in the network; official classifications usually do not match the OSM classes. <https://wiki.openstreetmap.org/wiki/Key:highway> (accessed 06.12.2026).
-4. Y. Shafranovich, «Common Format and MIME Type for Comma-Separated Values (CSV) Files», RFC 4180, 2005. <https://www.rfc-editor.org/rfc/rfc4180>
+4. Y. Shafranovich, "Common Format and MIME Type for Comma-Separated Values (CSV) Files", RFC 4180, 2005. <https://www.rfc-editor.org/rfc/rfc4180>
 5. Microsoft Q&A: when saving as CSV, Excel takes the separator from the Windows regional settings; in European countries this is usually a semicolon. <https://learn.microsoft.com/en-us/answers/a/11242502> (accessed 06.12.2026).
 6. DIN EN 1846-1:2011, Firefighting and rescue service vehicles — Part 1: Nomenclature and designation, description of the standard: mass classes L (from 3 t), M (up to 16 t), S (over 16 t). <https://www.din.de/en/wdc-beuth:din21:135920475> (accessed 06.12.2026).
 7. LineReach, settings files `config/distance_bands.csv` and `config/road_speeds.csv`, for comparison. <https://github.com/ElviraGD-lab/linereach>

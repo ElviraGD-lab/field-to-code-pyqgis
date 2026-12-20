@@ -1057,8 +1057,8 @@ print(f"{within_10 / len(nearest_m) * 100:.1f} %")
 
 ## Notes and sources
 
-1. LineReach study, registration on OSF, analysis plan, section 8.3 «Source agreement (RQ1)»: points every 5 m, tolerances of 5 and 10 m, in both directions; section 10: Lena is the exploratory municipality, Cabrales the confirmation case. <https://doi.org/10.17605/OSF.IO/2CF6X>
+1. LineReach study, registration on OSF, analysis plan, section 8.3 "Source agreement (RQ1)": points every 5 m, tolerances of 5 and 10 m, in both directions; section 10: Lena is the exploratory municipality, Cabrales the confirmation case. <https://doi.org/10.17605/OSF.IO/2CF6X>
 2. QGIS User Guide 4.4, Processing algorithms: Points along geometry, Buffer; Clip. <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectorgeometry.html> ; <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectoroverlay.html> (accessed 15.12.2026).
-3. Instituto Geográfico Nacional, «Base Topográfica Nacional (BTN). Puntos de interés de la Base Topográfica Nacional (BTN-POI). Especificaciones»: section 4.1, positional accuracy of clearly identifiable points, pp. 4–5. <https://www.ign.es/resources/docs/IGNCnig/BTN/ESPBTN.pdf>
-4. M. F. Goodchild, G. J. Hunter, «A simple positional accuracy measure for linear features», International Journal of Geographical Information Science, 11(3), 1997, pp. 299–306. <https://doi.org/10.1080/136588197242419>
+3. Instituto Geográfico Nacional, "Base Topográfica Nacional (BTN). Puntos de interés de la Base Topográfica Nacional (BTN-POI). Especificaciones": section 4.1, positional accuracy of clearly identifiable points, pp. 4–5. <https://www.ign.es/resources/docs/IGNCnig/BTN/ESPBTN.pdf>
+4. M. F. Goodchild, G. J. Hunter, "A simple positional accuracy measure for linear features", International Journal of Geographical Information Science, 11(3), 1997, pp. 299–306. <https://doi.org/10.1080/136588197242419>
 5. The answers of the code were obtained by us on 15.12.2026 in QGIS 4.4.0 (Python 3.12.11, macOS), on the layers of the lines file: BTN of the release of 26.06.2026 and the OpenStreetMap extract with data up to 13.12.2026.

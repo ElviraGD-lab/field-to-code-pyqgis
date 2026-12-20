@@ -52,7 +52,7 @@ The check of the lesson:
 
 | What | Source | Version | Coordinate reference system | Where to get it |
 |---|---|---|---|---|
-| Power lines of the 1:5000 map, all of Asturias | IDEAS, the service «Servicios e Instalaciones», layer `Líneas_eléctricas` | aerial survey of 2003 | EPSG:25830 | the WFS service, we open it from code |
+| Power lines of the 1:5000 map, all of Asturias | IDEAS, the service "Servicios e Instalaciones", layer `Líneas_eléctricas` | aerial survey of 2003 | EPSG:25830 | the WFS service, we open it from code |
 | 1 km zone | the 1 km zone layer | our own file | EPSG:25830 | already in the QGIS project |
 
 ### First, the licence
@@ -671,9 +671,9 @@ Four fifths. A fifth of the lines vanished without a single message.
 
 ## Notes and sources
 
-1. IDEAS, the service «Servicios e Instalaciones», layer 6 «Líneas eléctricas»: description, year of the survey, `MaxRecordCount`. <https://sig.asturias.es/servicios/rest/services/ServiciosInstalaciones/MapServer/6> (accessed 14.12.2026).
-2. IDEAS, description of the WFS service «Servicios e Instalaciones» (GetCapabilities): data source MTA05, access conditions «CC BY 4.0 Principado de Asturias». <https://sig.asturias.es/servicios/services/ServiciosInstalaciones/MapServer/WFSServer?service=WFS&request=GetCapabilities&version=2.0.0> (accessed 14.12.2026).
-3. IDEAS, «Licencias y términos de uso»: CC BY 4.0, the words «Origen de los datos: Administración del Principado de Asturias» and the date of the last update. <https://ideas.asturias.es/licencias-terminos-uso> (accessed 14.12.2026).
-4. QGIS User Guide 4.4, «Working with OGC / ISO protocols», WFS: the setting «Only request features overlapping the view extent». <https://docs.qgis.org/4.4/en/docs/user_manual/working_with_ogc/ogc_client_support.html> (accessed 14.12.2026).
+1. IDEAS, the service "Servicios e Instalaciones", layer 6 "Líneas eléctricas": description, year of the survey, `MaxRecordCount`. <https://sig.asturias.es/servicios/rest/services/ServiciosInstalaciones/MapServer/6> (accessed 14.12.2026).
+2. IDEAS, description of the WFS service "Servicios e Instalaciones" (GetCapabilities): data source MTA05, access conditions "CC BY 4.0 Principado de Asturias". <https://sig.asturias.es/servicios/services/ServiciosInstalaciones/MapServer/WFSServer?service=WFS&request=GetCapabilities&version=2.0.0> (accessed 14.12.2026).
+3. IDEAS, "Licencias y términos de uso": CC BY 4.0, the words "Origen de los datos: Administración del Principado de Asturias" and the date of the last update. <https://ideas.asturias.es/licencias-terminos-uso> (accessed 14.12.2026).
+4. QGIS User Guide 4.4, "Working with OGC / ISO protocols", WFS: the setting "Only request features overlapping the view extent". <https://docs.qgis.org/4.4/en/docs/user_manual/working_with_ogc/ogc_client_support.html> (accessed 14.12.2026).
 5. QGIS Python API 4.4, class `QgsFeatureRequest` (`setFilterRect`). <https://qgis.org/pyqgis/4.4/core/QgsFeatureRequest.html> (accessed 14.12.2026).
 6. The answers of the code and of the service were obtained by us on 14.12.2026 in QGIS 4.4.0 (Python 3.12.11, macOS).

@@ -965,10 +965,10 @@ Almost a tenth of the length. For these lines we know where they are, but not wh
 ## Notes and sources
 
 1. Geofabrik, OpenStreetMap extract for Asturias: the file, the data moment, the checksum, the licence ODbL 1.0. <https://download.geofabrik.de/europe/spain/asturias.html> (accessed 14.12.2026).
-2. GDAL, «OSM – OpenStreetMap XML and PBF»: five layers, the field `other_tags`. <https://gdal.org/en/stable/drivers/vector/osm.html> (accessed 14.12.2026).
+2. GDAL, "OSM – OpenStreetMap XML and PBF": five layers, the field `other_tags`. <https://gdal.org/en/stable/drivers/vector/osm.html> (accessed 14.12.2026).
 3. QGIS User Guide 4.4: the function `hstore_to_map` in the list of expression functions; the Field calculator tool. <https://docs.qgis.org/4.4/en/docs/user_manual/expressions/functions_list.html> ; <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectortable.html> (accessed 14.12.2026).
-4. OpenStreetMap Wiki: «Key:voltage» (volts, several values separated by a semicolon, the largest first); «Tag:power=minor_line». <https://wiki.openstreetmap.org/wiki/Key:voltage> ; <https://wiki.openstreetmap.org/wiki/Tag:power%3Dminor_line> (accessed 14.12.2026).
+4. OpenStreetMap Wiki: "Key:voltage" (volts, several values separated by a semicolon, the largest first); "Tag:power=minor_line". <https://wiki.openstreetmap.org/wiki/Key:voltage> ; <https://wiki.openstreetmap.org/wiki/Tag:power%3Dminor_line> (accessed 14.12.2026).
 5. QGIS Python API 4.4, class `QgsHstoreUtils`. <https://qgis.org/pyqgis/4.4/core/QgsHstoreUtils.html> (accessed 14.12.2026).
 6. Python, module `hashlib`. <https://docs.python.org/3/library/hashlib.html> (accessed 14.12.2026).
-7. LineReach study, registration on OSF, analysis plan, section 10 «Prior knowledge of the data». <https://doi.org/10.17605/OSF.IO/2CF6X>
+7. LineReach study, registration on OSF, analysis plan, section 10 "Prior knowledge of the data". <https://doi.org/10.17605/OSF.IO/2CF6X>
 8. The answers of the code were obtained by us on 14.12.2026 in QGIS 4.4.0 (Python 3.12.11, macOS) on the extract with data up to 13.12.2026, 21:20:59 UTC. © OpenStreetMap contributors.

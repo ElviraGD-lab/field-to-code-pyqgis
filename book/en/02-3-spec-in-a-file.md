@@ -359,11 +359,11 @@ Two understate. We measure the distance to the stroke on the map, not to the out
 
 ## Notes and sources
 
-1. Visual Studio Magazine, «Stack Overflow 2026 Survey: VS Code Leads, Visual Studio Takes Third», 06.10.2026. <https://visualstudiomagazine.com/articles/2026/10/06/stack-overflow-2026-survey-vs-code-leads-visual-studio-takes-third.aspx>
-2. Visual Studio Code, «Visual Studio Code on macOS». <https://code.visualstudio.com/docs/setup/mac>
-3. Visual Studio Code, «Visual Studio Code on Windows». <https://code.visualstudio.com/docs/setup/windows>
-4. Visual Studio Code, «Visual Studio Code on Linux». <https://code.visualstudio.com/docs/setup/linux>
-5. Visual Studio Code, «Markdown and Visual Studio Code». <https://code.visualstudio.com/docs/languages/markdown>
-6. J. Gruber, «Markdown», Daring Fireball. <https://daringfireball.net/projects/markdown/>
-7. GitHub, «GitHub Flavored Markdown Spec», 4.10 Tables (extension). <https://github.github.com/gfm/>
+1. Visual Studio Magazine, "Stack Overflow 2026 Survey: VS Code Leads, Visual Studio Takes Third", 06.10.2026. <https://visualstudiomagazine.com/articles/2026/10/06/stack-overflow-2026-survey-vs-code-leads-visual-studio-takes-third.aspx>
+2. Visual Studio Code, "Visual Studio Code on macOS". <https://code.visualstudio.com/docs/setup/mac>
+3. Visual Studio Code, "Visual Studio Code on Windows". <https://code.visualstudio.com/docs/setup/windows>
+4. Visual Studio Code, "Visual Studio Code on Linux". <https://code.visualstudio.com/docs/setup/linux>
+5. Visual Studio Code, "Markdown and Visual Studio Code". <https://code.visualstudio.com/docs/languages/markdown>
+6. J. Gruber, "Markdown", Daring Fireball. <https://daringfireball.net/projects/markdown/>
+7. GitHub, "GitHub Flavored Markdown Spec", 4.10 Tables (extension). <https://github.github.com/gfm/>
 8. LineReach, specification (`docs/SPEC.md`) and version plan (`docs/ROADMAP.md`), for comparison. <https://github.com/ElviraGD-lab/linereach/tree/main/docs>

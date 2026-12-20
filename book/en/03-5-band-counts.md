@@ -838,11 +838,11 @@ There is no semicolon, so `split` returns a list of one piece, `[0]` takes it, `
 
 1. LineReach, bands file `config/distance_bands.csv`; for comparison: <https://github.com/ElviraGD-lab/linereach/blob/main/config/distance_bands.csv>
 2. LineReach, speeds file `config/road_speeds.csv`: speed limits for lorries, the source of each value in the column `source`; for comparison: <https://github.com/ElviraGD-lab/linereach/blob/main/config/road_speeds.csv>
-3. Python Software Foundation, «The Python Tutorial», 5.5 Dictionaries. <https://docs.python.org/3/tutorial/datastructures.html#dictionaries>
-4. Python Software Foundation, «Built-in Types», Mapping Types — dict (`get`, `items`, `values`). <https://docs.python.org/3/library/stdtypes.html> ; «The Python Tutorial», 5.6 Looping Techniques. <https://docs.python.org/3/tutorial/datastructures.html#looping-techniques>
+3. Python Software Foundation, "The Python Tutorial", 5.5 Dictionaries. <https://docs.python.org/3/tutorial/datastructures.html#dictionaries>
+4. Python Software Foundation, "Built-in Types", Mapping Types — dict (`get`, `items`, `values`). <https://docs.python.org/3/library/stdtypes.html> ; "The Python Tutorial", 5.6 Looping Techniques. <https://docs.python.org/3/tutorial/datastructures.html#looping-techniques>
 5. OpenStreetMap Wiki, Key:highway (the values `primary`, `tertiary`, `track`, `path`), accessed 06.12.2026. <https://wiki.openstreetmap.org/wiki/Key:highway>
-6. LineReach, the tool's assumptions `docs/ASSUMPTIONS.md`, A7 «Road speeds are a setting». <https://github.com/ElviraGD-lab/linereach/blob/main/docs/ASSUMPTIONS.md>
-7. Python Software Foundation, «The Python Tutorial», 4.3 The range() Function. <https://docs.python.org/3/tutorial/controlflow.html#the-range-function>
-8. G. van Rossum, B. Warsaw, A. Coghlan, «PEP 8 — Style Guide for Python Code», section «When to Use Trailing Commas». <https://peps.python.org/pep-0008/#when-to-use-trailing-commas>
+6. LineReach, the tool's assumptions `docs/ASSUMPTIONS.md`, A7 "Road speeds are a setting". <https://github.com/ElviraGD-lab/linereach/blob/main/docs/ASSUMPTIONS.md>
+7. Python Software Foundation, "The Python Tutorial", 4.3 The range() Function. <https://docs.python.org/3/tutorial/controlflow.html#the-range-function>
+8. G. van Rossum, B. Warsaw, A. Coghlan, "PEP 8 — Style Guide for Python Code", section "When to Use Trailing Commas". <https://peps.python.org/pep-0008/#when-to-use-trailing-commas>
 9. Real Decreto 1428/2003, Reglamento General de Circulación, consolidated text, articles 48 and 50. BOE-A-2003-23514. <https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514>
-10. Python Software Foundation, «What's New In Python 3.7»: insertion order in a dictionary declared part of the language. <https://docs.python.org/3/whatsnew/3.7.html>
+10. Python Software Foundation, "What's New In Python 3.7": insertion order in a dictionary declared part of the language. <https://docs.python.org/3/whatsnew/3.7.html>

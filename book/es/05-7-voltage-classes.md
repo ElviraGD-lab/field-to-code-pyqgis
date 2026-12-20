@@ -94,7 +94,7 @@ No hay datos nuevos: trabajamos con la capa de líneas BTN (edición del 26.06.2
 
 En OpenStreetMap, la clave `power=line` puede llevar una precisión, `line`: el valor `busbar` es una barra colectora, y `bay`, una posición, que une el circuito que entra con las barras colectoras [3]. Lo uno y lo otro son conductores dentro de una subestación, no líneas entre apoyos. En el diario de registro del LineReach study anotamos que esos conductores no los tomamos, y que su número lo damos en el informe [5].
 
-¿Dónde buscar esa clave? Todas las etiquetas de la línea, salvo `power` y `voltage`, están en el campo `other_tags` como un solo texto. Miramos una línea:
+¿Dónde buscar esa clave? Las etiquetas que no tienen un campo propio en la capa están en el campo `other_tags` como un solo texto. El script de líneas OSM copió `power` y `voltage` a campos propios, pero en `other_tags` también se quedaron. Miramos una línea:
 
 ```python
 lines_osm.getFeature(2)["other_tags"]
@@ -239,7 +239,7 @@ core.parse_voltage("12000;30000")
 12.0
 ```
 
-Todavía 12. Python leyó el módulo una sola vez, al hacer `import`, y guarda en memoria la versión antigua. Para que lea el archivo de nuevo hace falta `importlib.reload`:
+Todavía 12. Python leyó el módulo una sola vez, al hacer `import`, y guarda en memoria la versión antigua. Para que lea el archivo de nuevo hace falta el ya conocido `importlib.reload`:
 
 ```python
 import importlib
@@ -286,7 +286,7 @@ ValueError: invalid literal for int() with base 10: 'medium'
 
 La función se detiene: `int` no puede hacer un número con la palabra `medium`. Y está bien. El núcleo no debe inventarse una tensión en silencio. Pero quien llama al núcleo para todas las líneas no debe detenerse en la primera línea así, sino reunir todos los valores ilegibles y mostrarlos.
 
-Para eso están `try` y `except`: «inténtalo; si ocurre tal error, haz esto otro»:
+Para eso tenemos el par ya conocido `try` y `except`: «inténtalo; si ocurre tal error, haz esto otro»:
 
 ```python
 unreadable = []
@@ -805,7 +805,7 @@ En los mismos apoyos pueden ir varios circuitos de distinta tensión. OpenStreet
 
 ## Secretos del programador
 
-**Si se puede no fiarse del orden, mejor no fiarse.** La regla «el mayor primero» la cumplen personas, y `max` lo cumple Python. Un código que toma el mayor por su cuenta no se equivoca, ni siquiera cuando se ha equivocado quien mapea.
+**No dependemos del orden si podemos prescindir de él.** La regla «el mayor primero» la cumplen personas, y `max` lo cumple Python. Un código que toma el mayor por su cuenta no se equivoca, ni siquiera cuando se ha equivocado quien mapea.
 
 **El núcleo se detiene, quien llama decide.** `parse_voltage` se detiene con toda honradez ante la palabra `medium`. La decisión «no detenerse, sino reunir en una lista» la toma el código que recorre toda la capa, con `try` / `except`. Así la regla sigue siendo estricta, y el informe, completo.
 
@@ -820,8 +820,6 @@ En los mismos apoyos pueden ir varios circuitos de distinta tensión. OpenStreet
 | clase de tensión | un grupo de líneas según su tensión; en la BTN, los códigos 01–04 |
 | circuito (de una línea) | una línea trifásica sobre los apoyos; en los mismos apoyos puede haber varios |
 | barra colectora, posición (`line=busbar`, `line=bay`) | conductores dentro de una subestación, no líneas entre apoyos |
-| `try` / `except ValueError` | intentar ejecutar algo; si ocurre un `ValueError`, hacer otra cosa y seguir |
-| `importlib.reload(módulo)` | volver a leer un módulo del archivo después de corregirlo |
 | `zip(lista1, lista2)` | recorrer dos listas por parejas: el primero con el primero, el segundo con el segundo |
 | `getFeature(número)` | un objeto de la capa por su número |
 | `texto in otro_texto` | si el primer texto está dentro del segundo: `True` o `False` |

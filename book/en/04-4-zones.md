@@ -997,7 +997,7 @@ Length divided by speed gives hours, and multiplying by 60 gives minutes; `:.0f`
 ## Notes and sources
 
 1. QGIS Python API 4.4, `QgsProcessingRegistry`: `algorithms`, `algorithmById`. <https://qgis.org/pyqgis/4.4/core/QgsProcessingRegistry.html>
-2. QGIS User Guide 4.4, «Using processing algorithms from the console»: the list of algorithms from the registry, `processing.algorithmHelp`, `processing.run` with a dictionary of parameters and a dictionary of results, the value `'memory:'`. <https://docs.qgis.org/4.4/en/docs/user_manual/processing/console.html> (accessed 12.12.2026).
+2. QGIS User Guide 4.4, "Using processing algorithms from the console": the list of algorithms from the registry, `processing.algorithmHelp`, `processing.run` with a dictionary of parameters and a dictionary of results, the value `'memory:'`. <https://docs.qgis.org/4.4/en/docs/user_manual/processing/console.html> (accessed 12.12.2026).
 3. QGIS Python API 4.4, `QgsGeometry`: `buffer`, `contains`, `area`, `length`. <https://qgis.org/pyqgis/4.4/core/QgsGeometry.html>
 4. Open Geospatial Consortium, GeoPackage: an open, platform-independent, portable, self-describing format for transferring geospatial data. <https://www.geopackage.org/> (accessed 12.12.2026).
 5. QGIS User Guide 4.4, Processing algorithms: Package layers (the parameter `OVERWRITE`), Buffer, Extract by expression. <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/database.html> ; <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectorgeometry.html> ; <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectorselection.html> (accessed 12.12.2026).

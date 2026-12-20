@@ -69,7 +69,7 @@ query -> answer in JSON  ->   building + code of the parish   ->     parish + co
 | Приходы Lena | IDEAS, Principado de Asturias: служба карт «UnidadesAdministrativas», слой «Parroquias» | состояние службы в день запроса | EPSG:25830 (так мы просим у службы) | запрос ниже |
 | Жилые здания | слой жилых зданий из файла зданий | выпуск кадастра 21.08.2026 | EPSG:25830 | уже в проекте QGIS |
 
-Слой приходов, по его описанию, сделан для статистики и не является официальной границей; его пересматривают раз в год [1]. Для нашей задачи это то, что нужно: мы складываем жилища по частям муниципалитета, а не решаем, чья земля. Лицензия у службы — CC BY 4.0, подпись та же, что у границы:
+Слой приходов, по его описанию, сделан для статистики и не является официальной границей; его пересматривают раз в год [1]. Для нашей задачи это то, что нужно: мы складываем жилища по частям муниципалитета, а не решаем, чья земля. Лицензия у службы — CC BY 4.0, подпись та же, что у границы, только без добавки про IGN: правообладатель слоя Parroquias — сам Principado [1]:
 
 ```
 Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026)
@@ -650,10 +650,10 @@ len([f for f in buildings.getFeatures() if pola.intersects(f.geometry())]), sum(
 Итоги видно и на карте. Раскрасим слой приходов по полю `sum`: двойной щелчок по слою `parishes`, вкладка **Symbology**, вместо **Single Symbol** выбираем **Graduated**, в **Value** — `sum`, нажимаем **Classify** и **OK**. Подписи — вкладка **Labels**, **Single Labels**, в **Value** — `sum`.
 
 ```{figure} ../images/ch05-09-parishes.png
-:alt: Слой приходов Lena в проекте QGIS, цвет и подпись каждого прихода — число жилищ в нём (поле `sum`); вокруг — зона 1 км и линии трёх карт. Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21; Obra derivada de BTN 2026 CC-BY 4.0 ign.es; © OpenStreetMap contributors
+:alt: Слой приходов Lena в проекте QGIS, цвет и подпись каждого прихода — число жилищ в нём (поле `sum`); вокруг — зона 1 км и линии трёх карт. Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Líneas eléctricas, Mapa Topográfico de Asturias 1:5.000, vuelo 2003); límites municipales: Instituto Geográfico Nacional (IGN); Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21; Obra derivada de BTN 2026 CC-BY 4.0 ign.es; © OpenStreetMap contributors
 :width: 80%
 
-Слой приходов Lena в проекте QGIS, цвет и подпись каждого прихода — число жилищ в нём (поле `sum`); вокруг — зона 1 км и линии трёх карт. Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21; Obra derivada de BTN 2026 CC-BY 4.0 ign.es; © OpenStreetMap contributors.
+Слой приходов Lena в проекте QGIS, цвет и подпись каждого прихода — число жилищ в нём (поле `sum`); вокруг — зона 1 км и линии трёх карт. Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Líneas eléctricas, Mapa Topográfico de Asturias 1:5.000, vuelo 2003); límites municipales: Instituto Geográfico Nacional (IGN); Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21; Obra derivada de BTN 2026 CC-BY 4.0 ign.es; © OpenStreetMap contributors.
 ```
 
 ## Записываем запрос в реестр данных

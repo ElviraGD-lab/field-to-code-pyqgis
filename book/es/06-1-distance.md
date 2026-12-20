@@ -642,7 +642,7 @@ Guardamos el proyecto (**Project → Save**). En la segunda ejecución, la últi
 
 Cómo leer estas cifras. Son cifras exploratorias de Lena: según el plan del LineReach study, no cuentan como prueba. En 2244 edificios, la línea más cercana es del mapa BTN, y en 1939, del mapa de OpenStreetMap: hacen falta los dos mapas. En la mayoría de los edificios, la línea más cercana es de distribución, de la clase `01`, de menos de 100 kV: así tiene que ser, porque son precisamente esas líneas las que llegan a las casas. En 321 edificios, la línea más cercana es una línea de OpenStreetMap sin etiqueta de tensión, y su clase es desconocida.
 
-La clase no está anotada por adorno. Medimos hasta el eje de la línea, y los conductores van a ambos lados de él. En las líneas de 220 y 400 kV, el conductor exterior puede estar a varios metros del eje, más que el error del mapa BTN. Así que, en esos edificios, la distancia real al conductor es menor que la nuestra (supuesto A2 [1]). Mientras no haya una corrección por la anchura de la cruceta, damos los totales por clases, y en ellos se ve a cuántos edificios afecta: las clases `03` y `04` suman 796 edificios.
+La clase no está anotada por adorno. Medimos hasta el eje de la línea, y los conductores van a ambos lados de él. En las líneas de 220 y 400 kV, el conductor exterior puede estar a varios metros del eje, más lejos que el error medio cuadrático del mapa BTN, 3 metros; así está anotado en el supuesto A2, y todavía no tenemos una fuente documental del ancho de las crucetas. Así que, en esos edificios, la distancia real al conductor es menor que la nuestra (supuesto A2 [1]). Mientras no haya una corrección por la anchura de la cruceta, damos los totales por clases, y en ellos se ve a cuántos edificios afecta: las clases `03` y `04` suman 796 edificios.
 
 ## Comprobamos el resultado por una segunda vía
 
@@ -758,7 +758,7 @@ La mayor diferencia es medio centímetro. Es el redondeo al centímetro al escri
 
 ## Dato curioso
 
-El campo `distance_m` guarda centímetros, y la herramienta de QGIS ha calculado las distancias con precisión de milmillonésimas de metro. Ni lo uno ni lo otro dice nada de la precisión de los propios datos. El mapa BTN declara un error de posición de hasta 5 metros [4], y una línea de OpenStreetMap no es más precisa. Por eso, una casa a 8 metros y otra a 12 metros de la línea del mapa pueden estar sobre el terreno a la misma distancia. Esa es la razón por la que la herramienta reparte los edificios no por metros, sino por intervalos de distancia, y el primer intervalo va de 0 a 10 metros.
+El campo `distance_m` guarda centímetros, y la herramienta de QGIS ha calculado las distancias con precisión de milmillonésimas de metro. Ni lo uno ni lo otro dice nada de la precisión de los propios datos. El mapa BTN declara un error máximo de posición de 5 metros [4], y las líneas de OpenStreetMap no tienen ninguna precisión declarada. Por eso, una casa a 8 metros y otra a 12 metros de la línea del mapa pueden estar sobre el terreno a la misma distancia. Esa es la razón por la que la herramienta reparte los edificios no por metros, sino por intervalos de distancia, y el primer intervalo va de 0 a 10 metros.
 
 ## Secretos del programador
 
@@ -880,6 +880,6 @@ El nombre va en mayúsculas, como lo escribe el servicio; `returnCountOnly=true`
 
 1. LineReach, documento de supuestos `docs/ASSUMPTIONS.md`: A2 (distancia al eje de la línea, y no al conductor exterior) y A3 (la línea del mapa está a unos metros de la real). <https://github.com/ElviraGD-lab/linereach/blob/main/docs/ASSUMPTIONS.md>
 2. QGIS Python API 4.4, `QgsGeometry.distance`: la distancia mínima entre dos geometrías. <https://qgis.org/pyqgis/4.4/core/QgsGeometry.html> ; `QgsSpatialIndex`. <https://qgis.org/pyqgis/4.4/core/QgsSpatialIndex.html> ; `QgsVectorDataProvider.changeAttributeValues`. <https://qgis.org/pyqgis/4.4/core/QgsVectorDataProvider.html> (consultado el 19.12.2026).
-3. QGIS User Guide 4.4, Processing algorithms, Vector analysis: Join attributes by nearest. <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectoranalysis.html> (consultado el 19.12.2026).
+3. QGIS User Guide 4.4, Processing algorithms, Vector general: Join attributes by nearest. <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectorgeneral.html#join-attributes-by-nearest> (consultado el 19.12.2026).
 4. Instituto Geográfico Nacional, «Base Topográfica Nacional (BTN)… Especificaciones»: precisión de posición, clases de tensión 0710 L. <https://www.ign.es/resources/docs/IGNCnig/BTN/ESPBTN.pdf> (consultado el 13.12.2026).
 5. Las respuestas del código las obtuvimos el 19.12.2026 en QGIS 4.4.0 (macOS) con la capa de edificios residenciales (catastro, edición del 21.08.2026), la capa de líneas BTN (edición del 26.06.2026) y la capa de líneas OSM (datos hasta el 13.12.2026).

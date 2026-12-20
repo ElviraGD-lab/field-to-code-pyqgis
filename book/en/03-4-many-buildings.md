@@ -758,7 +758,7 @@ int(voltage_tag.split(";")[0]) / 1000
 
 1. LineReach, bands file `config/distance_bands.csv`; to compare: <https://github.com/ElviraGD-lab/linereach/blob/main/config/distance_bands.csv>
 2. LineReach, the tool's specification `docs/SPEC.md`, the section on the calculation (the band rule); to compare: <https://github.com/ElviraGD-lab/linereach/blob/main/docs/SPEC.md>
-3. Python Software Foundation, «The Python Tutorial», 3.1.3 Lists and 5.1 More on Lists (`append`), 5.1.3 List Comprehensions. <https://docs.python.org/3/tutorial/introduction.html#lists> ; <https://docs.python.org/3/tutorial/datastructures.html#more-on-lists> ; <https://docs.python.org/3/tutorial/datastructures.html#list-comprehensions>
-4. Python Software Foundation, «The Python Tutorial», 4.2 for Statements. <https://docs.python.org/3/tutorial/controlflow.html#for-statements>
-5. Python Software Foundation, «Built-in Functions»: `len`, `min`, `max`, `sorted`, `sum`. <https://docs.python.org/3/library/functions.html>
+3. Python Software Foundation, "The Python Tutorial", 3.1.3 Lists and 5.1 More on Lists (`append`), 5.1.3 List Comprehensions. <https://docs.python.org/3/tutorial/introduction.html#lists> ; <https://docs.python.org/3/tutorial/datastructures.html#more-on-lists> ; <https://docs.python.org/3/tutorial/datastructures.html#list-comprehensions>
+4. Python Software Foundation, "The Python Tutorial", 4.2 for Statements. <https://docs.python.org/3/tutorial/controlflow.html#for-statements>
+5. Python Software Foundation, "Built-in Functions": `len`, `min`, `max`, `sorted`, `sum`. <https://docs.python.org/3/library/functions.html>
 6. OpenStreetMap Wiki, Key:voltage (the rule "highest voltage first", for exercise 3). <https://wiki.openstreetmap.org/wiki/Key:voltage>

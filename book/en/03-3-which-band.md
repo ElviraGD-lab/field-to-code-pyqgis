@@ -745,10 +745,10 @@ print(strip_132kv)
 
 1. LineReach, bands file `config/distance_bands.csv`; to compare: <https://github.com/ElviraGD-lab/linereach/blob/main/config/distance_bands.csv>
 2. LineReach, the tool's specification `docs/SPEC.md`, the section on the calculation (the band rule); to compare: <https://github.com/ElviraGD-lab/linereach/blob/main/docs/SPEC.md>
-3. Python Software Foundation, «The Python Tutorial», 4.1 if Statements. <https://docs.python.org/3/tutorial/controlflow.html#if-statements>
-4. Python Software Foundation, «The Python Tutorial», 5.7 More on Conditions (chained comparisons, `and`, `or`, `not`, short-circuit evaluation). <https://docs.python.org/3/tutorial/datastructures.html#more-on-conditions>
-5. Python Software Foundation, «The Python Language Reference», 6.10 Comparisons and 6.11 Boolean operations. <https://docs.python.org/3/reference/expressions.html#comparisons> ; <https://docs.python.org/3/reference/expressions.html#boolean-operations>
-6. Python Software Foundation, «Built-in Constants» (`None`) and «Built-in Types», Boolean Type — `bool` («bool is a subclass of int»). <https://docs.python.org/3/library/constants.html> ; <https://docs.python.org/3/library/stdtypes.html#boolean-type-bool>
+3. Python Software Foundation, "The Python Tutorial", 4.1 if Statements. <https://docs.python.org/3/tutorial/controlflow.html#if-statements>
+4. Python Software Foundation, "The Python Tutorial", 5.7 More on Conditions (chained comparisons, `and`, `or`, `not`, short-circuit evaluation). <https://docs.python.org/3/tutorial/datastructures.html#more-on-conditions>
+5. Python Software Foundation, "The Python Language Reference", 6.10 Comparisons and 6.11 Boolean operations. <https://docs.python.org/3/reference/expressions.html#comparisons> ; <https://docs.python.org/3/reference/expressions.html#boolean-operations>
+6. Python Software Foundation, "Built-in Constants" (`None`) and "Built-in Types", Boolean Type — `bool` ("bool is a subclass of int"). <https://docs.python.org/3/library/constants.html> ; <https://docs.python.org/3/library/stdtypes.html#boolean-type-bool>
 7. PEP 8 — Style Guide for Python Code: Indentation; Programming Recommendations (comparison with `None` using `is`). <https://peps.python.org/pep-0008/#indentation> ; <https://peps.python.org/pep-0008/#programming-recommendations>
-8. Real Decreto 223/2008, ITC-LAT 07: § 1.2, table 1; § 5.2, table 15 (for exercise 3). <https://www.boe.es/eli/es/rd/2008/02/15/223/con> ; checked against the text of the regulation in «Guía Técnica de Aplicación ITC-LAT 07», edition 2, 2019, pp. 2–3 and 49.
-9. Encyclopaedia Britannica, «George Boole». <https://www.britannica.com/biography/George-Boole> ; Stanford Encyclopedia of Philosophy, «George Boole». <https://plato.stanford.edu/entries/boole/>
+8. Real Decreto 223/2008, ITC-LAT 07: § 1.2, table 1; § 5.2, table 15 (for exercise 3). <https://www.boe.es/eli/es/rd/2008/02/15/223/con> ; checked against the text of the regulation in "Guía Técnica de Aplicación ITC-LAT 07", edition 2, 2019, pp. 2–3 and 49.
+9. Encyclopaedia Britannica, "George Boole". <https://www.britannica.com/biography/George-Boole> ; Stanford Encyclopedia of Philosophy, "George Boole". <https://plato.stanford.edu/entries/boole/>

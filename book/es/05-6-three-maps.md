@@ -381,7 +381,7 @@ Qué se ve:
 
 - **Los que mejor coinciden son la BTN y OpenStreetMap**: el 84–87 % a 10 metros o menos, en los dos sentidos.
 - **IDEAS coincide peor con los demás, y de forma asimétrica.** De la BTN a IDEAS, el 82,0 %, y de IDEAS a la BTN, solo el 72,6 %. Así que IDEAS tiene muchas líneas que no están en la BTN: 69,5 km. Y líneas de la BTN que no están en IDEAS hay menos: 40,0 km.
-- **Por qué es así no se puede decir con estas cifras.** La tabla solo dice dónde no coinciden los mapas, no quién tiene razón. El mapa de IDEAS es del vuelo de 2003, y los otros dos, de 2026: una línea construida después de 2003 solo está en los mapas nuevos, y una desmontada desde entonces puede seguir solo en IDEAS. Además, en los supuestos de la herramienta anotamos que IDEAS no conoce la tensión y puede incluir líneas de pueblo sobre postes [4]. Cuál de las causas actúa se comprueba en la ortofoto, con una muestra de los sitios donde los mapas no coinciden.
+- **Por qué es así no se puede decir con estas cifras.** La tabla solo dice dónde no coinciden los mapas, no quién tiene razón. El mapa de IDEAS está dibujado con el vuelo de 2003, y los otros dos son ediciones de 2026: una línea construida después de 2003 solo está en los mapas nuevos, y una desmontada desde entonces puede seguir solo en IDEAS. Además, en los supuestos de la herramienta anotamos que IDEAS no conoce la tensión y puede incluir líneas de pueblo sobre postes [4]. Cuál de las causas actúa se comprueba en la ortofoto, con una muestra de los sitios donde los mapas no coinciden.
 
 Son cifras exploratorias de Lena: según el plan del LineReach study, no cuentan como prueba [3].
 
@@ -557,7 +557,7 @@ Las mismas cifras que en la consola. El script no guarda nada en un archivo: res
 
 ## Dato curioso
 
-Los tres mapas de Lena están dibujados en momentos distintos. IDEAS 1:5000, con el vuelo de 2003 [6]; la BTN, con la edición de junio de 2026; OpenStreetMap, con datos hasta el 13 de diciembre de 2026. Entre el mapa más antiguo y el más nuevo hay 23 años: en ese tiempo una línea se puede construir, trasladar, soterrar o desmontar del todo. Por eso, que los mapas no coincidan no siempre es un error de uno de ellos. A veces son simplemente fechas distintas, y los dos mapas tienen razón, cada uno en su fecha.
+Los tres mapas de Lena están dibujados en momentos distintos. IDEAS 1:5000, con el vuelo de 2003 [6]; la BTN, con la edición de junio de 2026; OpenStreetMap, con datos hasta el 13 de diciembre de 2026. Entre el vuelo de IDEAS y las ediciones de los otros dos mapas hay 23 años: en ese tiempo una línea se puede construir, trasladar, soterrar o desmontar del todo. Por eso, que los mapas no coincidan no siempre es un error de uno de ellos. A veces son simplemente fechas distintas, y los dos mapas tienen razón, cada uno en su fecha.
 
 ## Secretos del programador
 
@@ -577,11 +577,9 @@ Los tres mapas de Lena están dibujados en momentos distintos. IDEAS 1:5000, con
 | diccionario de capas | un diccionario en el que la clave es el nombre corto del mapa, y el valor, la propia capa de QGIS |
 | tupla (tuple) | varios valores reunidos en uno, entre paréntesis: `("BTN", "OSM")` |
 | `for a, b in lista_de_parejas:` | un bucle que reparte cada pareja en dos nombres a la vez |
-| `!=` | «distinto de» |
 | `{clave: valor for ... in ...}` | un diccionario montado igual que una lista entre corchetes |
 | `{texto:14}` en una f-string | imprimir el texto con una anchura de 14 caracteres |
 | `{número:.1%}` en una f-string | imprimir una proporción como porcentaje con una cifra decimal |
-| buffer | una franja de la anchura indicada alrededor de los objetos |
 
 ## Si algo falla
 

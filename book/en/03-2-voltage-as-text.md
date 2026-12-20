@@ -593,8 +593,8 @@ In quotation marks it is text, `str`. Digits without a point are a whole number,
 
 1. OpenStreetMap, the pages of the lines in Lena: <https://www.openstreetmap.org/way/192643724> , <https://www.openstreetmap.org/way/190088587> , <https://www.openstreetmap.org/way/1071447457> , <https://www.openstreetmap.org/way/189699061> (tags checked 04.12.2026). Data © OpenStreetMap contributors, licence ODbL 1.0: <https://www.openstreetmap.org/copyright>
 2. OpenStreetMap Wiki, Key:voltage. <https://wiki.openstreetmap.org/wiki/Key:voltage> (accessed 04.12.2026).
-3. Python Software Foundation, «The Python Tutorial», 3.1.2 Text. <https://docs.python.org/3/tutorial/introduction.html#text>
-4. Python Software Foundation, «The Python Tutorial», 3.1.3 Lists. <https://docs.python.org/3/tutorial/introduction.html#lists>
-5. Python Software Foundation, «Built-in Functions» (`int`, `str`) and «Built-in Types», `str.split`. <https://docs.python.org/3/library/functions.html> ; <https://docs.python.org/3/library/stdtypes.html#str.split>
-6. Python Software Foundation, «The Python Tutorial», 7.1.1 Formatted String Literals. <https://docs.python.org/3/tutorial/inputoutput.html#formatted-string-literals>
-7. Real Decreto 223/2008, ITC-LAT 07: § 1.2, table 1; § 5.2, table 15 (for exercise 2). <https://www.boe.es/eli/es/rd/2008/02/15/223/con> ; checked against the text of the regulation in «Guía Técnica de Aplicación ITC-LAT 07», edition 2, 2019, pp. 2–3 and 49.
+3. Python Software Foundation, "The Python Tutorial", 3.1.2 Text. <https://docs.python.org/3/tutorial/introduction.html#text>
+4. Python Software Foundation, "The Python Tutorial", 3.1.3 Lists. <https://docs.python.org/3/tutorial/introduction.html#lists>
+5. Python Software Foundation, "Built-in Functions" (`int`, `str`) and "Built-in Types", `str.split`. <https://docs.python.org/3/library/functions.html> ; <https://docs.python.org/3/library/stdtypes.html#str.split>
+6. Python Software Foundation, "The Python Tutorial", 7.1.1 Formatted String Literals. <https://docs.python.org/3/tutorial/inputoutput.html#formatted-string-literals>
+7. Real Decreto 223/2008, ITC-LAT 07: § 1.2, table 1; § 5.2, table 15 (for exercise 2). <https://www.boe.es/eli/es/rd/2008/02/15/223/con> ; checked against the text of the regulation in "Guía Técnica de Aplicación ITC-LAT 07", edition 2, 2019, pp. 2–3 and 49.

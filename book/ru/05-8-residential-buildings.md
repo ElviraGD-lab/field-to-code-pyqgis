@@ -68,7 +68,7 @@ cadastre archive (ZIP)          layer of buildings              residential buil
 | Здания Lena: контур, использование, число жилищ | Dirección General del Catastro, набор INSPIRE Buildings | выпуск от 21.08.2026 | EPSG:25830 | служба скачивания кадастра, скачиваем ниже |
 | Граница Lena | слой границы из файла границ | наш файл | EPSG:25830 | уже в проекте QGIS |
 
-Условия кадастра стоят в реестре данных. Для нас важны три: результаты показывать можно, исходные файлы раздавать нельзя никаким способом, и наш результат нельзя называть «información catastral» [2]. Подписи лицензия не требует, но мы всё равно называем источник, так, чтобы было видно, что это наш результат из данных кадастра:
+Условия кадастра стоят в реестре данных. Для нас важны три: результаты показывать можно, исходные файлы раздавать нельзя никаким способом, и наш результат нельзя называть «información catastral» [2]. Сама лицензия подписи не требует, но в ленте ATOM у каждого набора записано условие: упоминать Dirección General del Catastro как автора и владельца информации [10]. Поэтому мы называем источник так, чтобы было видно, что это наш результат из данных кадастра:
 
 ```
 Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21
@@ -82,7 +82,7 @@ Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21
 
 <https://www.catastro.hacienda.gob.es/INSPIRE/buildings/33/ES.SDGC.bu.atom_33.xml>
 
-Число `33` в адресе — номер провинции. Открываем этот адрес в браузере. Браузер покажет текст с метками в угловых скобках: так выглядит XML. Ищем в нём Lena (**Cmd+F** на macOS, **Ctrl+F** на Windows и Linux) по коду `33033`. Это тот же пятизначный код Lena, по которому мы искали её границу.
+Число `33` в адресе — номер провинции. Открываем этот адрес в браузере. Браузер покажет текст с метками в угловых скобках: так выглядит XML. Ищем в нём Lena (**Cmd+F** на macOS, **Ctrl+F** на Windows и Linux) по коду `33033`. У Lena код в ленте кадастра совпадает с кодом INE, по которому мы искали её границу. Так бывает не всегда: Oviedo (код INE 33044) записан в ленте как `33900-OVIEDO` [10].
 
 У Lena в ленте три строки, которые нам нужны:
 
@@ -818,7 +818,7 @@ git push
 
 ## Проверьте на своих данных
 
-Для другого муниципалитета Испании в скрипте зданий меняется одна строка, `municipality_code`. Сначала находим свою провинцию: её номер — первые две цифры кода муниципалитета, и тот же номер стоит в адресе ленты вместо `33`. В ленте ищем свой код, смотрим дату выпуска и скачиваем архив в `data`.
+Для другого муниципалитета Испании в скрипте зданий меняется одна строка, `municipality_code`. Число в адресе ленты — номер территориального офиса кадастра, а не всегда провинции. В Asturias офисов два: 33 (Oviedo) и 52 (Gijón: Carreño, Colunga, Gijón, Gozón и Villaviciosa). Все офисы перечислены в общей ленте <https://www.catastro.hacienda.gob.es/INSPIRE/buildings/ES.SDGC.BU.atom.xml>. В ленте своего офиса ищем муниципалитет по названию и берём код из ленты: у кадастра он не всегда равен коду INE. Смотрим дату выпуска и скачиваем архив в `data`.
 
 Посмотрите на три строки, которые печатает скрипт.
 
@@ -909,9 +909,10 @@ round(boundary_geometry.area() / 1_000_000, 1)
 1. Dirección General del Catastro, «Servicios INSPIRE de Cartografía Catastral»: ATOM de Edificios (BU), скачивание полными наборами по муниципалитетам, обновление два раза в год. <https://www.catastro.hacienda.gob.es/webinspire/index.html> ; лента провинции 33: <https://www.catastro.hacienda.gob.es/INSPIRE/buildings/33/ES.SDGC.bu.atom_33.xml> (открыто 18.12.2026; запись «33033-LENA buildings», updated 2026-08-21).
 2. Dirección General del Catastro, «Licencia de acceso y uso de los servicios y conjuntos de datos INSPIRE de la Dirección General del Catastro», версия 1.0, июль 2016. <https://www.catastro.hacienda.gob.es/webinspire/documentos/Licencia.pdf>
 3. GDAL documentation, «GDAL Virtual File Systems»: `/vsizip/`. <https://gdal.org/en/stable/user/virtual_file_systems.html> (открыто 18.12.2026).
-4. P. Gómez Domínguez, «Conjunto de datos de edificios (BU) en la Dirección General del Catastro», JIIDE 2017: значения поля `currentUse`. <https://www.idee.es/resources/presentaciones/JIIDE17/Apresentacoes_JIIDE2017_Conjunto_datos_edificios_BU_en_la_Direccion_General_del_Catastro_Pablo_Gomez_Dominguez.pdf>
+4. P. Gómez, A. Velasco, J. M. Olivares, F. Serrano (Dirección General del Catastro), «Conjunto de datos de edificios (BU) en la Dirección General del Catastro», JIIDE 2017: значения поля `currentUse`. <https://www.idee.es/resources/presentaciones/JIIDE17/Apresentacoes_JIIDE2017_Conjunto_datos_edificios_BU_en_la_Direccion_General_del_Catastro_Pablo_Gomez_Dominguez.pdf>
 5. LineReach study, регистрация на OSF: план анализа, раздел 11 (здания: жилое использование; жилое здание без жилищ остаётся и даёт ноль). <https://doi.org/10.17605/OSF.IO/2CF6X>
 6. Ответы кода получены у нас 18.12.2026 в QGIS 4.4.0 (macOS) на архиве кадастра Lena выпуска 21.08.2026 и на файле границ.
 7. Gobierno del Principado de Asturias, SITPA-IDEAS, служба «UnidadesAdministrativas», слой «Concejos», описание слоя (Copyright Text: Instituto Geográfico Nacional). <https://sig.asturias.es/servicios/rest/services/UnidadesAdministrativas/MapServer/layers> (открыто 18.12.2026).
 8. QGIS User Guide 4.4, Processing algorithms, Vector geometry: Promote to multipart; Vector table: Retain fields. <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectorgeometry.html> ; <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectortable.html> (открыто 18.12.2026).
 9. QGIS Python API 4.4, `QgsVectorLayer.aggregate`. <https://qgis.org/pyqgis/4.4/core/QgsVectorLayer.html> (открыто 18.12.2026).
+10. Dirección General del Catastro, ленты ATOM зданий (BU): территориальный офис 33 (Oviedo), поле `rights` («…as long as that the D. G. of the Cadastre (Ministry of Finance) is mentioned as author and owner of the information»), записи `33033-LENA` и `33900-OVIEDO`; общая лента со всеми офисами. <https://www.catastro.hacienda.gob.es/INSPIRE/buildings/33/ES.SDGC.bu.atom_33.xml> ; <https://www.catastro.hacienda.gob.es/INSPIRE/buildings/ES.SDGC.BU.atom.xml> (открыто 20.12.2026).

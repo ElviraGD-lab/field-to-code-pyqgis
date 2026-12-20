@@ -381,7 +381,7 @@ What we see:
 
 - **BTN and OpenStreetMap agree best**: 84–87% within 10 metres in both directions.
 - **IDEAS agrees with the others less well, and not symmetrically.** From BTN to IDEAS it is 82.0%, but from IDEAS to BTN only 72.6%. So IDEAS has many lines that BTN does not: 69.5 km. BTN lines missing from IDEAS are fewer: 40.0 km.
-- **Why, these numbers cannot tell.** The table says only where the maps disagree, not which one is right. The IDEAS map was surveyed in 2003, the other two date from 2026: a line built after 2003 is only on the new maps, and a line removed since then may remain only on IDEAS. And in the assumptions of the tool we recorded that IDEAS does not know the voltage and may include village lines on poles [4]. Which cause is at work is checked on the orthophoto, on a sample of the places where the maps disagree.
+- **Why, these numbers cannot tell.** The table says only where the maps disagree, not which one is right. The IDEAS map is drawn from the 2003 flight, the other two are 2026 releases: a line built after 2003 is only on the new maps, and a line removed since then may remain only on IDEAS. And in the assumptions of the tool we recorded that IDEAS does not know the voltage and may include village lines on poles [4]. Which cause is at work is checked on the orthophoto, on a sample of the places where the maps disagree.
 
 These are exploratory numbers for Lena: under the plan of the LineReach study they do not count as proof [3].
 
@@ -557,7 +557,7 @@ The same numbers as in the console. The script saves nothing to a file: it answe
 
 ## Did you know
 
-The three maps of Lena were drawn at different times. IDEAS 1:5000 comes from the 2003 survey [6], BTN is the release of June 2026, OpenStreetMap has data up to 13 December 2026. Between the oldest and the newest map there are 23 years: in that time a line can be built, moved, put underground or removed altogether. So a disagreement between maps is not always an error in one of them. Sometimes it is just different dates, and both maps are right, each for its own date.
+The three maps of Lena were drawn at different times. IDEAS 1:5000 comes from the 2003 survey [6], BTN is the release of June 2026, OpenStreetMap has data up to 13 December 2026. Between the IDEAS flight and the releases of the other two maps there are 23 years: in that time a line can be built, moved, put underground or removed altogether. So a disagreement between maps is not always an error in one of them. Sometimes it is just different dates, and both maps are right, each for its own date.
 
 ## Programmer's secrets
 
@@ -577,11 +577,9 @@ The three maps of Lena were drawn at different times. IDEAS 1:5000 comes from th
 | dictionary of layers | a dictionary where the key is the short name of a map and the value is the QGIS layer itself |
 | tuple | several values put together into one, in round brackets: `("BTN", "OSM")` |
 | `for a, b in pair_list:` | a loop that unpacks each pair into two names at once |
-| `!=` | "not equal" |
 | `{key: value for ... in ...}` | a dictionary built the same way as a list in square brackets |
 | `{text:14}` in an f-string | print the text 14 characters wide |
 | `{number:.1%}` in an f-string | print a share as a percentage with one decimal place |
-| buffer | a strip of a given width around features |
 
 ## If something goes wrong
 
