@@ -56,3 +56,5 @@ The book is being written now: new lessons appear as the project moves forward. 
 - [Residential buildings from the cadastre](05-8-residential-buildings.md)
 - [Parishes and the sums check](05-9-parishes.md)
 - [Distance from the wall of a building to the line](06-1-distance.md)
+- [Distance bands and the table by parish](06-2-bands-table.md)
+- [Band colours on the map](06-3-band-colours.md)

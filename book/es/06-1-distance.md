@@ -1,7 +1,5 @@
 ---
 title: "La distancia de la pared del edificio a la línea"
-site:
-  hide_footer_links: true
 ---
 
 ## Dónde lo dejamos

@@ -126,7 +126,7 @@ project_folder
 ```
 
 ```
-PosixPath('/Users/admin/projects/field-to-code-pyqgis-ru/linereach_lena')
+PosixPath('/Users/<name>/linereach_lena')
 ```
 
 On another computer the path will be different, for example `/Users/<name>/linereach_lena`: we keep both folders inside the folder with the book's files, while normally they lie in the home folder. All that matters is that the tool folder and the workspace lie side by side. `PosixPath` is how `Path` looks on macOS and Linux. On Windows it will be `WindowsPath('C:/...')` (from the documentation, not tested on our computer). From here on the code is the same on all systems.
@@ -146,7 +146,7 @@ project_folder.parent
 ```
 
 ```
-PosixPath('/Users/admin/projects/field-to-code-pyqgis-ru')
+PosixPath('/Users/<name>')
 ```
 
 `name` is the last part of the address, `parent` the folder in which it lies. Normally `parent` is the home folder. The tool folder lies next to the workspace, that is, inside the same `parent`. We build the address of the bands file:
@@ -157,7 +157,7 @@ bands_file
 ```
 
 ```
-PosixPath('/Users/admin/projects/field-to-code-pyqgis-ru/linereach/config/distance_bands.csv')
+PosixPath('/Users/<name>/linereach/config/distance_bands.csv')
 ```
 
 The slash `/` between the parts is not division here but "go into": from the folder go into `linereach`, then into `config`, then take the file. On Windows Python itself puts backslashes into the address, and we always write `/` [1].
@@ -193,7 +193,7 @@ bands_file.name, bands_file.suffix
         └── distance_bands.csv                           <- bands_file
 ```
 
-Why do we build the address from the QGIS project instead of typing it out in full by hand? The full address starts with `/Users/admin/...` – that is our computer. Another person has a different user name, and on Windows there is the drive `C:`. Built from the project, the address comes out right for everyone whose two folders lie side by side.
+Why do we build the address from the QGIS project instead of typing it out in full by hand? The full address starts with `/Users/<name>/...`, where `<name>` is the user name, different on every computer, and on Windows there is the drive `C:`. Built from the project, the address comes out right for everyone whose two folders lie side by side.
 
 ## Building block 2. Open and read: `with open` and `csv`
 
@@ -790,7 +790,7 @@ sys.path.append(scripts_folder)
 After each spoiling we put the line back as it was. Each time the calculation did not start, and the last line of the traceback said at once where to look. And if the bands file is renamed, it is `open` itself that stops:
 
 ```
-FileNotFoundError: [Errno 2] No such file or directory: '/Users/admin/projects/field-to-code-pyqgis-ru/linereach/config/distance_bands.csv'
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/<name>/linereach/config/distance_bands.csv'
 ```
 
 We do not catch this error: its standard note already names the full address, and we could not say it better.
@@ -811,7 +811,7 @@ We give the bands file back its old name and the original six lines, save it and
 
 **The last line of the traceback first.** We read a traceback from the bottom up, and most often go no further than the first line we read.
 
-**We build the address, we do not write it out.** `project_folder.parent / "linereach" / ...` works on any computer where the two folders lie side by side. The address `/Users/admin/...` works only for us.
+**We build the address, we do not write it out.** `project_folder.parent / "linereach" / ...` works on any computer where the two folders lie side by side. An address written out in full works on one computer only.
 
 **One rule, one place.** The band boundaries now live only in the bands file. They can be changed without opening the code, and the robustness check from the rules of checking comes down to a copy of the bands file with other numbers.
 
@@ -849,7 +849,7 @@ Traceback (most recent call last):
   File ".../scripts/linereach_core.py", line 78, in read_bands
     with open(path, encoding="utf-8", newline="") as f:
          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: '/Users/admin/projects/field-to-code-pyqgis-ru/linereach/config/distance_bands.csv'
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/<name>/linereach/config/distance_bands.csv'
 ```
 
 We check: whether the tool folder has a folder `config` with `distance_bands.csv` in it ("Preparation"); whether the tool folder and the workspace lie side by side; whether the folders and the file have exactly these names; whether the QGIS project `linereach_lena.qgz` is open – the address is built from it.

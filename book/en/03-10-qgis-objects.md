@@ -355,7 +355,7 @@ project.homePath()
 ```
 
 ```
-'/Users/admin/projects/field-to-code-pyqgis-ru/linereach_lena'
+'/Users/<name>/linereach_lena'
 ```
 
 The path to the workspace is different on every computer. On Windows it starts with a drive letter, for example `C:/Users/...`.

@@ -54,3 +54,5 @@ El libro se está escribiendo ahora: las lecciones nuevas van saliendo a medida 
 - [Los edificios residenciales del catastro](05-8-residential-buildings.md)
 - [Las parroquias y la comprobación de las sumas](05-9-parishes.md)
 - [La distancia de la pared del edificio a la línea](06-1-distance.md)
+- [Los intervalos de distancia y la tabla por parroquias](06-2-bands-table.md)
+- [Los colores de los intervalos en el mapa](06-3-band-colours.md)

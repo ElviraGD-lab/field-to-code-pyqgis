@@ -24,7 +24,7 @@ QgsProject.instance().homePath()
 ```
 
 ```
-'/Users/admin/projects/field-to-code-pyqgis-ru/linereach_lena'
+'/Users/<name>/linereach_lena'
 ```
 
 The path is different on every computer, but it must end in `linereach_lena`. **If the answer is an empty string `''`**, the project is not open or not saved: we open it (**Project → Open…**) and ask again.

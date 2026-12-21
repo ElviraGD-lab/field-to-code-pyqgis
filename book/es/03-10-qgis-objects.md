@@ -355,7 +355,7 @@ project.homePath()
 ```
 
 ```
-'/Users/admin/projects/field-to-code-pyqgis-ru/linereach_lena'
+'/Users/<name>/linereach_lena'
 ```
 
 Aquí cada uno tiene su propia ruta a la carpeta de trabajo. En Windows empieza por la letra de la unidad, por ejemplo `C:/Users/...`.

@@ -126,7 +126,7 @@ project_folder
 ```
 
 ```
-PosixPath('/Users/admin/projects/field-to-code-pyqgis-ru/linereach_lena')
+PosixPath('/Users/<name>/linereach_lena')
 ```
 
 En cada ordenador saldrá una ruta propia, por ejemplo `/Users/<name>/linereach_lena`: nosotros tenemos las dos carpetas dentro de la carpeta con los archivos del libro, y lo normal es tenerlas en la carpeta personal. Lo único que importa es que la carpeta de la herramienta y la carpeta de trabajo estén una al lado de la otra. `PosixPath` es el aspecto que tiene `Path` en macOS y Linux. En Windows saldrá `WindowsPath('C:/...')` (según la documentación; no lo hemos comprobado en nuestro ordenador). A partir de aquí, el código es el mismo en todos los sistemas.
@@ -146,7 +146,7 @@ project_folder.parent
 ```
 
 ```
-PosixPath('/Users/admin/projects/field-to-code-pyqgis-ru')
+PosixPath('/Users/<name>')
 ```
 
 `name` es la última parte de la dirección, y `parent`, la carpeta en la que está. Normalmente, `parent` es la carpeta personal. La carpeta de la herramienta está al lado de la carpeta de trabajo, es decir, dentro del mismo `parent`. Montamos la dirección del archivo de intervalos:
@@ -157,7 +157,7 @@ bands_file
 ```
 
 ```
-PosixPath('/Users/admin/projects/field-to-code-pyqgis-ru/linereach/config/distance_bands.csv')
+PosixPath('/Users/<name>/linereach/config/distance_bands.csv')
 ```
 
 La barra `/` entre las partes no es aquí una división, sino «entrar en»: desde la carpeta, entrar en `linereach`, después en `config`, y después tomar el archivo. En Windows, Python pondrá por su cuenta barras invertidas en la dirección, y nosotros siempre escribimos `/` [1].
@@ -193,7 +193,7 @@ bands_file.name, bands_file.suffix
         └── distance_bands.csv                           <- bands_file
 ```
 
-¿Por qué montamos la dirección a partir del proyecto de QGIS en lugar de escribirla entera a mano? La dirección completa empieza por `/Users/admin/...`, que es nuestro ordenador. Otra persona tiene otro nombre de usuario, y en Windows ahí va el disco `C:`. A partir del proyecto, la dirección se monta bien para cualquiera que tenga las dos carpetas una al lado de la otra.
+¿Por qué montamos la dirección a partir del proyecto de QGIS en lugar de escribirla entera a mano? La dirección completa empieza por `/Users/<name>/...`, donde `<name>` es el nombre de usuario, distinto en cada ordenador, y en Windows ahí va el disco `C:`. A partir del proyecto, la dirección se monta bien para cualquiera que tenga las dos carpetas una al lado de la otra.
 
 ## Pieza 2. Abrir y leer: `with open` y `csv`
 
@@ -790,7 +790,7 @@ sys.path.append(scripts_folder)
 Después de cada estropicio, dejamos la línea como estaba. Ninguna de las veces empezó el cálculo, y la última línea del rastro decía enseguida dónde buscar. Y si cambiamos el nombre del archivo de intervalos, lo que nos detiene es el propio `open`:
 
 ```
-FileNotFoundError: [Errno 2] No such file or directory: '/Users/admin/projects/field-to-code-pyqgis-ru/linereach/config/distance_bands.csv'
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/<name>/linereach/config/distance_bands.csv'
 ```
 
 Este error no lo atrapamos: su anotación estándar ya da la dirección completa, mejor no se puede decir.
@@ -811,7 +811,7 @@ Devolvemos al archivo de intervalos su nombre y sus seis líneas originales, gua
 
 **La última línea del rastro, la primera.** El traceback se lee de abajo arriba, y casi nunca hace falta pasar de la primera línea que leemos.
 
-**La dirección se monta, no se escribe.** `project_folder.parent / "linereach" / ...` funciona en cualquier ordenador donde las dos carpetas estén una al lado de la otra. La dirección `/Users/admin/...` solo funciona en el nuestro.
+**La dirección se monta, no se escribe.** `project_folder.parent / "linereach" / ...` funciona en cualquier ordenador donde las dos carpetas estén una al lado de la otra. Una dirección escrita entera solo funciona en un ordenador.
 
 **Una regla, un sitio.** Los límites de los intervalos viven ahora solo en el archivo de intervalos. Se pueden cambiar sin abrir el código, y la comprobación de robustez de las reglas de comprobación se reduce a una copia del archivo de intervalos con otros números.
 
@@ -849,7 +849,7 @@ Traceback (most recent call last):
   File ".../scripts/linereach_core.py", line 78, in read_bands
     with open(path, encoding="utf-8", newline="") as f:
          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: '/Users/admin/projects/field-to-code-pyqgis-ru/linereach/config/distance_bands.csv'
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/<name>/linereach/config/distance_bands.csv'
 ```
 
 Comprobamos: si en la carpeta de la herramienta está la carpeta `config` y dentro `distance_bands.csv` (apartado «Preparación»); si la carpeta de la herramienta y la carpeta de trabajo están una al lado de la otra; si las carpetas y el archivo se llaman así; si está abierto el proyecto de QGIS `linereach_lena.qgz`, porque la dirección se monta a partir de él.
