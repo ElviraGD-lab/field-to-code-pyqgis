@@ -74,7 +74,7 @@ QgsProject.instance().homePath()
 ```
 
 ```
-'/Users/admin/projects/field-to-code-pyqgis-ru/linereach_lena'
+'/Users/<name>/linereach_lena'
 ```
 
 У вас будет свой путь. На Windows он начнётся с буквы диска, на Linux — с `/home/…` (по документации, на нашем компьютере не проверено).
@@ -93,7 +93,7 @@ sys.path[-1]
 ```
 
 ```
-'/Users/admin/projects/field-to-code-pyqgis-ru/linereach_lena/scripts'
+'/Users/<name>/linereach_lena/scripts'
 ```
 
 Теперь `import linereach_core` сработает. Но посмотрим, что будет, пока файл ещё не разрезан:

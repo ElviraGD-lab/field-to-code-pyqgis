@@ -1,5 +1,7 @@
 ---
 title: "Band colours on the map"
+site:
+  hide_footer_links: true
 ---
 
 ## Where we left off

@@ -126,7 +126,7 @@ project_folder
 ```
 
 ```
-PosixPath('/Users/admin/projects/field-to-code-pyqgis-ru/linereach_lena')
+PosixPath('/Users/<name>/linereach_lena')
 ```
 
 У каждого будет свой путь, например `/Users/<name>/linereach_lena`: у нас обе папки лежат в папке с файлами книги, а обычно их кладут в домашнюю. Важно только, что папка инструмента и рабочая папка лежат рядом. `PosixPath` — так `Path` выглядит на macOS и Linux. На Windows будет `WindowsPath('C:/...')` (по документации, на нашем компьютере не проверено). Дальше код на всех системах один и тот же.
@@ -146,7 +146,7 @@ project_folder.parent
 ```
 
 ```
-PosixPath('/Users/admin/projects/field-to-code-pyqgis-ru')
+PosixPath('/Users/<name>')
 ```
 
 `name` — последняя часть адреса, `parent` — папка, в которой она лежит. Обычно `parent` — домашняя папка. Папка инструмента лежит рядом с рабочей папкой, то есть внутри той же `parent`. Собираем адрес файла интервалов:
@@ -157,7 +157,7 @@ bands_file
 ```
 
 ```
-PosixPath('/Users/admin/projects/field-to-code-pyqgis-ru/linereach/config/distance_bands.csv')
+PosixPath('/Users/<name>/linereach/config/distance_bands.csv')
 ```
 
 Косая черта `/` между частями здесь не деление, а «зайти в»: из папки зайти в `linereach`, потом в `config`, потом взять файл. На Windows Python сам поставит в адрес обратные косые, а мы всегда пишем `/` [1].
@@ -193,7 +193,7 @@ bands_file.name, bands_file.suffix
         └── distance_bands.csv                           <- bands_file
 ```
 
-Почему адрес собираем от проекта QGIS, а не пишем целиком руками? Целый адрес начинается с `/Users/admin/...` — это наш компьютер. У другого человека имя пользователя другое, на Windows там диск `C:`. От проекта адрес собирается правильно у всех, у кого две папки лежат рядом.
+Почему адрес собираем от проекта QGIS, а не пишем целиком руками? Целый адрес начинается с `/Users/<name>/...`, где `<name>` — имя пользователя, у каждого своё, а на Windows там вообще диск `C:`. От проекта адрес собирается правильно у всех, у кого две папки лежат рядом.
 
 ## Кирпичик 2. Открыть и прочитать: `with open` и `csv`
 
@@ -790,7 +790,7 @@ sys.path.append(scripts_folder)
 После каждой порчи вернём строку как была. Каждый раз расчёт не начинался, а последняя строка следа сразу говорила, где искать. А если файл интервалов переименовать, остановит уже сам `open`:
 
 ```
-FileNotFoundError: [Errno 2] No such file or directory: '/Users/admin/projects/field-to-code-pyqgis-ru/linereach/config/distance_bands.csv'
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/<name>/linereach/config/distance_bands.csv'
 ```
 
 Эту ошибку мы не ловим: её стандартная пометка уже называет полный адрес, лучше не скажешь.
@@ -811,7 +811,7 @@ FileNotFoundError: [Errno 2] No such file or directory: '/Users/admin/projects/f
 
 **Последняя строка следа — первой.** Читаем traceback снизу вверх и чаще всего дальше первой прочитанной строки не идём.
 
-**Адрес собираем, а не пишем.** `project_folder.parent / "linereach" / ...` работает на любом компьютере, где две папки лежат рядом. Адрес `/Users/admin/...` работает только у нас.
+**Адрес собираем, а не пишем.** `project_folder.parent / "linereach" / ...` работает на любом компьютере, где две папки лежат рядом. Адрес, написанный целиком, работает только на одном компьютере.
 
 **Одно правило — одно место.** Границы интервалов теперь живут только в файле интервалов. Их можно менять, не открывая код, а проверка устойчивости из правил проверки сводится к копии файла интервалов с другими числами.
 
@@ -849,7 +849,7 @@ Traceback (most recent call last):
   File ".../scripts/linereach_core.py", line 78, in read_bands
     with open(path, encoding="utf-8", newline="") as f:
          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: '/Users/admin/projects/field-to-code-pyqgis-ru/linereach/config/distance_bands.csv'
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/<name>/linereach/config/distance_bands.csv'
 ```
 
 Проверяем: есть ли в папке инструмента папка `config` и в ней `distance_bands.csv` (раздел «Подготовка»); лежат ли папка инструмента и рабочая папка рядом; так ли называются папки и файл; открыт ли проект QGIS `linereach_lena.qgz` — адрес собирается от него.

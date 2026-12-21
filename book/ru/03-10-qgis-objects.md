@@ -355,7 +355,7 @@ project.homePath()
 ```
 
 ```
-'/Users/admin/projects/field-to-code-pyqgis-ru/linereach_lena'
+'/Users/<name>/linereach_lena'
 ```
 
 У каждого здесь свой путь к рабочей папке. На Windows он начинается с буквы диска, например `C:/Users/...`.

@@ -1,7 +1,5 @@
 ---
 title: "Distance from the wall of a building to the line"
-site:
-  hide_footer_links: true
 ---
 
 ## Where we left off
