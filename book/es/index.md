@@ -1,5 +1,7 @@
 ---
 title: "Del campo al código: PyQGIS desde cero"
+site:
+  hide_footer_links: true
 ---
 
 **Construimos una herramienta de verdad para QGIS y, por el camino, aprendemos a programar desde cero.**
