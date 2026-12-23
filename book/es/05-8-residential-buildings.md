@@ -76,13 +76,13 @@ Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21
 
 ### Descargamos el archivo del catastro
 
-El catastro distribuye los edificios según el estándar INSPIRE a través de un servicio de descarga. Cada archivo es un municipio, y las listas de archivos están reunidas por provincias [1]. Una lista es un canal ATOM, un archivo XML corriente: en él, cada municipio tiene un nombre, una fecha y la dirección de su archivo ZIP.
+El catastro distribuye los edificios según el estándar INSPIRE a través de un servicio de descarga. Cada archivo es un municipio, y las listas de archivos están reunidas por gerencias territoriales del catastro [1]. Una lista es un canal ATOM, un archivo XML corriente: en él, cada municipio tiene un nombre, una fecha y la dirección de su archivo ZIP.
 
-El canal de la provincia de Asturias está en la dirección:
+El canal de la gerencia 33 (Oviedo), a la que pertenece Lena, está en la dirección:
 
 <https://www.catastro.hacienda.gob.es/INSPIRE/buildings/33/ES.SDGC.bu.atom_33.xml>
 
-El número `33` de la dirección es el número de la provincia. Abrimos esta dirección en el navegador. El navegador mostrará un texto con etiquetas entre ángulos: así es el XML. Buscamos en él Lena (**Cmd+F** en macOS, **Ctrl+F** en Windows y Linux) por el código `33033`. En Lena, el código del canal del catastro coincide con el código del INE con el que buscamos su límite. No siempre es así: Oviedo (código del INE 33044) figura en el canal como `33900-OVIEDO` [10].
+El número `33` de la dirección es el de la gerencia; en la de Oviedo coincide con el de la provincia. Abrimos esta dirección en el navegador. El navegador mostrará un texto con etiquetas entre ángulos: así es el XML. Buscamos en él Lena (**Cmd+F** en macOS, **Ctrl+F** en Windows y Linux) por el código `33033`. En Lena, el código del canal del catastro coincide con el código del INE con el que buscamos su límite. No siempre es así: Oviedo (código del INE 33044) figura en el canal como `33900-OVIEDO` [10].
 
 Lena tiene en el canal tres líneas que nos hacen falta:
 

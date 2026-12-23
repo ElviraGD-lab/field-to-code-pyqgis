@@ -114,12 +114,13 @@ The check of the lesson: the number of points of each colour, counted by a selec
 
 ## Data for this lesson
 
-There are no new data: we work with the bands layer (cadastre, release of 21.08.2026; BTN lines, release of 26.06.2026; OpenStreetMap lines, data up to 13.12.2026) in EPSG:25830. Attributions:
+There are no new data: we work with the bands layer (cadastre, release of 21.08.2026; BTN lines, release of 26.06.2026; OpenStreetMap lines, data up to 13.12.2026) and with the municipality boundary layer (IDEAS service, Unidades Administrativas) in EPSG:25830. Attributions:
 
 ```
 Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21
 Obra derivada de BTN 2026 CC-BY 4.0 ign.es
 © OpenStreetMap contributors, https://www.openstreetmap.org/copyright
+Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN)
 ```
 
 We take the band colours from ColorBrewer, a set of colour schemes for maps; more about it in "Did you know" [4].
@@ -170,7 +171,7 @@ centroids.featureCount(), QgsWkbTypes.displayString(centroids.wkbType()), centro
 (4183, 'Point', ['fid', 'localId', 'currentUse', 'numberOfDwellings', 'distance_m', 'line_source', 'voltage_class', 'band'])
 ```
 
-4183 points with the same fields as the buildings. But does the centre always lie on the building itself? We count the points that do not touch the outline of their building. `intersects` answers `True` if two geometries have a point in common:
+4183 points with the same fields as the buildings. But does the centre always lie on the building itself? We count the points that do not touch the outline of their building. `intersects`, which we already know, answers `True` if two geometries have a point in common:
 
 ```python
 len([c for c in centroids.getFeatures() if not c.geometry().intersects(outlines[c["localId"]])])
@@ -535,7 +536,7 @@ A renderer by categories, on the field `band`. Its categories, with value, colou
 
 Five colours, in the order we set them.
 
-**The number of points of each colour, by selection.** The script counted the points by band with a core function. We count them another way, with a request to the layer. `QgsFeatureRequest` is a request for the features of a layer, and `setFilterExpression` sets a condition in the QGIS expression language, as in the **Select by Expression** window: a field name in double quotes.
+**The number of points of each colour, by selection.** The script counted the points by band with a core function. We count them another way, with a request to the layer, which we already know. `QgsFeatureRequest` is a request for the features of a layer, and `setFilterExpression` sets a condition in the QGIS expression language, as in the **Select by Expression** window: a field name in double quotes.
 
 ```python
 request = QgsFeatureRequest().setFilterExpression('"band" = 1')
@@ -626,9 +627,7 @@ ramp = QgsColorBrewerColorRamp("YlOrRd", 5)
 | `setRenderer(renderer)` | set a renderer on a layer |
 | `native:centroids` | a Processing tool: a point at the centroid of each feature |
 | `native:pointonsurface` | a Processing tool: a point that always lies on the feature itself |
-| `intersects` | whether two geometries have a point in common |
 | format `:g` in an f-string | a number without a needless zero after the decimal point: `10`, not `10.0` |
-| `QgsFeatureRequest().setFilterExpression(condition)` | a request for the features of a layer by a condition in the QGIS expression language |
 
 ## If something goes wrong
 

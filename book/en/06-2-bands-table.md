@@ -255,7 +255,7 @@ core.band_for_distance(0, bands), core.band_for_distance(9.99, bands), core.band
 
 Zero is the first band, 9.99 is still the first, 10 is already the second. The rule works as written in the specification.
 
-One remark on precision. The field `distance_m` stores the distance to the centimetre, and we take the band from that number. A house at 9.996 metres is recorded as 10.00 and goes into the second band. Half a centimetre means nothing next to the error in the position of a line on the map, up to 5 metres.
+One remark on precision. The field `distance_m` stores the distance to the centimetre, and we take the band from that number. A house at 9.996 metres is recorded as 10.00 and goes into the second band. Half a centimetre means nothing next to the error in the position of the lines on the map: BTN states up to 5 metres, and OpenStreetMap states no accuracy at all.
 
 **In short:** `core.read_bands` gives the five bands from the bands file, `core.band_for_distance` the band number for a distance; the lower limit belongs to the band, the upper one does not.
 
@@ -499,7 +499,7 @@ shown_dwellings = sum(cells[("330100", band)][1] for band in [2, 3, 4, 5])
 Total minus what is shown: is it equal to the hidden cell?
 
 ```python
-parish_dwellings - shown_dwellings == cells[("330100", 1)][1]
+parish_dwellings - shown_dwellings == cells.get(("330100", 1), [0, 0])[1]
 ```
 
 ```
@@ -1120,7 +1120,7 @@ git push
 
 ## Did you know
 
-Statistical offices hide small numbers in tables in exactly the same way, and their steps have the same names as ours. Hiding the risky cells is primary suppression. Hiding additional cells, so that the risky ones cannot be worked out from the totals, is secondary suppression. The European statistical offices have gathered these methods into a common handbook [5]. It also says the reverse: if the totals of a table are not published, secondary suppression is not needed. Our parish and band totals are public, so we need it.
+Statistical offices hide small numbers in tables in exactly the same way, and their steps have the same names as ours. Hiding the risky cells is primary suppression. Hiding additional cells, so that the risky ones cannot be worked out from the totals, is secondary suppression. The European statistical offices have gathered these methods into a common handbook [5]. It also explains why the second step exists: additional cells are hidden so that the risky ones cannot be derived by subtraction from the published totals. Our parish and band totals are public, so we need it.
 
 Our second step is the simplest variant: it looks at each row and each column separately. Offices with bigger and more complex tables use programs that choose the additional cells so as to lose as little information as possible. For a 25 × 5 table the simple rule is enough, and its check is in the script itself: no row and no column is left with a single hidden cell.
 
@@ -1257,5 +1257,5 @@ core.voltage_class(core.parse_voltage("132000"))
 2. LineReach study, registration on OSF: "Open power-line data and dwellings near overhead lines in Asturias: study protocol and analysis plan", section 15: "no value is shown for a cell or sub-area with fewer than 5 buildings". <https://doi.org/10.17605/OSF.IO/2CF6X>
 3. QGIS User Guide 4.4, Processing algorithms: Vector general, Join attributes by location. <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectorgeneral.html#join-attributes-by-location> ; Vector analysis, Statistics by categories. <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectoranalysis.html#statistics-by-categories> (accessed 20.12.2026).
 4. Python Software Foundation, The Python Language Reference, "The while statement". <https://docs.python.org/3/reference/compound_stmts.html#the-while-statement> ; The Python Tutorial, "Tuples and Sequences". <https://docs.python.org/3/tutorial/datastructures.html#tuples-and-sequences> ; "csv — CSV File Reading and Writing", `csv.DictWriter`. <https://docs.python.org/3/library/csv.html#csv.DictWriter> (accessed 20.12.2026).
-5. A. Hundepool, J. Domingo-Ferrer, L. Franconi, S. Giessing, R. Lenz, J. Naylor, E. Schulte Nordholt, G. Seri, *Handbook on Statistical Disclosure Control*, second edition, chapter 5 "Frequency tables": primary and secondary suppression. <https://sdctools.github.io/HandbookSDC/05-frequency-tables.html> (accessed 20.12.2026).
+5. A. Hundepool, J. Domingo-Ferrer, L. Franconi, S. Giessing, R. Lenz, J. Naylor, E. Schulte Nordholt, G. Seri, P.-P. de Wolf, R. Tent, A. Młodak, J. Gussenbauer, K. Wilak, *Handbook on Statistical Disclosure Control*, second edition, 2026, chapter 5 "Frequency tables": primary and secondary suppression. <https://sdctools.github.io/HandbookSDC/05-frequency-tables.html> (accessed 20.12.2026).
 6. The code answers were obtained by us on 20.12.2026 in QGIS 4.4.0 (macOS) on the distances layer (cadastre, release of 21.08.2026; BTN lines, release of 26.06.2026; OpenStreetMap lines, data up to 13.12.2026) and the parishes layer (IDEAS service, queried on 19.12.2026).

@@ -76,13 +76,13 @@ Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21
 
 ### Downloading the cadastre archive
 
-The cadastre distributes the buildings under the INSPIRE standard through a download service. Each archive is one municipality, and the lists of archives are grouped by province [1]. A list is an ATOM feed, an ordinary XML file: in it each municipality has a name, a date and the address of its ZIP archive.
+The cadastre distributes the buildings under the INSPIRE standard through a download service. Each archive is one municipality, and the lists of archives are grouped by territorial office of the cadastre [1]. A list is an ATOM feed, an ordinary XML file: in it each municipality has a name, a date and the address of its ZIP archive.
 
-The feed for the province of Asturias is at:
+The feed of office 33 (Oviedo), which includes Lena, is at:
 
 <https://www.catastro.hacienda.gob.es/INSPIRE/buildings/33/ES.SDGC.bu.atom_33.xml>
 
-The number `33` in the address is the province number. We open this address in the browser. The browser shows text with tags in angle brackets: that is what XML looks like. We search it for Lena (**Cmd+F** on macOS, **Ctrl+F** on Windows and Linux) by the code `33033`. For Lena, the code in the cadastre feed is the same as the INE code we used to find its boundary. That is not always so: Oviedo (INE code 33044) appears in the feed as `33900-OVIEDO` [10].
+The number `33` in the address is the office number; for the Oviedo office it is the same as the province number. We open this address in the browser. The browser shows text with tags in angle brackets: that is what XML looks like. We search it for Lena (**Cmd+F** on macOS, **Ctrl+F** on Windows and Linux) by the code `33033`. For Lena, the code in the cadastre feed is the same as the INE code we used to find its boundary. That is not always so: Oviedo (INE code 33044) appears in the feed as `33900-OVIEDO` [10].
 
 Lena has three lines in the feed that we need:
 

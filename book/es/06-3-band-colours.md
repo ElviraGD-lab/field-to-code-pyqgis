@@ -1,7 +1,5 @@
 ---
 title: "Los colores de los intervalos en el mapa"
-site:
-  hide_footer_links: true
 ---
 
 ## Dónde lo dejamos
@@ -114,12 +112,13 @@ La comprobación de la lección: el número de puntos de cada color, contado con
 
 ## Datos de partida
 
-No hay datos nuevos: trabajamos con la capa de intervalos (catastro, edición del 21.08.2026; líneas BTN, edición del 26.06.2026; líneas de OpenStreetMap, datos hasta el 13.12.2026) en EPSG:25830. Las atribuciones:
+No hay datos nuevos: trabajamos con la capa de intervalos (catastro, edición del 21.08.2026; líneas BTN, edición del 26.06.2026; líneas de OpenStreetMap, datos hasta el 13.12.2026) y con la capa del límite municipal (servicio IDEAS, Unidades Administrativas) en EPSG:25830. Las atribuciones:
 
 ```
 Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21
 Obra derivada de BTN 2026 CC-BY 4.0 ign.es
 © OpenStreetMap contributors, https://www.openstreetmap.org/copyright
+Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN)
 ```
 
 Los colores de los intervalos los tomamos de ColorBrewer, un conjunto de esquemas de color para mapas, del que hablamos en el «Dato curioso» [4].
@@ -170,7 +169,7 @@ centroids.featureCount(), QgsWkbTypes.displayString(centroids.wkbType()), centro
 (4183, 'Point', ['fid', 'localId', 'currentUse', 'numberOfDwellings', 'distance_m', 'line_source', 'voltage_class', 'band'])
 ```
 
-4183 puntos con los mismos campos que los edificios. ¿Está siempre el centro sobre el propio edificio? Contamos los puntos que no tocan el contorno de su edificio. `intersects` responde `True` si dos geometrías tienen algún punto en común:
+4183 puntos con los mismos campos que los edificios. ¿Está siempre el centro sobre el propio edificio? Contamos los puntos que no tocan el contorno de su edificio. `intersects`, que ya conocemos, responde `True` si dos geometrías tienen algún punto en común:
 
 ```python
 len([c for c in centroids.getFeatures() if not c.geometry().intersects(outlines[c["localId"]])])
@@ -535,7 +534,7 @@ Un renderizador por categorías, según el campo `band`. Sus categorías, con el
 
 Cinco colores, en el orden en que los indicamos.
 
-**El número de puntos de cada color, con una selección.** El script contó los puntos por intervalos con la función del núcleo. Los contamos de otra manera, con una petición a la capa. `QgsFeatureRequest` es una petición de objetos de la capa, y `setFilterExpression` pone una condición en el lenguaje de expresiones de QGIS, como en la ventana **Select by Expression**: el nombre del campo, entre comillas dobles.
+**El número de puntos de cada color, con una selección.** El script contó los puntos por intervalos con la función del núcleo. Los contamos de otra manera, con una petición a la capa, que ya conocemos. `QgsFeatureRequest` es una petición de objetos de la capa, y `setFilterExpression` pone una condición en el lenguaje de expresiones de QGIS, como en la ventana **Select by Expression**: el nombre del campo, entre comillas dobles.
 
 ```python
 request = QgsFeatureRequest().setFilterExpression('"band" = 1')
@@ -626,9 +625,7 @@ ramp = QgsColorBrewerColorRamp("YlOrRd", 5)
 | `setRenderer(renderizador)` | ponerle un renderizador a la capa |
 | `native:centroids` | herramienta de Processing: un punto en el centroide de cada objeto |
 | `native:pointonsurface` | herramienta de Processing: un punto que siempre está sobre el propio objeto |
-| `intersects` | si dos geometrías tienen algún punto en común |
 | formato `:g` en una f-string | un número sin el cero decimal de más: `10`, y no `10.0` |
-| `QgsFeatureRequest().setFilterExpression(condición)` | una petición de objetos de la capa con una condición en el lenguaje de expresiones de QGIS |
 
 ## Si algo falla
 

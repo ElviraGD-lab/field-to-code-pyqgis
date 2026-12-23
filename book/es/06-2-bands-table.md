@@ -255,7 +255,7 @@ core.band_for_distance(0, bands), core.band_for_distance(9.99, bands), core.band
 
 Cero, el primer intervalo; 9,99, también el primero; 10, ya el segundo. La regla funciona tal como está escrita en el pliego.
 
-Un apunte sobre la precisión. El campo `distance_m` guarda la distancia al centímetro, y el intervalo lo tomamos con esa cifra. Una casa a 9,996 metros está anotada como 10,00 y caerá en el segundo intervalo. Medio centímetro no significa nada al lado del error de posición de la línea en el mapa, de hasta 5 metros.
+Un apunte sobre la precisión. El campo `distance_m` guarda la distancia al centímetro, y el intervalo lo tomamos con esa cifra. Una casa a 9,996 metros está anotada como 10,00 y caerá en el segundo intervalo. Medio centímetro no significa nada al lado del error de posición de las líneas en el mapa: BTN declara hasta 5 metros y OpenStreetMap no declara ninguna precisión.
 
 **En pocas palabras:** `core.read_bands` da los cinco intervalos del archivo de intervalos, y `core.band_for_distance`, el número de intervalo de una distancia; el límite inferior entra, el superior no.
 
@@ -499,7 +499,7 @@ shown_dwellings = sum(cells[("330100", band)][1] for band in [2, 3, 4, 5])
 El total menos lo mostrado, ¿es igual a la celda suprimida?
 
 ```python
-parish_dwellings - shown_dwellings == cells[("330100", 1)][1]
+parish_dwellings - shown_dwellings == cells.get(("330100", 1), [0, 0])[1]
 ```
 
 ```
@@ -1120,7 +1120,7 @@ git push
 
 ## Dato curioso
 
-Los servicios de estadística suprimen las cifras pequeñas de las tablas exactamente igual, y los pasos se llaman como los nuestros. Suprimir las celdas peligrosas es la supresión primaria (primary suppression). Suprimir celdas adicionales, para que las peligrosas no se puedan calcular con los totales, es la supresión secundaria (secondary suppression). Los servicios estadísticos europeos han reunido estos métodos en un manual común [5]. Allí se dice también lo contrario: si los totales de la tabla no se publican, la supresión secundaria no hace falta. Nuestros totales de parroquias e intervalos son abiertos, así que nos hace falta.
+Los servicios de estadística suprimen las cifras pequeñas de las tablas exactamente igual, y los pasos se llaman como los nuestros. Suprimir las celdas peligrosas es la supresión primaria (primary suppression). Suprimir celdas adicionales, para que las peligrosas no se puedan calcular con los totales, es la supresión secundaria (secondary suppression). Los servicios estadísticos europeos han reunido estos métodos en un manual común [5]. Allí se explica para qué sirve el segundo paso: se suprimen celdas adicionales para que las peligrosas no se puedan obtener restando de los totales publicados. Nuestros totales de parroquias e intervalos son abiertos, así que nos hace falta.
 
 Nuestro segundo paso es la variante más sencilla: mira cada fila y cada columna por separado. Los servicios que tienen tablas mayores y más complejas usan programas que eligen las celdas adicionales de forma que se pierda la menor información posible. Para una tabla de 25 × 5, la regla sencilla basta, y su comprobación está en el propio script: ni en una fila ni en una columna queda una única celda suprimida.
 
@@ -1257,5 +1257,5 @@ core.voltage_class(core.parse_voltage("132000"))
 2. LineReach study, registro en OSF: «Open power-line data and dwellings near overhead lines in Asturias: study protocol and analysis plan», apartado 15: «no value is shown for a cell or sub-area with fewer than 5 buildings». <https://doi.org/10.17605/OSF.IO/2CF6X>
 3. QGIS User Guide 4.4, Processing algorithms: Vector general, Join attributes by location. <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectorgeneral.html#join-attributes-by-location> ; Vector analysis, Statistics by categories. <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectoranalysis.html#statistics-by-categories> (consultado el 20.12.2026).
 4. Python Software Foundation, The Python Language Reference, «The while statement». <https://docs.python.org/3/reference/compound_stmts.html#the-while-statement> ; The Python Tutorial, «Tuples and Sequences». <https://docs.python.org/3/tutorial/datastructures.html#tuples-and-sequences> ; «csv — CSV File Reading and Writing», `csv.DictWriter`. <https://docs.python.org/3/library/csv.html#csv.DictWriter> (consultado el 20.12.2026).
-5. A. Hundepool, J. Domingo-Ferrer, L. Franconi, S. Giessing, R. Lenz, J. Naylor, E. Schulte Nordholt, G. Seri, *Handbook on Statistical Disclosure Control*, segunda edición, capítulo 5 «Frequency tables»: supresión primaria y secundaria. <https://sdctools.github.io/HandbookSDC/05-frequency-tables.html> (consultado el 20.12.2026).
+5. A. Hundepool, J. Domingo-Ferrer, L. Franconi, S. Giessing, R. Lenz, J. Naylor, E. Schulte Nordholt, G. Seri, P.-P. de Wolf, R. Tent, A. Młodak, J. Gussenbauer, K. Wilak, *Handbook on Statistical Disclosure Control*, segunda edición, 2026, capítulo 5 «Frequency tables»: supresión primaria y secundaria. <https://sdctools.github.io/HandbookSDC/05-frequency-tables.html> (consultado el 20.12.2026).
 6. Las respuestas del código las obtuvimos el 20.12.2026 en QGIS 4.4.0 (macOS) con la capa de distancias (catastro, edición del 21.08.2026; líneas BTN, edición del 26.06.2026; líneas de OpenStreetMap, datos hasta el 13.12.2026) y la capa de parroquias (servicio de IDEAS, consulta del 19.12.2026).

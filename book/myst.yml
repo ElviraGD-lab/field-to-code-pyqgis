@@ -53,6 +53,12 @@ project:
         - file: es/06-1-distance.md
         - file: es/06-2-bands-table.md
         - file: es/06-3-band-colours.md
+        - file: es/06-4-layout-pdf.md
+        - file: es/06-5-legend-scale-credits.md
+        - file: es/06-6-check-sample.md
+        - file: es/06-7-check-result.md
+        - file: es/06-8-line-completeness.md
+        - file: es/07-1-core-tests.md
     - title: English
       children:
         - file: en/index.md
@@ -95,6 +101,12 @@ project:
         - file: en/06-1-distance.md
         - file: en/06-2-bands-table.md
         - file: en/06-3-band-colours.md
+        - file: en/06-4-layout-pdf.md
+        - file: en/06-5-legend-scale-credits.md
+        - file: en/06-6-check-sample.md
+        - file: en/06-7-check-result.md
+        - file: en/06-8-line-completeness.md
+        - file: en/07-1-core-tests.md
     - title: Русский
       children:
         - file: ru/index.md
