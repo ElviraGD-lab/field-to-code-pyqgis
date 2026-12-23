@@ -255,7 +255,7 @@ core.band_for_distance(0, bands), core.band_for_distance(9.99, bands), core.band
 
 Ноль — первый интервал, 9,99 — тоже первый, 10 — уже второй. Правило работает так, как записано в задании.
 
-Одно замечание о точности. Поле `distance_m` хранит расстояние до сантиметра, и интервал мы берём по этому числу. Дом в 9,996 метра записан как 10,00 и попадёт во второй интервал. Полсантиметра ничего не значат рядом с ошибкой положения линии на карте, до 5 метров.
+Одно замечание о точности. Поле `distance_m` хранит расстояние до сантиметра, и интервал мы берём по этому числу. Дом в 9,996 метра записан как 10,00 и попадёт во второй интервал. Полсантиметра ничего не значат рядом с ошибкой положения линий на карте: у BTN заявлено до 5 метров, у OpenStreetMap заявленной точности нет.
 
 **Коротко:** `core.read_bands` даёт пять интервалов из файла интервалов, `core.band_for_distance` — номер интервала для расстояния; нижняя граница входит, верхняя нет.
 
@@ -499,7 +499,7 @@ shown_dwellings = sum(cells[("330100", band)][1] for band in [2, 3, 4, 5])
 Итог минус показанное — равно ли скрытой клетке?
 
 ```python
-parish_dwellings - shown_dwellings == cells[("330100", 1)][1]
+parish_dwellings - shown_dwellings == cells.get(("330100", 1), [0, 0])[1]
 ```
 
 ```
@@ -1120,7 +1120,7 @@ git push
 
 ## Это интересно
 
-Статистические службы скрывают малые числа в таблицах точно так же, и шаги у них называются так же, как у нас. Скрыть опасные клетки — первичное скрытие (primary suppression). Скрыть дополнительные клетки, чтобы опасные нельзя было вычислить из итогов, — вторичное скрытие (secondary suppression). Европейские статистические службы собрали эти методы в общее руководство [5]. Там же сказано и обратное: если итоги таблицы не публикуются, вторичное скрытие не нужно. У нас итоги приходов и интервалов открыты, поэтому оно нужно.
+Статистические службы скрывают малые числа в таблицах точно так же, и шаги у них называются так же, как у нас. Скрыть опасные клетки — первичное скрытие (primary suppression). Скрыть дополнительные клетки, чтобы опасные нельзя было вычислить из итогов, — вторичное скрытие (secondary suppression). Европейские статистические службы собрали эти методы в общее руководство [5]. Там же объяснено, зачем нужен второй шаг: дополнительные клетки скрывают, чтобы опасные нельзя было получить вычитанием из опубликованных итогов. У нас итоги приходов и интервалов открыты, поэтому второй шаг нужен.
 
 Наш второй шаг — самый простой вариант: он смотрит на каждую строку и каждый столбец по отдельности. Службы, у которых таблицы больше и сложнее, пользуются программами, которые выбирают дополнительные клетки так, чтобы потерять как можно меньше информации. Для таблицы 25 × 5 простого правила достаточно, и его проверка — в самом скрипте: ни в одной строке и ни в одном столбце не остаётся единственной скрытой клетки.
 
@@ -1257,5 +1257,5 @@ core.voltage_class(core.parse_voltage("132000"))
 2. LineReach study, регистрация на OSF: «Open power-line data and dwellings near overhead lines in Asturias: study protocol and analysis plan», раздел 15: «no value is shown for a cell or sub-area with fewer than 5 buildings». <https://doi.org/10.17605/OSF.IO/2CF6X>
 3. QGIS User Guide 4.4, Processing algorithms: Vector general, Join attributes by location. <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectorgeneral.html#join-attributes-by-location> ; Vector analysis, Statistics by categories. <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectoranalysis.html#statistics-by-categories> (открыто 20.12.2026).
 4. Python Software Foundation, The Python Language Reference, «The while statement». <https://docs.python.org/3/reference/compound_stmts.html#the-while-statement> ; The Python Tutorial, «Tuples and Sequences». <https://docs.python.org/3/tutorial/datastructures.html#tuples-and-sequences> ; «csv — CSV File Reading and Writing», `csv.DictWriter`. <https://docs.python.org/3/library/csv.html#csv.DictWriter> (открыто 20.12.2026).
-5. A. Hundepool, J. Domingo-Ferrer, L. Franconi, S. Giessing, R. Lenz, J. Naylor, E. Schulte Nordholt, G. Seri, *Handbook on Statistical Disclosure Control*, второе издание, глава 5 «Frequency tables»: первичное и вторичное скрытие. <https://sdctools.github.io/HandbookSDC/05-frequency-tables.html> (открыто 20.12.2026).
+5. A. Hundepool, J. Domingo-Ferrer, L. Franconi, S. Giessing, R. Lenz, J. Naylor, E. Schulte Nordholt, G. Seri, P.-P. de Wolf, R. Tent, A. Młodak, J. Gussenbauer, K. Wilak, *Handbook on Statistical Disclosure Control*, второе издание, 2026, глава 5 «Frequency tables»: первичное и вторичное скрытие. <https://sdctools.github.io/HandbookSDC/05-frequency-tables.html> (открыто 20.12.2026).
 6. Ответы кода получены у нас 20.12.2026 в QGIS 4.4.0 (macOS) на слое расстояний (кадастр, выпуск 21.08.2026; линии BTN, выпуск 26.06.2026; линии OpenStreetMap, данные до 13.12.2026) и слое приходов (служба IDEAS, запрос 19.12.2026).

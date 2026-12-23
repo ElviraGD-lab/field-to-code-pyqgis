@@ -32,3 +32,18 @@ These files run inside QGIS, from the editor of the Python Console: names such a
 | `ch05/05_01_lines_btn.py` | BTN lines in the 1 km zone |
 | `ch05/05_02_lines_osm.py` | OpenStreetMap lines in the 1 km zone |
 | `ch05/05_03_lines_ideas.py` | The third map: IDEAS lines in the 1 km zone |
+| `ch05/05_06_compare_lines.py` | Three maps, six directions |
+| `ch05/05_07_compare_lines.py`, `ch05/05_07_linereach_core.py` | Voltage classes on two maps |
+| `ch05/05_08_buildings.py` | Residential buildings from the cadastre |
+| `ch05/05_09_parishes.py` | Parishes and the sums check |
+| `ch06/06_01_distance.py` | Distance from the wall of a building to the line |
+| `ch06/06_02_bands_table.py`, `ch06/06_02_linereach_core.py` | Distance bands and the table by parish |
+| `ch06/06_03_band_colours.py` | Band colours on the map |
+| `ch06/06_04_layout_pdf.py` | The layout sheet, the map on it and the PDF |
+| `ch06/06_05_print_map.py` | Legend, scale and source attributions |
+| `ch06/06_06_check_sample.py` | The orthophoto and the sample for checking the distances |
+| `ch06/06_07_check_result.py` | The result of the distance check: completeness of the line maps |
+| `ch06/06_08_line_completeness.py` | The line completeness map and version 0.1 |
+| `ch07/07_01_pointer_linereach_core.py`, `ch07/07_01_test_core.py` | The core without QGIS, and the first tests |
+
+`ch07/07_01_test_core.py` is the file `tests/test_core.py` of the tool folder `linereach`; it runs in a terminal, not in the Python Console: `python -m unittest discover -s tests -v`.

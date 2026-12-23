@@ -1,5 +1,7 @@
 ---
 title: "The core without QGIS, and the first tests"
+site:
+  hide_footer_links: true
 ---
 
 ## Where we left off

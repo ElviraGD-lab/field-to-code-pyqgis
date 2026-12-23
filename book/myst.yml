@@ -149,6 +149,12 @@ project:
         - file: ru/06-1-distance.md
         - file: ru/06-2-bands-table.md
         - file: ru/06-3-band-colours.md
+        - file: ru/06-4-layout-pdf.md
+        - file: ru/06-5-legend-scale-credits.md
+        - file: ru/06-6-check-sample.md
+        - file: ru/06-7-check-result.md
+        - file: ru/06-8-line-completeness.md
+        - file: ru/07-1-core-tests.md
 site:
   template: book-theme
   options:
