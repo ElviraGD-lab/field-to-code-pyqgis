@@ -328,7 +328,7 @@ test_voltage_classes (test_core.TestVoltage.test_voltage_classes) ... ok
 FAIL: test_band_boundaries (test_core.TestDistanceBands.test_band_boundaries)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/<name>/projects/field-to-code-pyqgis-ru/linereach/tests/test_core.py", line 27, in test_band_boundaries
+  File "/Users/<name>/linereach/tests/test_core.py", line 27, in test_band_boundaries
     self.assertEqual([core.band_for_distance(d, bands) for d in distances], expected)
 AssertionError: Lists differ: [1, 2, 2, 3, 4, 5, 5] != [1, 1, 2, 3, 4, 5, 5]
 
