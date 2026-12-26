@@ -235,6 +235,13 @@ Ran 10 tests in 0.001s
 OK
 ```
 
+```{figure} ../images/ch07-02-tests-ok.png
+:alt: The VS Code terminal in the tool folder `linereach`: the command that runs the tests with the Python of QGIS 4.4, ten lines with `ok` and the result `Ran 10 tests in 0.001s` and `OK`
+:width: 80%
+
+The VS Code terminal in the tool folder `linereach`: the command that runs the tests with the Python of QGIS 4.4, ten lines with `ok` and the result `Ran 10 tests in 0.001s` and `OK`.
+```
+
 There are now ten tests, and the new `test_class_of_tag` passed [5]. The time may differ on another computer. On Windows and Linux the tests are run with the Python that QGIS is installed with; this follows the documentation and has not been checked on our computer.
 
 Now we check the core in the QGIS console. We add the tool folder to the list where Python looks for modules, `sys.path`, and take the core straight from there:

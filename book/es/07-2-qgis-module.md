@@ -235,6 +235,13 @@ Ran 10 tests in 0.001s
 OK
 ```
 
+```{figure} ../images/ch07-02-tests-ok.png
+:alt: El terminal de VS Code en la carpeta de la herramienta `linereach`: la orden que lanza las pruebas con el Python de QGIS 4.4, diez líneas con `ok` y el resultado `Ran 10 tests in 0.001s` y `OK`
+:width: 80%
+
+El terminal de VS Code en la carpeta de la herramienta `linereach`: la orden que lanza las pruebas con el Python de QGIS 4.4, diez líneas con `ok` y el resultado `Ran 10 tests in 0.001s` y `OK`.
+```
+
 Ahora hay diez pruebas, y la nueva, `test_class_of_tag`, se ha superado [5]. El tiempo puede ser distinto en su caso. En Windows y Linux, las pruebas se lanzan con el Python con el que está instalado QGIS; según la documentación, no lo hemos comprobado.
 
 Ahora comprobamos el núcleo en la consola de QGIS. Añadimos la carpeta de la herramienta a la lista donde Python busca los módulos, `sys.path`, y tomamos el núcleo directamente de allí:

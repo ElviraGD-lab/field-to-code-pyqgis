@@ -587,6 +587,13 @@ result: 4183 buildings of 4183; buildings by band: {1: 53, 2: 175, 3: 395, 4: 95
 Окно алгоритма Distance to Power Lines, вкладка Parameters, после шага 5: поле Area and data dates, for the run report с вписанной заметкой, ниже раздел Outputs с полями Buildings with distance and band и Run report.
 ```
 
+```{figure} ../images/ch07-04-run-log.png
+:alt: Окно алгоритма после шага 7, вкладка Log: параметры запуска с заметкой `NOTE`, строка `4183 buildings of 4183; buildings by band: {1: 53, 2: 175, 3: 395, 4: 950, 5: 2610}`, в разделе Results — `REPORT:` и ссылка на файл `REPORT.txt` во временной папке QGIS
+:width: 80%
+
+Окно алгоритма после шага 7, вкладка Log: параметры запуска с заметкой `NOTE`, строка `4183 buildings of 4183; buildings by band: {1: 53, 2: 175, 3: 395, 4: 950, 5: 2610}`, в разделе Results — `REPORT:` и ссылка на файл `REPORT.txt` во временной папке QGIS.
+```
+
 **Коротко:** из консоли отчёт ложится туда, куда мы сказали ключом `REPORT`; из окна QGIS кладёт его во временную папку и показывает путь в журнале; текст отчёта один и тот же.
 
 ## Проверяем результат вторым способом
@@ -606,6 +613,13 @@ shasum -a 256 ../linereach_lena/output/buildings.gpkg ../linereach_lena/output/l
 76c1186792f7a19024d2d9e950e2dd5d0dec2e6d96237cbcfd2d5422cbe85940  ../linereach_lena/output/buildings.gpkg
 5642f5f222719e5af2e0cf77377737b75a84249c2b5fd69a4f45a1852022e659  ../linereach_lena/output/lines.gpkg
 dea403dbaf6d178f29b95fc71aebc0c6f84ffcc4d91f45f9932f6b8fa8b61c97  config/distance_bands.csv
+```
+
+```{figure} ../images/ch07-04-shasum.png
+:alt: Терминал VS Code в папке `linereach`: команда `shasum -a 256` и три суммы — те же, что в отчёте
+:width: 80%
+
+Терминал VS Code в папке `linereach`: команда `shasum -a 256` и три суммы — те же, что в отчёте.
 ```
 
 `-a 256` — способ SHA-256; `../` — на папку выше, туда, где рядом с папкой инструмента лежит рабочая папка `linereach_lena`. Все три суммы совпадают с отчётом знак в знак. На Linux та же проверка — команда `sha256sum` с теми же файлами. В Windows PowerShell — `Get-FileHash ..\linereach_lena\output\buildings.gpkg`: по умолчанию она считает SHA-256 [8]. Эти две команды — по документации, на нашем компьютере не проверены.

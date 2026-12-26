@@ -589,6 +589,13 @@ _core.QgsProcessingException: no power line layer given
 The Distance to Power Lines algorithm window before running, the Parameters tab: the Residential buildings field has `residential_buildings [EPSG:25830]` chosen, the Power line layers field says `2 input(s) selected`, the coordinate system is `EPSG:25830 - ETRS89 / UTM zone 30N`, the output is `[Create temporary layer]`; the help text is on the right.
 ```
 
+```{figure} ../images/ch07-03-algorithm-log.png
+:alt: The same window after the run, the Log tab: the versions of QGIS and its libraries, the start time, the run parameters with the paths to the layer files, the line `4183 buildings of 4183; buildings by band: {1: 53, 2: 175, 3: 395, 4: 950, 5: 2610}`, the execution time and the name of the temporary result layer
+:width: 80%
+
+The same window after the run, the Log tab: the versions of QGIS and its libraries, the start time, the run parameters with the paths to the layer files, the line `4183 buildings of 4183; buildings by band: {1: 53, 2: 175, 3: 395, 4: 950, 5: 2610}`, the execution time and the name of the temporary result layer.
+```
+
 The log line is the very one that `feedback.pushInfo` writes. QGIS also adds its own lines to the log: the run parameters, the execution time, the result. The **Cancel** button above the **Run** button works while the calculation is going on; on Lena the calculation takes a few seconds, so pressing it in time is not easy, but if we manage it, the first number in the log line will be smaller than 4183.
 
 ## Checking the result a second way

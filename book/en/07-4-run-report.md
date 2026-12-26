@@ -587,6 +587,13 @@ If the project files have not changed, the checksums on another computer should 
 The Distance to Power Lines algorithm window, the Parameters tab, after step 5: the field Area and data dates, for the run report with the note typed in, and below it the Outputs section with the fields Buildings with distance and band and Run report.
 ```
 
+```{figure} ../images/ch07-04-run-log.png
+:alt: The algorithm window after step 7, the Log tab: the run parameters with the note `NOTE`, the line `4183 buildings of 4183; buildings by band: {1: 53, 2: 175, 3: 395, 4: 950, 5: 2610}` and, in the Results section, `REPORT:` with the link to the file `REPORT.txt` in the QGIS temporary folder
+:width: 80%
+
+The algorithm window after step 7, the Log tab: the run parameters with the note `NOTE`, the line `4183 buildings of 4183; buildings by band: {1: 53, 2: 175, 3: 395, 4: 950, 5: 2610}` and, in the Results section, `REPORT:` with the link to the file `REPORT.txt` in the QGIS temporary folder.
+```
+
 **In short:** from the console the report goes where we told it with the key `REPORT`; from the window QGIS puts it in a temporary folder and shows the path in the log; the text of the report is the same.
 
 ## Checking the result a second way
@@ -606,6 +613,13 @@ shasum -a 256 ../linereach_lena/output/buildings.gpkg ../linereach_lena/output/l
 76c1186792f7a19024d2d9e950e2dd5d0dec2e6d96237cbcfd2d5422cbe85940  ../linereach_lena/output/buildings.gpkg
 5642f5f222719e5af2e0cf77377737b75a84249c2b5fd69a4f45a1852022e659  ../linereach_lena/output/lines.gpkg
 dea403dbaf6d178f29b95fc71aebc0c6f84ffcc4d91f45f9932f6b8fa8b61c97  config/distance_bands.csv
+```
+
+```{figure} ../images/ch07-04-shasum.png
+:alt: The VS Code terminal in the folder `linereach`: the command `shasum -a 256` and the three checksums, the same as in the report
+:width: 80%
+
+The VS Code terminal in the folder `linereach`: the command `shasum -a 256` and the three checksums, the same as in the report.
 ```
 
 `-a 256` is the SHA-256 method; `../` goes one folder up, to where the workspace `linereach_lena` lies next to the tool folder. All three sums match the report character for character. On Linux the same check is the command `sha256sum` with the same files. In Windows PowerShell it is `Get-FileHash ..\linereach_lena\output\buildings.gpkg`: by default it calculates SHA-256 [8]. These two commands follow the documentation and have not been checked on our computer.

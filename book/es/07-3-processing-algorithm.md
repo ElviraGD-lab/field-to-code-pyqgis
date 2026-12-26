@@ -589,6 +589,13 @@ _core.QgsProcessingException: no power line layer given
 La ventana del algoritmo Distance to Power Lines antes de ejecutarlo, pestaña Parameters: en el campo Residential buildings está elegida `residential_buildings [EPSG:25830]`; en el campo Power line layers, `2 input(s) selected`; el sistema de coordenadas, `EPSG:25830 - ETRS89 / UTM zone 30N`; el resultado, `[Create temporary layer]`; a la derecha, el texto de ayuda.
 ```
 
+```{figure} ../images/ch07-03-algorithm-log.png
+:alt: La misma ventana después de ejecutarlo, pestaña Log: las versiones de QGIS y de las bibliotecas, la hora de inicio, los parámetros de la ejecución con las rutas de los archivos de las capas, la línea `4183 buildings of 4183; buildings by band: {1: 53, 2: 175, 3: 395, 4: 950, 5: 2610}`, el tiempo de ejecución y el nombre de la capa temporal del resultado
+:width: 80%
+
+La misma ventana después de ejecutarlo, pestaña Log: las versiones de QGIS y de las bibliotecas, la hora de inicio, los parámetros de la ejecución con las rutas de los archivos de las capas, la línea `4183 buildings of 4183; buildings by band: {1: 53, 2: 175, 3: 395, 4: 950, 5: 2610}`, el tiempo de ejecución y el nombre de la capa temporal del resultado.
+```
+
 La línea del log es la misma que escribe `feedback.pushInfo`. En el log, QGIS añade también sus propias líneas: los parámetros de la ejecución, el tiempo que ha tardado y el resultado. El botón **Cancel**, encima del botón **Run**, funciona mientras dura el cálculo; en Lena el cálculo tarda unos segundos, así que no es fácil llegar a pulsarlo, pero si se consigue, el primer número de la línea del log será menor que 4183.
 
 ## Comprobamos el resultado por una segunda vía

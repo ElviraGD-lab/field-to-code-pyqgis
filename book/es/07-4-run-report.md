@@ -587,6 +587,13 @@ Sus sumas de comprobación tienen que coincidir con las nuestras hasta el últim
 La ventana del algoritmo Distance to Power Lines, pestaña Parameters, después del paso 5: el campo Area and data dates, for the run report con la nota escrita y, debajo, el apartado Outputs con los campos Buildings with distance and band y Run report.
 ```
 
+```{figure} ../images/ch07-04-run-log.png
+:alt: La ventana del algoritmo después del paso 7, pestaña Log: los parámetros de la ejecución con la nota `NOTE`, la línea `4183 buildings of 4183; buildings by band: {1: 53, 2: 175, 3: 395, 4: 950, 5: 2610}` y, en la sección Results, `REPORT:` con el enlace al archivo `REPORT.txt` en la carpeta temporal de QGIS
+:width: 80%
+
+La ventana del algoritmo después del paso 7, pestaña Log: los parámetros de la ejecución con la nota `NOTE`, la línea `4183 buildings of 4183; buildings by band: {1: 53, 2: 175, 3: 395, 4: 950, 5: 2610}` y, en la sección Results, `REPORT:` con el enlace al archivo `REPORT.txt` en la carpeta temporal de QGIS.
+```
+
 **En pocas palabras:** desde la consola, el informe va adonde le dijimos con la clave `REPORT`; desde la ventana, QGIS lo deja en una carpeta temporal y muestra la ruta en el log; el texto del informe es el mismo.
 
 ## Comprobamos el resultado por una segunda vía
@@ -606,6 +613,13 @@ shasum -a 256 ../linereach_lena/output/buildings.gpkg ../linereach_lena/output/l
 76c1186792f7a19024d2d9e950e2dd5d0dec2e6d96237cbcfd2d5422cbe85940  ../linereach_lena/output/buildings.gpkg
 5642f5f222719e5af2e0cf77377737b75a84249c2b5fd69a4f45a1852022e659  ../linereach_lena/output/lines.gpkg
 dea403dbaf6d178f29b95fc71aebc0c6f84ffcc4d91f45f9932f6b8fa8b61c97  config/distance_bands.csv
+```
+
+```{figure} ../images/ch07-04-shasum.png
+:alt: El terminal de VS Code en la carpeta `linereach`: la orden `shasum -a 256` y las tres sumas, las mismas que en el informe
+:width: 80%
+
+El terminal de VS Code en la carpeta `linereach`: la orden `shasum -a 256` y las tres sumas, las mismas que en el informe.
 ```
 
 `-a 256` es el método SHA-256; `../`, la carpeta de arriba, donde la carpeta de trabajo `linereach_lena` está junto a la carpeta de la herramienta. Las tres sumas coinciden con el informe carácter por carácter. En Linux, la misma comprobación se hace con la orden `sha256sum` y los mismos archivos. En Windows PowerShell, con `Get-FileHash ..\linereach_lena\output\buildings.gpkg`: por defecto calcula SHA-256 [8]. Estas dos órdenes son según la documentación; no las hemos comprobado en nuestro ordenador.
