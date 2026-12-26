@@ -64,3 +64,7 @@ The book is being written now: new lessons appear as the project moves forward. 
 - [The result of the distance check: completeness of the line maps](06-7-check-result.md)
 - [The line completeness map and version 0.1](06-8-line-completeness.md)
 - [The core without QGIS, and the first tests](07-1-core-tests.md)
+- [The QGIS layer module: every function in its place](07-2-qgis-module.md)
+- [A Processing algorithm: the calculation with one button](07-3-processing-algorithm.md)
+- [The run report: what, on what data and with which settings](07-4-run-report.md)
+- [One code for QGIS 3.44 and 4.4](07-5-two-qgis-versions.md)

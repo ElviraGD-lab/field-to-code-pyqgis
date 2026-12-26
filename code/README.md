@@ -45,5 +45,9 @@ These files run inside QGIS, from the editor of the Python Console: names such a
 | `ch06/06_07_check_result.py` | The result of the distance check: completeness of the line maps |
 | `ch06/06_08_line_completeness.py` | The line completeness map and version 0.1 |
 | `ch07/07_01_pointer_linereach_core.py`, `ch07/07_01_test_core.py` | The core without QGIS, and the first tests |
+| `ch07/07_02_linereach_qgis.py`, `ch07/07_02_linereach_core.py`, `ch07/07_02_test_core.py` | The QGIS layer module: every function in its place |
+| `ch07/07_03_linereach_algorithm.py` | A Processing algorithm: the calculation with one button |
+| `ch07/07_04_linereach_algorithm.py` | The run report: what, on what data and with which settings |
+| `ch07/07_05_linereach_algorithm.py` | One code for QGIS 3.44 and 4.4 |
 
 `ch07/07_01_test_core.py` is the file `tests/test_core.py` of the tool folder `linereach`; it runs in a terminal, not in the Python Console: `python -m unittest discover -s tests -v`.

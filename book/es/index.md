@@ -64,3 +64,7 @@ El libro se está escribiendo ahora: las lecciones nuevas van saliendo a medida 
 - [El resultado de la comprobación de distancias: la completitud de los mapas de líneas](06-7-check-result.md)
 - [El mapa de completitud de las líneas y la versión 0.1](06-8-line-completeness.md)
 - [El núcleo sin QGIS y las primeras pruebas](07-1-core-tests.md)
+- [El módulo de la capa QGIS: cada función en su sitio](07-2-qgis-module.md)
+- [El algoritmo de Processing: el cálculo con un solo botón](07-3-processing-algorithm.md)
+- [El informe de ejecución: qué, con qué datos y con qué ajustes](07-4-run-report.md)
+- [Un mismo código para QGIS 3.44 y 4.4](07-5-two-qgis-versions.md)

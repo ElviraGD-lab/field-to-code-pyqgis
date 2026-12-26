@@ -59,6 +59,10 @@ project:
         - file: es/06-7-check-result.md
         - file: es/06-8-line-completeness.md
         - file: es/07-1-core-tests.md
+        - file: es/07-2-qgis-module.md
+        - file: es/07-3-processing-algorithm.md
+        - file: es/07-4-run-report.md
+        - file: es/07-5-two-qgis-versions.md
     - title: English
       children:
         - file: en/index.md
@@ -107,6 +111,10 @@ project:
         - file: en/06-7-check-result.md
         - file: en/06-8-line-completeness.md
         - file: en/07-1-core-tests.md
+        - file: en/07-2-qgis-module.md
+        - file: en/07-3-processing-algorithm.md
+        - file: en/07-4-run-report.md
+        - file: en/07-5-two-qgis-versions.md
     - title: Русский
       children:
         - file: ru/index.md

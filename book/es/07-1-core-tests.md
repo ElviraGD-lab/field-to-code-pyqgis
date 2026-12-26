@@ -1,7 +1,5 @@
 ---
 title: "El núcleo sin QGIS y las primeras pruebas"
-site:
-  hide_footer_links: true
 ---
 
 ## Dónde lo dejamos
