@@ -163,6 +163,10 @@ project:
         - file: ru/06-7-check-result.md
         - file: ru/06-8-line-completeness.md
         - file: ru/07-1-core-tests.md
+        - file: ru/07-2-qgis-module.md
+        - file: ru/07-3-processing-algorithm.md
+        - file: ru/07-4-run-report.md
+        - file: ru/07-5-two-qgis-versions.md
 site:
   template: book-theme
   options:

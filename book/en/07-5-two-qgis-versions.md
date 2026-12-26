@@ -1,5 +1,7 @@
 ---
 title: "One code for QGIS 3.44 and 4.4"
+site:
+  hide_footer_links: true
 ---
 
 ## Where we left off
