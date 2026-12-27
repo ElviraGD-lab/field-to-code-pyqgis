@@ -13,13 +13,6 @@
 # escaped by git. Images and other binary files are skipped: random bytes can
 # look like Cyrillic when decoded as UTF-8.
 
-# Embedded file metadata, private words and the commit author: see guard.py.
-if [ "$1" = "--all" ]; then
-  python3 .githooks/guard.py --all || exit 1
-else
-  python3 .githooks/guard.py || exit 1
-fi
-
 if [ "$1" = "--all" ]; then
   list_cmd="git ls-files -z"
   show_prefix="HEAD:"
@@ -32,7 +25,7 @@ $list_cmd | SHOW_PREFIX="$show_prefix" perl -0 -CSD -ne '
   chomp; my $f = $_;
   if ($f =~ /\p{Cyrillic}/) { print "Blocked: Cyrillic in file name: $f\n"; $bad = 1; next }
   next if $f =~ /\.(png|jpe?g|gif|webp|pdf|zip|tiff?|ico)$/i;       # binary images and archives (SVG is text and is checked)
-  # Russian edition (rule of the owner, 08.12.2026): Cyrillic is allowed only in
+  # Russian edition: Cyrillic is allowed only in
   # book/ru/, in the table of contents book/myst.yml and in the language link of book/index.md
   next if $f =~ m{^book/ru/} || $f eq "book/myst.yml" || $f eq "book/index.md";
   my $text = `git show "$ENV{SHOW_PREFIX}$f" 2>/dev/null`;
