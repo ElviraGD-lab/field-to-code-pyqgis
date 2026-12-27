@@ -27,7 +27,7 @@ title: "Расстояние от стены дома до линии"
 
 ## Подготовка: три слоя
 
-Откроем проект `linereach_lena.qgz` и консоль Python (**Plugins → Python Console**) (ответы в этом уроке — наши [5]):
+Откроем проект `linereach_lena.qgz` и консоль Python (**Plugins → Python Console**):
 
 ```python
 [layer.name() for layer in QgsProject.instance().mapLayers().values()]

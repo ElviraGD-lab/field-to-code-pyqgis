@@ -19,7 +19,7 @@ Los archivos y las capas de la lección. Cuatro nombres son nuevos, y así los l
 
 ## Preparación: las capas de las zonas y un sitio para los datos
 
-Abrimos el proyecto `linereach_lena.qgz` y la consola de Python (**Plugins → Python Console**). Las respuestas de esta lección son las nuestras [5]. Preguntamos qué capas hay en el proyecto:
+Abrimos el proyecto `linereach_lena.qgz` y la consola de Python (**Plugins → Python Console**). Preguntamos qué capas hay en el proyecto:
 
 ```python
 [layer.name() for layer in QgsProject.instance().mapLayers().values()]

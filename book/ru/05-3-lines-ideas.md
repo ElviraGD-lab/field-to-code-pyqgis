@@ -18,7 +18,7 @@ title: "Третья карта: линии IDEAS"
 
 ## Подготовка: проект и интернет
 
-Откроем проект `linereach_lena.qgz` и консоль Python (**Plugins → Python Console**). Ответы в этом уроке — наши [6]. Спросим, какие слои есть в проекте:
+Откроем проект `linereach_lena.qgz` и консоль Python (**Plugins → Python Console**). Спросим, какие слои есть в проекте:
 
 ```python
 [layer.name() for layer in QgsProject.instance().mapLayers().values()]

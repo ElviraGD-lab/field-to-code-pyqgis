@@ -17,7 +17,7 @@ Los archivos y las capas de la lección. Uno de ellos es nuevo, y así lo llamar
 
 ## Preparación: ¿está la capa de municipios en el proyecto?
 
-Abrimos el proyecto `linereach_lena.qgz` y la consola de Python (**Plugins → Python Console**). En la línea inferior de la consola, `>>>` (las respuestas del código de esta lección son las nuestras [1]):
+Abrimos el proyecto `linereach_lena.qgz` y la consola de Python (**Plugins → Python Console**). En la línea inferior de la consola, `>>>`:
 
 ```python
 layer = QgsProject.instance().mapLayersByName("municipalities")[0]

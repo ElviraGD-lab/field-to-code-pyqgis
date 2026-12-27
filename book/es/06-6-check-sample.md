@@ -33,7 +33,7 @@ La comprobación va en tres pasos. Hoy, la ortofoto, la regla de selección y la
 
 ## Preparación: el proyecto y la capa de intervalos
 
-Abrimos el proyecto `linereach_lena.qgz` y la consola de Python (**Plugins → Python Console**) (las respuestas de esta lección son las nuestras [7]):
+Abrimos el proyecto `linereach_lena.qgz` y la consola de Python (**Plugins → Python Console**):
 
 ```python
 [layer.name() for layer in QgsProject.instance().mapLayers().values()]

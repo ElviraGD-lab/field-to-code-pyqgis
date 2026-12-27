@@ -27,7 +27,7 @@ Files and layers of the lesson. Two names are new, and this is what we will call
 
 ## Preparation: three layers
 
-We open the project `linereach_lena.qgz` and the Python console (**Plugins → Python Console**) (the answers in this lesson are ours [5]):
+We open the project `linereach_lena.qgz` and the Python console (**Plugins → Python Console**):
 
 ```python
 [layer.name() for layer in QgsProject.instance().mapLayers().values()]

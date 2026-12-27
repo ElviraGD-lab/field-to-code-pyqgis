@@ -17,7 +17,7 @@ title: "Найти Lena среди 78"
 
 ## Подготовка: слой муниципалитетов в проекте?
 
-Откроем проект `linereach_lena.qgz` и консоль Python (**Plugins → Python Console**). В нижней строке консоли `>>>` (ответы кода в этом уроке — наши [1]):
+Откроем проект `linereach_lena.qgz` и консоль Python (**Plugins → Python Console**). В нижней строке консоли `>>>`:
 
 ```python
 layer = QgsProject.instance().mapLayersByName("municipalities")[0]

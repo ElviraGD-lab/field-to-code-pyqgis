@@ -22,7 +22,7 @@ Los archivos y las capas de la lección. Hoy no hay archivos nuevos:
 
 ## Preparación: las dos capas en el proyecto
 
-Abrimos el proyecto `linereach_lena.qgz` y la consola de Python (**Plugins → Python Console**) (las respuestas de esta lección son las nuestras [5]):
+Abrimos el proyecto `linereach_lena.qgz` y la consola de Python (**Plugins → Python Console**):
 
 ```python
 [layer.name() for layer in QgsProject.instance().mapLayers().values()]

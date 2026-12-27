@@ -65,8 +65,6 @@ True
 
 If `False`, we download the Asturias extract from the Geofabrik site into the folder `linereach_lena/data`, as for the OpenStreetMap lines script [3].
 
-The answers in this lesson are ours [15].
-
 ## What we want to know
 
 Where the firefighters can set out from to reach the houses of Lena, and how many minutes each road segment around Lena takes.
@@ -994,7 +992,15 @@ It matches. We save the project: **Cmd+S** on macOS, **Ctrl+S** on Windows and L
 
 The fire stations table is our own data and, like the downloaded data, it needs its entry in the register: what it is, where it comes from and on what conditions. We promised to choose its licence when the table existed. The source of the points has decided it: the points come from OpenStreetMap, and the condition is already written in the register, under D2: a database built from these data and given to others is licensed under the ODbL.
 
-We open the tool folder `linereach` in VS Code, the file `docs/DATA.md`. In the first table, "Sources", we replace the D6 row:
+We open the tool folder `linereach` in VS Code, the file `docs/DATA.md`. In the first table, "Sources", we replace the whole D6 row.
+
+Before:
+
+```markdown
+| D6 | Fire stations | stations and their operating hours | our own table | ours |
+```
+
+After:
 
 ```markdown
 | D6 | Fire stations | stations, operating hours and responsible service | our own table, compiled from the list of stations published by SEPA (Servicio de Emergencias del Principado de Asturias) and from the municipal fire services of Oviedo and Gijón; the source and the date it was read are written in each row; the points are taken from OpenStreetMap | ours; as the points come from OpenStreetMap, the table is offered under ODbL 1.0 |
@@ -1012,17 +1018,17 @@ And in the "Downloads" table we replace the line `| D6 | not yet | | | |`:
 | D6 | `data/fire_stations.csv` in the workspace, 21 rows: the 19 stations of SEPA and the stations of the municipal services of Oviedo and Gijón | operating hours of SEPA read on 2026-12-13 from 112asturias.es (one page per station); Gijón read on 2026-12-26 from gijon.es ("Abierto 24 horas"); Oviedo: oviedo.es gives the address and no hours, written `unknown` | <date> | points from the Geofabrik extract of D2 (data up to 2026-12-13): the building of the station where OpenStreetMap has it (centre of its outline), otherwise the place node of the village whose address is given in TED notice 585083-2021 (Cangas del Narcea, Somiedo, Tineo, Valdés; column `location` = `village`); every point checked against the OpenStreetMap object named in its row; the point of Gijón lies 40 m from the coordinates on gijon.es |
 ```
 
-Instead of `<date>` we write the day the table was put together. With a table for another territory, the services, dates and sources are that table's own. At the top of the file we raise the version number and put the date.
+Instead of `<date>` we write the day the table was put together. With a table for another territory, the services, dates and sources are that table's own. The version line under the title of the file: the number goes up by one and the date is today's; ours goes from `Version 0.7` to `Version 0.8`.
 
 ## Updating assumption A6
 
-The two rules of the second building block are assumptions of the calculation, and their place is the assumptions file. We open `docs/ASSUMPTIONS.md`, section A6. At the end of the first paragraph, after the sentence `In a storm the real time is longer and some roads are closed.`, we add two sentences:
+The two rules of the second building block are assumptions of the calculation, and their place is the assumptions file. We open `docs/ASSUMPTIONS.md`, section A6. The first two sentences of the first paragraph stay as they are. At its end, after the sentence `In a storm the real time is longer and some roads are closed.` and a space, we add two sentences:
 
 ```markdown
 Only fire stations of the service responsible for the municipality are used; in Asturias these are the stations of SEPA and the municipal services of Oviedo and Gijón. Roads and stations are taken within 20 km; the result is recalculated with 30 km, and if any time changes the margin is widened.
 ```
 
-The first sentence is the service rule: only the stations of the service responsible for the municipality are used; in Asturias these are the stations of SEPA and of the municipal services of Oviedo and Gijón. The second is the margin rule: roads and stations are taken within 20 km, the result is recalculated with 30 km, and if any time changes the margin is widened. For another region we write its own services instead of those of Asturias. The words `no one-way rules yet` in that paragraph stay for now: we have only recorded the `oneway` tag, and no path along the roads has been built yet. At the top of the file we raise the version number and put the date.
+The first sentence is the service rule: only the stations of the service responsible for the municipality are used; in Asturias these are the stations of SEPA and of the municipal services of Oviedo and Gijón. The second is the margin rule: roads and stations are taken within 20 km, the result is recalculated with 30 km, and if any time changes the margin is widened. For another region we write its own services instead of those of Asturias. The words `no one-way rules yet` in that paragraph stay for now: we have only recorded the `oneway` tag, and no path along the roads has been built yet. The version line under the title of the file: the number goes up by one and the date is today's; ours goes from `Version 0.4` to `Version 0.5`.
 
 We save both documents and record the work of the lesson in the history. In the VS Code terminal, in the tool folder `linereach`, first `git status` and `git diff`, then:
 

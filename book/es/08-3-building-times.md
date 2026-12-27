@@ -99,8 +99,6 @@ travel_time,seed,20261226,number,our choice: the date on which the pairs are dra
 
 Para qué, lo veremos en la pieza de la comprobación.
 
-Las respuestas de esta lección son nuestras [10].
-
 ## Qué queremos saber
 
 Cuántos minutos tarda el camión de bomberos desde el parque más cercano hasta cada edificio residencial de Lena; si hay casas a las que no llega ninguna carretera; si basta el margen de 20 km; y si nuestro tiempo se equivoca en un orden de magnitud respecto a un servicio de rutas independiente.
@@ -607,7 +605,7 @@ En el apartado «Conditions», las propias condiciones [3, 4]; en lugar de `2026
 - **D8.** HeiGIT terms of service and plans, read on 2026-12-26 (account.heigit.org, "Terms of Service" and "Plans"). Free Standard plan: Directions V2 at most 2,000 requests a day and 40 a minute; requests are sent at most one every 2 seconds. The terms forbid transmitting personal data: no building, no building identifier and no building coordinate is sent. Each request carries two points only: the fire station and the point on the road where the building is joined to the road network, which is also the end point of the travel time computed by the tool. Results from openrouteservice are licensed under CC BY-SA 4.0; the travel times received are kept with that licence and attribution. HeiGIT advises against openrouteservice as the primary or sole source for emergency routing; it is used here only as an independent check of the tool, never as its input.
 ```
 
-En la columna de la licencia de la primera línea no hay una licencia, sino un compromiso: leer y anotar las condiciones antes de la primera solicitud. La línea de «Conditions» lo cumple. Arriba del archivo subimos el número de versión y ponemos la fecha.
+En la columna de la licencia de la primera línea no hay una licencia, sino un compromiso: leer y anotar las condiciones antes de la primera solicitud. La línea de «Conditions» lo cumple. La línea de versión, bajo el título del archivo: el número sube en uno y la fecha es la de hoy; la nuestra pasa de `Version 0.8` a `Version 0.9`.
 
 Guardamos los tres archivos (**Cmd+S** en macOS, **Ctrl+S** en Windows y Linux) y los publicamos antes del sorteo, con órdenes que ya conocemos:
 
@@ -867,7 +865,31 @@ writer_file.close()
 - **26 December 2026.** Travel time: clarification of the entry above, written after the draw and the requests. The tool joins each building to the nearest node of the road graph (a road end or bend), which lies on a road, rather than to the nearest point of the nearest road; the node is the "point on the road where the building is joined" sent to openrouteservice. In Lena the median distance from a building to its node is 11.0 m. Result of the first draw (Lena, exploratory): openrouteservice returned a route for 29 of the 30 pairs; for pair 21 it found no routable point for the profile `driving-hgv` within 350 m of the point on the road. The ratios of the tool's time to the time of openrouteservice run from 0.528 to 1.011, median 0.715; none is above 10 or below 1/10, so the check is not failed. The tool's times are shorter than those of openrouteservice for 28 of the 29 pairs, as expected of a lower bound at legal speed limits (assumptions A6 and A7).
 ```
 
-Y en los supuestos de la herramienta, `docs/ASSUMPTIONS.md`, en el apartado A6, sustituimos las palabras `the building joined to the nearest road in a straight line` por `the building joined in a straight line to the nearest node of the road graph (a road end or bend; in Lena the median distance is 11.0 m)`, y al final de ese mismo párrafo añadimos la frase sobre las casas sin carretera: `Buildings that no road reaches are listed one by one, not dropped.` Arriba del archivo subimos el número de versión y ponemos la fecha.
+La misma precisión la anotamos en los supuestos de la herramienta. Abrimos `docs/ASSUMPTIONS.md`, apartado `## A6. Travel time is a lower bound`, primer párrafo. Son tres cambios.
+
+**El primero: la primera frase.** En ella el edificio se une «a la carretera más cercana»; escribimos lo exacto, al nodo más cercano del grafo, y anotamos la mediana medida de la distancia al nodo.
+
+Antes:
+
+```markdown
+Free roads, one speed per road class, no call handling or turnout time, the building joined to the nearest road in a straight line.
+```
+
+Después:
+
+```markdown
+Free roads, one speed per road class, no call handling or turnout time, the building joined in a straight line to the nearest node of the road graph (a road end or bend; in Lena the median distance is 11.0 m).
+```
+
+La mediana `11.0 m` es la de nuestra ejecución; la escribe el script de tiempos de los edificios en la línea `distance from the building to its node`.
+
+**El segundo: una frase nueva al final del párrafo.** Después de la última frase del párrafo, `Roads and stations are taken within 20 km; the result is recalculated with 30 km, and if any time changes the margin is widened.`, y de un espacio, añadimos la frase sobre las casas sin carretera:
+
+```markdown
+Buildings that no road reaches are listed one by one, not dropped.
+```
+
+**El tercero: la línea de versión.** La línea de versión, bajo el título del archivo: el número sube en uno y la fecha es la de hoy; la nuestra pasa de `Version 0.6` a `Version 0.7`.
 
 Queda la última línea del registro de datos. En `docs/DATA.md`, en la tabla «Downloads», añadimos la fila D8: qué pedimos al servicio, cuándo, y dónde queda la respuesta. Las fechas y las cifras son las de nuestra ejecución; otra ejecución tendrá las suyas:
 

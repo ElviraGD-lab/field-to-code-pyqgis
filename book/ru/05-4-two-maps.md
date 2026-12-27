@@ -22,7 +22,7 @@ title: "Совпадают ли две карты"
 
 ## Подготовка: два слоя в проекте
 
-Откроем проект `linereach_lena.qgz` и консоль Python (**Plugins → Python Console**) (ответы в этом уроке — наши [5]):
+Откроем проект `linereach_lena.qgz` и консоль Python (**Plugins → Python Console**):
 
 ```python
 [layer.name() for layer in QgsProject.instance().mapLayers().values()]

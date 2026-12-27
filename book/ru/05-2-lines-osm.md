@@ -20,7 +20,7 @@ title: "Линии OpenStreetMap"
 
 ## Подготовка: проект и файл линий
 
-Откроем проект `linereach_lena.qgz` и консоль Python (**Plugins → Python Console**). Ответы в этом уроке — наши [8]. Спросим, какие слои есть в проекте:
+Откроем проект `linereach_lena.qgz` и консоль Python (**Plugins → Python Console**). Спросим, какие слои есть в проекте:
 
 ```python
 [layer.name() for layer in QgsProject.instance().mapLayers().values()]

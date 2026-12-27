@@ -22,7 +22,7 @@ En la carpeta de la herramienta `linereach` cambia hoy el registro de datos `doc
 
 ## Preparación: la capa de edificios residenciales
 
-Abrimos el proyecto `linereach_lena.qgz` y la consola de Python (**Plugins → Python Console**) (las respuestas de esta lección son las nuestras [6]):
+Abrimos el proyecto `linereach_lena.qgz` y la consola de Python (**Plugins → Python Console**):
 
 ```python
 [layer.name() for layer in QgsProject.instance().mapLayers().values()]

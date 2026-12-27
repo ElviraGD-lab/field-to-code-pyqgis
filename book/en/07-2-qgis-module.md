@@ -39,7 +39,7 @@ So that Python does not take an old copy of the modules that it remembers from e
 
 The municipalities layer comes from the IDEAS service over the internet, so an internet connection is needed.
 
-First of all we ask the console where the tool folder is. The answers in this lesson are ours [6].
+First of all we ask the console where the tool folder is.
 
 ```python
 project = QgsProject.instance()

@@ -63,8 +63,6 @@ from qgis.analysis import QgsGraph, QgsGraphAnalyzer, QgsGraphBuilder, QgsNetwor
 
 Что делает каждый, разберём по ходу урока.
 
-Ответы в этом уроке — наши [6].
-
 ## Что мы хотим узнать
 
 Сколько минут едет пожарная машина от ближайшей части до каждой точки дорог Lena и какая часть ближайшая, днём и ночью.
@@ -292,7 +290,23 @@ round(tied[0].distance(mieres), 1)
 
 Точка части привязана к дороге в 18,1 м от самой части. Эти 18 метров от ворот части до дороги в расчёт не входят — пара секунд, мы их не считаем.
 
-**Записываем в допущения.** Граф построен, и одностороннее движение в нём учтено. А в допущениях инструмента всё ещё сказано, что этих правил пока нет. Откроем в VS Code папку инструмента `linereach`, файл `docs/ASSUMPTIONS.md`, и в разделе A6 уберём слова `no one-way rules yet, ` — вместе с запятой и пробелом после неё. Наверху файла поднимем номер версии и поставим дату. Сохраним (**Cmd+S** на macOS, **Ctrl+S** на Windows и Linux) и запишем изменение в историю — рабочий круг git в терминале VS Code. Сначала `git status` и `git diff`, потом:
+**Записываем в допущения.** Граф построен, и одностороннее движение в нём учтено. А в допущениях инструмента всё ещё сказано, что этих правил пока нет. Откроем в VS Code папку инструмента `linereach`, файл `docs/ASSUMPTIONS.md`, раздел `## A6. Travel time is a lower bound`, первое предложение первого абзаца. Из него уходят слова `no one-way rules yet, ` — вместе с запятой и пробелом после неё.
+
+Было:
+
+```markdown
+Free roads, one speed per road class, no call handling or turnout time, no one-way rules yet, the building joined to the nearest road in a straight line.
+```
+
+Стало:
+
+```markdown
+Free roads, one speed per road class, no call handling or turnout time, the building joined to the nearest road in a straight line.
+```
+
+Остальные предложения абзаца не трогаем. Строка версии под заголовком файла: номер на единицу больше, дата сегодняшняя; у нас было `Version 0.5`, стало `Version 0.6`.
+
+Сохраним (**Cmd+S** на macOS, **Ctrl+S** на Windows и Linux) и запишем изменение в историю — рабочий круг git в терминале VS Code. Сначала `git status` и `git diff`, потом:
 
 ```
 git add docs/ASSUMPTIONS.md

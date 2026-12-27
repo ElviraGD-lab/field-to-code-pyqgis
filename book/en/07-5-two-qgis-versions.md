@@ -49,8 +49,6 @@ Which version we are in is always told by the program itself: the console entry 
 
 The number `16` in the file names is the bug-fix release on the day we opened the page; it grows with time [8]. If the two versions cannot live on one computer, the run in 3.44 can be made on another one, taking both folders there, `linereach_lena` and `linereach`: everything the comparison needs is saved by the run in 3.44 to files in the folder `output`, and all that remains is to bring them back.
 
-The answers in this lesson are ours [7].
-
 ## What we want to know
 
 Does one and the same algorithm module work in QGIS 3.44 and 4.4, and does it give the same result in both; and what in the code makes this possible.
@@ -483,10 +481,18 @@ The second version. It is not a release: the first release, with a DOI, is plann
 
 Instead of `<date>` we write the day the two versions were compared; ours is `25 December 2026`. The entry says that version 0.2 is not yet a release; what it contains: the core in plain Python with tests, the calculation of distance and band as one Processing algorithm with any number of lines layers, settings in files and a run report; and what was checked today: one and the same module runs unchanged in QGIS 3.44.16 and 4.4.0, for all 4183 residential buildings of Lena the distance, band and line source match, and the reports differ only in the time and the QGIS version. With other QGIS versions or another number of buildings, we write our own.
 
-We save the file and record the version in the history. In the VS Code terminal, in the tool folder, first `git status` and `git diff`, then:
+Together with the changelog we bring the tool description up to date. In `README.md`, in the section `## Status`, we replace its only paragraph as a whole. It now begins with `Version 0.1 is complete`. The new paragraph:
+
+```markdown
+Version 0.2 is complete (<date>, `CHANGELOG.md`): the distance and band of every residential building as one Processing algorithm with a run report, in QGIS 3.44 and 4.x. The next versions are in `docs/ROADMAP.md`. There is no release yet.
+```
+
+Instead of `<date>` we write the same date as in the heading of the entry for version 0.2.
+
+We save both files and record the version in the history. In the VS Code terminal, in the tool folder, first `git status` and `git diff`, then:
 
 ```
-git add linereach_algorithm.py CHANGELOG.md
+git add linereach_algorithm.py CHANGELOG.md README.md
 git commit -m "Version 0.2: the same module runs in QGIS 3.44 and 4.4"
 git push
 ```

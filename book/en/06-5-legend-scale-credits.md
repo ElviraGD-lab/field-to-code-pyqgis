@@ -35,7 +35,7 @@ The finished sheet matters for the LineReach study too: source attributions and 
 
 ## Preparation: the project, the layers and the draft print layout
 
-We open the project `linereach_lena.qgz` and the Python console (**Plugins → Python Console**) (the answers in this lesson are ours [7]):
+We open the project `linereach_lena.qgz` and the Python console (**Plugins → Python Console**):
 
 ```python
 [layer.name() for layer in QgsProject.instance().mapLayers().values()]

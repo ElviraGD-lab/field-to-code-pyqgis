@@ -39,8 +39,6 @@ El módulo del algoritmo va a cambiar, y Python recuerda el módulo cargado ante
 | 3 | QGIS | **Plugins → Python Console** | abajo se ha abierto la consola de Python |
 | 4 | VS Code | **File → Open Folder…** → carpeta de la herramienta `linereach` → **Open** | a la izquierda, la lista de archivos de la carpeta de la herramienta |
 
-Las respuestas de esta lección son nuestras [7].
-
 ## Qué queremos saber
 
 Qué hay que anotar de una ejecución para poder repetirla y comprobarla, y cómo lo escribe el propio algoritmo en un archivo.

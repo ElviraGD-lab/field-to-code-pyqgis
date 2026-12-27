@@ -17,7 +17,7 @@ Los archivos y las capas de la lección. Dos de ellos son nuevos, y así los lla
 
 ## Preparación: el proyecto abierto, internet disponible
 
-Abrimos en QGIS el proyecto `linereach_lena.qgz` y la consola de Python (**Plugins → Python Console**). Comprobamos que la consola conoce el proyecto (las respuestas del código de esta lección son las nuestras [1]):
+Abrimos en QGIS el proyecto `linereach_lena.qgz` y la consola de Python (**Plugins → Python Console**). Comprobamos que la consola conoce el proyecto:
 
 ```python
 QgsProject.instance().homePath()

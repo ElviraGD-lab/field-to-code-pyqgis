@@ -34,7 +34,7 @@ For the LineReach study it matters that the sheet is assembled by a script, not 
 
 ## Preparation: the project and the layers
 
-We open the project `linereach_lena.qgz` and the Python console (**Plugins → Python Console**) (the answers in this lesson are ours [6]):
+We open the project `linereach_lena.qgz` and the Python console (**Plugins → Python Console**):
 
 ```python
 [layer.name() for layer in QgsProject.instance().mapLayers().values()]

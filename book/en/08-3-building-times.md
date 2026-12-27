@@ -99,8 +99,6 @@ travel_time,seed,20261226,number,our choice: the date on which the pairs are dra
 
 Why, we see in the building block about the check.
 
-The answers in this lesson are ours [10].
-
 ## What we want to know
 
 How many minutes a fire engine takes from the nearest station to each residential building of Lena; whether there are houses that no road reaches; whether the 20 km margin is enough; and whether our time is out by an order of magnitude compared with an independent routing service.
@@ -607,7 +605,7 @@ In the section "Conditions", the conditions themselves [3, 4]; instead of `2026-
 - **D8.** HeiGIT terms of service and plans, read on 2026-12-26 (account.heigit.org, "Terms of Service" and "Plans"). Free Standard plan: Directions V2 at most 2,000 requests a day and 40 a minute; requests are sent at most one every 2 seconds. The terms forbid transmitting personal data: no building, no building identifier and no building coordinate is sent. Each request carries two points only: the fire station and the point on the road where the building is joined to the road network, which is also the end point of the travel time computed by the tool. Results from openrouteservice are licensed under CC BY-SA 4.0; the travel times received are kept with that licence and attribution. HeiGIT advises against openrouteservice as the primary or sole source for emergency routing; it is used here only as an independent check of the tool, never as its input.
 ```
 
-In the licence column of the first line there is not a licence but a commitment: to read and record the conditions before the first request. The line in "Conditions" keeps it. At the top of the file we raise the version number and put the date.
+In the licence column of the first line there is not a licence but a commitment: to read and record the conditions before the first request. The line in "Conditions" keeps it. The version line under the title of the file: the number goes up by one and the date is today's; ours goes from `Version 0.8` to `Version 0.9`.
 
 We save all three files (**Cmd+S** on macOS, **Ctrl+S** on Windows and Linux) and publish them before the draw, with commands we already know:
 
@@ -867,7 +865,31 @@ writer_file.close()
 - **26 December 2026.** Travel time: clarification of the entry above, written after the draw and the requests. The tool joins each building to the nearest node of the road graph (a road end or bend), which lies on a road, rather than to the nearest point of the nearest road; the node is the "point on the road where the building is joined" sent to openrouteservice. In Lena the median distance from a building to its node is 11.0 m. Result of the first draw (Lena, exploratory): openrouteservice returned a route for 29 of the 30 pairs; for pair 21 it found no routable point for the profile `driving-hgv` within 350 m of the point on the road. The ratios of the tool's time to the time of openrouteservice run from 0.528 to 1.011, median 0.715; none is above 10 or below 1/10, so the check is not failed. The tool's times are shorter than those of openrouteservice for 28 of the 29 pairs, as expected of a lower bound at legal speed limits (assumptions A6 and A7).
 ```
 
-And in the tool's assumptions `docs/ASSUMPTIONS.md`, in section A6, we replace the words `the building joined to the nearest road in a straight line` with `the building joined in a straight line to the nearest node of the road graph (a road end or bend; in Lena the median distance is 11.0 m)`, and at the end of the same paragraph we add the sentence about the houses without a road: `Buildings that no road reaches are listed one by one, not dropped.` At the top of the file we raise the version number and put the date.
+We record the same clarification in the tool's assumptions. We open `docs/ASSUMPTIONS.md`, section `## A6. Travel time is a lower bound`, the first paragraph. There are three edits.
+
+**The first: the first sentence.** In it the building is joined "to the nearest road"; we write it exactly, to the nearest node of the graph, and record the measured median distance to the node.
+
+Before:
+
+```markdown
+Free roads, one speed per road class, no call handling or turnout time, the building joined to the nearest road in a straight line.
+```
+
+After:
+
+```markdown
+Free roads, one speed per road class, no call handling or turnout time, the building joined in a straight line to the nearest node of the road graph (a road end or bend; in Lena the median distance is 11.0 m).
+```
+
+The median `11.0 m` is that of our run; the building times script prints it in the line `distance from the building to its node`.
+
+**The second: a new sentence at the end of the paragraph.** After the last sentence of the paragraph, `Roads and stations are taken within 20 km; the result is recalculated with 30 km, and if any time changes the margin is widened.`, and a space, we add the sentence about the houses without a road:
+
+```markdown
+Buildings that no road reaches are listed one by one, not dropped.
+```
+
+**The third: the version line.** The version line under the title of the file: the number goes up by one and the date is today's; ours goes from `Version 0.6` to `Version 0.7`.
 
 One last line remains, in the data register. In `docs/DATA.md`, in the table "Downloads", we add the row D8: what we asked the service for, when, and where the answer is kept. The dates and figures in it are those of our run; another run has its own:
 

@@ -33,7 +33,7 @@ Why so strict, with a seed recorded in advance and a "blind" check? Because a ch
 
 ## Preparation: the project and the bands layer
 
-We open the project `linereach_lena.qgz` and the Python console (**Plugins → Python Console**) (the answers in this lesson are ours [7]):
+We open the project `linereach_lena.qgz` and the Python console (**Plugins → Python Console**):
 
 ```python
 [layer.name() for layer in QgsProject.instance().mapLayers().values()]

@@ -31,7 +31,7 @@ La comprobación de distancias va en tres pasos. La muestra está hecha. La comp
 
 ## Preparación: el proyecto y el núcleo
 
-Abrimos el proyecto `linereach_lena.qgz` y la consola de Python (**Plugins → Python Console**) (las respuestas de esta lección son las nuestras [9]):
+Abrimos el proyecto `linereach_lena.qgz` y la consola de Python (**Plugins → Python Console**):
 
 ```python
 project = QgsProject.instance()

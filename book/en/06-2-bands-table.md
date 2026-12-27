@@ -74,7 +74,7 @@ The public still keeps the main thing, the scale of the problem: how many dwelli
 
 ## Preparation: two layers and the core
 
-We open the project `linereach_lena.qgz` and the Python console (**Plugins → Python Console**) (the answers in this lesson are ours [6]):
+We open the project `linereach_lena.qgz` and the Python console (**Plugins → Python Console**):
 
 ```python
 [layer.name() for layer in QgsProject.instance().mapLayers().values()]

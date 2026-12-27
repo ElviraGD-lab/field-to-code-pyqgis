@@ -22,7 +22,7 @@ title: "Приходы и проверка сумм"
 
 ## Подготовка: слой жилых зданий
 
-Откроем проект `linereach_lena.qgz` и консоль Python (**Plugins → Python Console**) (ответы в этом уроке — наши [6]):
+Откроем проект `linereach_lena.qgz` и консоль Python (**Plugins → Python Console**):
 
 ```python
 [layer.name() for layer in QgsProject.instance().mapLayers().values()]

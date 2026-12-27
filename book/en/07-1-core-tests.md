@@ -377,7 +377,7 @@ It also happens the other way round: someone changes the core, and a test that u
 
 The tests passed: that is the first check. The second is the old scripts: in QGIS we loaded the core through the pointer and got `(True, 2)`. The pointer works, and the band is still calculated by the rule.
 
-We add to the tool description. In `README.md`, in the table of files, we add two rows:
+We add to the tool description. In `README.md`, at the end of the table of files, after the row `CHANGELOG.md`, we add two rows:
 
 ```
 | `linereach_core.py` | the core: rules and calculations that need no map |

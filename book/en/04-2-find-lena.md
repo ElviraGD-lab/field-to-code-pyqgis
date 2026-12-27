@@ -17,7 +17,7 @@ The files and layers of the lesson. One of them is new, and that is what we will
 
 ## Preparation: is the municipalities layer in the project?
 
-We open the project `linereach_lena.qgz` and the Python console (**Plugins → Python Console**). In the bottom console line, `>>>` (the code answers in this lesson are ours [1]):
+We open the project `linereach_lena.qgz` and the Python console (**Plugins → Python Console**). In the bottom console line, `>>>`:
 
 ```python
 layer = QgsProject.instance().mapLayersByName("municipalities")[0]

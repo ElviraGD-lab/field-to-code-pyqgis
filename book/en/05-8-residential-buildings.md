@@ -23,7 +23,7 @@ In the tool folder `linereach` two documents change today: the data register `do
 
 ## Preparation: the boundary layer and a place for the cadastre archive
 
-We open the project `linereach_lena.qgz` and the Python console (**Plugins → Python Console**) (the answers in this lesson are ours [6]):
+We open the project `linereach_lena.qgz` and the Python console (**Plugins → Python Console**):
 
 ```python
 [layer.name() for layer in QgsProject.instance().mapLayers().values()]

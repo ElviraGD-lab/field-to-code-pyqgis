@@ -19,7 +19,7 @@ title: "Три карты, шесть направлений"
 
 ## Подготовка: три слоя
 
-Откроем проект `linereach_lena.qgz` и консоль Python (**Plugins → Python Console**) (ответы в этом уроке — наши [4]):
+Откроем проект `linereach_lena.qgz` и консоль Python (**Plugins → Python Console**):
 
 ```python
 [layer.name() for layer in QgsProject.instance().mapLayers().values()]

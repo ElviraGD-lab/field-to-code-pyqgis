@@ -35,7 +35,7 @@ Para el LineReach study, la hoja terminada también importa: las atribuciones de
 
 ## Preparación: el proyecto, las capas y el diseño de impresión de borrador
 
-Abrimos el proyecto `linereach_lena.qgz` y la consola de Python (**Plugins → Python Console**) (las respuestas de esta lección son las nuestras [7]):
+Abrimos el proyecto `linereach_lena.qgz` y la consola de Python (**Plugins → Python Console**):
 
 ```python
 [layer.name() for layer in QgsProject.instance().mapLayers().values()]

@@ -33,7 +33,7 @@ The LineReach study needs this map too, not as a number but as a way of seeing a
 
 ## Preparation: the bands layer and the core
 
-We open the project `linereach_lena.qgz` and the Python console (**Plugins → Python Console**) (the answers in this lesson are ours [6]):
+We open the project `linereach_lena.qgz` and the Python console (**Plugins → Python Console**):
 
 ```python
 [layer.name() for layer in QgsProject.instance().mapLayers().values()]

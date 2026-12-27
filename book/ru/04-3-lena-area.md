@@ -17,7 +17,7 @@ title: "Площадь Lena: своя и официальная"
 
 ## Подготовка: Lena найдена?
 
-Откроем проект `linereach_lena.qgz`, консоль Python и в редакторе скрипт поиска муниципалитета `scripts/04_02_find_municipality.py`. Нажмём **Run Script** (ответы кода в этом уроке — наши [1]):
+Откроем проект `linereach_lena.qgz`, консоль Python и в редакторе скрипт поиска муниципалитета `scripts/04_02_find_municipality.py`. Нажмём **Run Script**:
 
 ```
 municipalities: 78 features

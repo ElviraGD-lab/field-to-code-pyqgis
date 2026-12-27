@@ -23,7 +23,7 @@ En la carpeta de la herramienta `linereach` cambian hoy dos documentos: el regis
 
 ## Preparación: la capa del límite y un sitio para el archivo del catastro
 
-Abrimos el proyecto `linereach_lena.qgz` y la consola de Python (**Plugins → Python Console**) (las respuestas de esta lección son las nuestras [6]):
+Abrimos el proyecto `linereach_lena.qgz` y la consola de Python (**Plugins → Python Console**):
 
 ```python
 [layer.name() for layer in QgsProject.instance().mapLayers().values()]

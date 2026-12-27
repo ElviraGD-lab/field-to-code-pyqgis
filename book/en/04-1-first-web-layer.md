@@ -17,7 +17,7 @@ The files and layers of the lesson. Two of them are new, and that is what we wil
 
 ## Preparation: the project is open, the internet is on
 
-We open the QGIS project `linereach_lena.qgz` and the Python console (**Plugins → Python Console**). We check that the console knows the project (the code answers in this lesson are ours [1]):
+We open the QGIS project `linereach_lena.qgz` and the Python console (**Plugins → Python Console**). We check that the console knows the project:
 
 ```python
 QgsProject.instance().homePath()

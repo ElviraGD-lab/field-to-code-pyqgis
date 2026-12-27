@@ -17,7 +17,7 @@ The files and layers of the lesson. One of them is new, and that is what we will
 
 ## Preparation: is Lena found?
 
-We open the project `linereach_lena.qgz`, the Python console and, in the editor, the municipality search script `scripts/04_02_find_municipality.py`. We press **Run Script** (the code answers in this lesson are ours [1]):
+We open the project `linereach_lena.qgz`, the Python console and, in the editor, the municipality search script `scripts/04_02_find_municipality.py`. We press **Run Script**:
 
 ```
 municipalities: 78 features

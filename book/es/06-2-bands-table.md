@@ -74,7 +74,7 @@ Al público le queda lo principal, la magnitud del problema: cuántas viviendas 
 
 ## Preparación: dos capas y el núcleo
 
-Abrimos el proyecto `linereach_lena.qgz` y la consola de Python (**Plugins → Python Console**) (las respuestas de esta lección son las nuestras [6]):
+Abrimos el proyecto `linereach_lena.qgz` y la consola de Python (**Plugins → Python Console**):
 
 ```python
 [layer.name() for layer in QgsProject.instance().mapLayers().values()]

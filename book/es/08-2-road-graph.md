@@ -63,8 +63,6 @@ from qgis.analysis import QgsGraph, QgsGraphAnalyzer, QgsGraphBuilder, QgsNetwor
 
 Qué hace cada una lo veremos a lo largo de la lección.
 
-Las respuestas de esta lección son nuestras [6].
-
 ## Qué queremos saber
 
 Cuántos minutos tarda el camión de bomberos desde el parque más cercano hasta cada punto de las carreteras de Lena, y cuál es el parque más cercano, de día y de noche.
@@ -292,7 +290,23 @@ round(tied[0].distance(mieres), 1)
 
 El punto del parque está enganchado a la carretera a 18,1 m del propio parque. Esos 18 metros de la puerta del parque a la carretera no entran en el cálculo: un par de segundos, que no contamos.
 
-**Lo anotamos en los supuestos.** El grafo está construido y tiene en cuenta el sentido único. Pero los supuestos de la herramienta siguen diciendo que esas reglas todavía no están. Abrimos en VS Code la carpeta de la herramienta `linereach`, el archivo `docs/ASSUMPTIONS.md`, y en el apartado A6 quitamos las palabras `no one-way rules yet, `, con su coma y el espacio que la sigue. Arriba del archivo subimos el número de versión y ponemos la fecha. Guardamos (**Cmd+S** en macOS, **Ctrl+S** en Windows y Linux) y anotamos el cambio en el historial: el ciclo de trabajo de git en el terminal de VS Code. Primero, `git status` y `git diff`; después:
+**Lo anotamos en los supuestos.** El grafo está construido y tiene en cuenta el sentido único. Pero los supuestos de la herramienta siguen diciendo que esas reglas todavía no están. Abrimos en VS Code la carpeta de la herramienta `linereach`, el archivo `docs/ASSUMPTIONS.md`, apartado `## A6. Travel time is a lower bound`, primera frase del primer párrafo. De ella salen las palabras `no one-way rules yet, `, con su coma y el espacio que la sigue.
+
+Antes:
+
+```markdown
+Free roads, one speed per road class, no call handling or turnout time, no one-way rules yet, the building joined to the nearest road in a straight line.
+```
+
+Después:
+
+```markdown
+Free roads, one speed per road class, no call handling or turnout time, the building joined to the nearest road in a straight line.
+```
+
+Las demás frases del párrafo no se tocan. La línea de versión, bajo el título del archivo: el número sube en uno y la fecha es la de hoy; la nuestra pasa de `Version 0.5` a `Version 0.6`.
+
+Guardamos (**Cmd+S** en macOS, **Ctrl+S** en Windows y Linux) y anotamos el cambio en el historial: el ciclo de trabajo de git en el terminal de VS Code. Primero, `git status` y `git diff`; después:
 
 ```
 git add docs/ASSUMPTIONS.md

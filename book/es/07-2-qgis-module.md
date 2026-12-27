@@ -39,7 +39,7 @@ Para que Python no tome la copia antigua de los módulos que recuerda del trabaj
 
 La capa de municipios llega por internet desde el servicio IDEAS, así que hace falta conexión.
 
-Lo primero, preguntamos a la consola dónde está la carpeta de la herramienta. Las respuestas de esta lección son nuestras [6].
+Lo primero, preguntamos a la consola dónde está la carpeta de la herramienta.
 
 ```python
 project = QgsProject.instance()

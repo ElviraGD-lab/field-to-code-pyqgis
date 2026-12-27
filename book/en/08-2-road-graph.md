@@ -63,8 +63,6 @@ from qgis.analysis import QgsGraph, QgsGraphAnalyzer, QgsGraphBuilder, QgsNetwor
 
 What each one does, we see as the lesson goes on.
 
-The answers in this lesson are ours [6].
-
 ## What we want to know
 
 How many minutes a fire engine takes from the nearest station to every point of the roads of Lena, and which station is the nearest, by day and by night.
@@ -292,7 +290,23 @@ round(tied[0].distance(mieres), 1)
 
 The point of the station is tied to the road 18.1 m from the station itself. These 18 metres from the station gates to the road are not part of the calculation: a couple of seconds, which we do not count.
 
-**We record it in the assumptions.** The graph is built, and it follows one-way traffic. But the tool's assumptions still say that there are no such rules yet. In VS Code we open the tool folder `linereach`, the file `docs/ASSUMPTIONS.md`, and in section A6 we remove the words `no one-way rules yet, `, together with the comma and the space after it. At the top of the file we raise the version number and put the date. We save (**Cmd+S** on macOS, **Ctrl+S** on Windows and Linux) and record the change in the history: the git working cycle in the VS Code terminal. First `git status` and `git diff`, then:
+**We record it in the assumptions.** The graph is built, and it follows one-way traffic. But the tool's assumptions still say that there are no such rules yet. In VS Code we open the tool folder `linereach`, the file `docs/ASSUMPTIONS.md`, section `## A6. Travel time is a lower bound`, the first sentence of the first paragraph. The words `no one-way rules yet, ` go out of it, together with the comma and the space after it.
+
+Before:
+
+```markdown
+Free roads, one speed per road class, no call handling or turnout time, no one-way rules yet, the building joined to the nearest road in a straight line.
+```
+
+After:
+
+```markdown
+Free roads, one speed per road class, no call handling or turnout time, the building joined to the nearest road in a straight line.
+```
+
+The other sentences of the paragraph stay as they are. The version line under the title of the file: the number goes up by one and the date is today's; ours goes from `Version 0.5` to `Version 0.6`.
+
+We save (**Cmd+S** on macOS, **Ctrl+S** on Windows and Linux) and record the change in the history: the git working cycle in the VS Code terminal. First `git status` and `git diff`, then:
 
 ```
 git add docs/ASSUMPTIONS.md

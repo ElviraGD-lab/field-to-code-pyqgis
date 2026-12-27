@@ -377,7 +377,7 @@ También pasa al revés: alguien corrige el núcleo, y una prueba que antes se s
 
 Las pruebas se han superado: es la primera comprobación. La segunda son los scripts anteriores: en QGIS cargamos el núcleo a través del puntero y obtuvimos `(True, 2)`. El puntero funciona, y el intervalo se sigue calculando según la regla.
 
-Completamos la descripción de la herramienta. En `README.md`, en la tabla de archivos, añadimos dos filas:
+Completamos la descripción de la herramienta. En `README.md`, al final de la tabla de archivos, después de la fila `CHANGELOG.md`, añadimos dos filas:
 
 ```
 | `linereach_core.py` | the core: rules and calculations that need no map |

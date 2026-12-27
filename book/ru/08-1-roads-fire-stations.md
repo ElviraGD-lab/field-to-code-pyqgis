@@ -65,8 +65,6 @@ True
 
 Если `False`, скачаем выгрузку Asturias с сайта Geofabrik в папку `linereach_lena/data`, как для скрипта линий OpenStreetMap [3].
 
-Ответы в этом уроке — наши [15].
-
 ## Что мы хотим узнать
 
 Откуда могут выехать пожарные к домам Lena и сколько минут занимает каждый отрезок дороги вокруг Lena.
@@ -994,7 +992,15 @@ round(segment.geometry().length() / 1000 / segment["speed_kmh"] * 60, 2)
 
 Таблица частей — наши данные, и у них, как у скачанных, должна быть запись в реестре: что это, откуда и на каких условиях. Лицензию для неё мы обещали выбрать, когда таблица появится. Её определил источник точек: точки взяты из OpenStreetMap, а условие уже записано в реестре, у D2: база, построенная на этих данных и переданная другим, отдаётся под лицензией ODbL.
 
-Откроем в VS Code папку инструмента `linereach`, файл `docs/DATA.md`. В первой таблице, «Sources», заменим строку D6:
+Откроем в VS Code папку инструмента `linereach`, файл `docs/DATA.md`. В первой таблице, «Sources», заменим строку D6 целиком.
+
+Было:
+
+```markdown
+| D6 | Fire stations | stations and their operating hours | our own table | ours |
+```
+
+Стало:
 
 ```markdown
 | D6 | Fire stations | stations, operating hours and responsible service | our own table, compiled from the list of stations published by SEPA (Servicio de Emergencias del Principado de Asturias) and from the municipal fire services of Oviedo and Gijón; the source and the date it was read are written in each row; the points are taken from OpenStreetMap | ours; as the points come from OpenStreetMap, the table is offered under ODbL 1.0 |
@@ -1012,17 +1018,17 @@ round(segment.geometry().length() / 1000 / segment["speed_kmh"] * 60, 2)
 | D6 | `data/fire_stations.csv` in the workspace, 21 rows: the 19 stations of SEPA and the stations of the municipal services of Oviedo and Gijón | operating hours of SEPA read on 2026-12-13 from 112asturias.es (one page per station); Gijón read on 2026-12-26 from gijon.es ("Abierto 24 horas"); Oviedo: oviedo.es gives the address and no hours, written `unknown` | <date> | points from the Geofabrik extract of D2 (data up to 2026-12-13): the building of the station where OpenStreetMap has it (centre of its outline), otherwise the place node of the village whose address is given in TED notice 585083-2021 (Cangas del Narcea, Somiedo, Tineo, Valdés; column `location` = `village`); every point checked against the OpenStreetMap object named in its row; the point of Gijón lies 40 m from the coordinates on gijon.es |
 ```
 
-Вместо `<date>` пишем день, когда таблица собрана. Для своей таблицы службы, даты и источники пишем свои. Наверху файла поднимем номер версии и поставим дату.
+Вместо `<date>` пишем день, когда таблица собрана. Для своей таблицы службы, даты и источники пишем свои. Строка версии под заголовком файла: номер на единицу больше, дата сегодняшняя; у нас было `Version 0.7`, стало `Version 0.8`.
 
 ## Обновляем допущение A6
 
-Два правила второго кирпичика — допущения расчёта, и их место в файле допущений. Откроем `docs/ASSUMPTIONS.md`, раздел A6. В конец первого абзаца, после предложения `In a storm the real time is longer and some roads are closed.`, допишем два предложения:
+Два правила второго кирпичика — допущения расчёта, и их место в файле допущений. Откроем `docs/ASSUMPTIONS.md`, раздел A6. Первые два предложения первого абзаца не трогаем. В его конец, после предложения `In a storm the real time is longer and some roads are closed.`, через пробел допишем два предложения:
 
 ```markdown
 Only fire stations of the service responsible for the municipality are used; in Asturias these are the stations of SEPA and the municipal services of Oviedo and Gijón. Roads and stations are taken within 20 km; the result is recalculated with 30 km, and if any time changes the margin is widened.
 ```
 
-Первое предложение — правило службы: берутся только части службы, ответственной за муниципалитет; в Asturias это части SEPA и городских служб Oviedo и Gijón. Второе — правило запаса: дороги и части берутся в пределах 20 км, результат пересчитывается с 30 км, и если хоть одно время меняется, запас увеличивают. Для другого региона вместо служб Asturias пишем свои. Слова `no one-way rules yet` в этом абзаце пока остаются: тег `oneway` мы только записали, путь по дорогам ещё не строили. Наверху файла поднимем номер версии и поставим дату.
+Первое предложение — правило службы: берутся только части службы, ответственной за муниципалитет; в Asturias это части SEPA и городских служб Oviedo и Gijón. Второе — правило запаса: дороги и части берутся в пределах 20 км, результат пересчитывается с 30 км, и если хоть одно время меняется, запас увеличивают. Для другого региона вместо служб Asturias пишем свои. Слова `no one-way rules yet` в этом абзаце пока остаются: тег `oneway` мы только записали, путь по дорогам ещё не строили. Строка версии под заголовком файла: номер на единицу больше, дата сегодняшняя; у нас было `Version 0.4`, стало `Version 0.5`.
 
 Сохраним оба документа и запишем работу урока в историю. В терминале VS Code, в папке инструмента `linereach`, сначала `git status` и `git diff`, потом:
 

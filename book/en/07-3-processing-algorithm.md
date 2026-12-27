@@ -41,8 +41,6 @@ We start with a clean QGIS: Python remembers modules loaded earlier.
 | 3 | QGIS | **Plugins → Python Console** | the Python console has opened at the bottom |
 | 4 | VS Code | **File → Open Folder…** → the tool folder `linereach` → **Open** | the list of files of the tool folder on the left |
 
-The answers in this lesson are ours [7].
-
 ## What we want to know
 
 How to turn the calculation into a Processing algorithm: what QGIS requires of an algorithm, how the algorithm asks for its input data, how it shows its progress and how it stops when a button is pressed.

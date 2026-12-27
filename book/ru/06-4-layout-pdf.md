@@ -34,7 +34,7 @@ LineReach отвечает на вопрос: какие жилые дома с�
 
 ## Подготовка: проект и слои
 
-Откроем проект `linereach_lena.qgz` и консоль Python (**Plugins → Python Console**) (ответы в этом уроке — наши [6]):
+Откроем проект `linereach_lena.qgz` и консоль Python (**Plugins → Python Console**):
 
 ```python
 [layer.name() for layer in QgsProject.instance().mapLayers().values()]

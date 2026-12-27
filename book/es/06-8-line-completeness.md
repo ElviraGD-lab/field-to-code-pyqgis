@@ -29,7 +29,7 @@ El mapa de completitud les hace falta a todos los que vayan a usar la herramient
 
 ## Preparación
 
-Abrimos el proyecto `linereach_lena.qgz` y la consola de Python (**Plugins → Python Console**). Las respuestas de esta lección son las nuestras [5]. Ponemos las tres capas de líneas en un diccionario, con nombres cortos, y miramos cuántas líneas y cuántos kilómetros tiene cada una:
+Abrimos el proyecto `linereach_lena.qgz` y la consola de Python (**Plugins → Python Console**). Ponemos las tres capas de líneas en un diccionario, con nombres cortos, y miramos cuántas líneas y cuántos kilómetros tiene cada una:
 
 ```python
 project = QgsProject.instance()
@@ -459,13 +459,25 @@ Los tres resultados de la versión 0.1 están listos:
 
 Y la comprobación de distancias está hecha: la regla, anotada de antemano, y el resultado, anotado en el diario de registro, junto con la conclusión sobre los datos. Falta dejar escrita la versión en la carpeta de la herramienta `linereach`: la conclusión de la comprobación, en el pliego, y la propia versión, en el registro de cambios.
 
-**El pliego.** La comprobación mostró que los mapas abiertos de líneas están incompletos, así que la herramienta tiene que aceptar también los datos de la propia distribuidora. Abrimos en VS Code la carpeta de la herramienta (**File → Open Folder…** → `linereach`), el archivo `docs/SPEC.md`, apartado `3. Inputs`. En la tabla sustituimos la fila `Power lines` por esta:
+**El pliego.** La comprobación mostró que los mapas abiertos de líneas están incompletos, así que la herramienta tiene que aceptar también los datos de la propia distribuidora. Abrimos en VS Code la carpeta de la herramienta (**File → Open Folder…** → `linereach`), el archivo `docs/SPEC.md`. Son dos cambios.
+
+**El primero: la tabla de entradas.** Apartado `## 3. Inputs`, la fila de la tabla que empieza por `| Power lines`. Cambia su segunda columna; la primera y la tercera se quedan.
+
+Antes:
+
+```markdown
+| Power lines | one or more line layers, with an optional voltage field | OpenStreetMap and BTN (IGN) |
+```
+
+Después:
 
 ```markdown
 | Power lines | one or more line layers, with an optional voltage field; the open maps are incomplete (distance check of <date>, `CHECKS.md`), so the user can give the network operator's own line data instead of them or with them | OpenStreetMap and BTN (IGN) |
 ```
 
-En lugar de `<date>` escribimos, en inglés, el día en que se hizo la comprobación de distancias; el nuestro es `23 December 2026`. Arriba del archivo subimos el número de versión y ponemos la fecha. Guardamos el archivo: **Cmd+S** en macOS, **Ctrl+S** en Windows y Linux.
+En lugar de `<date>` escribimos, en inglés, el día en que se hizo la comprobación de distancias; el nuestro es `23 December 2026`.
+
+**El segundo: la línea de versión.** La línea de versión, bajo el título del archivo: el número sube en uno y la fecha es la de hoy; la nuestra pasa de `Version 0.2` a `Version 0.3`. Guardamos el archivo: **Cmd+S** en macOS, **Ctrl+S** en Windows y Linux.
 
 **El registro de cambios.** Una versión es una anotación en el archivo `CHANGELOG.md` con la fecha y el contenido: qué sabe hacer la herramienta y qué se sabe de ella. Ese archivo todavía no existe en la carpeta de la herramienta. Lo creamos: en VS Code, a la izquierda, clic derecho en el espacio vacío bajo la lista de archivos → **New File…** → `CHANGELOG.md`. El archivo tiene que quedar en la propia carpeta de la herramienta, junto a `README.md`, y no dentro de `docs`. Escribimos el título y la anotación de la versión 0.1:
 
@@ -479,11 +491,27 @@ The first version. It is not a release: the first release, with a DOI, is planne
 
 En lugar de `<date>` escribimos la fecha en inglés: en el título, el día en que la versión quedó terminada; en el paréntesis del final, el día de la anotación en el diario de registro del estudio. En nuestro caso, las dos son `23 December 2026`. Sin un estudio registrado, la última frase termina en la palabra `incomplete` y un punto, sin el paréntesis. Guardamos el archivo: **Cmd+S** en macOS, **Ctrl+S** en Windows y Linux.
 
-El archivo nuevo lo añadimos a la descripción de la herramienta. En `README.md`, en la tabla de archivos, añadimos la fila:
+El archivo nuevo lo añadimos a la descripción de la herramienta. En `README.md`, en la tabla de archivos, después de su última fila, añadimos la fila:
 
 ```
 | `CHANGELOG.md` | what changed and when |
 ```
+
+En el mismo archivo actualizamos el apartado `## Status`. Sigue diciendo que el código se está escribiendo, y la herramienta ya tiene su primera versión. Sustituimos entero el único párrafo del apartado; el título del apartado no se toca.
+
+Antes:
+
+```markdown
+The documents and the settings are ready. The code is being written: see `docs/ROADMAP.md`.
+```
+
+Después:
+
+```markdown
+Version 0.1 is complete (<date>, `CHANGELOG.md`): for one municipality, the distance from every residential building to the nearest power line of two maps, the distance band, the table by sub-area and the completeness map of the line data. The next versions are in `docs/ROADMAP.md`. There is no release yet.
+```
+
+En lugar de `<date>` escribimos la misma fecha que en el título de la anotación del registro de cambios.
 
 Guardamos y lo anotamos todo en el historial: el ciclo de trabajo de git en el terminal de VS Code (**View → Terminal**). Primero, `git status` y `git diff`; después:
 

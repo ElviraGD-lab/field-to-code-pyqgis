@@ -29,7 +29,7 @@ The completeness map is needed by everyone who will use the tool. It shows where
 
 ## Preparation
 
-We open the project `linereach_lena.qgz` and the Python console (**Plugins → Python Console**). The answers in this lesson are ours [5]. We take the three lines layers into a dictionary by short names and look at how many lines and kilometres each has:
+We open the project `linereach_lena.qgz` and the Python console (**Plugins → Python Console**). We take the three lines layers into a dictionary by short names and look at how many lines and kilometres each has:
 
 ```python
 project = QgsProject.instance()
@@ -459,13 +459,25 @@ All three results of version 0.1 are ready:
 
 And the distance check is done: the rule was written down in advance, and the result is recorded in the registration log, together with the conclusion about the data. What is left is to write the version down in the tool folder `linereach`: the conclusion of the check in the specification, and the version itself in the changelog.
 
-**The specification.** The check showed that the open line maps are incomplete, so the tool has to accept the network operator's own data as well. We open the tool folder in VS Code (**File → Open Folder…** → `linereach`), the file `docs/SPEC.md`, section `3. Inputs`. In the table we replace the row `Power lines` with this one:
+**The specification.** The check showed that the open line maps are incomplete, so the tool has to accept the network operator's own data as well. We open the tool folder in VS Code (**File → Open Folder…** → `linereach`), the file `docs/SPEC.md`. There are two edits.
+
+**The first: the table of inputs.** Section `## 3. Inputs`, the row of the table that begins with `| Power lines`. Its second column changes; the first and the third stay.
+
+Before:
+
+```markdown
+| Power lines | one or more line layers, with an optional voltage field | OpenStreetMap and BTN (IGN) |
+```
+
+After:
 
 ```markdown
 | Power lines | one or more line layers, with an optional voltage field; the open maps are incomplete (distance check of <date>, `CHECKS.md`), so the user can give the network operator's own line data instead of them or with them | OpenStreetMap and BTN (IGN) |
 ```
 
-Instead of `<date>` we write the day the distance check was made; ours is `23 December 2026`. At the top of the file we raise the version number and put the date. We save the file: **Cmd+S** on macOS, **Ctrl+S** on Windows and Linux.
+Instead of `<date>` we write the day the distance check was made; ours is `23 December 2026`.
+
+**The second: the version line.** The version line under the title of the file: the number goes up by one and the date is today's; ours goes from `Version 0.2` to `Version 0.3`. We save the file: **Cmd+S** on macOS, **Ctrl+S** on Windows and Linux.
 
 **The changelog.** A version is an entry in the file `CHANGELOG.md` with the date and its contents: what the tool can do and what is known about it. The tool folder does not have this file yet. We create it: in VS Code, right-click on the empty space below the list of files on the left → **New File…** → `CHANGELOG.md`. The file has to end up in the tool folder itself, next to `README.md`, not inside `docs`. We type the heading and the entry for version 0.1:
 
@@ -479,11 +491,27 @@ The first version. It is not a release: the first release, with a DOI, is planne
 
 Instead of `<date>` we write the date: in the heading, the day the version was finished; in the brackets at the end, the day of the entry in the registration log of the study. Both of ours are `23 December 2026`. Without a registered study, the last sentence ends with the word `incomplete` and a full stop, without the brackets. We save the file: **Cmd+S** on macOS, **Ctrl+S** on Windows and Linux.
 
-We add the new file to the tool description. In `README.md`, in the table of files, we add the row:
+We add the new file to the tool description. In `README.md`, in the table of files, after its last row, we add the row:
 
 ```
 | `CHANGELOG.md` | what changed and when |
 ```
+
+In the same file we bring the section `## Status` up to date. It still says that the code is being written, and the tool already has its first version. We replace the only paragraph of the section as a whole; the heading of the section stays.
+
+Before:
+
+```markdown
+The documents and the settings are ready. The code is being written: see `docs/ROADMAP.md`.
+```
+
+After:
+
+```markdown
+Version 0.1 is complete (<date>, `CHANGELOG.md`): for one municipality, the distance from every residential building to the nearest power line of two maps, the distance band, the table by sub-area and the completeness map of the line data. The next versions are in `docs/ROADMAP.md`. There is no release yet.
+```
+
+Instead of `<date>` we write the same date as in the heading of the changelog entry.
 
 We save and record everything in the history: the git working cycle in the VS Code terminal (**View → Terminal**). First `git status` and `git diff`, then:
 

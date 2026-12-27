@@ -58,7 +58,7 @@ We open QGIS 4.4 and choose **Plugins → Python Console** from the menu. A pane
 
 ## The first three questions
 
-The first question is about the version. We type the line and press **Enter** (the console answers in this lesson are ours [5]):
+The first question is about the version. We type the line and press **Enter**:
 
 ```python
 Qgis.version()

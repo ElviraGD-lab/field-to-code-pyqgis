@@ -19,7 +19,7 @@ The files and layers of the lesson. Four names are new, and that is what we will
 
 ## Preparation: the zone layers and a place for the data
 
-We open the project `linereach_lena.qgz` and the Python console (**Plugins → Python Console**). The answers in this lesson are ours [5]. We ask which layers the project has:
+We open the project `linereach_lena.qgz` and the Python console (**Plugins → Python Console**). We ask which layers the project has:
 
 ```python
 [layer.name() for layer in QgsProject.instance().mapLayers().values()]

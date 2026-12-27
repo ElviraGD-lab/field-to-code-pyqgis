@@ -20,7 +20,7 @@ Los archivos y las capas de la lección. Tres nombres son nuevos, y así los lla
 
 ## Preparación: el proyecto y el archivo de líneas
 
-Abrimos el proyecto `linereach_lena.qgz` y la consola de Python (**Plugins → Python Console**). Las respuestas de esta lección son las nuestras [8]. Preguntamos qué capas hay en el proyecto:
+Abrimos el proyecto `linereach_lena.qgz` y la consola de Python (**Plugins → Python Console**). Preguntamos qué capas hay en el proyecto:
 
 ```python
 [layer.name() for layer in QgsProject.instance().mapLayers().values()]

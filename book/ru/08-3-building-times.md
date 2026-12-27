@@ -97,8 +97,6 @@ travel_time,seed,20261226,number,our choice: the date on which the pairs are dra
 
 Зачем — разберём в кирпичике о проверке.
 
-Ответы в этом уроке — наши [10].
-
 ## Что мы хотим узнать
 
 Сколько минут едет пожарная машина от ближайшей части до каждого жилого здания Lena; есть ли дома, к которым дороги нет; хватает ли запаса в 20 км; и не ошибается ли наше время на порядок по сравнению с независимым сервисом маршрутов.
@@ -605,7 +603,7 @@ sum(1 for local_id in day_20 if day_20[local_id] != day_30[local_id])
 - **D8.** HeiGIT terms of service and plans, read on 2026-12-26 (account.heigit.org, "Terms of Service" and "Plans"). Free Standard plan: Directions V2 at most 2,000 requests a day and 40 a minute; requests are sent at most one every 2 seconds. The terms forbid transmitting personal data: no building, no building identifier and no building coordinate is sent. Each request carries two points only: the fire station and the point on the road where the building is joined to the road network, which is also the end point of the travel time computed by the tool. Results from openrouteservice are licensed under CC BY-SA 4.0; the travel times received are kept with that licence and attribution. HeiGIT advises against openrouteservice as the primary or sole source for emergency routing; it is used here only as an independent check of the tool, never as its input.
 ```
 
-В столбце лицензии первой строки стоит не лицензия, а обязательство: прочитать и записать условия до первого запроса. Строка в «Conditions» его выполняет. Наверху файла поднимем номер версии и поставим дату.
+В столбце лицензии первой строки стоит не лицензия, а обязательство: прочитать и записать условия до первого запроса. Строка в «Conditions» его выполняет. Строка версии под заголовком файла: номер на единицу больше, дата сегодняшняя; у нас было `Version 0.8`, стало `Version 0.9`.
 
 Сохраним все три файла (**Cmd+S** на macOS, **Ctrl+S** на Windows и Linux) и опубликуем их до жеребьёвки — командами, которые мы уже знаем:
 
@@ -865,7 +863,31 @@ writer_file.close()
 - **26 December 2026.** Travel time: clarification of the entry above, written after the draw and the requests. The tool joins each building to the nearest node of the road graph (a road end or bend), which lies on a road, rather than to the nearest point of the nearest road; the node is the "point on the road where the building is joined" sent to openrouteservice. In Lena the median distance from a building to its node is 11.0 m. Result of the first draw (Lena, exploratory): openrouteservice returned a route for 29 of the 30 pairs; for pair 21 it found no routable point for the profile `driving-hgv` within 350 m of the point on the road. The ratios of the tool's time to the time of openrouteservice run from 0.528 to 1.011, median 0.715; none is above 10 or below 1/10, so the check is not failed. The tool's times are shorter than those of openrouteservice for 28 of the 29 pairs, as expected of a lower bound at legal speed limits (assumptions A6 and A7).
 ```
 
-И в допущениях инструмента `docs/ASSUMPTIONS.md`, в разделе A6, заменим слова `the building joined to the nearest road in a straight line` на `the building joined in a straight line to the nearest node of the road graph (a road end or bend; in Lena the median distance is 11.0 m)`, а в конец того же абзаца допишем предложение о домах без дороги: `Buildings that no road reaches are listed one by one, not dropped.` Наверху файла поднимем номер версии и поставим дату.
+То же уточнение запишем в допущения инструмента. Откроем `docs/ASSUMPTIONS.md`, раздел `## A6. Travel time is a lower bound`, первый абзац. Правок три.
+
+**Первая: первое предложение.** В нём здание присоединяется «к ближайшей дороге»; пишем точно — к ближайшему узлу графа, и записываем измеренную медиану расстояния до узла.
+
+Было:
+
+```markdown
+Free roads, one speed per road class, no call handling or turnout time, the building joined to the nearest road in a straight line.
+```
+
+Стало:
+
+```markdown
+Free roads, one speed per road class, no call handling or turnout time, the building joined in a straight line to the nearest node of the road graph (a road end or bend; in Lena the median distance is 11.0 m).
+```
+
+Медиана `11.0 m` — нашего запуска; её печатает скрипт времени зданий в строке `distance from the building to its node`.
+
+**Вторая: новое предложение в конце абзаца.** После последнего предложения абзаца, `Roads and stations are taken within 20 km; the result is recalculated with 30 km, and if any time changes the margin is widened.`, через пробел дописываем предложение о домах без дороги:
+
+```markdown
+Buildings that no road reaches are listed one by one, not dropped.
+```
+
+**Третья: строка версии.** Строка версии под заголовком файла: номер на единицу больше, дата сегодняшняя; у нас было `Version 0.6`, стало `Version 0.7`.
 
 Осталась последняя строка в реестре данных. В `docs/DATA.md`, в таблицу «Downloads», допишем строку D8: что и когда мы запросили у сервиса и где лежит ответ. Даты и числа в ней — нашего запуска; у другого запуска они свои:
 

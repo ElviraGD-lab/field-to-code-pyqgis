@@ -17,7 +17,7 @@ title: "Первый слой из веб-сервиса: муниципалит
 
 ## Подготовка: проект открыт, интернет есть
 
-Откроем в QGIS проект `linereach_lena.qgz` и консоль Python (**Plugins → Python Console**). Проверим, что консоль знает проект (ответы кода в этом уроке — наши [1]):
+Откроем в QGIS проект `linereach_lena.qgz` и консоль Python (**Plugins → Python Console**). Проверим, что консоль знает проект:
 
 ```python
 QgsProject.instance().homePath()

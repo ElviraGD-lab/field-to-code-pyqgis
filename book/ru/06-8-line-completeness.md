@@ -29,7 +29,7 @@ LineReach отвечает на вопрос, какие жилые дома с�
 
 ## Подготовка
 
-Откроем проект `linereach_lena.qgz` и консоль Python (**Plugins → Python Console**). Ответы в этом уроке — наши [5]. Возьмём три слоя линий в словарь по коротким именам и посмотрим, сколько в каждом линий и километров:
+Откроем проект `linereach_lena.qgz` и консоль Python (**Plugins → Python Console**). Возьмём три слоя линий в словарь по коротким именам и посмотрим, сколько в каждом линий и километров:
 
 ```python
 project = QgsProject.instance()
@@ -459,13 +459,25 @@ sorted(set(f["source"] for f in layer.getFeatures()))
 
 И проверка расстояний сделана: правило записано заранее, итог записан в журнал регистрации, вместе с выводом о данных. Осталось записать версию в папке инструмента `linereach`: вывод проверки — в задание, саму версию — в журнал изменений.
 
-**Задание.** Проверка показала, что открытые карты линий неполные, поэтому инструмент должен принимать и данные самой сетевой компании. Откроем в VS Code папку инструмента (**File → Open Folder…** → `linereach`), файл `docs/SPEC.md`, раздел `3. Inputs`. В таблице заменим строку `Power lines` такой:
+**Задание.** Проверка показала, что открытые карты линий неполные, поэтому инструмент должен принимать и данные самой сетевой компании. Откроем в VS Code папку инструмента (**File → Open Folder…** → `linereach`), файл `docs/SPEC.md`. Правок две.
+
+**Первая: таблица входов.** Раздел `## 3. Inputs`, строка таблицы, которая начинается словами `| Power lines`. Меняется её второй столбец, первый и третий остаются.
+
+Было:
+
+```markdown
+| Power lines | one or more line layers, with an optional voltage field | OpenStreetMap and BTN (IGN) |
+```
+
+Стало:
 
 ```markdown
 | Power lines | one or more line layers, with an optional voltage field; the open maps are incomplete (distance check of <date>, `CHECKS.md`), so the user can give the network operator's own line data instead of them or with them | OpenStreetMap and BTN (IGN) |
 ```
 
-Вместо `<date>` пишем по-английски день, когда сделана проверка расстояний; у нас это `23 December 2026`. Наверху файла поднимем номер версии и поставим дату. Сохраним файл: **Cmd+S** на macOS, **Ctrl+S** на Windows и Linux.
+Вместо `<date>` пишем по-английски день, когда сделана проверка расстояний; у нас это `23 December 2026`.
+
+**Вторая: строка версии.** Строка версии под заголовком файла: номер на единицу больше, дата сегодняшняя; у нас было `Version 0.2`, стало `Version 0.3`. Сохраним файл: **Cmd+S** на macOS, **Ctrl+S** на Windows и Linux.
 
 **Журнал изменений.** Версия — это запись в файле `CHANGELOG.md` с датой и составом: что инструмент умеет и что о нём известно. Такого файла в папке инструмента ещё нет. Создадим его: в VS Code слева правый щелчок по пустому месту под списком файлов → **New File…** → `CHANGELOG.md`. Файл должен оказаться в самой папке инструмента, рядом с `README.md`, а не в папке `docs`. Впишем заголовок и запись о версии 0.1:
 
@@ -479,11 +491,27 @@ The first version. It is not a release: the first release, with a DOI, is planne
 
 Вместо `<date>` пишем дату по-английски: в заголовке — день, когда версия закончена, в скобках в конце — день записи в журнале регистрации исследования. У нас обе даты — `23 December 2026`. Без зарегистрированного исследования последнее предложение кончается словом `incomplete` и точкой, без скобок. Сохраним файл: **Cmd+S** на macOS, **Ctrl+S** на Windows и Linux.
 
-Новый файл допишем в описание инструмента. В `README.md` в таблицу файлов добавим строку:
+Новый файл допишем в описание инструмента. В `README.md` в таблицу файлов, после последней её строки, добавим строку:
 
 ```
 | `CHANGELOG.md` | what changed and when |
 ```
+
+В том же файле обновим раздел `## Status`. В нём до сих пор сказано, что код только пишется, а у инструмента уже есть первая версия. Заменим единственный абзац раздела целиком; заголовок раздела не трогаем.
+
+Было:
+
+```markdown
+The documents and the settings are ready. The code is being written: see `docs/ROADMAP.md`.
+```
+
+Стало:
+
+```markdown
+Version 0.1 is complete (<date>, `CHANGELOG.md`): for one municipality, the distance from every residential building to the nearest power line of two maps, the distance band, the table by sub-area and the completeness map of the line data. The next versions are in `docs/ROADMAP.md`. There is no release yet.
+```
+
+Вместо `<date>` пишем ту же дату, что в заголовке записи журнала изменений.
 
 Сохраним и запишем всё в историю — рабочий круг git в терминале VS Code (**View → Terminal**). Сначала `git status` и `git diff`, потом:
 

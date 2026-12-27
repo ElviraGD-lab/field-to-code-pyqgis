@@ -31,7 +31,7 @@ The distance check goes in three steps. The sample has been drawn. The manual ch
 
 ## Preparation: the project and the core
 
-We open the project `linereach_lena.qgz` and the Python console (**Plugins → Python Console**) (the answers in this lesson are ours [9]):
+We open the project `linereach_lena.qgz` and the Python console (**Plugins → Python Console**):
 
 ```python
 project = QgsProject.instance()

@@ -19,7 +19,7 @@ title: "Линии BTN"
 
 ## Подготовка: слои зон и место для данных
 
-Откроем проект `linereach_lena.qgz` и консоль Python (**Plugins → Python Console**). Ответы в этом уроке — наши [5]. Спросим, какие слои есть в проекте:
+Откроем проект `linereach_lena.qgz` и консоль Python (**Plugins → Python Console**). Спросим, какие слои есть в проекте:
 
 ```python
 [layer.name() for layer in QgsProject.instance().mapLayers().values()]
