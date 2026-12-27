@@ -19,7 +19,7 @@ Los archivos y las capas de la lección. Cuatro nombres son nuevos, y así los l
 
 ## Preparación: las capas de las zonas y un sitio para los datos
 
-Abrimos el proyecto `linereach_lena.qgz` y la consola de Python (**Plugins → Python Console**) (las respuestas de esta lección son las nuestras [5]):
+Abrimos el proyecto `linereach_lena.qgz` y la consola de Python (**Plugins → Python Console**). Las respuestas de esta lección son las nuestras [5]. Preguntamos qué capas hay en el proyecto:
 
 ```python
 [layer.name() for layer in QgsProject.instance().mapLayers().values()]
@@ -52,7 +52,7 @@ El código nuevo pertenece a la capa de QGIS: trabaja con capas y geometría.
 La comprobación de la lección:
 - en `output` está el archivo de líneas `lines.gpkg` con la capa `lines_btn`;
 - la capa está en EPSG:25830, y ninguna línea se sale de la zona de 1 km;
-- la longitud de las líneas dentro del límite de Lena coincide con la cifra anotada en el registro del LineReach study.
+- la longitud de las líneas dentro del límite de Lena coincide con la cifra anotada en el plan registrado del LineReach study.
 
 ## Datos de partida
 
@@ -61,7 +61,7 @@ La comprobación de la lección:
 | Líneas eléctricas, toda España | BTN, IGN; la distribuye el CNIG | edición del 26.06.2026 | EPSG:4258 | Centro de Descargas del CNIG; la descargamos más abajo |
 | Zona de 1 km | capa de la zona de 1 km del archivo de límites | nuestro archivo | EPSG:25830 | ya está en el proyecto de QGIS |
 
-La licencia de la BTN es CC BY 4.0. La atribución la anotamos de antemano en el registro de datos, con un hueco para la fecha. Ahora ya conocemos la fecha:
+La licencia de la BTN es CC BY 4.0 [2]. La atribución la anotamos de antemano en el registro de datos, con un hueco para la fecha. Ahora ya conocemos la fecha:
 
 ```
 BTN 2026 CC-BY 4.0 ign.es
@@ -122,7 +122,7 @@ Seguimos por piezas: qué hay en el archivo, la capa de líneas, la trampa de lo
 
 ## Pieza 1. Qué hay en el archivo
 
-A las capas de las que consta un archivo QGIS las llama subcapas (sublayers). Su lista se le puede pedir al proveedor `ogr`, que lee los archivos con datos vectoriales:
+A las capas de las que consta un archivo, QGIS las llama subcapas (sublayers). Su lista se le puede pedir al proveedor `ogr`, que lee los archivos con datos vectoriales:
 
 ```python
 sublayers = QgsProviderRegistry.instance().providerMetadata("ogr").querySublayers(str(btn_file))
@@ -144,6 +144,8 @@ len(sublayers)
 7
 ```
 
+Ahora, el nombre y el tipo de geometría de cada subcapa. El bucle se termina en la consola como siempre: después de la última línea pulsamos **Enter** otra vez, en una línea vacía.
+
 ```python
 for sublayer in sublayers:
     print(sublayer.name(), "|", QgsWkbTypes.displayString(sublayer.wkbType()))
@@ -159,7 +161,7 @@ btn0725p_antena | PointZ
 btn0704p_ext_comb | PointZ
 ```
 
-Siete capas. Los nombres están construidos igual; desmontamos el nuestro, `btn0710l_lin_elec`:
+Siete capas. Los nombres están construidos igual; vemos el nuestro por partes, `btn0710l_lin_elec`:
 
 | Parte | Qué significa |
 |---|---|
@@ -255,7 +257,7 @@ first.geometry().length()
 0.28252777196229567
 ```
 
-Longitud: 0,28. Pero ¿de qué? La capa está en grados, y `length()` calcula honradamente en las unidades de la capa. Han salido 0,28 grados, y un grado de longitud y un grado de latitud miden sobre el terreno distinto. Una cifra así no significa nada.
+Longitud: 0,28. Pero ¿de qué? La capa está en grados, y `length()` calcula honradamente en las unidades de la capa. Han salido 0,28 grados, y un grado de longitud y un grado de latitud no miden lo mismo sobre el terreno. Una cifra así no significa nada.
 
 Si la capa está en grados se puede comprobar directamente:
 
@@ -267,7 +269,7 @@ btn.crs().isGeographic()
 True
 ```
 
-Ahora, lo principal. Intentamos recortar enseguida las líneas por la zona, sin pensar en las coordenadas. La herramienta de recorte se llama `native:clip`: `INPUT`, lo que recortamos; `OVERLAY`, con qué recortamos [4].
+Ahora, lo principal. Intentamos recortar directamente las líneas por la zona, sin pensar en las coordenadas. La herramienta de recorte se llama `native:clip`: `INPUT`, lo que recortamos; `OVERLAY`, con qué recortamos [4].
 
 ```python
 zone = QgsProject.instance().mapLayersByName("zone_1km")[0]
@@ -294,6 +296,8 @@ sum(feature.geometry().length() for feature in wrong.getFeatures())
 ```
 2.255701746892802
 ```
+
+La suma es 2,26: son grados, no kilómetros. Dentro de `sum(...)` está la misma escritura con `for` que, entre corchetes, monta una lista. Cuando es lo único que se le pasa a la función, los corchetes se pueden omitir: `sum` recibe las longitudes de una en una y las suma sin montar la lista.
 
 **En pocas palabras:** una capa en grados no da errores. Da en silencio longitudes y distancias que no significan nada.
 
@@ -363,13 +367,13 @@ sum(feature.geometry().length() for feature in lines_btn.getFeatures()) / 1000
 
 En la zona hay 221,8 km de líneas.
 
-**¿Recortar o seleccionar?** Hay una herramienta parecida, `native:extractbylocation`: no recorta, sino que selecciona enteros los objetos que tocan la zona [4]. Comparamos:
+**¿Recortar o seleccionar?** Hay una herramienta parecida, `native:extractbylocation`: no recorta, sino que selecciona enteros los objetos que tienen puntos en común con la zona [4]. Comparamos:
 
 ```python
 touching = processing.run("native:extractbylocation", {"INPUT": btn_utm, "PREDICATE": [0], "INTERSECT": zone, "OUTPUT": "memory:"})["OUTPUT"]
 ```
 
-`PREDICATE: [0]` significa «se cruza».
+`PREDICATE: [0]` significa «interseca»: el objeto y la zona tienen al menos un punto en común.
 
 ```python
 touching.featureCount()
@@ -597,7 +601,7 @@ Guardamos el proyecto: **Project → Save**.
 
 ## Comprobamos el resultado por una segunda vía
 
-**La cifra del registro.** El LineReach study es nuestro estudio con esta herramienta. Su plan se registró antes de descargar los datos para el cálculo, y en el plan está anotado lo que se sabía de antemano: la longitud de las líneas de la BTN en Lena es de 202,5 km [3]. Es la cifra dentro del límite del municipio, sin el kilómetro de alrededor. Calculamos lo mismo con nuestra capa: de cada línea tomamos solo la parte de dentro del límite.
+**La cifra del plan registrado.** El LineReach study es nuestro estudio con esta herramienta. Su plan se registró antes de descargar los datos para el cálculo, y en el plan está anotado lo que se sabía de antemano: la longitud de las líneas de la BTN en Lena es de 202,5 km [3]. Es la cifra dentro del límite del municipio, sin el kilómetro de alrededor. Calculamos lo mismo con nuestra capa: de cada línea tomamos solo la parte de dentro del límite.
 
 ```python
 saved = QgsProject.instance().mapLayersByName("lines_btn")[0]
@@ -634,6 +638,8 @@ distance_area.setEllipsoid(saved.crs().ellipsoidAcronym())
 ```
 True
 ```
+
+La superficie sobre el elipsoide la calculamos con el método `measureArea`. Para la longitud, el mismo objeto tiene el método `measureLength`: la longitud de una geometría sobre el elipsoide, en metros [6].
 
 ```python
 round(sum(distance_area.measureLength(feature.geometry()) for feature in saved.getFeatures()) / 1000, 2)
@@ -698,7 +704,7 @@ En la especificación de la BTN se declara la precisión de posición de los pun
 
 **Primero llevar todo al mismo sistema de referencia de coordenadas, y después calcular.** Todas las capas de la herramienta, en EPSG:25830.
 
-**Recortar y seleccionar son preguntas distintas.** «¿Qué hay dentro?»: recorte. «¿Qué toca?»: selección. El número de objetos puede coincidir; la longitud, no.
+**Recortar y seleccionar son preguntas distintas.** «¿Qué hay dentro?»: recorte. «¿Qué interseca la zona?»: selección. El número de objetos puede coincidir; la longitud, no.
 
 **Los códigos se descifran con la descripción de la fuente.** Y comprobamos que en los datos no hay códigos que no estén en la descripción.
 
@@ -718,6 +724,7 @@ En la especificación de la BTN se declara la precisión de posición de los pun
 | `native:extractbylocation` | herramienta de Processing: seleccionar objetos enteros por su posición |
 | MultiLineString | una línea de varias partes como un solo objeto |
 | `intersection` | método de la geometría: la parte común de dos geometrías |
+| `measureLength` | método de `QgsDistanceArea`: la longitud de una geometría sobre el elipsoide |
 
 ## Si algo falla
 
@@ -735,9 +742,9 @@ En la especificación de la BTN se declara la precisión de posición de los pun
 
 **La reproyección tarda unos segundos.** Es normal: la herramienta recalcula las 18 505 líneas de España.
 
-## Tus datos
+## Sus datos
 
-El archivo BTN cubre toda España, así que, para otro municipio español, el script de líneas BTN no cambia en absoluto: solo cambia la zona, y esa la construye el script de zonas a partir del código del municipio. Miramos tres cifras: cuántos objetos hay en la zona, qué longitud por clases y qué fechas figuran en `f_alta`. Si en la zona hay cero líneas, el script se detendrá: comprobamos en el mapa si de verdad no hay líneas. Para otro país hace falta otra fuente, con sus propios nombres de campos y su propia tabla de códigos.
+El archivo BTN cubre toda España, así que, para otro municipio español, el script de líneas BTN no cambia en absoluto: solo cambia la zona, y esa la construye el script de zonas a partir del código del municipio. Mire tres cifras: cuántos objetos hay en la zona, qué longitud por clases y qué fechas figuran en `f_alta`. Si en la zona hay cero líneas, el script se detendrá: compruebe en el mapa si de verdad no hay líneas. Para otro país hace falta otra fuente, con sus propios nombres de campos y su propia tabla de códigos.
 
 ## Tres preguntas para pensar
 
@@ -800,7 +807,7 @@ longest, round(lengths[longest], 1)
 Cinco líneas de la clase de 400 kV. La línea más larga de la capa es la número 226447024, con 31,1 km dentro de la zona. `max(lengths, key=lengths.get)` encuentra la clave del diccionario con el valor mayor.
 :::
 
-2. ¿Qué capas hay en el archivo de líneas `output/lines.gpkg`? Preguntarlo de la misma forma con que miramos el archivo BTN.
+2. ¿Qué capas hay en el archivo de líneas `output/lines.gpkg`? Pregúntelo de la misma forma en que miramos el archivo BTN.
 
 :::{dropdown} Respuesta
 ```python
@@ -822,24 +829,41 @@ sublayers = QgsProviderRegistry.instance().providerMetadata("ogr").querySublayer
 De momento, una sola capa. Las líneas de otras fuentes irán a este mismo archivo.
 :::
 
-3. La zona de 1 km está construida alrededor del límite. Comprobar con una cifra que la longitud de las líneas en la zona es mayor que la de las líneas dentro del límite, y averiguar cuántos kilómetros de líneas hay en el anillo entre el límite y el borde de la zona.
+3. La zona de 1 km está construida alrededor del límite. Compruebe con una cifra que la longitud de las líneas en la zona es mayor que la de las líneas dentro del límite, y averigüe cuántos kilómetros de líneas hay en el anillo entre el límite y el borde de la zona.
 
 :::{dropdown} Respuesta
 ```python
-round(221.8 - 202.5, 1)
+saved = QgsProject.instance().mapLayersByName("lines_btn")[0]
+```
+
+```python
+boundary_geometry = next(QgsProject.instance().mapLayersByName("boundary")[0].getFeatures()).geometry()
+```
+
+```python
+in_zone_km = sum(feature.geometry().length() for feature in saved.getFeatures()) / 1000
+```
+
+```python
+in_boundary_km = sum(feature.geometry().intersection(boundary_geometry).length() for feature in saved.getFeatures()) / 1000
+```
+
+```python
+in_zone_km > in_boundary_km, round(in_zone_km - in_boundary_km, 1)
 ```
 
 ```
-19.3
+(True, 19.4)
 ```
 
-En el anillo de 1 km de anchura alrededor de Lena hay 19,3 km de líneas de la BTN. Esas líneas están fuera del límite del municipio, pero pueden quedar más cerca de un edificio junto al límite que cualquier línea de dentro. Para ellas se ha construido la zona.
+Las dos longitudes las calculamos con la capa: toda la longitud de las líneas en la zona y la de las partes de dentro del límite. El primer valor de la respuesta es `True`: en la zona hay más líneas que dentro del límite. El segundo es la diferencia: en el anillo de 1 km de anchura alrededor de Lena hay 19,4 km de líneas de la BTN. Esas líneas están fuera del límite del municipio, pero pueden quedar más cerca de un edificio junto al límite que cualquier línea de dentro. Para ellas se ha construido la zona.
 :::
 
 ## Notas y fuentes
 
 1. Instituto Geográfico Nacional, «Base Topográfica Nacional (BTN). Puntos de interés de la Base Topográfica Nacional (BTN-POI). Especificaciones»: apartado 4.1, precisión de posición de puntos claramente identificables, págs. 4–5; clase 0710 L «Línea eléctrica», códigos del campo `TENSI_0710` y regla sobre los tramos subterráneos, págs. 145–146. <https://www.ign.es/resources/docs/IGNCnig/BTN/ESPBTN.pdf> (consultado el 13.12.2026).
 2. Centro de Descargas del CNIG, BTN: temas, formatos, licencia. <https://centrodedescargas.cnig.es/CentroDescargas/btn> (consultado el 14.12.2026).
-3. LineReach study, registro en OSF, plan de análisis, apartado 10 «Prior knowledge of the data». <https://doi.org/10.17605/OSF.IO/2CF6X>
+3. LineReach study, registro en OSF (lleva fecha de 7 de diciembre de 2026), plan de análisis, apartado 10 «Prior knowledge of the data». <https://doi.org/10.17605/OSF.IO/2CF6X>
 4. QGIS User Guide 4.4, Processing algorithms: Reproject layer, Clip, Extract by location. <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectorgeneral.html> ; <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectoroverlay.html> ; <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectorselection.html> (consultado el 14.12.2026).
-5. Las respuestas del código las obtuvimos el 14.12.2026 en QGIS 4.4.0 (Python 3.12.11, macOS) con el archivo BTN de la edición del 26.06.2026, descargado ese mismo día.
+5. Las respuestas del código las obtuvimos el 14.12.2026 en QGIS 4.4.0 (Python 3.12.11, macOS) con el archivo BTN de la edición del 26.06.2026, descargado ese mismo día. Las celdas añadidas después se ejecutaron allí mismo el 27.12.2026.
+6. QGIS Python API 4.4, clase `QgsDistanceArea` (`measureLength`). <https://qgis.org/pyqgis/4.4/core/QgsDistanceArea.html> (consultado el 27.12.2026).

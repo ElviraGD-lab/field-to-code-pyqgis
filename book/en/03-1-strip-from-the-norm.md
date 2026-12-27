@@ -6,7 +6,7 @@ title: "Calculating the regulation's margin with our own code"
 
 We have the workspace `linereach_lena` with the QGIS project `linereach_lena.qgz` in the coordinate reference system ETRS89 / UTM zone 30N (EPSG:25830). The `data` and `output` folders are still empty. The `scripts` folder holds one file, the project script `02_02_project.py`: it asks the open project where it lies and which coordinate reference system it is in. Our QGIS is version 4.4, and the Python inside it is 3.12. We do not have a single calculation of our own yet.
 
-The LineReach specification, however, already contains a decision on which the whole tool rests. We sort buildings into distance bands from the line, not by the safety strip that the Spanish regulation for overhead lines sets. This decision rests on one claim. The regulation requires a margin of 5 metres from the outermost conductor for all lines up to 220 kV and 6.1 metres for 400 kV lines. So the weakest and the most powerful line differ by only 1.1 metres, and that is less than the error with which the lines are drawn on the map. Until now these numbers have only been calculated on paper.
+The LineReach specification, however, already contains a decision on which the whole tool rests. We sort buildings into distance bands from the line, not by the safety strip that the Spanish regulation for overhead lines sets. This decision rests on one claim, recorded in assumption A1. The regulation requires a margin of 5 metres from the outermost conductor for all lines up to 220 kV and 6.1 metres for 400 kV lines. So the weakest and the most powerful line differ by only 1.1 metres, and that is less than the error with which the lines are drawn on the map. Until now these numbers have only been calculated on paper.
 
 ## What we want to know
 
@@ -18,7 +18,7 @@ The solution takes three steps, and the same step names will appear in every les
 2. **Calculate** – we write the regulation's formula as code for three lines: 20, 220 and 400 kV.
 3. **Check the result** – we compare the answer with a calculation by hand and with the regulation's table, and we compare the difference of 1.1 metres with the accuracy of the map of lines.
 
-By the end of the lesson we will have the file `linereach_core.py`, which prints `5.0`, `5.0` and `6.1`. It is the first piece of the tool itself. LineReach will have two parts. One works with the map: layers, geometry, distances. The other works with rules that need no map: numbers in, a number out. The regulation's formula is exactly of this kind. We call this second part the **core**, hence the name of the file.
+By the end of the lesson we will have the file `linereach_core.py`, which prints the three margins, `5.0`, `5.0` and `6.1`, and the difference between the 400 and 220 kV lines. It is the first piece of the tool itself. LineReach will have two parts. One works with the map: layers, geometry, distances. The other works with rules that need no map: numbers in, a number out. The regulation's formula is exactly of this kind. We call this second part the **core**, hence the name of the file.
 
 ## Data for this lesson
 
@@ -28,7 +28,7 @@ By the end of the lesson we will have the file `linereach_core.py`, which prints
 | The addition of 3.3 m and the minimum of 5 m | same, § 5.12.2 | same | not applicable | same |
 | The highest voltage of the network for each nominal voltage | same, § 1.2, table 1 | same | not applicable | same |
 
-Nothing needs to be downloaded today. The regulation is open on the website of the BOE, Spain's official gazette, and we copy five numbers from it by hand.
+Nothing needs to be downloaded today. The regulation is open on the website of the BOE, Spain's official gazette [1], and we copy five numbers from it by hand.
 
 What the regulation says. Buildings are not built in the strip beneath the conductors, widened on each side by Dadd + Del = 3.3 + Del metres, but by no less than 5 metres [1, § 5.12.2]. In our code this will be one line:
 
@@ -333,11 +333,11 @@ The margin came out less than five metres, and the regulation explicitly forbids
 We write the formula with names and follow how Python calculates it. Let `d_add` hold 3.3 and `d_el` hold 2.80 (a 400 kV line):
 
 ```python
-strip = max(d_add + d_el, 5.0)
+strip_m = max(d_add + d_el, 5.0)
 ```
 
 ```python
-strip
+strip_m
 ```
 
 ```
@@ -351,7 +351,7 @@ Python carried out the first line in four moves, following our diagram:
 | 1 | `max(d_add + d_el, 5.0)` | replaced the names with values |
 | 2 | `max(3.3 + 2.80, 5.0)` | calculated the sum |
 | 3 | `max(6.1, 5.0)` | ran the function, which returned the larger |
-| 4 | `6.1` | stored it under the name `strip` |
+| 4 | `6.1` | stored it under the name `strip_m` |
 
 Nothing appeared on the screen at any move: there was a name on the left. So with the second line we asked for the name, and the console showed `6.1`.
 
@@ -388,7 +388,7 @@ Windows:  C:\Users\<user>\linereach_lena\scripts\linereach_core.py
 Linux:    /home/<user>/linereach_lena/scripts/linereach_core.py
 ```
 
-On Windows and Linux we have not checked this path ourselves; it is as given in the systems' documentation. Our workspace lies inside the folder with the book's working files, so our path is longer; this does not affect the calculation.
+On Windows and Linux we have not checked this path ourselves; it is as given in the systems' documentation.
 
 We agree on the name right away. The file `linereach_core.py` is a script, like the project script, but its role is different. The project script was a one-off question to the QGIS project, and for such one-off scripts we still create a separate file in `scripts` with the lesson number at the start of its name. `linereach_core.py`, however, is the beginning of the tool itself: from now on we will not create new files but extend and rebuild this one. That is why its name has no lesson number. We call this file the **core** until the end of the book.
 
@@ -408,7 +408,7 @@ d_el_400kv = 2.80  # 400 kV line: Us = 420 kV
 
 We gave the minimum a name too, `strip_min`: then no "bare" numbers whose meaning has to be recalled are left in the formula.
 
-**Step "Calculate".** The same formula as in the console, three times: for each line with its own Del. The result of each goes under its own name.
+**Step "Calculate".** The same formula as in the console, three times: for each line with its own Del. The result of each goes under its own name: instead of a single `strip_m` there are now `strip_20kv`, `strip_220kv` and `strip_400kv`. We no longer repeat the metres in these names: the units will be written once, in the header of the file.
 
 ```python
 # Calculate
@@ -455,7 +455,6 @@ print(strip_20kv)
 print(strip_220kv)
 print(strip_400kv)
 print(strip_400kv - strip_220kv)
-print(round(strip_400kv - strip_220kv, 2))
 ```
 
 We save the file: **Cmd+S** on macOS, **Ctrl+S** on Windows and Linux (on those systems from the documentation; we have not tested it). We run it with the **Run Script** button in the editor. In the console:
@@ -465,16 +464,60 @@ We save the file: **Cmd+S** on macOS, **Ctrl+S** on Windows and Linux (on those 
 5.0
 6.1
 1.0999999999999996
-1.1
 ```
 
 Before the answer the console shows one more long service line starting with `exec(`: this is how QGIS runs our file. It does not affect the answer.
 
 ## Why the difference is 1.0999999999999996
 
-We added the last line of the file after seeing the fourth. The margins 5.0 and 6.1 are correct, but the difference came out as `1.0999999999999996` instead of 1.1. The reason is how a computer stores fractional numbers: in binary, and most decimal fractions cannot be written exactly in binary (just as 1/3 in decimal is 0.333… without end). Instead of 6.1, the memory holds the nearest binary fraction, and when we subtract, this tiny discrepancy shows up in the sixteenth digit [4]. It is a property of `float` numbers themselves, not an error in the regulation or in the code.
+The margins 5.0 and 6.1 are correct, but the difference came out as `1.0999999999999996` instead of 1.1. The reason is how a computer stores fractional numbers: in binary, and most decimal fractions cannot be written exactly in binary (just as 1/3 in decimal is 0.333… without end). Instead of 6.1, the memory holds the nearest binary fraction, and when we subtract, this tiny discrepancy shows up in the sixteenth digit [4]. It is a property of `float` numbers themselves, not an error in the regulation or in the code.
 
-Hence a rule for the whole tool: **we round what we show, not what we calculate**. The built-in function `round` with two arguments – a number and the number of digits after the point – returns the rounded value [5]. That is why in the last line `round(…, 2)` gave `1.1`. Inside the calculation the number stays complete: if we rounded at every step, the rounding errors would start to add up.
+Hence a rule for the whole tool: **we round what we show, not what we calculate**. The built-in function `round` with two arguments – a number and the number of digits after the point – returns the rounded value [5]. Inside the calculation the number stays complete: if we rounded at every step, the rounding errors would start to add up. So we leave the line with the difference as it is, and at the end of the file, in the step "Check the result", we add one more print line:
+
+```python
+print(round(strip_400kv - strip_220kv, 2))
+```
+
+The whole file is now:
+
+```python
+# LineReach core: rules and calculations that need no map.
+# All distances are in metres.
+# Source: RD 223/2008, ITC-LAT 07 (BOE-A-2008-5269),
+# section 5.12.2 (d_add, strip_min) and section 5.2, table 15 (d_el).
+
+# Take the data
+d_add = 3.3        # addition for buildings, section 5.12.2
+strip_min = 5.0    # the strip is never narrower than this, section 5.12.2
+
+d_el_20kv = 0.22   # 20 kV line: highest voltage of the network Us = 24 kV
+d_el_220kv = 1.70  # 220 kV line: Us = 245 kV
+d_el_400kv = 2.80  # 400 kV line: Us = 420 kV
+
+# Calculate
+strip_20kv = max(d_add + d_el_20kv, strip_min)
+strip_220kv = max(d_add + d_el_220kv, strip_min)
+strip_400kv = max(d_add + d_el_400kv, strip_min)
+
+# Check the result
+print(strip_20kv)
+print(strip_220kv)
+print(strip_400kv)
+print(strip_400kv - strip_220kv)
+print(round(strip_400kv - strip_220kv, 2))
+```
+
+We save the file and run it once more with the **Run Script** button:
+
+```
+5.0
+5.0
+6.1
+1.0999999999999996
+1.1
+```
+
+The fourth line is the difference as Python stores it. The fifth is the same difference rounded to two digits after the point: `round(…, 2)` gave `1.1`.
 
 ## Checking the result a second way
 
@@ -484,9 +527,9 @@ We calculate the same thing by hand:
 - 220 kV: 3.3 + 1.70 = 5.00; exactly 5 metres;
 - 400 kV: 3.3 + 2.80 = 6.10; more than 5, so 6.1 metres.
 
-The calculation by hand agrees with the code. But the specification says "5 metres for **all** lines up to 220 kV", and we calculated three. There is no need to check every row; it is enough to look at how table 15 is built: Del in it grows with the voltage, from 0.08 m at Us = 3.6 kV to 1.70 m at Us = 245 kV [2, p. 49]. So for any line up to 220 kV, Del is no more than 1.70, the sum 3.3 + Del is no more than 5.0, and `max` always picks five. The 220 kV line is the hardest case, and since it gave exactly 5.0, all lines below it give 5.0 too.
+The calculation by hand agrees with the code. But assumption A1 says 5 metres for **all** lines up to 220 kV, and we calculated three. There is no need to check every row; it is enough to look at how table 15 is built: Del in it grows with the voltage, from 0.08 m at Us = 3.6 kV to 1.70 m at Us = 245 kV [2, p. 49]. So for any line up to 220 kV, Del is no more than 1.70, the sum 3.3 + Del is no more than 5.0, and `max` always picks five. The 220 kV line is the hardest case, and since it gave exactly 5.0, all lines below it give 5.0 too.
 
-What remains is to compare the difference with the accuracy of the map. According to the specification of the BTN database of the IGN, the root mean square positional error of clearly identifiable points is 3 metres, and the maximum is 5 metres [7]; for lines it is probably larger. The difference under the regulation between 220 and 400 kV lines, 1.1 metres, is almost three times smaller than the mean error even for clearly identifiable points, and for lines the gap is wider still. The claim in the specification has been checked by our code, and the decision to sort buildings into distance bands rests on numbers.
+What remains is to compare the difference with the accuracy of the map. According to the specification of the BTN database of the IGN, the root mean square positional error of clearly identifiable points is 3 metres, and the maximum is 5 metres [7]; for lines it is probably larger. The difference under the regulation between 220 and 400 kV lines, 1.1 metres, is almost three times smaller than the mean error even for clearly identifiable points, and for lines the error is probably larger still. The claim in assumption A1 has been checked by our code, and the decision to sort buildings into distance bands rests on numbers.
 
 ## Did you know
 
@@ -589,9 +632,9 @@ TypeError: max expected at least 1 argument, got 0
 
 ## Your data
 
-We take the lines of our own municipality. Their voltage is usually recorded on the OpenStreetMap map in the tag `voltage`, in volts: a 132 kV line is recorded as `132000`. In table 1 of the regulation we find the highest voltage of the network [1, § 1.2], and in table 15, Del [1, § 5.2]. The regulation marks the main network voltages in Spain as preferred: 20, 66, 132, 220 and 400 kV, with Us of 24; 72.5; 145; 245 and 420 kV [2, pp. 2–3].
+Take the lines of your own municipality. Their voltage is usually recorded on the OpenStreetMap map in the tag `voltage`, in volts: a 132 kV line is recorded as `132000`. In table 1 of the regulation find the highest voltage of the network [1, § 1.2], and in table 15, Del [1, § 5.2]. The regulation marks the main network voltages in Spain as preferred: 20, 66, 132, 220 and 400 kV, with Us of 24; 72.5; 145; 245 and 420 kV [2, pp. 2–3].
 
-We add one line to each step of the file: Del under its own name in "Take the data", the formula in "Calculate", `print` in "Check the result". For all lines with Us up to 245 kV the result should be `5.0`, and for 400 kV, `6.1`. If something else comes out, we check that Del was taken from the Del column and not from the neighbouring Dpp (the distance between the conductors of the line itself), and that the number has a point, not a comma.
+Add one line to each step of the file: Del under its own name in "Take the data", the formula in "Calculate", `print` in "Check the result". For all lines with Us up to 245 kV the result should be `5.0`, and for 400 kV, `6.1`. If something else comes out, check that Del was taken from the Del column and not from the neighbouring Dpp (the distance between the conductors of the line itself), and that the number has a point, not a comma.
 
 ## Three questions to think about
 
@@ -644,6 +687,9 @@ print(strip_132kv)
 :::{dropdown} Answer
 ```python
 qgis_version = Qgis.version()
+```
+
+```python
 print(qgis_version)
 ```
 
@@ -659,6 +705,9 @@ print(qgis_version)
 :::{dropdown} Answer
 ```python
 project_crs = QgsProject.instance().crs().authid()
+```
+
+```python
 print(project_crs)
 ```
 

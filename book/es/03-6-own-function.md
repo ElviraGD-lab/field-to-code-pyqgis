@@ -62,7 +62,7 @@ La última fila de la tabla habla de por qué se nos puede creer. La herramienta
 
 ## Pieza 1. `def` y `return`: el estadillo y la casilla «resultado»
 
-Los ejemplos de las piezas los tecleamos en la consola **Plugins → Python Console**. La definición de una función ocupa varias líneas. Después de la primera línea, la consola espera la continuación. Tecleamos el cuerpo con una sangría de cuatro espacios y, después de la última línea, pulsamos Enter una vez más en una línea vacía: así la consola entiende que la definición ha terminado. Las líneas que dan un error a propósito no las pasamos al archivo.
+Los ejemplos de las piezas los tecleamos en la consola **Plugins → Python Console**. La definición de una función ocupa varias líneas. Después de la primera línea, la consola espera la continuación. Tecleamos el cuerpo con una sangría de cuatro espacios y, después de la última línea, pulsamos **Enter** una vez más, en una línea vacía: así la consola entiende que la definición ha terminado. Las líneas que dan un error a propósito no las pasamos al archivo.
 
 Empezamos por la función más sencilla del núcleo, el margen de la norma:
 
@@ -76,7 +76,7 @@ La vemos línea a línea:
 - Los dos puntos al final de la primera línea y la sangría en las siguientes, como en `if` y `for`: todo lo que tiene sangría es el cuerpo de la función.
 - `return` significa «devolver»: el valor que va detrás es la respuesta de la función.
 
-Algo importante: la definición por sí misma no calcula nada. Solo imprime un estadillo en blanco. Lo que calcula es la **llamada**: el nombre de la función y, entre paréntesis, la cifra para la casilla de «datos».
+Algo importante: la definición por sí misma no calcula nada. Solo deja preparado un estadillo en blanco. Lo que calcula es la **llamada**: el nombre de la función y, entre paréntesis, la cifra para la casilla de «datos».
 
 ```python
 strip_width(0.22)
@@ -138,7 +138,7 @@ strip_width_printed(2.80) + 1
 TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'
 ```
 
-**En pocas palabras:** `print` le muestra el número a una persona; `return` se lo entrega al programa. Las funciones del núcleo entregan siempre la respuesta mediante `return` y no imprimen nada por su cuenta. Por qué se ve con un cálculo sencillo: la regla de los intervalos se llamará para cada edificio residencial del municipio, y son miles. Si la función imprime, tendremos miles de líneas en pantalla. Si entrega la respuesta, qué mostrar y cómo lo decide quien la ha llamado.
+**En pocas palabras:** `print` le muestra el número a una persona; `return` se lo entrega al programa. Las funciones del núcleo entregan siempre la respuesta mediante `return` y no imprimen nada por su cuenta. El porqué se ve con un cálculo sencillo: la regla de los intervalos se llamará para cada edificio residencial del municipio, y son miles. Si la función imprime, tendremos miles de líneas en pantalla. Si entrega la respuesta, quien la ha llamado decide qué mostrar y cómo.
 
 ## Pieza 2. Parámetros por defecto: casillas con la cifra ya escrita
 
@@ -169,7 +169,7 @@ strip_width(2.80, strip_min=7.0)
 7.0
 ```
 
-Una llamada con el nombre de la casilla se llama **argumento con nombre**. En la llamada `strip_width(2.80)`, el número 2.80 va a la primera casilla por su posición. Es un **argumento posicional**.
+Una cifra escrita con el nombre de su casilla es un **argumento con nombre**. Ya lo conocemos: `reverse=True` en `sorted`. En la llamada `strip_width(2.80)`, el número 2.80 va a la primera casilla por su posición. Es un **argumento posicional**.
 
 Dos reglas en las que más se suele fallar:
 
@@ -258,17 +258,18 @@ Lo nuevo aquí son los rótulos y la descripción:
 | `int \| None` | barra vertical | «o»: una de las dos cosas |
 | docstring | cadena entre comillas triples justo debajo de `def` | qué hace la función y qué significa su respuesta |
 
-La escritura `-> int | None` se lee así: «la función entrega el número del intervalo, pero a veces puede responder con una raya». Es un aviso honesto para quien vaya a llamarla: la raya hay que saber tratarla. Así lo haremos en el bucle, donde para `None` se imprime «fits no band».
+La expresión `-> int | None` se lee así: «la función entrega el número del intervalo, pero a veces puede responder con una raya». Es un aviso honesto para quien vaya a llamarla: la raya hay que saber tratarla. Así lo haremos en el bucle, donde para `None` se imprime «fits no band».
 
 ¿Por qué una raya y no un cero? Un cero parecería una respuesta de verdad: «intervalo 0» o «0 minutos». Es fácil sumarlo con otros números y no notar el error. `None` no se suma con números: el error sale enseguida, como vimos en la primera pieza.
 
-Rótulos así aparecerán en el archivo otras tres veces:
+Rótulos así aparecerán en el archivo otras cuatro veces:
 
 | Dónde | Rótulo | Qué significa |
 |---|---|---|
 | respuesta de `segment_minutes` | `-> float \| None` | minutos, o una raya si no hay velocidad |
 | parámetro de `segment_minutes` | `speed_kmh: float \| None` | incluso **en la entrada** puede llegar una raya: para esa clase de carretera no hay velocidad |
 | parámetro de `count_by_band` | `bands: list[int \| None]` | una lista con números de intervalo y, quizá, rayas |
+| respuesta de `count_by_band` | `-> dict[int \| None, int]` | un diccionario: la clave es un número de intervalo o una raya (un edificio sin intervalo), y el valor, el número de edificios |
 
 La descripción la lee la función integrada `help`:
 
@@ -285,7 +286,7 @@ band_for_distance(distance_m: float) -> int | None
 
 Dentro de un mes, cuando hayamos olvidado qué devuelve esta función con una distancia negativa, la respuesta estará aquí y no en nuestra memoria.
 
-**Con honestidad sobre las anotaciones de tipo:** Python no las comprueba. Son rótulos para las personas y para programas especiales de comprobación, no un candado en la casilla [5]. Le pasamos un texto en lugar de un número:
+**Seamos sinceros con las anotaciones de tipo:** Python no las comprueba. Son rótulos para las personas y para programas especiales de comprobación, no un candado en la casilla [5]. Le pasamos un texto en lugar de un número:
 
 ```python
 band_for_distance("25")
@@ -297,7 +298,7 @@ TypeError: '<' not supported between instances of 'str' and 'int'
 
 El error no lo ha dado el tipo del rótulo, sino la primera comparación del cuerpo de la función: un texto no se puede comparar con un número. Un entero en lugar de un decimal también pasa sin objeciones: `band_for_distance(12)` responde `2`, porque 12 se puede comparar con los límites. Entonces, ¿para qué sirven las anotaciones? Le dicen a quien lee el código, y al editor, qué espera la función y qué entrega. VS Code muestra la anotación cuando tecleamos la llamada. Y los programas de comprobación encuentran el error de «le hemos pasado un texto» antes de ejecutar.
 
-La escritura `int | None` funciona en Python 3.10 y posteriores [6]. En QGIS 4.4, en nuestro ordenador, hay Python 3.12.11. En QGIS 3.44 para macOS también hay 3.12 [8]. En sistemas Linux antiguos, con Python anterior a 3.10, esta anotación dará un error ya al definir la función (según la documentación; no comprobado en nuestro ordenador).
+La expresión `int | None` funciona en Python 3.10 y posteriores [6]. En QGIS 4.4, en nuestro ordenador, hay Python 3.12.11. En QGIS 3.44 para macOS también hay 3.12 [8]. En sistemas Linux antiguos, con Python anterior a 3.10, esta anotación dará un error ya al definir la función (según la documentación; no comprobado en nuestro ordenador).
 
 **Otra novedad de esta función: `return` termina el trabajo enseguida [4].** En la cadena de comparaciones no hay ni un solo `elif`. Tampoco hace falta: en cuanto se cumple una condición, `return` entrega la respuesta, y las líneas de debajo ya no se ejecutan. Llevamos por la función tres edificios:
 
@@ -358,6 +359,8 @@ Son las respuestas deducidas **a mano** de la regla «el límite inferior entra,
 
 Entre las funciones dejamos dos líneas en blanco. Así lo aconseja la guía de estilo de Python, PEP 8 [7]: a simple vista se ve dónde acaba un estadillo y empieza otro.
 
+En el archivo completo, la primera línea de las funciones lleva cosas que en las piezas no aparecían. Una casilla puede tener a la vez anotación de tipo y valor por defecto: `d_add: float = 3.3` se lee «casilla `d_add`, número decimal, 3,3 por defecto». La anotación `str` de `parse_voltage` significa «texto», y `-> float`, «la respuesta es un número decimal». Y la descripción de tres funciones ocupa varias líneas: la primera dice qué entrega la función, tras una línea en blanco viene la precisión, y las comillas triples se abren y se cierran una sola vez.
+
 **Calculamos.** El medio del archivo se ha vuelto corto: cada línea es la llamada a un estadillo.
 
 ```python
@@ -383,6 +386,8 @@ segment_min = segment_minutes(segment_km, speed_kmh)
 ```
 
 Fijémonos en el bucle. La función no imprime nada por su cuenta, y para una distancia negativa simplemente responde `None`. El mensaje de «compruebe la medida» lo imprime quien la ha llamado. Es la separación de la primera pieza: la función calcula, y el código que la llama decide qué decirle a la persona.
+
+En el bucle hay ahora menos líneas, y también conviene decirlo. El contador `near_count = near_count + 1` ya no está: los edificios cercanos los cuenta la forma corta, la lista por comprensión con `sum`. Antes servía para comprobar el contador y se llamaba `near_count_short`; ahora su respuesta es el propio `near_count`. Y los dos mensajes, «is negative» y «fits no band», se han fundido en uno: para la función es la misma respuesta, `None`, así que el bucle imprime un mensaje común, «fits no band: check the measurement and the band boundaries».
 
 **Comprobamos el resultado.** Imprimimos lo mismo que antes y una línea nueva, la comparación con las respuestas a mano:
 
@@ -544,7 +549,9 @@ print(f"{near_count} of {len(bands)} buildings are closer than 25 m")
 print(band_counts)
 for band_number in range(1, 6):
     print(f"band {band_number} ({band_labels[band_number]}): {band_counts.get(band_number, 0)}")
-print(f"{sum(band_counts.values())} buildings in all bands, {len(distances_m)} distances")
+in_bands_count = sum([band_counts.get(band_number, 0) for band_number in range(1, 6)])
+no_band_count = band_counts.get(None, 0)
+print(f"{in_bands_count} buildings in all bands, {no_band_count} without a band, {len(distances_m)} distances")
 
 if segment_min is None:
     print(f"road class {road_class} has no speed in the settings")
@@ -558,7 +565,7 @@ El primero está **en la entrada**: `if distance_m < 0: return None`. Es la puer
 
 El segundo está **al final de todo**, después de todos los intervalos. Es la última red: aquí cae todo lo que no ha encajado en ningún intervalo. ¿Cómo puede pasar, si los intervalos lo cubren todo desde cero en adelante? De dos maneras.
 
-- **La distancia no es un número.** Python tiene un valor especial, `nan` (not a number), que aparece cuando un cálculo se ha estropeado. Cualquier comparación con `nan` responde «no»: `nan < 0`, no; `0.0 <= nan < 10.0`, no, y así los cinco intervalos. Python atraviesa todas las comprobaciones y llega a la última línea.
+- **La distancia no es un número.** Python tiene un valor especial, `nan` (not a number), que aparece cuando un cálculo se ha estropeado. Las comparaciones `<`, `<=`, `>`, `>=` y `==` con `nan` responden «no»: `nan < 0`, no; `0.0 <= nan < 10.0`, no, y así los cinco intervalos. Python atraviesa todas las comprobaciones y llega a la última línea.
 - **Nos hemos equivocado en los límites.** Si entre los intervalos queda un hueco, por ejemplo `band2_to_m = 25.0` y `band3_from_m = 30.0`, un edificio a 27 m no caerá en ninguna parte.
 
 Por eso, junto a la última línea va el comentario «check the band boundaries». Si algún día vemos «fits no band» para una distancia normal, hay que buscar en los límites. Los dos casos los comprobaremos en la consola cuando ejecutemos el archivo.
@@ -579,7 +586,7 @@ Llevamos un edificio por todo el archivo montado, para ver cómo trabajan juntos
 | `bands.append(band)` | — | en la lista, `[1, 2, 2]` |
 | después del bucle: `count_by_band(bands)` | el segundo estadillo cuenta los palotes de toda la lista | `{1: 1, 2: 2, 3: 1, 4: 1, 5: 2}` |
 
-Guardamos (**Cmd+S** en macOS, **Ctrl+S** en Windows y Linux; en estos sistemas, según la documentación, no lo hemos comprobado) y ejecutamos con el botón **Run Script**:
+Guardamos (**Cmd+S** en macOS, **Ctrl+S** en Windows y Linux; para estos dos sistemas, según la documentación: no lo hemos comprobado) y ejecutamos con el botón **Run Script**:
 
 ```
 7 distances, from 4.2 m to 250.0 m
@@ -601,7 +608,7 @@ band 2 (very close): 2
 band 3 (close): 1
 band 4 (near): 1
 band 5 (beyond 100 m): 2
-7 buildings in all bands, 7 distances
+7 buildings in all bands, 0 without a band, 7 distances
 tertiary road, 2.4 km at 80 km/h -> 1.8 min
 ```
 
@@ -620,9 +627,9 @@ Hemos reescrito el código sin cambiar las reglas. Este trabajo se llama **refac
 | contador | `{1: 1, 2: 2, 3: 1, 4: 1, 5: 2}` | lo mismo |
 | tiempo en el tramo | 1.8 min | 1.8 min |
 
-Coincide todo. Solo ha cambiado la impresión. Los tres márgenes van ahora en una sola línea. Y hemos quitado cuatro líneas que solo servían para las explicaciones de lecciones anteriores: la diferencia de márgenes entre 400 y 220 kV (`1.0999999999999996`) y su redondeo (`1.1`), la lista de partes de la etiqueta de tensión (`['30000', '12000']`) y el segundo recuento de edificios cercanos (`the same count in one line: 3`). Esas líneas no cambiaban ninguna regla.
+Coincide todo. Solo ha cambiado la impresión. Los tres márgenes van ahora en una sola línea. Y hemos quitado cuatro líneas que solo servían para las explicaciones, cuando veíamos estas reglas por primera vez: la diferencia de márgenes entre 400 y 220 kV (`1.0999999999999996`) y su redondeo (`1.1`), la lista de partes de la etiqueta de tensión (`['30000', '12000']`) y la línea del segundo recuento de edificios cercanos (`the same count in one line: 3`). Esas líneas no cambiaban ninguna regla.
 
-**El código frente a la deducción a mano.** La línea `bands as worked out by hand: True`. No es lo mismo que «el código ha coincidido consigo mismo»: la lista `expected_bands` la hemos deducido de la regla con la cabeza, sin ejecutar el código. La coincidencia significa que la función hace lo que promete el pliego de condiciones en las siete distancias límite.
+**El código frente a la deducción a mano.** La línea `bands as worked out by hand: True`. No es lo mismo que «el código ha coincidido consigo mismo»: la lista `expected_bands` la hemos deducido de la regla razonando, sin ejecutar el código. La coincidencia significa que la función hace lo que promete el pliego de condiciones en las siete distancias límite.
 
 **Lo estropeamos a propósito, para comprobar la comprobación.** Cambiamos en el archivo `band2_to_m = 25.0` por `band2_to_m = 25.1` y lo ejecutamos. El edificio a 25,0 m se irá al segundo intervalo, y la línea pasará a ser `bands as worked out by hand: False`. Una comprobación que no puede fallar no demuestra nada, y esta sí puede. Volvemos a poner `25.0`.
 
@@ -634,9 +641,21 @@ distance -3.0 m fits no band: check the measurement and the band boundaries
 distance -3.0 m -> band None
 ```
 
-La función ha respondido `None`, y el mensaje lo ha impreso el bucle. Dejamos las listas como estaban.
+La función ha respondido `None`, y el mensaje lo ha impreso el bucle. A ese edificio lo ve también la comprobación de la suma. Hacia el final de la salida:
 
-**Dos casos de «fits no band».** Un archivo ejecutado con el botón **Run Script** deja sus nombres en la consola: ahora están ahí su función `band_for_distance` y sus límites. Comprobamos los dos casos del apartado sobre los dos `return None`:
+```
+{None: 1, 1: 1, 2: 2, 3: 1, 4: 1, 5: 2}
+band 1 (under or beside the conductors): 1
+band 2 (very close): 2
+band 3 (close): 1
+band 4 (near): 1
+band 5 (beyond 100 m): 2
+7 buildings in all bands, 1 without a band, 8 distances
+```
+
+En los intervalos hay siete edificios de ocho, y el octavo queda señalado aparte: sin intervalo. Dejamos las listas como estaban.
+
+**Dos casos de «fits no band».** Un archivo ejecutado con el botón **Run Script** deja sus nombres en la consola: ahora están ahí su función `band_for_distance` y sus límites. Comprobamos los dos casos del apartado sobre los dos `return None`. Igual que `int` convierte un texto en un número entero, `float` convierte un texto en un número decimal, y el texto `"nan"`, en ese valor especial «no es un número»; así se obtiene a propósito, para comprobar:
 
 ```python
 print(band_for_distance(float("nan")))
@@ -648,6 +667,9 @@ None
 
 ```python
 band3_from_m = 30.0
+```
+
+```python
 print(band_for_distance(27.0))
 ```
 
@@ -659,7 +681,7 @@ Restauramos el límite: tecleamos `band3_from_m = 25.0`.
 
 ## Dato curioso
 
-La palabra «función» llegó a la programación desde las matemáticas, donde una función tiene, para cada entrada, exactamente una respuesta. Las funciones del núcleo de LineReach están hechas justamente así: con la misma entrada, siempre la misma respuesta, y no cambian nada a su alrededor. A estas funciones se las llama puras (pure). Son las más fáciles de comprobar: basta con comparar la entrada y la respuesta, como hemos hecho con `expected_bands`. La capa de PyQGIS no siempre se podrá hacer así: cargar una capa en el proyecto cambia el proyecto. Por eso las reglas y los cálculos los tenemos en un núcleo puro, y el trabajo con el mapa, aparte.
+En matemáticas, una función tiene, para cada entrada, exactamente una respuesta. Las funciones del núcleo de LineReach están hechas igual: con la misma entrada, siempre la misma respuesta, y no cambian nada a su alrededor. A estas funciones se las llama puras (pure); la documentación de Python las describe así: la función no tiene efectos secundarios y su respuesta depende solo de la entrada [10]. Son las más fáciles de comprobar: basta con comparar la entrada y la respuesta, como hemos hecho con `expected_bands`. La parte del código que trabaja con QGIS no siempre se podrá hacer así: cargar una capa en el proyecto cambia el proyecto. Por eso las reglas y los cálculos los tenemos en un núcleo puro, y el trabajo con el mapa, aparte.
 
 ## Secretos del programador
 
@@ -693,7 +715,7 @@ La palabra «función» llegó a la programación desde las matemáticas, donde 
 | local name (nombre local) | nombre dentro de una función; fuera no existe |
 | docstring (cadena de documentación) | cadena entre comillas triples debajo de `def`; la muestra `help` |
 | type hint (anotación de tipo) | rótulo de la casilla y de la respuesta: `distance_m: float`, `-> int \| None`; `dict[int \| None, int]` es un diccionario «intervalo → número de edificios»; Python no lo comprueba |
-| `nan` (not a number) | valor decimal especial «no es un número»; cualquier comparación con él responde «no» |
+| `nan` (not a number) | valor decimal especial «no es un número»; las comparaciones `<`, `<=`, `>`, `>=` y `==` con él responden «no» |
 | refactoring (refactorización) | reescritura del código sin cambiar sus respuestas |
 | pure function (función pura) | función cuya respuesta depende solo de la entrada y que no cambia nada a su alrededor |
 
@@ -737,9 +759,9 @@ Hacia fuera solo sale la respuesta que va detrás de `return`; se guarda con un 
 
 **Una distancia normal «fits no band».** Buscamos un hueco entre los límites de los intervalos: el límite superior de uno tiene que ser igual al límite inferior del siguiente.
 
-## Tus datos
+## Sus datos
 
-Añadimos a la lista `distances_m` distancias de nuestro municipio, medidas con la herramienta **Measure Line** desde la fachada de un edificio hasta la línea, y a `expected_bands`, los intervalos que hemos deducido para ellas a mano con la regla. Ejecutamos el archivo. Si la línea `bands as worked out by hand` muestra `False`, buscamos qué edificio no coincide. El error puede estar en nuestra deducción a mano, sobre todo en un edificio justo en el límite. O puede estar en los límites de los intervalos, si los hemos cambiado. Los dos casos son útiles: así es una comprobación de verdad.
+Añada a la lista `distances_m` distancias de edificios de su municipio a una línea eléctrica, y a `expected_bands`, los intervalos que haya deducido para ellas a mano con la regla. Mientras el proyecto de QGIS no tenga capas, la distancia se puede estimar en el navegador, en <https://www.openstreetmap.org>, con la barra de escala de la esquina inferior izquierda del mapa. Ejecute el archivo. Si la línea `bands as worked out by hand` muestra `False`, busque qué edificio no coincide. El error puede estar en su deducción a mano, sobre todo en un edificio justo en el límite. O puede estar en los límites de los intervalos, si los ha cambiado. Los dos casos son útiles: así es una comprobación de verdad.
 
 ## Tres preguntas para pensar
 
@@ -763,7 +785,7 @@ La salida muestra lo que ha calculado el código, pero no dice si es correcto. L
 
 ## Tres ejercicios
 
-1. Escribir una función `is_near` que reciba un número de intervalo (o `None`) y responda `True` si el edificio está a menos de 25 metros, es decir, en el intervalo 1 o 2. Contar con ella cuántos de los siete edificios están a menos de 25 m.
+1. Escriba una función `is_near` que reciba un número de intervalo (o `None`) y responda `True` si el edificio está a menos de 25 metros, es decir, en el intervalo 1 o 2. Cuente con ella cuántos de los siete edificios están a menos de 25 m.
 
 :::{dropdown} Respuesta
 ```python
@@ -774,6 +796,9 @@ def is_near(band: int | None) -> bool:
 
 ```python
 bands = [1, 2, 2, 3, 4, 5, 5]
+```
+
+```python
 sum([is_near(band) for band in bands])
 ```
 
@@ -791,14 +816,37 @@ La anotación de tipo `bool` significa «la respuesta es `True` o `False`». La 
 ```
 
 :::{dropdown} Respuesta
-En el encabezado del archivo hay cuatro columnas: `band,from_m,to_m,label`, y aquí hay tres celdas. La etiqueta se ha corrido a la columna `to_m`, el límite superior del quinto intervalo ha pasado a ser un texto, y para la etiqueta no ha quedado celda. El quinto intervalo no tiene límite superior, así que la celda `to_m` tiene que estar vacía, es decir, dos comas seguidas: `5,100,,beyond 100 m`.
+En el encabezado del archivo hay cuatro columnas: `band,from_m,to_m,label`, y aquí hay tres celdas. La etiqueta se ha corrido a la columna `to_m`, el límite superior del quinto intervalo ha pasado a ser un texto, y para la etiqueta no ha quedado celda. Las celdas se pueden contar con el ya conocido `split`, que corta la fila por las comas:
+
+```python
+"5,100,beyond 100 m".split(",")
+```
+
+```
+['5', '100', 'beyond 100 m']
+```
+
+El quinto intervalo no tiene límite superior, así que la celda `to_m` tiene que estar vacía, es decir, dos comas seguidas:
+
+```python
+"5,100,,beyond 100 m".split(",")
+```
+
+```
+['5', '100', '', 'beyond 100 m']
+```
+
+Ahora hay cuatro trozos, y el tercero es un texto vacío, `''`: esa es la celda vacía de `to_m`.
 :::
 
-3. Contar con una sola lista por comprensión, sin la función de los intervalos, cuántas de las siete distancias de prueba son menores de 25 metros. ¿Coincide la respuesta con la de `is_near`?
+3. Cuente con una sola lista por comprensión, sin la función de los intervalos, cuántas de las siete distancias de prueba son menores de 25 metros. ¿Coincide la respuesta con la de `is_near`?
 
 :::{dropdown} Respuesta
 ```python
 distances_m = [4.2, 10.0, 24.9, 25.0, 99.99, 100.0, 250.0]
+```
+
+```python
 sum([d < 25 for d in distances_m])
 ```
 
@@ -820,3 +868,4 @@ Coincide: tres edificios, a 4,2, 10,0 y 24,9 m. El edificio justo a 25 m no cuen
 7. G. van Rossum, B. Warsaw, A. Coghlan, «PEP 8 — Style Guide for Python Code»: líneas en blanco y nombres de funciones. <https://peps.python.org/pep-0008/>
 8. M. Kuhn, «QGIS macOS builds for 3.44», lista de correo qgis-psc, 19.11.2025: la compilación de QGIS 3.44 para macOS lleva Python 3.12.11. <https://lists.osgeo.org/pipermail/qgis-psc/2025-November/010680.html>
 9. Python Software Foundation, «PEP 257 — Docstring Conventions». <https://peps.python.org/pep-0257/>
+10. A. M. Kuchling, «Functional Programming HOWTO», Python Software Foundation, apartado Introduction: funciones sin efectos secundarios, cuya respuesta depende solo de la entrada. <https://docs.python.org/3.12/howto/functional.html>

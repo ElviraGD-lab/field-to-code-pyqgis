@@ -14,9 +14,9 @@ I am a surveyor. I decided to learn modern geo-engineering from scratch, to brin
 
 ## Why there is no answer to this question yet
 
-The exact layout of the lines is known to the companies that own them. These data are closed in most countries, Spain included: the network is considered important for security. Researchers, municipalities and fire services cannot see them [1].
+The exact diagram of the lines is known to the companies that own them. As far as we know, these data are closed in most countries, Spain included: the network is considered important for security. Researchers, municipalities and fire services cannot see them [1].
 
-What remains are open maps. For Asturias there are three: OpenStreetMap, the national BTN database and the regional map of 2003. Such maps have almost always been checked for large transmission lines. But the lines that pass village homes are different ones, distribution lines, and how accurately they are drawn has hardly been measured by anyone [1].
+What remains are open maps. For Asturias there are three: OpenStreetMap, the national BTN database and the regional map of 2003. In the work we have found, such maps have almost always been checked for large transmission lines. But the lines that pass village homes are different ones, distribution lines, and, as far as we know, hardly anyone has measured how accurately they are drawn [1].
 
 Hence the rarity of such work. Closed data cannot be studied, and it is unclear how far open data can be trusted.
 
@@ -36,7 +36,7 @@ When the data are already in front of us, it is easy, without noticing, to bend 
 
 We registered the plan on 7 December 2026 on OSF, an open website for scientific plans. The record received a permanent address, and its date and text cannot be quietly changed [1]. If we have to depart from the plan, we will say so, with the date and the reason.
 
-One thing is worth saying plainly. Before the registration we tried an early draft of the calculation on Lena once, to see whether it answered the question at all. This is recorded in the registration. So for us Lena is a place to learn, not a proof.
+One thing is worth saying plainly. Before the registration, on 29 November 2026, we tried an early draft of the calculation on Lena once, to see whether it answered the question at all. This is recorded in the registration [1]. So for us Lena is a place to learn, not a proof.
 
 ## What we are asking
 
@@ -50,7 +50,7 @@ And one hypothesis, which we will test once, on all 78 municipalities of Asturia
 
 ## What the study will not say
 
-It speaks about areas, not about individual homes. Calls to 112 are calls, not verified damage. We do not reconstruct the layout of the network, do not say who will be left without electricity, and do not draw up a list of its weak points. The results for each home stay with whoever runs the tool.
+It speaks about areas, not about individual homes. Calls to 112 are calls, not verified damage. We do not reconstruct the network diagram, do not say who will be left without electricity, and do not draw up a list of its weak points. The results for each building stay with whoever runs the tool.
 
 The work is independent and voluntary. It has no funding and is not carried out on anyone's commission [1].
 

@@ -4,7 +4,7 @@ title: "In OpenStreetMap the voltage is written as text"
 
 ## Where we left off
 
-The `scripts` folder of the workspace `linereach_lena` holds the file `linereach_core.py` – the start of the LineReach core, the part of the tool where the rules that need no map live. The file is divided into three steps: "Take the data", "Calculate", "Check the result". At the moment it calculates, under the ITC-LAT 07 regulation, the margin from the outermost conductor for 20, 220 and 400 kV lines and prints `5.0`, `5.0` and `6.1`. The claim in the specification has been checked: under the regulation, the most powerful line differs from a 220 kV line by only 1.1 metres.
+The `scripts` folder of the workspace `linereach_lena` holds the file `linereach_core.py` – the start of the LineReach core, the part of the tool where the rules that need no map live. The file is divided into three steps: "Take the data", "Calculate", "Check the result". At the moment it calculates, under the ITC-LAT 07 regulation, the margin from the outermost conductor for 20, 220 and 400 kV lines and prints the three margins, `5.0`, `5.0` and `6.1`, followed by the difference between the 400 and 220 kV lines: first as Python stores it, then rounded to `1.1`. The claim in assumption A1 has been checked: under the regulation, the most powerful line differs from a 220 kV line by only 1.1 metres.
 
 Everything the file knows we wrote into it by hand: numbers from the regulation's table. But in the tool the lines will come from open data, and their first source is the OpenStreetMap map. There every line has its voltage recorded in the tag `voltage`, and it is recorded not as a number but as text.
 
@@ -262,7 +262,7 @@ IndexError: list index out of range
 
 That is: the number is outside the range of the list; it has two elements, numbered 0 and 1.
 
-We need the first piece, `voltage_parts[0]`. By the OpenStreetMap rule the highest voltage is written first [2], and the highest is the one by which the regulation calculates the margin, and the one by which the line falls into its network.
+We need the first piece, `voltage_parts[0]`. By the OpenStreetMap rule the higher of the voltages is written first [2]. That is the one we take as the voltage of the line: in the regulation's table Del grows with the voltage [7], so the circuit with the higher voltage also needs the larger distance through the air.
 
 ## Putting the chain together
 
@@ -322,7 +322,7 @@ print(f"voltage tag {voltage_tag} -> {voltage_kv} kV")
 voltage tag 30000;12000 -> 30.0 kV
 ```
 
-The letter `f` stands for formatted. Python goes through the text and replaces each place `{…}` with the value of what is inside the brackets, turned into text. Everything else stays as written. By our main rule, an f-string is also an expression that reduces to one value, a text. `print` receives this text and prints it.
+The letter `f` stands for formatted. Python goes through the text and replaces each place `{…}` with the value of what is inside the brackets, turned into text. Everything else stays as written. By our main rule, an f-string too reduces to one value, a text. `print` receives this text and prints it.
 
 ## Into the file
 
@@ -484,7 +484,7 @@ That is, an unclosed text. Python read the line to the end and did not find wher
 SyntaxError: unterminated f-string literal (detected at line 1)
 ```
 
-**Forgotten quotation marks around the tag** – a silent error, and therefore a dangerous one. The line `voltage_tag = 30000;12000` gives no message, because a semicolon in Python separates two commands on one line. Python carries out `voltage_tag = 30000`, then simply evaluates `12000` and throws it away. The name ends up holding the number 30,000, and the second voltage is silently lost. If we take the tag from the data rather than typing it by hand, this does not threaten us, but when typing by hand the quotation marks are a must.
+**Forgotten quotation marks around the tag** – a silent error, and therefore a dangerous one. The line `voltage_tag = 30000;12000` gives no message, because a semicolon in Python separates two commands on one line. In a file, Python carries out `voltage_tag = 30000`, then simply evaluates `12000` and throws it away. The name ends up holding the number 30,000, and the second voltage is silently lost. If we take the tag from the data rather than typing it by hand, this does not threaten us, but when typing by hand the quotation marks are a must.
 
 **The wrong separator.** `voltage_tag.split(",")` gives no error either:
 
@@ -496,7 +496,7 @@ There is no comma in the tag, so there is nothing to cut, and the list consists 
 
 ## Your data
 
-On <https://www.openstreetmap.org> we find a line in our own municipality: we zoom in on a power line, switch on the data layer (the layers icon on the right, **Map Data**) and click the line. The way number is in the heading on the left, and the `voltage` tag in the **Tags** table. We put this tag into `voltage_tag` in our file and run it. For one voltage the list will have one piece, and `[0]` takes it. For two, the highest comes first, if the mapper kept to the rule. If the line has no `voltage` tag, there is nothing to parse: such lines stay without a voltage in the tool.
+On <https://www.openstreetmap.org> find a line in your own municipality: zoom in on a power line, switch on the data layer (the layers icon on the right, **Map Data**) and click the line. The way number is in the heading on the left, and the `voltage` tag in the **Tags** table. Put this tag into `voltage_tag` in your file and run it. For one voltage the list will have one piece, and `[0]` takes it. For two, the highest comes first, if the mapper kept to the rule. If the line has no `voltage` tag, there is nothing to parse: such lines stay without a voltage in the tool.
 
 ## Three questions to think about
 
@@ -523,18 +523,33 @@ The number in a list means not "which one in the count" but "how many steps from
 1. Line 190088587 in Lena has the tag `voltage = 132000`. Get its voltage in kilovolts with the same code and print the line `voltage tag 132000 -> 132.0 kV`.
 
 :::{dropdown} Answer
-We change only the data; the calculation stays the same:
+We change only the data; the calculation stays the same. In the console, one line at a time:
 
 ```python
 voltage_tag = "132000"  # OSM way 190088587, Lena
+```
+
+```python
 voltage_parts = voltage_tag.split(";")
+```
+
+```python
 voltage_kv = int(voltage_parts[0]) / 1000
+```
+
+```python
 print(voltage_parts)
-print(f"voltage tag {voltage_tag} -> {voltage_kv} kV")
 ```
 
 ```
 ['132000']
+```
+
+```python
+print(f"voltage tag {voltage_tag} -> {voltage_kv} kV")
+```
+
+```
 voltage tag 132000 -> 132.0 kV
 ```
 
@@ -544,11 +559,25 @@ There is no semicolon in the tag, so `split` returns a list of one piece – the
 2. For the 30 kV line from this lesson, calculate the margin from the outermost conductor under the regulation. By table 1 of the regulation, a 30 kV network has the highest voltage Us = 36 kV, and by table 15, for 36 kV, Del = 0.35 m [7].
 
 :::{dropdown} Answer
+In the console, one line at a time:
+
 ```python
 d_add = 3.3
+```
+
+```python
 strip_min = 5.0
+```
+
+```python
 d_el_30kv = 0.35  # 30 kV line: Us = 36 kV
+```
+
+```python
 strip_30kv = max(d_add + d_el_30kv, strip_min)
+```
+
+```python
 print(strip_30kv)
 ```
 
@@ -597,4 +626,4 @@ In quotation marks it is text, `str`. Digits without a point are a whole number,
 4. Python Software Foundation, "The Python Tutorial", 3.1.3 Lists. <https://docs.python.org/3/tutorial/introduction.html#lists>
 5. Python Software Foundation, "Built-in Functions" (`int`, `str`) and "Built-in Types", `str.split`. <https://docs.python.org/3/library/functions.html> ; <https://docs.python.org/3/library/stdtypes.html#str.split>
 6. Python Software Foundation, "The Python Tutorial", 7.1.1 Formatted String Literals. <https://docs.python.org/3/tutorial/inputoutput.html#formatted-string-literals>
-7. Real Decreto 223/2008, ITC-LAT 07: § 1.2, table 1; § 5.2, table 15 (for exercise 2). <https://www.boe.es/eli/es/rd/2008/02/15/223/con> ; checked against the text of the regulation in "Guía Técnica de Aplicación ITC-LAT 07", edition 2, 2019, pp. 2–3 and 49.
+7. Real Decreto 223/2008, ITC-LAT 07: § 1.2, table 1; § 5.2, table 15 (Del grows with the voltage; numbers for exercise 2). <https://www.boe.es/eli/es/rd/2008/02/15/223/con> ; checked against the text of the regulation in "Guía Técnica de Aplicación ITC-LAT 07", edition 2, 2019, pp. 2–3 and 49.

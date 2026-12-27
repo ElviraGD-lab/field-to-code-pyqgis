@@ -9,13 +9,13 @@ The `scripts` folder of the workspace `linereach_lena` holds `linereach_core.py`
 - it turns the `voltage` tag from OpenStreetMap, the text `"30000;12000"`, into 30.0 kV;
 - it sorts a building into a distance band.
 
-There are five bands: 0–10, 10–25, 25–50, 50–100 metres and beyond 100 [1]. The lower boundary belongs to the band, the upper one does not [2]. For this the file has the if statement `if` / `elif` / `else`, and for `distance_m = 25.0` it prints `distance 25.0 m -> band 3`.
+There are five bands: 0–10, 10–25, 25–50, 50–100 metres and from 100 metres onwards [1]. The lower boundary belongs to the band, the upper one does not [2]. For this the file has the if statement `if` / `elif` / `else`, and for `distance_m = 25.0` it prints `distance 25.0 m -> band 3`.
 
-But the file has only one distance. To check eight buildings at the band boundaries, we had to change the number and run the file again eight times.
+But the file has only one distance. To check eight distances, seven ordinary ones and one negative, −3.0, we had to change the number and run the file again eight times.
 
 ## What we want to know
 
-In the real calculation there will be not seven buildings but as many as there are residential buildings in the municipality, and the tool has to sort each of them into a band. So we need to be able to do two things. The first is to keep all the distances together, under one name. The second is to tell Python once: "do with each of them what you do with one". And at the end we sum up: how many buildings turned out to be closer than 25 metres, that is, in the first and second bands.
+In the real calculation there will be not seven buildings, like the test distances in today's list, but as many as there are residential buildings in the municipality, and the tool has to sort each of them into a band. So we need to be able to do two things. The first is to keep all the distances together, under one name. The second is to tell Python once: "do with each of them what you do with one". And at the end we sum up: how many buildings turned out to be closer than 25 metres, that is, in the first and second bands.
 
 The new code again belongs to the core: a list of numbers in, a list of bands and one number, the total, out. No map is needed. The steps:
 
@@ -153,7 +153,17 @@ for distance_m in distances_m:
     print(distance_m)
 ```
 
-In the console the loop is typed in two lines. After the first one, with the colon, the console shows `...` and waits for more. We type the second line shifted by four spaces, and then press Enter once more on an empty line: that is how the console knows the loop is finished, and it runs it.
+In the console the loop is typed in two lines. After the first one, with the colon, the console shows `...` and waits for more. We type the second line shifted by four spaces, and then press **Enter** once more, on an empty line: that is how the console knows the loop is finished, and it runs it:
+
+```
+4.2
+10.0
+24.9
+25.0
+99.99
+100.0
+250.0
+```
 
 It reads like English: "for each `distance_m` in `distances_m`". Word by word:
 
@@ -215,7 +225,7 @@ near_count
 
 `+=` means "add to what is stored under the name". It does the same thing; in the file we keep the full form, which is clearer.
 
-**The collector is a list that grows.** We need the band of each building, in the same order as the distances. Before the loop we set up an empty list, and inside it we add the next answer to its end. The adding is done by the method `append` ("attach at the end"):
+**The collector is a list that grows.** We need the band of each building, in the same order as the distances. Before the loop we set up an empty list, and inside it we add the next answer to its end. This is done by the method `append` ("add to the end"):
 
 ```python
 bands = []
@@ -265,7 +275,7 @@ The three was added to the list `bands`, and `result` got "nothing". So `append`
 
 ## Building block 4. An if statement inside a loop
 
-Now we put it all together. We already have the if statement that sorts one distance into a band. For it to work for each distance, we put it **inside** the loop: we shift it four spaces to the right, into the `for` block. Inside the if statement are its own blocks, shifted four more. This gives two levels:
+Now we put it all together. We already have the if statement that sorts one distance into a band. For it to work for each distance, we put it **inside** the loop: we shift it four spaces to the right, into the `for` block. Inside the if statement are its own blocks, shifted four more. This gives two levels. In the console we type this block as a whole, as one loop, and after the last line press **Enter** once more, on an empty line:
 
 ```python
 for d in [4.2, 25.0]:
@@ -321,7 +331,7 @@ sorted([25.0, 4.2, 250.0, 10.0], reverse=True)
 
 `min` is the nearest distance, `max` the furthest. `sorted` returns a new list in ascending order and does not touch the original [5]. The notation `reverse=True` inside the brackets is a keyword argument. It tells the function "the other way round, in descending order". Keyword arguments are written when a function has optional settings.
 
-Now the short notation of a loop, the **list comprehension** [3]. It is a loop that collects a new list, written in one line in square brackets:
+Now the short notation of a loop, the **list comprehension** [3]. It is a loop written in one line in square brackets; it collects a new list:
 
 ```python
 [d for d in distances_m if d < 50.0]
@@ -374,7 +384,7 @@ print(f"{len(distances_m)} distances, from {min(distances_m)} m to {max(distance
 
 A negative distance is still also caught by the if statement itself, for each building separately.
 
-**Calculate.** Before the loop we set up the collector and the accumulator. Inside the loop stands the same if statement that sorted one distance, only shifted one level to the right. Under it are three new lines: print the answer for this building, add the band to the collector, add one to the counter if the building is close.
+**Calculate.** Before the loop we set up the collector and the accumulator. Inside the loop stands the same if statement that sorted one distance, only shifted one level to the right. Under it come three actions: print the answer for this building (this line was there before; now it is inside the loop), add the band to the collector, and add one to the counter if the building is close.
 
 ```python
 bands = []                        # one band per building, in the same order
@@ -431,7 +441,7 @@ The list would get `[1, 1]`, and the building with the wrong distance would sile
 | 2 | yes | 10–25 m, very close |
 | 3 | no | 25–50 m |
 | 4 | no | 50–100 m |
-| 5 | no | beyond 100 m |
+| 5 | no | 100 m and beyond |
 
 `<=` means "less than or equal", so band 2 is included too. The check `band is not None` comes first for a building with no band: Python cannot compare "nothing" with a number, and short-circuit evaluation will not let it reach that comparison.
 
@@ -554,7 +564,7 @@ print(f"{near_count} of {len(bands)} buildings are closer than 25 m")
 print(f"the same count in one line: {near_count_short}")
 ```
 
-We save it (**Cmd+S** on macOS, **Ctrl+S** on Windows and Linux; on those systems from the documentation, we have not tested it) and run it with the **Run Script** button:
+We save it (**Cmd+S** on macOS, **Ctrl+S** on Windows and Linux; for those two systems this is from the documentation: we have not tested it) and run it with the **Run Script** button:
 
 ```
 7 distances, from 4.2 m to 250.0 m
@@ -686,7 +696,7 @@ The next three errors are silent: there is no message, but the answer is wrong.
 
 ## Your data
 
-We measure in QGIS the distances from five to ten buildings in our own municipality to the nearest line. The **Measure Line** tool is easiest to find through the search bar at the bottom left. We write the distances as a list in `distances_m` and run the file. The input check line shows how many numbers came in and within what limits. We compare it with our own notes. We look at how many buildings turned out to be closer than 25 metres and find the nearest one with `min`.
+Estimate the distances from five to ten buildings in your municipality to the nearest power line. Our QGIS project has no layers yet, so a map in the browser is enough: on <https://www.openstreetmap.org> a distance can be judged against the scale bar in the bottom left corner of the map. Write the distances as a list in `distances_m` and run the file. The input check line shows how many numbers came in and within what limits. Compare it with your own notes. Look at how many buildings turned out to be closer than 25 metres and find the nearest one with `min`.
 
 ## Three questions to think about
 
@@ -715,6 +725,9 @@ In Python `bool` is a kind of whole number: `True` behaves like 1, `False` like 
 :::{dropdown} Answer
 ```python
 distances_m = [4.2, 10.0, 24.9, 25.0, 99.99, 100.0, 250.0]
+```
+
+```python
 [d for d in distances_m if d < 50.0]
 ```
 
@@ -736,7 +749,37 @@ The part `if d < 50.0` selects the distances, and `len` counts the selected ones
 2. Which band will our code put a building exactly 50 metres from the line into, and why? Answer first without running it, then check by adding `50.0` to the list.
 
 :::{dropdown} Answer
-Into the fourth. 50 metres is the upper boundary of the third band (25–50) and the lower boundary of the fourth (50–100). The upper boundary does not belong to the band; the lower one does. In the if statement, `25.0 <= 50.0 < 50.0` gives `False`, `50.0 <= 50.0 < 100.0` gives `True`. The run prints `distance 50.0 m -> band 4`.
+Into the fourth. 50 metres is the upper boundary of the third band (25–50) and the lower boundary of the fourth (50–100). The upper boundary does not belong to the band; the lower one does. In the if statement, `25.0 <= 50.0 < 50.0` gives `False`, `50.0 <= 50.0 < 100.0` gives `True`. We check it: in the file we add `50.0` to the list,
+
+```python
+distances_m = [4.2, 10.0, 24.9, 25.0, 50.0, 99.99, 100.0, 250.0]  # test distances at the band boundaries
+```
+
+save and run it with the **Run Script** button:
+
+```
+8 distances, from 4.2 m to 250.0 m
+distance 4.2 m -> band 1
+distance 10.0 m -> band 2
+distance 24.9 m -> band 2
+distance 25.0 m -> band 3
+distance 50.0 m -> band 4
+distance 99.99 m -> band 4
+distance 100.0 m -> band 5
+distance 250.0 m -> band 5
+5.0
+5.0
+6.1
+1.0999999999999996
+1.1
+['30000', '12000']
+voltage tag 30000;12000 -> 30.0 kV
+[1, 2, 2, 3, 4, 4, 5, 5]
+3 of 8 buildings are closer than 25 m
+the same count in one line: 3
+```
+
+The fifth line of the loop is `distance 50.0 m -> band 4`. There are now eight distances, and still three buildings closer than 25 metres. After the check we put the list back as it was.
 :::
 
 3. A line's tag is `voltage = 400000;220000`. Get the highest voltage in kilovolts.
@@ -744,6 +787,9 @@ Into the fourth. 50 metres is the upper boundary of the third band (25–50) and
 :::{dropdown} Answer
 ```python
 voltage_tag = "400000;220000"
+```
+
+```python
 int(voltage_tag.split(";")[0]) / 1000
 ```
 

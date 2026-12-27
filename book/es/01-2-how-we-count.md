@@ -25,19 +25,19 @@ Las distancias van siempre en metros, en el sistema de referencia de coordenadas
 
 Empezamos por el edificio. En el catastro, cada edificio tiene un contorno, y la distancia la medimos desde el contorno, es decir, desde la fachada más cercana, no desde el centro del edificio. La diferencia no tiene nada de académica. Imaginemos un edificio alargado cuya fachada lateral casi toca la línea. Su centro puede quedar unos quince o veinte metros más lejos de la línea que esa fachada. Si medimos desde el centro, un edificio que está pegado a los conductores se irá al segundo o al tercer intervalo.
 
-Ahora la línea. En los datos abiertos, una línea aérea es un solo trazo, dibujado más o menos por el eje, de apoyo a apoyo. Pero los conductores cuelgan de crucetas a los lados del eje, y en las líneas potentes el conductor extremo está bastante apartado. Por tanto, la distancia real del edificio al conductor más cercano es menor que la que obtenemos hasta el trazo del mapa. No podemos corregirlo: cómo son las crucetas, los datos abiertos no lo guardan. Pero sabemos hacia qué lado nos equivocamos: en realidad, los edificios están más cerca de los conductores de lo que dirá el cálculo, y esto afecta sobre todo a las líneas más potentes [3, A2].
+Ahora la línea. En los datos abiertos, una línea aérea es un solo trazo, dibujado más o menos por el eje, de apoyo a apoyo. Pero los conductores cuelgan de crucetas a los lados del eje, y en las líneas potentes el conductor extremo está bastante apartado. Por tanto, la distancia real del edificio al conductor más cercano es menor que la que obtenemos hasta el trazo del mapa. No podemos corregirlo: cómo son las crucetas, los datos abiertos no lo guardan. Pero sabemos hacia qué lado nos equivocamos: en realidad, los edificios están más cerca de los conductores de lo que dirá el cálculo, y esto afecta sobre todo a las líneas más potentes (supuesto A2 [1]).
 
 ## Por qué intervalos y no el límite de la norma
 
-La norma de líneas aéreas prohíbe construir en la franja bajo los conductores, ampliada a cada lado con un margen [1, apdo. 5.12.2]. En el código escribiremos ese margen así:
+La norma de líneas aéreas prohíbe construir en la franja bajo los conductores, ampliada a cada lado con un margen (apdo. 5.12.2 [2]). En el código escribiremos ese margen así:
 
 ```
 strip_m = max(3.3 + d_el, 5.0)
 ```
 
-En la propia norma se escribe como `Dadd + Del`. Del es la distancia mínima en el aire a la que un conductor en tensión todavía no provoca una descarga sobre un objeto puesto a tierra. Dadd es una distancia adicional para que una persona o un objeto no quede a menos de Del del conductor; vale 3,3 metros [1, apdos. 5.2 y 5.12.2]. En nuestra escritura, Del pasa a ser `d_el`; Dadd, el número 3.3; y `max(…, 5.0)` significa que el margen nunca es menor de cinco metros.
+En la propia norma se escribe como `Dadd + Del`. Del es la distancia mínima en el aire a la que un conductor en tensión todavía no provoca una descarga sobre un objeto puesto a tierra. Dadd es una distancia adicional para que una persona o un objeto no quede a menos de Del del conductor; vale 3,3 metros (apdos. 5.2 y 5.12.2 [2]). En nuestra escritura, Del pasa a ser `d_el`; Dadd, el número 3.3; y `max(…, 5.0)` significa que el margen nunca es menor de cinco metros.
 
-Del depende de la tensión. La norma lo da en la tabla 15 según la tensión más elevada de la red, `Us` [1, apdo. 5.2]:
+Del depende de la tensión. La norma lo da en la tabla 15 según la tensión más elevada de la red, `Us` (apdo. 5.2 [2]):
 
 | Línea | `Us`, kV | `d_el`, m | `3.3 + d_el`, m | `strip_m`, m |
 |---|---|---|---|---|
@@ -45,7 +45,7 @@ Del depende de la tensión. La norma lo da en la tabla 15 según la tensión má
 | 220 kV | 245 | 1,70 | 5,00 | 5,0 |
 | 400 kV | 420 | 2,80 | 6,10 | 6,1 |
 
-De la línea más corriente a la más potente, el margen cambia solo 1,1 metros. Ahora lo comparamos con la precisión del mapa. Según la especificación de la base BTN, el error medio cuadrático de posición de los puntos claramente identificables es de 3 metros, y el máximo, de 5 metros [4]; en las líneas que cruzan el bosque probablemente es mayor. Qué precisión tiene el mapa de OpenStreetMap aquí, en Lena, nadie lo puede decir de antemano: lo sabremos nosotros mismos cuando lo comparemos con la BTN. Pero ya está claro que una dispersión de varios metros es mayor que la diferencia entre los márgenes de la norma. Repartir los edificios con un límite de 5 o de 6,1 metros con semejante dispersión sería fingir que sabemos más de lo que sabemos.
+De la línea más corriente a la más potente, el margen cambia solo 1,1 metros. Ahora lo comparamos con la precisión del mapa. Según la especificación de la base BTN, el error medio cuadrático de posición de los puntos claramente identificables es de 3 metros, y el máximo, de 5 metros [3]; en las líneas que cruzan el bosque probablemente es mayor. Qué precisión tiene el mapa de OpenStreetMap aquí, en Lena, nadie lo puede decir de antemano: lo sabremos nosotros mismos cuando lo comparemos con la BTN. Pero ya está claro que una dispersión de varios metros es mayor que la diferencia entre los márgenes de la norma. Repartir los edificios con un límite de 5 o de 6,1 metros con semejante dispersión sería fingir que sabemos más de lo que sabemos.
 
 Por eso repartimos los edificios en cinco intervalos:
 
@@ -57,7 +57,7 @@ Por eso repartimos los edificios en cinco intervalos:
 | 4 | 50 | 100 | a poca distancia |
 | 5 | 100 | — | más de 100 m |
 
-De dónde salen estas cifras, mejor decirlo sin rodeos. El primer intervalo, hasta 10 metros, lo hemos hecho a propósito el doble de ancho que el error máximo de la BTN. Así, un edificio pegado a la línea no saldrá del primer intervalo solo porque la línea se haya dibujado cinco metros más allá. Los demás límites se van duplicando aproximadamente. Es una elección nuestra, no un requisito de la norma ni el resultado de un cálculo. Precisamente porque los límites los hemos elegido nosotros, entre las reglas de comprobación habrá un recálculo con otros límites: si la respuesta depende mucho de ellos, necesitamos saberlo. Los límites no los escribiremos en el código, sino en un archivo de configuración aparte, para que para recalcular baste con corregir una línea.
+De dónde salen estas cifras, mejor decirlo sin rodeos. El primer intervalo, hasta 10 metros, lo hemos hecho a propósito el doble de ancho que el error máximo de la BTN. Así, un edificio pegado a la línea no saldrá del primer intervalo solo porque la línea se haya dibujado cinco metros más allá. Los demás límites se van duplicando aproximadamente. Es una elección nuestra, no un requisito de la norma ni el resultado de un cálculo. Precisamente porque los límites los hemos elegido nosotros, entre las reglas de comprobación habrá un recálculo con otros límites: si la respuesta depende mucho de ellos, necesitamos saberlo. Los límites no los escribiremos en el código, sino en un archivo de configuración aparte, de modo que, para recalcular, baste con corregir una línea.
 
 Queda un detalle que en el código se convierte en error. Un edificio situado justo a 25 metros, ¿está en el segundo intervalo o en el tercero? Lo decidimos así: el límite inferior entra en el intervalo y el superior no. Escrito como condición:
 
@@ -71,7 +71,7 @@ Así, 25 metros es el tercer intervalo; exactamente 100 metros, el quinto; y cad
 
 Las líneas eléctricas de toda España están en dos mapas abiertos, OpenStreetMap y BTN (para Asturias hay además un tercero, regional, que compararemos aparte), y no sabemos de antemano si muestran la misma red. Puede que alguna línea solo la conozca uno de los mapas. Por eso, para cada edificio buscaremos la línea más cercana en cualquiera de los dos mapas y anotaremos en cuál ha aparecido.
 
-Esta decisión tiene dos caras, y conviene ver las dos. Perdemos menos edificios: una línea que se le ha escapado a un mapa puede aparecer en el otro. Pero también podemos añadir de más. Si en uno de los mapas ha quedado una línea que ya no existe, o un cable subterráneo está dibujado como línea aérea, junto a ella aparecerán edificios «de más» [3, A4]. Donde los mapas discrepan no lo escondemos, sino que lo mostramos en un mapa de completitud aparte. Son lugares que merece la pena comprobar sobre el terreno. Cuánto discrepan los mapas aquí, en Lena, lo sabremos cuando los descarguemos y los comparemos.
+Esta decisión tiene dos caras, y conviene ver las dos. Perdemos menos edificios: una línea que se le ha escapado a un mapa puede aparecer en el otro. Pero también podemos añadir de más. Si en uno de los mapas ha quedado una línea que ya no existe, o un cable subterráneo está dibujado como línea aérea, junto a ella aparecerán edificios «de más» (supuesto A4 [1]). Donde los mapas discrepan no lo escondemos, sino que lo mostramos en un mapa de completitud aparte. Son lugares que merece la pena comprobar sobre el terreno. Cuánto discrepan los mapas aquí, en Lena, lo sabremos cuando los descarguemos y los comparemos.
 
 ## Hacia qué lado nos equivocamos
 
@@ -85,13 +85,13 @@ Un cálculo así no se puede hacer sin ninguna simplificación. Pero de cada sim
 | tiempo solo de trayecto, sin recepción de la llamada, salida de la dotación, nieve ni árboles | el tiempo real es mayor: el tiempo está **subestimado** |
 | viviendas en lugar de personas | en ambos sentidos: en una vivienda vive una familia, y una casa vacía no suma a nadie; no es un error del recuento, sino otra magnitud |
 
-La mayoría de las filas rebajan la respuesta: en realidad, los edificios junto a las líneas no son menos de los que contemos, y no se tarda menos en llegar hasta ellos. Dos cosas la inflan. La primera, los cables subterráneos dibujados como líneas aéreas; sobre todo en los centros de los pueblos, donde las líneas se entierran con más frecuencia [3, A4]. La segunda, una línea que sigue en uno de los mapas aunque sobre el terreno ya no exista. Y el error de posición de la línea acerca o aleja el edificio, en los dos sentidos. Por eso «por lo menos, tantos» es una lectura honesta para la mayoría de nuestras cifras, pero no para todas, y donde no sirva lo diremos aparte.
+La mayoría de las filas rebajan la respuesta: en realidad, los edificios junto a las líneas no son menos de los que contemos, y no se tarda menos en llegar hasta ellos. Dos cosas la inflan. La primera, los cables subterráneos dibujados como líneas aéreas; sobre todo en los centros de los pueblos, donde las líneas se entierran con más frecuencia (supuesto A4 [1]). La segunda, una línea que sigue en uno de los mapas aunque sobre el terreno ya no exista. Y el error de posición de la línea acerca o aleja el edificio, en los dos sentidos. Por eso «por lo menos, tantos» es una lectura honesta para la mayoría de nuestras cifras, pero no para todas, y donde no sirva lo diremos aparte.
 
 ## Por qué las reglas de comprobación se escriben de antemano
 
 Imaginemos que primero calculamos, miramos el mapa y solo después ideamos cómo comprobarlo. Casi seguro que elegiríamos las comprobaciones que el mapa supera. No por falta de honradez, sino porque ya conocemos la respuesta y, sin querer, nos ajustamos a ella. Por eso en ciencia el plan de comprobación se escribe de antemano y después se muestra junto con el resultado.
 
-Nosotros haremos lo mismo. Las reglas de comprobación las escribimos ahora, antes de descargar los datos para el cálculo, y las guardaremos de forma que se vea la fecha en que se escribieron. Son seis, y de cada una se dice de antemano qué cuenta como fallo:
+Nosotros haremos lo mismo. Las reglas de comprobación las escribimos ahora, antes del primer cálculo, y las guardaremos de forma que se vea la fecha en que se escribieron. Las nuestras se escribieron el 19 de noviembre de 2026: ese día no habíamos procesado ninguna capa para la herramienta, y qué datos había ya en el disco lo dice el propio archivo de reglas [4]. Abajo están tal como rigen ahora: desde entonces algunas se han precisado, y cada cambio está anotado allí mismo, con fecha y motivo. Son seis, y de cada una se dice de antemano qué cuenta como fallo:
 
 | Qué comprobamos | Cómo | Qué cuenta como fallo |
 |---|---|---|
@@ -102,13 +102,13 @@ Nosotros haremos lo mismo. Las reglas de comprobación las escribimos ahora, ant
 | Portabilidad | la misma herramienta en Cabrales sin cambiar el código | hay que cambiar el código |
 | Robustez | recálculo con otros límites de intervalo y otras velocidades | la lista de tramos de línea prioritarios cambia por completo |
 
-El calculador de rutas independiente de la cuarta fila también traza las rutas sobre las carreteras de OpenStreetMap. Por eso comprueba nuestra red de carreteras, el método de cálculo y las velocidades, pero no las propias carreteras, y así lo diremos en todos los sitios donde mostremos el resultado [2].
+La ortofoto del PNOA de la primera fila son fotografías aéreas de toda España ajustadas al mapa, de modo que con ellas se pueden medir distancias; las publica el IGN [5]. El calculador de rutas independiente de la cuarta fila también traza las rutas sobre las carreteras de OpenStreetMap. Por eso comprueba nuestra red de carreteras, el método de cálculo y las velocidades, pero no las propias carreteras, y así lo diremos en todos los sitios donde mostremos el resultado [4].
 
 Las reglas se pueden cambiar, pero solo a la vista: cada cambio se anota con fecha y motivo. Si una regla cambia después de que hayan aparecido resultados, hay que mostrarlos con las dos versiones de la regla.
 
 ## Dato curioso
 
-En la misma parte de la norma que habla de los edificios hay dos casos que no suelen recordarse. Primero, la franja es una prohibición de construir de nuevo, pero, por acuerdo mutuo entre las partes, la línea puede pasar incluso por encima de un edificio. Entonces la norma exige una distancia vertical hasta el conductor: 5,5 metros más Del, y no menos de 6 metros, sobre los lugares a los que pueden salir personas, y 3,3 metros más Del, y no menos de 4 metros, sobre los inaccesibles [1, apdo. 5.12.2]. Así que un edificio de nuestro primer intervalo puede estar ahí con toda legalidad. Segundo, para los cables de comunicación de fibra óptica que se cuelgan de los apoyos de las líneas, Del se toma igual a cero: no conducen corriente. Esto no está en la propia norma; es una aclaración de la guía del ministerio [5, pág. 67].
+En la misma parte de la norma que habla de los edificios hay dos casos que no suelen recordarse. Primero, la franja es una prohibición de nueva construcción, pero, por acuerdo mutuo entre las partes, la línea puede pasar incluso por encima de un edificio. Entonces la norma exige una distancia vertical hasta el conductor: 5,5 metros más Del, y no menos de 6 metros, sobre puntos accesibles a las personas, y 3,3 metros más Del, y no menos de 4 metros, sobre puntos no accesibles (apdo. 5.12.2 [2]). Así que un edificio de nuestro primer intervalo puede estar ahí con toda legalidad. Segundo, para los cables de comunicación de fibra óptica que se cuelgan de los apoyos de las líneas, Del se toma igual a cero: no conducen corriente. Esto no está en la propia norma; es una aclaración de la guía del ministerio (pág. 67 [6]).
 
 ## Secretos del programador
 
@@ -136,13 +136,17 @@ Las reglas de comprobación, los supuestos y la configuración se guardan junto 
 
 **Distancia en grados.** Si una de las capas se ha quedado en un sistema de referencia de coordenadas en grados, por ejemplo EPSG:4326, en el que llegan los datos de OpenStreetMap, la «distancia» saldrá como un número del tipo 0,0002. No son metros, y un resultado así se nota enseguida por el orden de magnitud.
 
-**Edificio en el límite de un intervalo.** Si la condición se escribe como `from_m <= d <= to_m`, un edificio situado justo a 25 metros encajará en dos intervalos a la vez, y la suma por intervalos superará el número de edificios. Precisamente para esto tenemos la comprobación de sumas.
+**Edificio en el límite de un intervalo.** Si la condición se escribe como `from_m <= d <= to_m`, un edificio situado justo a 25 metros encajará en dos intervalos a la vez, y la suma por intervalos superará el número de edificios. Detectarlo es sencillo: se suman los edificios de todos los intervalos y se compara con su número total; las dos cifras tienen que coincidir exactamente.
 
 **Una regla cambiada a escondidas después del cálculo.** El error más difícil de ver: el resultado no gustó y el límite de un intervalo se «retocó un poco». Para que no ocurra, cualquier cambio de las reglas se anota con fecha y motivo, y el resultado se muestra con las dos versiones.
 
-## Tus datos
+## Sus datos
 
-Todo esto se puede palpar con las manos antes del código. Abrimos en QGIS nuestro municipio, añadimos la ortofoto del PNOA y buscamos un sitio donde una línea pase junto a edificios. Con la herramienta **Measure Line** medimos la distancia desde la fachada más cercana hasta el apoyo, o hasta los conductores si se ven en la imagen. Después medimos por separado la distancia hasta la línea del mapa de OpenStreetMap, si aparece allí. La diferencia entre las dos cifras es justamente el error de posición del que hablábamos. De paso, comprobamos el sistema de referencia de coordenadas del proyecto, en la esquina inferior derecha de la ventana de QGIS: para la España peninsular debe ser un sistema métrico, por ejemplo EPSG:25830, y para Canarias, el suyo propio.
+Todo esto se puede comprobar con las propias manos antes del código. Solo hace falta QGIS: si ya está instalado en el ordenador, sirve cualquier versión; si no, vuelva a este ejercicio cuando lo instale.
+
+Añada al mapa dos fondos. El mapa de OpenStreetMap: en el panel **Browser**, despliegue **XYZ Tiles** y haga doble clic en **OpenStreetMap**. La ortofoto del PNOA: abra **Layer → Add Layer → Add WMS/WMTS Layer…**, pulse **New**, dé un nombre a la conexión, por ejemplo `PNOA`, escriba en el campo **URL** la dirección `https://www.ign.es/wms-inspire/pnoa-ma`, pulse **Connect**, elija la capa `OI.OrthoimageCoverage` y añádala al mapa [5].
+
+Busque su municipio y un sitio donde una línea pase junto a edificios. Con la herramienta **Measure Line**, mida sobre la ortofoto la distancia desde la fachada más cercana hasta el apoyo, o hasta los conductores si se ven en la imagen. Después desmarque la capa de la ortofoto en el panel **Layers**, para que debajo se vea el mapa de OpenStreetMap, y mida la distancia desde esa misma fachada hasta la línea dibujada en él, si aparece. La diferencia entre las dos cifras es justamente el error de posición del que hablábamos. De paso, mire el código del sistema de referencia de coordenadas del proyecto, en la esquina inferior derecha de la ventana de QGIS. Si es EPSG:3857, como el del mapa de OpenStreetMap, o un sistema en grados, haga clic en el código y elija el sistema métrico de su región: para la España peninsular, por ejemplo, EPSG:25830, y para Canarias, el suyo propio.
 
 ## Tres preguntas para pensar
 
@@ -168,13 +172,13 @@ Lo reduce porque una línea que se le ha escapado a un mapa puede estar en el ot
 
 Todavía no tenemos código, así que los ejercicios vuelven a ser en papel.
 
-1. Distancias de siete edificios a la línea más cercana: 4,2 m; 10,0 m; 24,9 m; 25,0 m; 99,99 m; 100 m; 250 m. Con la regla `from_m <= distance_m < to_m` y nuestros límites, determinar el intervalo de cada edificio.
+1. Distancias de siete edificios a la línea más cercana: 4,2 m; 10,0 m; 24,9 m; 25,0 m; 99,99 m; 100 m; 250 m. Con la regla `from_m <= distance_m < to_m` y nuestros límites, determine el intervalo de cada edificio.
 
 :::{dropdown} Respuesta
 4,2 m: intervalo 1 (0–10); 10,0 m: intervalo 2 (10–25), porque el límite inferior entra; 24,9 m: intervalo 2; 25,0 m: intervalo 3 (25–50); 99,99 m: intervalo 4 (50–100); 100 m: intervalo 5, que no tiene límite superior; 250 m: también intervalo 5. Cada edificio ha caído en un único intervalo, y la suma por intervalos es siete.
 :::
 
-2. De los seis resultados de LineReach, elegir el que necesita la distribuidora y el que se puede publicar sin problema para los vecinos. ¿Por qué esos?
+2. De los seis resultados de LineReach, elija el que necesita la distribuidora y el que se puede publicar sin problema para los vecinos. ¿Por qué esos?
 
 :::{dropdown} Respuesta
 La distribuidora necesita los tramos de línea: decide qué tramos inspeccionar y despejar primero, y le importan las viviendas cercanas a cada tramo y el tiempo que se tarda en llegar allí. Para los vecinos sirve la malla de zonas: en ella se ve dónde coinciden la cercanía a las líneas y la lejanía de la ayuda, pero no se distingue ningún edificio concreto. La capa con cada edificio se queda en manos de quien ejecuta la herramienta.
@@ -188,8 +192,9 @@ Si la línea está desplazada 5 metros hacia el edificio o en sentido contrario,
 
 ## Notas y fuentes
 
-1. Real Decreto 223/2008, de 15 de febrero, ITC-LAT 07 «Líneas aéreas con conductores desnudos»: apartado 5.2 (Del, Dpp, Dadd; tabla 15) y apartado 5.12.2. BOE-A-2008-5269, texto consolidado. <https://www.boe.es/eli/es/rd/2008/02/15/223/con> (consultado el 02.12.2026).
-2. LineReach, reglas de comprobación (`CHECKS.md`). <https://github.com/ElviraGD-lab/linereach/blob/main/CHECKS.md>
-3. LineReach, supuestos (`docs/ASSUMPTIONS.md`), A2 y A4. <https://github.com/ElviraGD-lab/linereach/blob/main/docs/ASSUMPTIONS.md>
-4. Instituto Geográfico Nacional, «Base Topográfica Nacional (BTN). Puntos de interés de la Base Topográfica Nacional (BTN-POI). Especificaciones», apartado 4.1 «Exactitud posicional»: 4.1.1, error medio cuadrático de 3 m; 4.1.2, error máximo de 5 m; ambos valores se miden en puntos claramente identificables, al menos 40 por hoja MTN50, frente a una referencia de 50 cm de precisión. <https://www.ign.es/resources/docs/IGNCnig/BTN/ESPBTN.pdf> (consultado el 02.12.2026).
-5. Ministerio de Industria, Comercio y Turismo, «Guía Técnica de Aplicación ITC-LAT 07: Líneas aéreas con conductores desnudos», edición 2, abril de 2019, pág. 67: aclaración a la norma. Sección del ministerio sobre líneas de alta tensión: <https://industria.gob.es/Calidad-Industrial/seguridadindustrial/instalacionesindustriales/lineas-alta-tension/Paginas/lineas-alta-tension.aspx>
+1. LineReach, supuestos (`docs/ASSUMPTIONS.md`), A2 y A4. <https://github.com/ElviraGD-lab/linereach/blob/main/docs/ASSUMPTIONS.md>
+2. Real Decreto 223/2008, de 15 de febrero, ITC-LAT 07 «Líneas aéreas con conductores desnudos»: apartado 5.2 (Del, Dpp, Dadd; tabla 15) y apartado 5.12.2. BOE-A-2008-5269, texto consolidado. <https://www.boe.es/eli/es/rd/2008/02/15/223/con> (consultado el 02.12.2026).
+3. Instituto Geográfico Nacional, «Base Topográfica Nacional (BTN). Puntos de interés de la Base Topográfica Nacional (BTN-POI). Especificaciones», apartado 4.1 «Exactitud posicional»: 4.1.1, error medio cuadrático de 3 m; 4.1.2, error máximo de 5 m; ambos valores se miden en puntos claramente identificables, al menos 40 por hoja MTN50, frente a una referencia de 50 cm de precisión. <https://www.ign.es/resources/docs/IGNCnig/BTN/ESPBTN.pdf> (consultado el 02.12.2026).
+4. LineReach, reglas de comprobación (`CHECKS.md`). <https://github.com/ElviraGD-lab/linereach/blob/main/CHECKS.md>
+5. IGN, servicio de mapas WMS de ortofotos PNOA (`pnoa-ma`), descripción del servicio (GetCapabilities): capa `OI.OrthoimageCoverage`, «Ortofotos PNOA máxima actualidad». <https://www.ign.es/wms-inspire/pnoa-ma?request=GetCapabilities&service=WMS> (consultado el 27.12.2026).
+6. Ministerio de Industria, Comercio y Turismo, «Guía Técnica de Aplicación ITC-LAT 07: Líneas aéreas con conductores desnudos», edición 2, abril de 2019, pág. 67: aclaración a la norma. Sección del ministerio sobre líneas de alta tensión: <https://industria.gob.es/Calidad-Industrial/seguridadindustrial/instalacionesindustriales/lineas-alta-tension/Paginas/lineas-alta-tension.aspx> (consultado el 27.12.2026).

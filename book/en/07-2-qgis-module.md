@@ -4,9 +4,9 @@ title: "The QGIS layer module: every function in its place"
 
 ## Where we left off
 
-The tool's core lives in the tool folder `linereach`, next to the description and the settings. The core holds the rules and calculations that need no map: distance bands, the voltage from an OpenStreetMap tag, the voltage class, the suppression of small table cells, the time on a stretch of road. The core has tests: nine checks that answer `OK` with one command in the VS Code terminal.
+The tool's core lives in the tool folder `linereach`, next to the tool description and the settings. The core holds the rules and calculations that need no map: distance bands, the voltage from an OpenStreetMap tag, the voltage class, the suppression of small table cells, the time on a stretch of road. The core has tests: nine checks that answer `OK` with one command in the VS Code terminal.
 
-But the tool also has functions that do need a map. So far they live inside the lesson scripts, each in its own: the function that finds a municipality by its code in one script, the nearest-line function in another, an almost identical function in a third. Today we gather them in one place and sort all the functions of the scripts into the two modules of the tool.
+But the tool also has functions that do need a map. So far they live inside the lesson scripts, each in its own: the function that finds a municipality by its code in one script, the nearest-line function in another, an almost identical function in a third. Today we gather them in one place and sort them into the two modules of the tool.
 
 Files of the lesson. There is one new name:
 
@@ -86,7 +86,7 @@ The diagram reads from top to bottom. At the top are four functions that are now
 
 Step by step:
 
-1. **Which functions live in the scripts.** We find them all and decide where each one goes.
+1. **Which functions live in the scripts.** We find the functions of three scripts and decide where each one goes.
 2. **A function without QGIS goes into the core.** `class_of_tag` moves to the core and gets a test.
 3. **The QGIS layer module.** A new file with the functions `find_by_code` and `nearest_line`.
 4. **The module at work.** We take it in the console and check it on all 4183 buildings.
@@ -101,7 +101,7 @@ There are no new data. We work with the layers of the QGIS project in EPSG:25830
 
 ## Building block 1. Which functions live in the scripts
 
-A function in Python starts with the word `def`, and this word stands at the very start of the line. So all the functions of a file can be found like this: read the file line by line and keep the lines that start with `def `. We do this at once for the three lesson scripts that have functions.
+A function in Python starts with the word `def`, and this word stands at the very start of the line. So all the functions of a file can be found like this: read the file line by line and keep the lines that start with `def `. Several lesson scripts have functions. We take three of them, the ones whose functions the tool needs from here on: finding a feature by its code, the voltage class of a line and the distance to the nearest line. The functions of the area script, the map comparison script and the check result script calculate what only their own script needs (the area of the municipality, the agreement of the maps, the result of the check) and stay in it.
 
 ```python
 scripts = Path(project.homePath()) / "scripts"
@@ -114,7 +114,7 @@ for name in ["04_02_find_municipality.py", "06_01_distance.py", "06_08_line_comp
             print(name + ":", line.split("(")[0])
 ```
 
-After the last line of the loop we press Enter once more: an empty line tells the console that the loop has ended.
+The loop is one console entry of four lines. After the last one we press **Enter** once more, on the empty line: it tells the console that the loop has ended.
 
 ```
 04_02_find_municipality.py: def find_by_code
@@ -146,7 +146,7 @@ Now we decide where each function goes. There is one question: **does the functi
 
 Names that start with `Qgs` are QGIS classes: Qgs (QGIS) + Vector + Layer, a vector layer; Qgs + Feature + Request, a request for features; Qgs + Feature, a feature of a layer; Qgs + Spatial + Index, a spatial index. Where they appear, the function does not work without QGIS.
 
-**In short:** four functions live in the scripts; one goes into the core, two into the new QGIS layer module, and one is superfluous.
+**In short:** the three scripts hold four functions: one goes into the core, two into the new QGIS layer module, and one is superfluous.
 
 ## Building block 2. A function without QGIS goes into the core
 
@@ -179,7 +179,7 @@ def class_of_tag(voltage_tag: str | None) -> str:
     return code
 ```
 
-After the function we leave one empty line, and before `def to_number` two: that is how all the functions in the core are separated. We save: **Cmd+S** on macOS, **Ctrl+S** on Windows and Linux.
+Between `class_of_tag` and `def to_number`, as before `def class_of_tag`, we leave two empty lines: that is how all the functions in the core are separated. We save: **Cmd+S** on macOS, **Ctrl+S** on Windows and Linux.
 
 We go through it line by line:
 
@@ -211,7 +211,7 @@ We work out the expected answers by the rule, without the function:
 | `"132000"` | 132 kV, from 100 to 150 kV | `"02"` |
 | `"30000;12000"` | two circuits, we take the larger: 30 kV, below 100 kV | `"01"` |
 
-We save the tests and run them in the VS Code terminal (**Terminal → New Terminal**; the terminal opens in the tool folder). We use the Python that is inside QGIS; for us it is `/Applications/QGIS-final-4_4_0.app/Contents/MacOS/python`, and the name of the QGIS application may be different on another computer:
+We save the tests and run them in the VS Code terminal (**View → Terminal**; the terminal opens in the tool folder). We use the Python that is inside QGIS; for us it is `/Applications/QGIS-final-4_4_0.app/Contents/MacOS/python`, and the name of the QGIS application may be different on another computer:
 
 ```bash
 "/Applications/QGIS-final-4_4_0.app/Contents/MacOS/python" -m unittest discover -s tests -v
@@ -242,7 +242,7 @@ OK
 The VS Code terminal in the tool folder `linereach`: the command that runs the tests with the Python of QGIS 4.4, ten lines with `ok` and the result `Ran 10 tests in 0.001s` and `OK`.
 ```
 
-There are now ten tests, and the new `test_class_of_tag` passed [5]. The time may differ on another computer. On Windows and Linux the tests are run with the Python that QGIS is installed with; this follows the documentation and has not been checked on our computer.
+There are now ten tests, and the new `test_class_of_tag` passed [5]. The time may differ on another computer. On Windows and Linux the tests are run with the Python that QGIS is installed with; this has not been checked on our computer.
 
 Now we check the core in the QGIS console. We add the tool folder to the list where Python looks for modules, `sys.path`, and take the core straight from there:
 
@@ -283,7 +283,7 @@ The two functions that need QGIS, `find_by_code` and `nearest_line`, get their o
 | No. | Where | What to do | What should happen |
 |---|---|---|---|
 | 1 | VS Code, the list of files on the left | right-click on the empty space below the files → **New File…** | a box for the file name has appeared |
-| 2 | the name box | type `linereach_qgis.py` and press Enter | the file has opened, empty, on the right; in the list it stands next to `linereach_core.py` |
+| 2 | the name box | type `linereach_qgis.py` and press **Enter** | the file has opened, empty, on the right; in the list it stands next to `linereach_core.py` |
 | 3 | the file `linereach_qgis.py` | type the text below | the text is in the file |
 | 4 | VS Code | **Cmd+S** on macOS, **Ctrl+S** on Windows and Linux | the dot by the file name on the tab has disappeared: the file is saved |
 
@@ -358,7 +358,7 @@ Inside there are two lines:
 
 The distance from geometry to geometry, `distance`, is measured in the units of the coordinate system. In EPSG:25830 those are metres, so it matters that the buildings and the lines are in the same metric system: the function description says exactly that.
 
-The functions are copied word for word from the scripts. One thing has changed: `geometry` in `nearest_line` has gained the type hint `QgsGeometry`. The script did not have it; in a tool module every parameter must have a hint, so that the first line of the function shows what it accepts.
+The calculation in the functions is copied word for word from the scripts. Two things have changed, both in `nearest_line`. The parameter `geometry` has gained the type hint `QgsGeometry`: the script did not have it, and in a tool module every parameter must have a hint, so that the first line of the function shows what it accepts. And the description of the function is two lines longer: about the flag of the index and about the coordinate system.
 
 **In short:** the QGIS layer module is a file next to the core; it loads the QGIS classes it needs itself and holds the functions that need a map.
 
@@ -484,7 +484,7 @@ for f in buildings.getFeatures():
     differences.append(abs(distance - f["distance_m"]))
 ```
 
-After the last line of the loop, Enter once more.
+The loop is one console entry of three lines. After the last one we press **Enter** once more, on the empty line.
 
 ```python
 len(differences), max(differences)
@@ -523,7 +523,7 @@ for f in buildings.getFeatures():
             mismatches += 1
 ```
 
-Enter once more.
+The loop is one console entry of six lines. After the last one we press **Enter** once more, on the empty line.
 
 ```python
 osm_buildings, mismatches
@@ -537,13 +537,19 @@ For 1939 buildings the nearest line is from OpenStreetMap, and not one has a dif
 
 The functions have moved and calculate the same as in the scripts.
 
-What is left is to add the new file to the description of the tool folder. In `README.md`, in the table of files, after the line `linereach_core.py`, we add:
+What is left is to add the new file to the tool description. In `README.md`, in the table of files, after the row `linereach_core.py`, we add:
 
 ```
 | `linereach_qgis.py` | the QGIS layer: functions that work with layers and geometry |
 ```
 
-We save.
+We save and record what we have done in the history: the git working cycle in the VS Code terminal. First `git status` and `git diff`, then:
+
+```
+git add linereach_qgis.py linereach_core.py tests/test_core.py README.md
+git commit -m "QGIS layer module; class_of_tag in the core with its test"
+git push
+```
 
 We do not touch the lesson scripts: they are records of the steps we have taken, and they work as before with their own copies of the functions. All the new code of the tool takes its functions only from the two modules.
 
@@ -583,11 +589,11 @@ The other names in the lesson have appeared before and are explained again in th
 
 ## Your data
 
-**Another municipality.** `find_by_code` works with any layer whose features have a code: cadastral parcels, parishes, census sections. All it needs is the layer, the name of the code field and the code.
+**Your municipality.** `find_by_code` works with any layer in which the code of a feature is a whole number: all it needs is the layer, the name of the code field and the code. With a code of letters and digits, such as a cadastral reference, the function as it stands will not work: in a QGIS expression text is written in single quotes, and the function does not add them.
 
-**Our own functions.** If we have added a function to one of our scripts, we ask it the same question: does it need QGIS? If not, its place is in the core, next to a test; if it does, in the QGIS layer module.
+**Your own functions.** If you have added a function to one of your scripts, ask it the same question: does it need QGIS? If not, its place is in the core, next to a test; if it does, in the QGIS layer module.
 
-**Other lines layers.** `nearest_line` works with any lines layer in a metric coordinate system: for example, with a network operator's data. All it needs is an index built on it with the flag `FlagStoreFeatureGeometries`.
+**Your own lines layers.** `nearest_line` works with any lines layer in a metric coordinate system: for example, with a network operator's data. All it needs is an index built on it with the flag `FlagStoreFeatureGeometries`.
 
 ## Three questions to think about
 
@@ -653,7 +659,7 @@ len([f for f in buildings.getFeatures() if f["distance_m"] < 10])
 
 ## Notes and sources
 
-1. LineReach, tool description `docs/SPEC.md`, section 8 (two layers of code: the core without QGIS and the QGIS layer), and the version plan `docs/ROADMAP.md`, version 0.2. <https://github.com/ElviraGD-lab/linereach>
+1. LineReach, specification `docs/SPEC.md`, section 8 (two layers of code: the core without QGIS and the QGIS layer), and the version plan `docs/ROADMAP.md`, version 0.2. <https://github.com/ElviraGD-lab/linereach>
 2. QGIS Python API 4.4, contents: the modules `core`, `gui`, `analysis`, `server`, `processing`, `_3d`. <https://qgis.github.io/pyqgis-api-docs-builder/4.4/> (accessed 24.12.2026).
 3. QGIS Python API 4.4: `QgsFeatureRequest` <https://qgis.org/pyqgis/4.4/core/QgsFeatureRequest.html> ; `QgsSpatialIndex` <https://qgis.org/pyqgis/4.4/core/QgsSpatialIndex.html> ; `QgsGeometry` <https://qgis.org/pyqgis/4.4/core/QgsGeometry.html>
 4. Python 3.12: `sys.path` <https://docs.python.org/3.12/library/sys.html#sys.path> ; the `try` statement <https://docs.python.org/3.12/reference/compound_stmts.html#the-try-statement>

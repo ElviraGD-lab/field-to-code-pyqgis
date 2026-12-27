@@ -24,7 +24,7 @@ Los archivos de la lección. Hay un nombre nuevo:
 
 LineReach responde a la pregunta de qué casas están cerca de las líneas eléctricas aéreas y cuánto tarda en llegarles la ayuda. La versión 0.2 convierte los scripts en una herramienta: el mismo cálculo con un solo algoritmo de Processing, con los ajustes en archivos y un **informe de ejecución**, en QGIS 3.44 y 4.x [1].
 
-En la descripción de la herramienta, el informe de ejecución es el resultado 6: los datos de entrada, sus fechas y versiones, la versión de la herramienta y los parámetros; el formato es texto; lo necesita quien repite el cálculo [1]. Es el único resultado nuevo de la versión 0.2 [1].
+En el pliego de condiciones, el informe de ejecución es el resultado 6: los datos de entrada, sus fechas y versiones, la versión de la herramienta y los parámetros; el formato es texto; lo necesita quien repite el cálculo [1]. Es el único resultado nuevo de la versión 0.2 [1].
 
 Para LineReach study el informe es una prueba. Según el registro, la herramienta se desarrolla en Lena y después se ejecuta sin cambios en Cabrales [6]. Ese «sin cambios» hay que poder demostrarlo: la misma versión de la herramienta, el mismo archivo de intervalos, el mismo sistema de coordenadas. Dos informes de ejecución puestos lado a lado lo muestran línea por línea.
 
@@ -35,7 +35,7 @@ El módulo del algoritmo va a cambiar, y Python recuerda el módulo cargado ante
 | N.º | Dónde | Qué hacer | Qué debe pasar |
 |---|---|---|---|
 | 1 | QGIS | cerrar QGIS del todo: **QGIS → Quit QGIS** en macOS, **Project → Exit QGIS** en Windows y Linux | la ventana de QGIS se ha cerrado |
-| 2 | Finder (el Explorador en Windows) | abrir la carpeta de trabajo `linereach_lena` y abrir `linereach_lena.qgz` con doble clic | se ha abierto el proyecto QGIS con las capas del proyecto |
+| 2 | Finder en macOS, el Explorador en Windows, el gestor de archivos en Linux | abrir la carpeta de trabajo `linereach_lena` y abrir `linereach_lena.qgz` con doble clic | se ha abierto el proyecto QGIS con las capas del proyecto |
 | 3 | QGIS | **Plugins → Python Console** | abajo se ha abierto la consola de Python |
 | 4 | VS Code | **File → Open Folder…** → carpeta de la herramienta `linereach` → **Open** | a la izquierda, la lista de archivos de la carpeta de la herramienta |
 
@@ -163,6 +163,8 @@ hashlib.sha256((output_folder / "buildings.gpkg").read_bytes()).hexdigest()
 
 `read_bytes()` lee todos los bytes del archivo. Es la huella de nuestro archivo de edificios: cualquier otro archivo en el que haya cambiado aunque sea un edificio tendrá otra suma.
 
+Su suma será otra, y no es un error. El archivo `buildings.gpkg` de su ordenador lo han escrito sus propias ejecuciones de los scripts, y un GeoPackage guarda dentro la hora de la última escritura [10]. Los edificios son los mismos, pero los bytes del archivo son distintos en cada ordenador y, por tanto, también la suma.
+
 Hay una particularidad. Un archivo GeoPackage puede contener varias capas: en `lines.gpkg` están las líneas de la BTN y las de OpenStreetMap. La suma se calcula sobre el archivo entero, así que las dos capas de líneas tendrán la misma. Y si cambia cualquiera de esas capas, cambiará la suma de las dos.
 
 **En pocas palabras:** la suma de comprobación SHA-256 es la huella de un archivo en 64 caracteres; sumas iguales, archivos iguales; cambia un byte, cambia la suma.
@@ -227,7 +229,7 @@ La tercera fila hace falta porque la fuente de objetos, que el algoritmo ya toma
 
 ## Pieza 4. El algoritmo escribe el informe
 
-¿Cómo sabe una capa cuál es su archivo? Cada capa de QGIS tiene el método `source()`, la dirección de su fuente [3]. En una capa de un GeoPackage, la dirección tiene dos partes separadas por la barra `|`: la ruta del archivo y el nombre de la capa dentro del archivo. Vemos la segunda parte y el nombre del archivo de la primera:
+¿Cómo sabe una capa cuál es su archivo? Cada capa de QGIS tiene el método `source()`, la dirección de su fuente [3]. En una capa de un GeoPackage, la dirección tiene dos partes separadas por la barra vertical `|`: la ruta del archivo y el nombre de la capa dentro del archivo. Vemos la segunda parte y el nombre del archivo de la primera:
 
 ```python
 buildings = project.mapLayersByName("residential_buildings")[0]
@@ -249,7 +251,7 @@ Path(buildings.source().split("|")[0]).name
 'buildings.gpkg'
 ```
 
-`split("|")` corta la dirección por la barra; `[0]` es la ruta del archivo; `Path(...).name`, solo el nombre del archivo, sin carpetas. Al informe irá el nombre del archivo, no la ruta completa: la ruta contiene el nombre de usuario del ordenador y es distinta para cada uno, y para identificar el archivo bastan el nombre y la suma de comprobación.
+`split("|")` corta la dirección por la barra vertical; `[0]` es la ruta del archivo; `Path(...).name`, solo el nombre del archivo, sin carpetas. Al informe irá el nombre del archivo, no la ruta completa: la ruta contiene el nombre de usuario del ordenador y es distinta para cada uno, y para identificar el archivo bastan el nombre y la suma de comprobación.
 
 Ahora, el texto nuevo del módulo del algoritmo. Hay cambios en seis sitios:
 
@@ -436,7 +438,7 @@ class LineReachProvider(QgsProcessingProvider):
         self.addAlgorithm(DistanceToLines())
 ```
 
-Desmontamos lo nuevo de arriba abajo.
+Repasamos lo nuevo de arriba abajo.
 
 **`sha256_of(path)`** es la misma suma de comprobación que en la segunda pieza, solo que dentro de una función: ruta del archivo → 64 caracteres. La función hace falta en dos sitios: para las capas y para el archivo de intervalos.
 
@@ -497,7 +499,7 @@ registry.addProvider(provider)
 True
 ```
 
-El grupo lo guardamos primero en la variable `provider` y después se lo damos al registro. La variable mantiene el grupo mientras QGIS está abierto. Si le damos al registro el grupo sin variable, Python puede tirarlo por inútil, y entonces la ejecución del algoritmo terminará con el error `Error creating algorithm from createInstance()`. Así se hace en los complementos de QGIS: el grupo se guarda en una variable [9].
+El grupo lo guardamos primero en la variable `provider` y después se lo damos al registro. La variable mantiene el grupo mientras QGIS está abierto. Si le damos al registro el grupo sin variable, Python puede descartarlo por innecesario, y entonces la ejecución del algoritmo terminará con el error `Error creating algorithm from createInstance()`. Así se hace en los complementos de QGIS: el grupo se guarda en una variable [9].
 
 ```python
 algorithm = registry.algorithmById("linereach:distances")
@@ -566,7 +568,7 @@ result: 4183 buildings of 4183; buildings by band: {1: 53, 2: 175, 3: 395, 4: 95
 
 Todo está en su sitio. Nuestra herramienta, versión `0.2.dev0`, y la dirección completa del algoritmo. La hora de la ejecución, que en su caso será otra. QGIS 4.4.0 y Python 3.12.11. La nota sobre el territorio y las fechas. El sistema de coordenadas EPSG:25830. 4183 edificios del archivo `buildings.gpkg`, 57 líneas de la BTN y 132 líneas de OpenStreetMap, las dos capas de `lines.gpkg`, por eso tienen la misma suma. El archivo de intervalos con su suma. Y el resultado: los mismos 53, 175, 395, 950 y 2610 edificios por intervalo que en el log.
 
-Sus sumas de comprobación tienen que coincidir con las nuestras hasta el último carácter si los archivos del proyecto no han cambiado: los mismos bytes, la misma suma.
+Sus sumas de comprobación serán otras y no coincidirán con las nuestras. No es un error. Los archivos `buildings.gpkg` y `lines.gpkg` los han escrito sus propias ejecuciones de los scripts, y un GeoPackage guarda dentro la hora de la última escritura [10]: los edificios y las líneas son los mismos, pero los bytes son distintos en cada ordenador. El archivo de intervalos es texto, y en él cambia la suma hasta lo que no se ve: un espacio al final de una línea u otro carácter de fin de línea. Lo que tiene que coincidir es otra cosa, y lo comprobamos más abajo: las sumas de su informe con las que calcule otro programa sobre esos mismos archivos, y sus dos ejecuciones entre sí.
 
 **La ejecución desde la ventana.**
 
@@ -577,8 +579,8 @@ Sus sumas de comprobación tienen que coincidir con las nuestras hasta el últim
 | 3 | campo **Residential buildings** | elegir `residential_buildings` | la capa está elegida |
 | 4 | campo **Power line layers** | botón **…** a la derecha del campo → marcar `lines_btn` y `lines_osm` → **OK** | en el campo pone `2 input(s) selected` |
 | 5 | campo **Area and data dates, for the run report [optional]** | escribir `Lena (INE 33033); cadastre 2026-08-21; BTN 2026-06-26; OpenStreetMap to 2026-12-13` | la nota está en el campo |
-| 6 | campos **Buildings with distance and band** y **Run report** | no cambiar nada | QGIS dejará él solo la capa y el informe en una carpeta temporal |
-| 7 | ventana del algoritmo | **Run** | la ventana pasa a la pestaña **Log**; en el log aparece la línea `4183 buildings of 4183; buildings by band: {1: 53, 2: 175, 3: 395, 4: 950, 5: 2610}` y, en el apartado **Results**, `REPORT:` y la ruta del archivo `REPORT.txt` en la carpeta temporal de QGIS; la ruta es un enlace, y al hacer clic se abre en el Finder la carpeta con ese archivo |
+| 6 | campos **Buildings with distance and band** y **Run report** | no cambiar nada | en el campo de la capa pone `[Create temporary layer]`: la capa será temporal, en memoria; el informe lo dejará QGIS en un archivo de una carpeta temporal |
+| 7 | ventana del algoritmo | **Run** | la ventana pasa a la pestaña **Log**; en el log aparece la línea `4183 buildings of 4183; buildings by band: {1: 53, 2: 175, 3: 395, 4: 950, 5: 2610}` y, en el apartado **Results**, `REPORT:` y la ruta del archivo `REPORT.txt` en la carpeta temporal de QGIS; la ruta es un enlace, y al hacer clic se abre la carpeta con ese archivo (en nuestro macOS, en el Finder) |
 
 ```{figure} ../images/ch07-04-report-fields.png
 :alt: La ventana del algoritmo Distance to Power Lines, pestaña Parameters, después del paso 5: el campo Area and data dates, for the run report con la nota escrita y, debajo, el apartado Outputs con los campos Buildings with distance and band y Run report
@@ -588,22 +590,22 @@ La ventana del algoritmo Distance to Power Lines, pestaña Parameters, después 
 ```
 
 ```{figure} ../images/ch07-04-run-log.png
-:alt: La ventana del algoritmo después del paso 7, pestaña Log: los parámetros de la ejecución con la nota `NOTE`, la línea `4183 buildings of 4183; buildings by band: {1: 53, 2: 175, 3: 395, 4: 950, 5: 2610}` y, en la sección Results, `REPORT:` con el enlace al archivo `REPORT.txt` en la carpeta temporal de QGIS
+:alt: La ventana del algoritmo después del paso 7, pestaña Log: los parámetros de la ejecución con la nota `NOTE`, la línea `4183 buildings of 4183; buildings by band: {1: 53, 2: 175, 3: 395, 4: 950, 5: 2610}` y, en el apartado Results, `REPORT:` con el enlace al archivo `REPORT.txt` en la carpeta temporal de QGIS
 :width: 80%
 
-La ventana del algoritmo después del paso 7, pestaña Log: los parámetros de la ejecución con la nota `NOTE`, la línea `4183 buildings of 4183; buildings by band: {1: 53, 2: 175, 3: 395, 4: 950, 5: 2610}` y, en la sección Results, `REPORT:` con el enlace al archivo `REPORT.txt` en la carpeta temporal de QGIS.
+La ventana del algoritmo después del paso 7, pestaña Log: los parámetros de la ejecución con la nota `NOTE`, la línea `4183 buildings of 4183; buildings by band: {1: 53, 2: 175, 3: 395, 4: 950, 5: 2610}` y, en el apartado Results, `REPORT:` con el enlace al archivo `REPORT.txt` en la carpeta temporal de QGIS.
 ```
 
 **En pocas palabras:** desde la consola, el informe va adonde le dijimos con la clave `REPORT`; desde la ventana, QGIS lo deja en una carpeta temporal y muestra la ruta en el log; el texto del informe es el mismo.
 
 ## Comprobamos el resultado por una segunda vía
 
-**Las sumas, con otro programa.** Las sumas de comprobación del informe las ha calculado Python. Las calculamos con un programa del sistema operativo, `shasum` en macOS, y comparamos.
+**Las sumas, con otro programa.** Las sumas de comprobación del informe las ha calculado Python. Las calculamos con un programa del sistema operativo y comparamos. En nuestro macOS es `shasum`; las órdenes para Linux y Windows están en la tabla que sigue a la respuesta.
 
 | N.º | Dónde | Qué hacer | Qué debe pasar |
 |---|---|---|---|
 | 1 | VS Code | **Terminal → New Terminal** | abajo se ha abierto el terminal en la carpeta de la herramienta `linereach` |
-| 2 | terminal | escribir la orden de abajo y pulsar Enter | tres líneas: la suma y el nombre del archivo |
+| 2 | terminal | escribir la orden de su sistema y pulsar **Enter**; en nuestro caso, en macOS, la orden de abajo | tres líneas: la suma y el nombre del archivo |
 
 ```bash
 shasum -a 256 ../linereach_lena/output/buildings.gpkg ../linereach_lena/output/lines.gpkg config/distance_bands.csv
@@ -622,7 +624,17 @@ dea403dbaf6d178f29b95fc71aebc0c6f84ffcc4d91f45f9932f6b8fa8b61c97  config/distanc
 El terminal de VS Code en la carpeta `linereach`: la orden `shasum -a 256` y las tres sumas, las mismas que en el informe.
 ```
 
-`-a 256` es el método SHA-256; `../`, la carpeta de arriba, donde la carpeta de trabajo `linereach_lena` está junto a la carpeta de la herramienta. Las tres sumas coinciden con el informe carácter por carácter. En Linux, la misma comprobación se hace con la orden `sha256sum` y los mismos archivos. En Windows PowerShell, con `Get-FileHash ..\linereach_lena\output\buildings.gpkg`: por defecto calcula SHA-256 [8]. Estas dos órdenes son según la documentación; no las hemos comprobado en nuestro ordenador.
+`-a 256` es el método SHA-256; `../`, la carpeta de arriba, donde la carpeta de trabajo `linereach_lena` está junto a la carpeta de la herramienta. Las tres sumas coinciden con el informe carácter por carácter. Sus sumas serán otras, pero se comparan igual: con las líneas `buildings`, `lines` y `settings` de su informe.
+
+La misma comprobación en los tres sistemas:
+
+| Sistema | Orden en el terminal de VS Code, en la carpeta de la herramienta `linereach` | Comprobado |
+|---|---|---|
+| macOS | `shasum -a 256 ../linereach_lena/output/buildings.gpkg ../linereach_lena/output/lines.gpkg config/distance_bands.csv` | por nosotros |
+| Linux | `sha256sum ../linereach_lena/output/buildings.gpkg ../linereach_lena/output/lines.gpkg config/distance_bands.csv` [11] | según la documentación; no comprobado en nuestro ordenador |
+| Windows, PowerShell | `Get-FileHash ..\linereach_lena\output\buildings.gpkg, ..\linereach_lena\output\lines.gpkg, config\distance_bands.csv` [8] | según la documentación; no comprobado en nuestro ordenador |
+
+`Get-FileHash` calcula SHA-256 por defecto y escribe la suma con letras mayúsculas, de la `A` a la `F` en lugar de `a`–`f` [8]: los caracteres son los mismos, y al comparar no importa que las letras sean mayúsculas o minúsculas.
 
 **Una segunda ejecución, el mismo informe.** Ejecutamos el algoritmo otra vez con los mismos archivos, con el informe en otro archivo, y comparamos los dos informes línea a línea:
 
@@ -652,7 +664,13 @@ second = second_file.read_text(encoding="utf-8").splitlines()
 
 `splitlines()` corta el texto en una lista de líneas. `zip(first, second)` recorre las dos listas por parejas: la primera línea con la primera, la segunda con la segunda. Nos quedamos con las parejas en las que las líneas son distintas e imprimimos la etiqueta de la línea, lo que va antes de los dos puntos. Solo ha cambiado la línea `run`: la hora de la ejecución. Las versiones, los archivos, las sumas, los ajustes y el resultado son los mismos. Eso es lo que significa «ejecución repetida sin cambios».
 
-Guardamos.
+El módulo del algoritmo ha cambiado: lo anotamos en el historial. En el terminal de VS Code, en la carpeta de la herramienta, primero `git status` y `git diff`, y después las órdenes que ya conocemos:
+
+```
+git add linereach_algorithm.py
+git commit -m "Run report: versions, note on area and data dates, input files with SHA-256, settings and result"
+git push
+```
 
 ## Dato curioso
 
@@ -673,6 +691,8 @@ Un algoritmo con formulario no solo se puede ejecutar de uno en uno. Con **Proce
 | Término | Qué significa |
 |---|---|
 | informe de ejecución | archivo de texto que el algoritmo escribe en cada ejecución: versiones, nota, sistema de coordenadas, archivos de entrada con sus sumas de comprobación, ajustes y resultado; el resultado 6 de la herramienta |
+| suma de comprobación, SHA-256 | cadena corta calculada a partir de todos los bytes de un archivo; con SHA-256 tiene 64 caracteres; si cambia un byte, la suma es otra |
+| bytes, `b"…"` | el contenido en bruto de un archivo o de un texto, tal como está en el disco; la letra `b` delante de las comillas |
 | campo de texto, `QgsProcessingParameterString` | campo del formulario para una cadena que escribe la persona |
 | campo del archivo de resultado, `QgsProcessingParameterFileDestination` | campo del formulario: dónde escribirá el algoritmo un archivo |
 | versión de la herramienta, `TOOL_VERSION` | el número de versión de LineReach según las reglas de la PEP 440; `0.2.dev0` es el trabajo hacia la versión 0.2 |
@@ -689,9 +709,9 @@ Un algoritmo con formulario no solo se puede ejecutar de uno en uno. Con **Proce
 
 **En el informe pone `area and data dates: not given`**: no se ha escrito la nota. El cálculo no cambia por ello, pero el informe pierde el territorio y las fechas de los datos: volvemos a ejecutar con la nota.
 
-**`QgsProcessingException: Error creating algorithm from createInstance()`**: se le dio al registro el grupo sin variable, `registry.addProvider(linereach_algorithm.LineReachProvider())`, y Python lo tiró. Cerramos QGIS, volvemos a abrir el proyecto y registramos el grupo con la variable `provider`.
+**`QgsProcessingException: Error creating algorithm from createInstance()`**: se le dio al registro el grupo sin variable, `registry.addProvider(linereach_algorithm.LineReachProvider())`, y Python lo descartó. Cerramos QGIS, volvemos a abrir el proyecto y registramos el grupo con la variable `provider`.
 
-## Tus datos
+## Sus datos
 
 **Sus fechas.** Escriba en la nota el territorio y las fechas de sus datos: la fecha de edición del catastro, la fecha de edición del mapa de líneas, la fecha de descarga de OpenStreetMap y, si los tiene, la de los datos de la distribuidora. Dentro de medio año, solo esa línea dirá de qué momento era la imagen.
 
@@ -732,7 +752,7 @@ linereach_algorithm.sha256_of(linereach_algorithm.BANDS_FILE)
 'dea403dbaf6d178f29b95fc71aebc0c6f84ffcc4d91f45f9932f6b8fa8b61c97'
 ```
 
-La misma suma que en la línea `settings`.
+La misma suma que en la línea `settings`. La suya puede ser distinta de la nuestra: lo que importa es que la respuesta de la celda coincida con la línea `settings` de su informe.
 :::
 
 2. ¿En cuántos edificios se ha encontrado la línea más cercana en la capa de líneas de OpenStreetMap? Tome la capa de resultado de la última ejecución.
@@ -773,12 +793,14 @@ core.band_for_distance(100.0, core.read_bands(linereach_algorithm.BANDS_FILE))
 
 ## Notas y fuentes
 
-1. LineReach, descripción de la herramienta `docs/SPEC.md`, versión 0.8: apartado 5 (resultado 6, informe de ejecución); plan de versiones `docs/ROADMAP.md`, versión 0.2 (+ resultado 6). <https://github.com/ElviraGD-lab/linereach>
+1. LineReach, pliego de condiciones `docs/SPEC.md`, versión 0.8: apartado 5 (resultado 6, informe de ejecución); plan de versiones `docs/ROADMAP.md`, versión 0.2 (+ resultado 6). <https://github.com/ElviraGD-lab/linereach>
 2. QGIS User Guide: Writing new Processing algorithms as Python scripts <https://docs.qgis.org/4.4/en/docs/user_manual/processing/scripts.html> ; The graphical modeler (Model Designer, qué algoritmos pueden entrar en un modelo) <https://docs.qgis.org/4.4/en/docs/user_manual/processing/modeler.html> (consultado el 25.12.2026).
 3. QGIS Python API 4.4: `QgsProcessingParameterString` <https://qgis.org/pyqgis/4.4/core/QgsProcessingParameterString.html> ; `QgsProcessingParameterFileDestination` <https://qgis.org/pyqgis/4.4/core/QgsProcessingParameterFileDestination.html> ; `QgsProcessingAlgorithm` (`parameterAsString`, `parameterAsFileOutput`, `parameterAsVectorLayer`, `id`) <https://qgis.org/pyqgis/4.4/core/QgsProcessingAlgorithm.html> ; `QgsMapLayer.source` <https://qgis.org/pyqgis/4.4/core/QgsMapLayer.html> ; `Qgis.version` <https://qgis.org/pyqgis/4.4/core/Qgis.html>
 4. Python 3.12: `hashlib` <https://docs.python.org/3.12/library/hashlib.html> ; `pathlib.Path.write_text` <https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.write_text> ; `datetime.astimezone`, `isoformat` <https://docs.python.org/3.12/library/datetime.html> ; `platform.python_version` <https://docs.python.org/3.12/library/platform.html#platform.python_version>
 5. PEP 440 — Version Identification and Dependency Specification: developmental releases (`X.Y.devN`, van antes que la versión `X.Y`). <https://peps.python.org/pep-0440/>
-6. LineReach study, registro en OSF: apartados 12.1–12.2 (desarrollo en Lena, ejecución sin cambios en Cabrales). <https://doi.org/10.17605/OSF.IO/2CF6X>
+6. LineReach study, registro en OSF (lleva fecha de 7 de diciembre de 2026): apartados 12.1–12.2 (desarrollo en Lena, ejecución sin cambios en Cabrales). <https://doi.org/10.17605/OSF.IO/2CF6X>
 7. Las respuestas las obtuvimos el 25.12.2026 en QGIS 4.4.0 (macOS) con las capas del proyecto (catastro, edición del 21.08.2026; líneas BTN, edición del 26.06.2026; líneas de OpenStreetMap, datos hasta el 13.12.2026).
-8. Microsoft, PowerShell: `Get-FileHash` (algoritmo por defecto SHA256). <https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash>
+8. Microsoft, PowerShell: `Get-FileHash` (algoritmo por defecto SHA256; el parámetro `-Path` admite varios archivos; la suma se escribe con mayúsculas). <https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash>
 9. QGIS 4.4, PyQGIS Developer Cookbook, Writing a Processing plugin: el proveedor se guarda en una variable (`self.provider = Provider()`) y se pasa a `addProvider`. <https://docs.qgis.org/4.4/en/docs/pyqgis_developer_cookbook/processing.html> (consultado el 25.12.2026).
+10. OGC GeoPackage Encoding Standard, versión 1.4: tabla `gpkg_contents`, columna `last_change`, la hora del último cambio del contenido. <https://www.geopackage.org/spec/> (consultado el 27.12.2026).
+11. GNU Coreutils, manual: sha2 utilities (`sha256sum`). <https://www.gnu.org/software/coreutils/manual/html_node/sha2-utilities.html> (consultado el 27.12.2026).

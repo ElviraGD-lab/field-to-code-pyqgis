@@ -4,11 +4,11 @@ title: "Supuestos y reglas de comprobación"
 
 ## Dónde lo dejamos
 
-Tenemos dos carpetas. `linereach_lena` es la carpeta de trabajo para Lena: el proyecto de QGIS, `data`, `output`, `scripts`. `linereach` es la carpeta de la herramienta, del futuro complemento. De momento solo contiene la carpeta `docs` con dos archivos: el pliego de condiciones `SPEC.md` y el plan de versiones `ROADMAP.md`. En el pliego de condiciones está escrito qué hace la herramienta. Pero ya sabemos que no lo hace a la perfección: la distancia la medimos hasta el trazo del mapa y no hasta el conductor, y el tiempo de viaje lo calculamos sin nieve ni árboles caídos. Estas simplificaciones, y la forma en que vamos a atrapar los errores, todavía no están escritas en ningún sitio.
+Tenemos dos carpetas. `linereach_lena` es la carpeta de trabajo para Lena: el proyecto de QGIS, `data`, `output`, `scripts`. `linereach` es la carpeta de la herramienta, del futuro complemento. De momento solo contiene la carpeta `docs` con dos archivos: el pliego de condiciones `SPEC.md` y el plan de versiones `ROADMAP.md`. En el pliego de condiciones está escrito qué hace la herramienta. Pero ya sabemos que no lo hace a la perfección: la distancia la medimos hasta el trazo del mapa y no hasta el conductor, y el tiempo de viaje lo calculamos sin nieve ni árboles caídos. Estas simplificaciones, y la forma en que vamos a detectar los errores, todavía no están escritas en ningún sitio.
 
 ## Qué queremos saber
 
-Hoy aparecerán en la carpeta de la herramienta otros dos documentos. El primero, los supuestos: cada simplificación que hacemos, por qué, hacia qué lado desplaza la respuesta y qué comprobación puede atraparla. El segundo, las reglas de comprobación: cómo vamos a comprobar el resultado y qué consideramos de antemano un fallo. El segundo documento lo escribimos ahora, antes de descargar los datos para el cálculo, y le ponemos fecha. Por qué es tan importante lo vemos con detalle.
+Hoy aparecerán en la carpeta de la herramienta otros dos documentos. El primero, los supuestos: cada simplificación que hacemos, por qué, hacia qué lado desplaza la respuesta y qué comprobación puede detectarla. El segundo, las reglas de comprobación: cómo vamos a comprobar el resultado y qué consideramos de antemano un fallo. El segundo documento lo escribimos ahora, antes de descargar los datos para el cálculo, y le ponemos fecha. Por qué es tan importante lo vemos con detalle.
 
 Al terminar la lección, en `linereach` estarán `docs/ASSUMPTIONS.md` y `CHECKS.md`.
 
@@ -18,7 +18,7 @@ Imaginemos la libreta de campo de un topógrafo. Una buena libreta no se disting
 
 Y las **reglas de comprobación** se parecen a un examen cuyas preguntas se escribieron antes de ver las respuestas. Si primero miramos el resultado y después inventamos cómo comprobarlo, las preguntas acaban ajustándose a la respuesta sin querer. Por eso las preguntas se escriben de antemano y se les pone fecha.
 
-Los dos documentos están relacionados: cada supuesto tiene que tener una comprobación que pueda atraparlo. Al final de la lección lo comprobaremos.
+Los dos documentos están relacionados: cada supuesto tiene que tener una comprobación que pueda detectarlo. Al final de la lección lo comprobaremos.
 
 ## Qué es un supuesto
 
@@ -29,7 +29,7 @@ Cada supuesto de nuestro archivo tendrá cuatro partes:
 1. **Qué simplificamos**, en una sola frase.
 2. **Por qué**: de dónde sale la simplificación, con la fuente, si la hay.
 3. **Hacia dónde desplaza la respuesta**: si sobrestima o subestima, y qué exactamente.
-4. **Qué comprobación lo atrapará**: una de las reglas de comprobación, o «no hace falta comprobación» si es una decisión y no una simplificación.
+4. **Qué comprobación lo detectará**: una de las reglas de comprobación, o «no hace falta comprobación» si es una decisión y no una simplificación.
 
 La tercera parte es la más importante. Un error del que solo sabemos que «está en algún sitio» no aporta nada. En cambio, un error del que se conoce el sentido dice cómo leer el resultado. Si casi todas las simplificaciones subestiman el número de edificios junto a las líneas, nuestra cifra significa «por lo menos, tantos», y eso ya es un conocimiento útil.
 
@@ -37,9 +37,9 @@ Un ejemplo para ver la diferencia.
 
 **Mal:** «La distancia se calcula de forma aproximada».
 
-**Bien:** «La distancia la medimos hasta el trazo del mapa y no hasta el conductor extremo: los datos abiertos no guardan cómo son las crucetas. La distancia real al conductor es menor, así que la cercanía está subestimada, sobre todo en las líneas de 220 y 400 kV. La atrapará la comprobación por muestreo sobre la ortofoto».
+**Bien:** «La distancia la medimos hasta el trazo del mapa y no hasta el conductor extremo: los datos abiertos no guardan cómo son las crucetas. La distancia real al conductor es menor, así que la cercanía está subestimada, sobre todo en las líneas de 220 y 400 kV. La detectará la comprobación por muestreo sobre la ortofoto».
 
-En la primera anotación no hay nada que comprobar. En la segunda se ve qué se ha simplificado, por qué, hacia dónde va la respuesta y cómo atraparlo.
+En la primera anotación no hay nada que comprobar. En la segunda se ve qué se ha simplificado, por qué, hacia dónde va la respuesta y cómo detectarlo.
 
 ## Nuestros siete supuestos
 
@@ -49,15 +49,15 @@ Los recorremos uno a uno. Todos han salido de decisiones que ya hemos tomado.
 
 **A2. Distancia hasta el trazo del mapa, no hasta el conductor extremo.** Es el ejemplo del apartado anterior. La cercanía está subestimada.
 
-**A3. La línea está dibujada en el mapa con un error de varios metros.** Según la especificación de la base BTN, el error medio cuadrático de posición de los puntos claramente identificables es de 3 metros, y el máximo, de 5 metros. En las líneas, sobre todo en el bosque, el error probablemente es mayor: los apoyos bajo el arbolado se ven peor, y si el trazado se pierde, la BTN corta la línea en el último apoyo visible. Qué precisión tiene OpenStreetMap aquí lo sabremos cuando lo comparemos con la BTN. Las decisiones que han salido de esto: tomamos los dos mapas, el primer intervalo tiene 10 metros de ancho, el doble del error máximo de la BTN, y mostramos el mapa de completitud. Hacia dónde desplaza la respuesta: un edificio junto al límite de un intervalo puede estar en realidad en el vecino. En qué sentido, no se puede decir de antemano.
+**A3. La línea está dibujada en el mapa con un error de varios metros.** Según la especificación de la base BTN, el error medio cuadrático de posición de los puntos claramente identificables es de 3 metros, y el máximo, de 5 metros [7]. En las líneas, sobre todo en el bosque, el error probablemente es mayor: los apoyos bajo el arbolado se ven peor, y si el trazado se pierde, la BTN corta la línea en el último apoyo visible [1]. Qué precisión tiene OpenStreetMap aquí lo sabremos cuando lo comparemos con la BTN. Las decisiones que han salido de esto: tomamos los dos mapas, el primer intervalo tiene 10 metros de ancho, el doble del error máximo de la BTN, y mostramos el mapa de completitud. Hacia dónde desplaza la respuesta: un edificio junto al límite de un intervalo puede estar en realidad en el vecino. En qué sentido, no se puede decir de antemano.
 
-**A4. No toda línea del mapa es aérea.** Aquí nos apoyamos en cómo describen las líneas los propios mapas. En la especificación de la BTN, una línea eléctrica es un conjunto de conductores sobre torres o postes para transportar energía eléctrica, y si la línea pasa a ser subterránea, el tramo subterráneo no se representa [1]. En OpenStreetMap, las líneas aéreas se marcan con las etiquetas `power=line` y `power=minor_line`, y los cables aislados, con la etiqueta `power=cable`, que por defecto supone `location=underground` [2]. Los cables con `power=cable` o con `location=underground` no los tomamos. Pero el mapa puede ir por detrás de la realidad: la línea se ha enterrado, y en el mapa sigue dibujada como aérea. Entonces aparecerán junto a ella edificios de más. La cercanía está sobrestimada, sobre todo en los centros de los pueblos.
+**A4. No toda línea del mapa es aérea.** Aquí nos apoyamos en cómo describen las líneas los propios mapas. En la especificación de la BTN, una línea eléctrica es un conjunto de conductores sobre torres o postes para transportar energía eléctrica, y si la línea pasa a ser subterránea, el tramo subterráneo no se representa [1]. En OpenStreetMap, cada elemento del mapa lleva etiquetas, que son pares «clave = valor». Las líneas aéreas se marcan con las etiquetas `power=line` y `power=minor_line`, y los cables aislados, con la etiqueta `power=cable`, que por defecto supone `location=underground` [2]. Los cables con `power=cable` o con `location=underground` no los tomamos. Pero el mapa puede ir por detrás de la realidad: la línea se ha enterrado, y en el mapa sigue dibujada como aérea. Entonces aparecerán junto a ella edificios de más. La cercanía está sobrestimada, sobre todo en los centros de los pueblos.
 
-**A5. Las viviendas no son personas.** El catastro conoce el número de viviendas, no el de habitantes. En una vivienda corriente vive una familia, así que las personas suelen ser más que las viviendas: en el conjunto de España, 1,8 habitantes por vivienda [6]. Las casas vacías y las de veraneo restan personas, y las residencias de mayores y los hoteles suman. En parte de los edificios puede no estar anotado el número de viviendas. Cuántos son lo contaremos cuando descarguemos el catastro. Lo atrapará la comprobación de viviendas: la comparación con un recuento oficial independiente.
+**A5. Las viviendas no son personas.** El catastro conoce el número de viviendas, no el de habitantes. En una vivienda corriente vive una familia, así que las personas suelen ser más que las viviendas: según el censo de 2021, en España hay de media 1,8 habitantes por vivienda, y eso contando las vacías y las de veraneo [6]. Las casas vacías y las de veraneo restan personas, y las residencias de mayores y los hoteles suman. En parte de los edificios puede no estar anotado el número de viviendas. Cuántos son lo contaremos cuando descarguemos el catastro. Lo detectará la comprobación de viviendas: la comparación con un recuento oficial independiente.
 
 **A6. El tiempo de viaje es un límite inferior.** Carreteras libres, una sola velocidad por clase de carretera, sin tiempo de recepción de la llamada ni de salida de la dotación. Todavía no hay reglas de sentido único. El edificio se une a la carretera más cercana en línea recta. Con temporal, el tiempo real es mayor y parte de las carreteras está cortada. El tiempo está subestimado.
 
-**A7. Las velocidades en las carreteras son una configuración.** La velocidad de cada clase de carretera está en un archivo de configuración, y cada valor llevará indicada su fuente. Donde no hay fuente, el archivo lo dice tal cual. Lo atrapará la comprobación de robustez: el recálculo con otras velocidades.
+**A7. Las velocidades en las carreteras son un ajuste.** La velocidad de cada clase de carretera está en un archivo de configuración, y cada valor llevará indicada su fuente. Donde no hay fuente, el archivo lo dice tal cual. Lo detectará la comprobación de robustez: el recálculo con otras velocidades.
 
 ## Escribimos `ASSUMPTIONS.md`
 
@@ -106,7 +106,7 @@ BTN maps lines on towers or poles and does not capture underground stretches (sp
 
 ## A5. Dwellings are not people
 
-The cadastre gives dwellings per building. An occupied dwelling usually houses more than one person (Spain, 2021 census: 1.78 inhabitants per dwelling, INE); empty and second homes pull the number of people down, care homes and hotels push it up. Some buildings may have no dwellings recorded; how many is counted when the cadastre is downloaded.
+The cadastre gives dwellings per building. A dwelling usually houses more than one person (Spain, 2021 census: 1.78 inhabitants per dwelling, all dwellings counted, INE); empty and second homes pull the number of people down, care homes and hotels push it up. Some buildings may have no dwellings recorded; how many is counted when the cadastre is downloaded.
 
 **Effect.** Results are in dwellings and are not converted into people.
 
@@ -135,10 +135,10 @@ The speed for each road class is in `config/road_speeds.csv`. Every value carrie
 
 Imaginemos que hemos calculado, hemos abierto el mapa y hemos visto que junto a las líneas hay 412 edificios. La cifra nos gusta. Ahora inventamos cómo comprobarla. Sin ninguna mala intención, elegiremos las comprobaciones que esa cifra supera, y las incómodas las dejaremos «para luego». Así funciona la cabeza de cualquier persona: cuando la respuesta ya se conoce, parece evidente, y la comprobación se ajusta a ella.
 
-En ciencia, esta trampa se conoce desde hace tiempo. Brian Nosek y sus colegas escriben en el artículo «The preregistration revolution» que mezclar la comprobación de predicciones con la explicación de lo ya visto es peligroso, y que este error es difícil de evitar por los sesgos corrientes del pensamiento, como el de «a toro pasado todo es evidente». Y proponen una salida: definir las preguntas de la investigación y el plan de análisis antes de ver los resultados. Eso se llama registro previo [3].
+En ciencia, esta trampa se conoce desde hace tiempo. Brian Nosek y sus colegas escriben en el artículo «The preregistration revolution» que mezclar la comprobación de predicciones con la explicación de lo ya visto es peligroso, y que este error es difícil de evitar por los sesgos corrientes del pensamiento, como el de «a toro pasado todo es evidente». Y proponen una salida: definir las preguntas de la investigación y el plan de análisis antes de ver los resultados. Eso se llama prerregistro, o registro previo [3].
 
 Para nosotros significa tres cosas:
-- las reglas de comprobación las escribimos ahora, antes de descargar los datos para el cálculo;
+- las reglas de comprobación las escribimos ahora, antes del primer cálculo;
 - en cada regla está escrito de antemano qué cuenta como fallo;
 - el archivo lleva fecha, y las reglas solo se pueden cambiar a la vista: con una anotación del cambio, su fecha y su motivo, y el resultado con las dos versiones.
 
@@ -177,23 +177,23 @@ En lugar de `<date>`, en los dos archivos escribimos la fecha de hoy, por ejempl
 
 Primero, a simple vista: abrimos los dos archivos en la vista previa y comprobamos que la tabla de reglas de `CHECKS.md` aparece como tabla y que cada supuesto de `ASSUMPTIONS.md` tiene un título con número.
 
-Después, la comprobación principal, de contenido. Recorremos los supuestos y, para cada uno, buscamos en `CHECKS.md` la regla que puede atraparlo:
+Después, la comprobación principal, de contenido. Recorremos los supuestos y, para cada uno, buscamos en `CHECKS.md` la regla que puede detectarlo:
 
-| Supuesto | Qué regla de comprobación lo atrapará |
+| Supuesto | Qué regla de comprobación lo detectará |
 |---|---|
 | A1, la norma como contexto | no hace falta: es una decisión |
 | A2, trazo en lugar de conductor | distancias sobre la ortofoto |
 | A3, error de posición | distancias sobre la ortofoto; además, los mapas se comparan entre sí: es la primera pregunta de LineReach study, no una regla de comprobación |
 | A4, no toda línea es aérea | distancias sobre la ortofoto: donde está la línea no hay apoyos |
-| A5, las viviendas no son personas | viviendas frente al recuento oficial: atrapa los huecos del catastro, pero no la diferencia entre personas y viviendas |
+| A5, las viviendas no son personas | viviendas frente al recuento oficial: detecta los huecos del catastro, pero no la diferencia entre personas y viviendas |
 | A6, el tiempo como límite inferior | tiempo de viaje |
-| A7, las velocidades como configuración | robustez |
+| A7, las velocidades como ajuste | robustez |
 
-Casi cada simplificación tiene una comprobación que puede atraparla. Donde no la hay, se dice claramente: A1 es una decisión nuestra, y la diferencia entre personas y viviendas no la atrapará nada, porque no contamos personas. Por tanto, ningún sitio donde un error pueda esconderse se ha quedado sin señalar. Lo comprobamos también en sentido contrario: cada regla de comprobación atrapa al menos un supuesto o un error directo de cálculo. Por ejemplo, las sumas atrapan un error del código cuando un edificio se cuenta dos veces o se pierde.
+Casi cada simplificación tiene una comprobación que puede detectarla. Donde no la hay, se dice claramente: A1 es una decisión nuestra, y la diferencia entre personas y viviendas no la detectará nada, porque no contamos personas. Por tanto, ningún sitio donde un error pueda esconderse se ha quedado sin señalar. Lo comprobamos también en sentido contrario: cada regla de comprobación detecta al menos un supuesto o un error directo de cálculo. Por ejemplo, las sumas detectan un error del código cuando un edificio se cuenta dos veces o se pierde.
 
-Más tarde, el 7 de diciembre de 2026, antes aún de descargar las capas para el cálculo, registramos de antemano nuestro estudio, LineReach study, en el registro abierto OSF: doi:10.17605/OSF.IO/2CF6X. Allí están las preguntas de LineReach study, el plan de cálculo y estas reglas de comprobación, y el enlace al registro está en el `CHECKS.md` del repositorio de LineReach [5].
+Ahora, cómo fue en nuestro caso. Las reglas de comprobación de LineReach las escribimos por primera vez el 19 de noviembre de 2026, cuando todavía no se había hecho ningún cálculo para la herramienta. El 29 de noviembre llegaron los primeros cambios, uno de ellos el paso de la franja de la norma a los intervalos de distancia; en nuestro archivo están anotados en el apartado «Changes to these rules», con fecha y motivo [5]. Quien empieza hoy tiene los intervalos desde el primer día, así que en su archivo ese apartado sigue vacío. Y el 7 de diciembre de 2026 registramos de antemano nuestro estudio, LineReach study, en el registro abierto OSF: doi:10.17605/OSF.IO/2CF6X. Ese día no había ningún cálculo del que se sacaran conclusiones, y los datos del segundo municipio, Cabrales, no los habíamos abierto en absoluto. En el registro están las preguntas de LineReach study, el plan de cálculo y estas reglas de comprobación, y el enlace a él está en el `CHECKS.md` del repositorio de LineReach [5].
 
-El registro dice también lo que hubo antes. El 29 de noviembre de 2026 hicimos un cálculo de prueba en Lena con un borrador temprano de la herramienta: sumamos las longitudes de las líneas en dos mapas, calculamos qué parte de las líneas de un mapa está cerca de las líneas del otro y contamos los edificios junto a las líneas según cada uno. Los límites de los intervalos se eligieron después de ese cálculo. Las tolerancias para comparar los mapas, 5 y 10 metros, las tomamos de la precisión de la BTN, pero cuando se registraron ya se conocían las proporciones de coincidencia con ellas. Por eso también la comparación de los mapas en Lena es exploratoria. Por eso, en LineReach study, Lena es el caso en el que la herramienta se escribe y se ajusta, y el caso de confirmación es un segundo municipio, Cabrales: sus líneas, edificios y distancias no los abrimos hasta que esté lista una versión numerada de la herramienta. En el libro, todo el cálculo se hace de nuevo, paso a paso.
+El registro dice también lo que hubo antes. El 29 de noviembre de 2026 probamos una vez en Lena un borrador temprano de la herramienta: sumamos las longitudes de las líneas en dos mapas, miramos hasta qué punto las líneas de un mapa coinciden con las del otro y contamos los edificios junto a las líneas. Los límites de los intervalos de distancia se eligieron ya después de esa prueba. Es decir, en Lena habíamos visto algo antes de fijar el plan. Por eso, en LineReach study, los resultados de Lena se llaman exploratorios (exploratory): con ellos la herramienta se escribe y se ajusta, pero no cuentan como prueba. La herramienta la comprobaremos en un segundo municipio, Cabrales: sus líneas, edificios y distancias no los abrimos hasta que esté lista una versión numerada de la herramienta. En el libro, todo el cálculo se hace de nuevo, paso a paso.
 
 Y el árbol de la carpeta de la herramienta:
 
@@ -210,7 +210,7 @@ Nuestros supuestos y nuestras reglas de comprobación están también en el repo
 
 ## Dato curioso
 
-El registro previo llegó a la ciencia desde la medicina y la psicología, donde una comprobación hecha a medida sale especialmente cara. Pero la idea sirve para cualquier trabajo de ingeniería. Nosek y sus coautores la muestran mediante una distinción sencilla: una cosa es inventar explicaciones para lo que ya se ha visto, y otra muy distinta, comprobar una predicción con observaciones nuevas [3]. Nuestro cálculo para Lena es precisamente una predicción así. Decimos de antemano qué consideraremos un fallo exactamente, y después miramos con honestidad si el cálculo lo ha superado.
+El prerregistro llegó a la ciencia desde la medicina y la psicología, donde una comprobación hecha a medida sale especialmente cara. Pero la idea sirve para cualquier trabajo de ingeniería. Nosek y sus coautores la muestran mediante una distinción sencilla: una cosa es inventar explicaciones para lo que ya se ha visto, y otra muy distinta, comprobar una predicción con observaciones nuevas [3]. Nuestro cálculo para Lena es precisamente una predicción así. Decimos de antemano qué consideraremos exactamente un fallo, y después miramos con honestidad si el cálculo lo ha superado.
 
 ## Secretos del programador
 
@@ -226,29 +226,31 @@ El registro previo llegó a la ciencia desde la medicina y la psicología, donde
 
 | Término | Qué es, en palabras sencillas |
 |---|---|
-| assumption (supuesto) | anotación de una simplificación: qué simplificamos, por qué, hacia dónde desplaza la respuesta, qué comprobación lo atrapará |
+| assumption (supuesto) | anotación de una simplificación: qué simplificamos, por qué, hacia dónde desplaza la respuesta, qué comprobación lo detectará |
 | bias (sesgo) | desplazamiento de la respuesta siempre hacia el mismo lado |
 | overstated / understated (sobrestimado / subestimado) | el sentido del desplazamiento |
 | failure criterion (criterio de fallo) | condición escrita de antemano con la que la comprobación se considera no superada |
-| pre-registration (registro previo) | preguntas y plan de comprobación escritos antes de ver el resultado |
+| pre-registration (prerregistro) | preguntas y plan de comprobación escritos antes de ver el resultado |
 | hindsight bias (sesgo retrospectivo) | cuando la respuesta ya se conoce, parece evidente, y la comprobación se ajusta a ella sin querer |
+| exploratory (exploratorio) | resultado con el que la herramienta se escribe y se ajusta; no cuenta como prueba |
+| tag (etiqueta) | par «clave = valor» de un elemento del mapa de OpenStreetMap |
 | `power=line`, `power=minor_line`, `power=cable` | etiquetas de OpenStreetMap: línea aérea, línea aérea menor, cable aislado |
 
 ## Si algo falla
 
-**Un supuesto sin sentido.** «La distancia se calcula de forma aproximada» no se puede comprobar ni tener en cuenta al leer el resultado. Lo completamos: hacia dónde desplaza la respuesta y qué exactamente.
+**Un supuesto que no dice hacia dónde va el error.** «La distancia se calcula de forma aproximada» no se puede comprobar ni tener en cuenta al leer el resultado. Lo completamos: hacia dónde desplaza la respuesta y qué exactamente.
 
 **Una regla sin criterio de fallo.** «Lo comprobaremos a ojo» no es una regla mientras no se diga qué de lo visto cuenta como fallo. Completamos la última columna de la tabla.
 
-**Un retoque silencioso de las reglas.** El resultado no gustó, y en `CHECKS.md` la regla se «retocó un poco». Un retoque sin anotación en el apartado de cambios convierte el examen en un ajuste a medida. Cualquier cambio, como una línea en «Changes to these rules», con fecha y motivo.
+**Un retoque silencioso de las reglas.** El resultado no gustó, y en `CHECKS.md` la regla se «retocó un poco». Un retoque sin anotación en el apartado de cambios convierte el examen en un ajuste a medida. Todo cambio se anota como una línea en «Changes to these rules», con fecha y motivo.
 
 **Archivos en la carpeta de trabajo.** Si en VS Code está abierta `linereach_lena`, los archivos nuevos acabarán en la carpeta de trabajo. Miramos el título del panel **Explorer**: tiene que poner `LINEREACH`.
 
 **`CHECKS.md` en la carpeta `docs`.** No se rompe nada, pero acordamos tenerlo en la raíz de la carpeta de la herramienta. Arrastramos el archivo con el ratón en **Explorer**.
 
-## Tus datos
+## Sus datos
 
-Releemos los supuestos pensando en nuestro territorio. Si el municipio es urbano, A4 pesa más: en las ciudades las líneas se entierran con más frecuencia. Si tiene muchas casas de veraneo, A5 separa más las viviendas de las personas. Si las carreteras se cierran a menudo en invierno, A6 subestima el tiempo más que en Lena. Ningún supuesto cambia por eso, pero en el informe sobre nuestro municipio conviene escribir cuáles son, en nuestro caso, los más fuertes.
+Relea los supuestos pensando en su territorio. Si el municipio es urbano, A4 pesa más: en las ciudades las líneas se entierran con más frecuencia. Si tiene muchas casas de veraneo, A5 separa más las viviendas de las personas. Si las carreteras se cierran a menudo en invierno, A6 subestima el tiempo más que en Lena. Ningún supuesto cambia por eso, pero en el informe sobre su municipio escriba cuáles son, en su caso, los más fuertes.
 
 ## Tres preguntas para pensar
 
@@ -272,13 +274,23 @@ Anotarlo como un resultado del proyecto, no esconderlo. Después, buscar la caus
 
 ## Tres ejercicios
 
-1. Hemos decidido tomar para cada edificio la línea más cercana de cualquier tensión, desde la de pueblo hasta la de 400 kV. Escribirlo como supuesto A8 con sus cuatro partes: qué simplificamos, por qué, hacia dónde desplaza la respuesta, qué comprobación lo atrapará.
+1. Hemos decidido tomar para cada edificio la línea más cercana de cualquier tensión, desde la de pueblo hasta la de 400 kV. Escríbalo como un supuesto más, con sus cuatro partes: qué simplificamos, por qué, hacia dónde desplaza la respuesta, qué comprobación lo detectará. No hace falta añadirlo al archivo `ASSUMPTIONS.md`: es un ejercicio.
 
 :::{dropdown} Respuesta
-Por ejemplo, así. **Qué:** la cercanía se calcula hasta la línea más cercana de cualquier tensión; la tensión no influye en el intervalo. **Por qué:** la tensión no está anotada en todas las líneas, y la diferencia entre los márgenes de la norma es menor que el error del mapa (A1, A3). **Hacia dónde desplaza:** un edificio junto a una línea de pueblo y otro junto a una de 400 kV, a la misma distancia, caen en el mismo intervalo, aunque las consecuencias de una avería son distintas para ellos; al número de edificios no le afecta, pero el sentido del intervalo mezcla líneas distintas. **Comprobación:** ninguna regla de comprobación lo atrapa. Por eso conviene guardar en los resultados la tensión de la línea más cercana, donde se conozca, para que quien lea el resultado pueda separar él mismo los edificios. Una buena respuesta no tiene por qué coincidir palabra por palabra, pero tiene las cuatro partes.
+Por ejemplo, así. **Qué:** la cercanía se calcula hasta la línea más cercana de cualquier tensión; la tensión no influye en el intervalo. **Por qué:** la tensión no está anotada en todas las líneas, y la diferencia entre los márgenes de la norma es menor que el error del mapa (A1, A3). **Hacia dónde desplaza:** un edificio junto a una línea de pueblo y otro junto a una de 400 kV, a la misma distancia, caen en el mismo intervalo, aunque las consecuencias de una avería son distintas para ellos; al número de edificios no le afecta, pero el significado del intervalo mezcla líneas distintas. **Comprobación:** ninguna regla de comprobación lo detecta. Por eso conviene guardar en los resultados la tensión de la línea más cercana, donde se conozca, para que quien lea el resultado pueda separar él mismo los edificios. Una buena respuesta no tiene por qué coincidir palabra por palabra, pero tiene las cuatro partes. En inglés, tal como escribimos en el archivo, este supuesto quedaría así:
+
+```markdown
+## The nearest line of any voltage counts
+
+For each building the nearest line is taken, whatever its voltage. The voltage is not recorded for every line, and the difference between the regulatory distances is smaller than the positional error of the line data (A1, A3).
+
+**Effect.** None on the number of buildings in each band. But a band mixes buildings near a village line with buildings near a 400 kV line, although the consequences of a failure are not the same.
+
+**Check.** None of the rules can reveal this. The voltage of the nearest line is kept in the results where it is known, so that the buildings can be separated later.
+```
 :::
 
-2. La tabla de abajo tiene un error de marcado: en la vista previa aparece como líneas con rayas. Encontrarlo y corregirlo.
+2. La tabla de abajo tiene un error de marcado: en la vista previa aparece como líneas con rayas. Encuéntrelo y corríjalo.
 
 ```markdown
 | What we check | How |
@@ -311,3 +323,4 @@ La distancia real está entre 22 − 5 = 17 y 22 + 5 = 27 metros. Por tanto, el 
 4. Real Decreto 223/2008, ITC-LAT 07: apartado 5.2, tabla 15, y apartado 5.12.2. BOE-A-2008-5269, texto consolidado. <https://www.boe.es/eli/es/rd/2008/02/15/223/con>
 5. LineReach, supuestos (`docs/ASSUMPTIONS.md`) y reglas de comprobación (`CHECKS.md`), para cotejar. <https://github.com/ElviraGD-lab/linereach>
 6. INE, Censos de Población y Viviendas 2021, nota de prensa del 30.06.2023 (versión inglesa): 47 400 798 habitantes y 26 623 708 viviendas a 1 de enero de 2021, es decir, 1,78 habitantes por vivienda. <https://www.ine.es/en/prensa/censo_2021_jun_en.pdf>
+7. Instituto Geográfico Nacional, «Base Topográfica Nacional (BTN). Puntos de interés de la Base Topográfica Nacional (BTN-POI). Especificaciones», apartado 4.1 «Exactitud posicional»: 4.1.1, error medio cuadrático de 3 m; 4.1.2, error máximo de 5 m; ambos valores se miden en puntos claramente identificables. <https://www.ign.es/resources/docs/IGNCnig/BTN/ESPBTN.pdf> (consultado el 02.12.2026).

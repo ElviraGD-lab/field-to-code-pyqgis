@@ -6,11 +6,11 @@ title: "Legend, scale and source attributions"
 
 The bands map is already on the sheet. The QGIS project has the print layout `LineReach bands`: a portrait A4, 210 by 297 millimetres, with a map 190 by 277 millimetres at a scale of 1:117,480. The map shows five layers: the points layer `buildings_points` (residential buildings in the colours of the bands), the three lines layers `lines_btn`, `lines_osm`, `lines_ideas` and the boundary layer `boundary`. The layout script saves this sheet as the bands map PDF `output/lena_bands.pdf`.
 
-But this PDF is a draft. There is not a single word on the sheet: it is not clear what the colours of the points and lines mean, how many metres there are in a centimetre of map, or where the data come from. Such a sheet cannot be given to the fire service, and the data licences do not allow the data to be shown without a source attribution at all.
+But this PDF is a draft. There is not a single word on the sheet: it is not clear what the colours of the points and lines mean, how many metres there are in a centimetre of map, or where the data come from. Such a sheet cannot be given to the fire service, and the terms on which the data are released do not allow them to be shown without a source attribution at all.
 
 Today we put on the sheet everything that turns a picture into a map: a title, a legend, a scale bar and the source attributions. After that the PDF can be handed out.
 
-Files and layers of the lesson. Two names are new, and that is what we will call them for the rest of the book:
+Files and layers of the lesson. One name is new, and that is what we will call it for the rest of the book:
 
 | File or layer | What we call it | What it is |
 |---|---|---|
@@ -27,9 +27,9 @@ Files and layers of the lesson. Two names are new, and that is what we will call
 
 LineReach answers the question: which residential buildings stand close to overhead power lines, and how far away help is. The first version of the tool, 0.1, answers the first half of the question: who lives near the lines. Everything has been calculated: the distance from each residential building to the nearest line, the band of each building, the table by parish with the small numbers hidden. There is also a draft sheet with the map.
 
-Today the map becomes a result that can be handed over: to the fire service, 112, the distribution company, the municipality. For that the sheet needs three things. A legend, so that someone who sees the map for the first time understands what each colour means. A scale bar, so that distances can be judged by eye on a printout. Source attributions, because the licences of the cadastre, BTN, OpenStreetMap and IDEAS require them: the data may be used only if the source is named next to them [2].
+Today the map becomes a result that can be handed over: to the fire service, 112, the distribution company, the municipality. For that the sheet needs three things. A legend, so that someone who sees the map for the first time understands what each colour means. A scale bar, so that distances can be judged by eye on a printout. Source attributions, because the terms of use of the cadastre, BTN, OpenStreetMap and IDEAS data require them: the data may be used only if the source is named next to them [1, 4, 6].
 
-After this lesson one thing will remain for version 0.1: the check of the distances on the orthophoto. Does what the tool calculated match what can be seen in the image, and where do the line maps disagree? Then version 0.1 will be ready.
+After this, two steps will remain for version 0.1. The first is the check of the distances on the orthophoto: does what the tool calculated match what can be seen in the image? The second is a map of where the three line maps disagree. With them version 0.1 will be ready.
 
 The finished sheet matters for the LineReach study too: source attributions and a scale are a required part of any map in a scientific paper, and a sheet assembled by a script can be built again for any municipality.
 
@@ -104,20 +104,20 @@ Step by step:
 4. **The legend.** Only the five layers of the map, with clear names.
 5. **The scale bar.** Three segments of 2 kilometres.
 
-The new skill of the lesson is putting three other items on the sheet besides the map, labels, a legend and a scale bar, and linking the legend and the scale bar to the map. The code belongs to the QGIS layer.
+The new skill of the lesson is putting three other items on the sheet besides the map, labels, a legend and a scale bar [2], and linking the legend and the scale bar to the map. The code belongs to the QGIS layer.
 
 The check of the lesson: the scale of the map calculated by hand matches the scale from QGIS, and the length of a scale bar segment on the sheet matches the length calculated by hand; the legend has exactly five layer entries with our names; the attributions on the sheet match the attributions of the data word for word.
 
 ## Data for this lesson
 
-There are no new data: the sheet shows the points layer (cadastre, release of 21.08.2026), the lines layers (BTN, release of 26.06.2026; OpenStreetMap, data up to 13.12.2026; IDEAS, 1:5000 map, survey of 2003) and the boundary layer, all in EPSG:25830. The attributions are the ones that go on the sheet today:
+There are no new data: the sheet shows the points layer (cadastre, release of 21.08.2026), the lines layers (BTN, release of 26.06.2026; OpenStreetMap, data up to 13.12.2026; IDEAS, 1:5000 map, survey of 2003) and the boundary layer (IDEAS service, Unidades Administrativas), all in EPSG:25830. The attributions are the ones that go on the sheet today:
 
 ```
 Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21
 Obra derivada de BTN 2026 CC-BY 4.0 ign.es
 © OpenStreetMap contributors, https://www.openstreetmap.org/copyright
 Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Líneas eléctricas, Mapa Topográfico de Asturias 1:5.000, vuelo 2003)
-límites municipales: Instituto Geográfico Nacional (IGN)
+Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN)
 ```
 
 We take the colours of the lines from the qualitative scheme Paired of the ColorBrewer set [5].
@@ -200,7 +200,7 @@ outline.type()
 boundary.renderer().setSymbol(outline)
 ```
 
-We check the colours of the three lines layers in one line. `layers[1:4]` is a slice of the list from number 1 to number 4, not including 4: the three lines layers.
+We check the colours of the three lines layers with one line of code. `layers[1:4]` is a slice of the list from number 1 to number 4, not including 4: the three lines layers.
 
 ```python
 [layer.renderer().symbol().color().name() for layer in layers[1:4]]
@@ -337,7 +337,7 @@ The title takes 111 by 5 millimetres: it fits between the top edge of the sheet 
 The source attributions are the same kind of label, only the text is five lines long and the letters are smaller. First we put the five attribution lines into a list, exactly as they are written in "Data for this lesson":
 
 ```python
-credit_lines = ["Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21", "Obra derivada de BTN 2026 CC-BY 4.0 ign.es", "© OpenStreetMap contributors, https://www.openstreetmap.org/copyright", "Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Líneas eléctricas, Mapa Topográfico de Asturias 1:5.000, vuelo 2003)", "límites municipales: Instituto Geográfico Nacional (IGN)"]
+credit_lines = ["Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21", "Obra derivada de BTN 2026 CC-BY 4.0 ign.es", "© OpenStreetMap contributors, https://www.openstreetmap.org/copyright", "Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Líneas eléctricas, Mapa Topográfico de Asturias 1:5.000, vuelo 2003)", "Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN)"]
 ```
 
 A label needs one text, and we have a list of lines. The method `join` glues the lines of a list into one, putting between them whatever it is called on. Here that is `"\n"`, the newline character: each attribution goes on its own line.
@@ -381,10 +381,10 @@ round(credits.sizeWithUnits().width()), round(credits.sizeWithUnits().height())
 ```
 
 ```
-(149, 15)
+(169, 15)
 ```
 
-149 by 15 millimetres: the attributions start at 270 millimetres and end at about 285, and the sheet is 297; there are 12 millimetres left to the bottom edge.
+The first number is the width of the label: it is set by the longest line, and it must be less than 190 millimetres, the width of the sheet without the margins. The second is the height, 15 millimetres: the attributions start at 270 millimetres and end at about 285, and the sheet is 297; there are 12 millimetres left to the bottom edge.
 
 **In short:** any text on the sheet is a `QgsLayoutItemLabel`; `setText` sets the text, `textFormat()` and `setTextFormat` the font and letter size in points, and `adjustSizeToText` fits the size of the label to the text.
 
@@ -426,7 +426,7 @@ It is important to take the root again, this time from the copy. The old name `l
 legend_root = legend.model().rootGroup()
 ```
 
-Now we remove from the copy all the layers that are not on the map. The loop goes through all the layers of the project; `layer not in layers` means "the layer is not in our list"; `removeLayer` removes it from the legend tree. One console entry of three lines, followed by an empty line:
+Now we remove from the copy all the layers that are not on the map. The loop goes through all the layers of the project; `layer not in layers` means "the layer is not in our list"; `removeLayer` removes it from the legend tree. This is one console entry of three lines; after the last line we press **Enter** once more, on the empty line:
 
 ```python
 for layer in project.mapLayers().values():
@@ -486,7 +486,7 @@ The legend node has a new name, and the layer in the project keeps its old name.
 legend.model().refreshLayerLegend(node)
 ```
 
-The same for all five layers: a loop, one console entry of five lines:
+The same for all five layers: a loop, one console entry of five lines; after the last line, **Enter** once more on the empty line:
 
 ```python
 for layer in layers:
@@ -652,7 +652,7 @@ We gather everything into the print map script. The script builds the sheet enti
 
 - **Everything that can be changed is in the data section:** the title, the sizes, the colours of the lines, the names in the legend, the scale bar segments, the source attributions.
 - **Input check:** every layer of the map has a name in the legend.
-- **The positions of the legend, the scale bar and the attributions are counted from the map:** the legend is 4 millimetres below the map, the scale bar 52, the attributions 70. If the height of the map changes, everything below it moves by itself.
+- **The positions of the legend, the scale bar and the attributions are counted from the map:** the legend is 4 millimetres below the map, the scale bar 52, the attributions 70. If the height of the map changes, everything below it moves by itself. The three distances are in the data section too: `legend_below_map_mm`, `scale_bar_below_map_mm` and `credits_below_map_mm`.
 - **Result check:** the scale matches the scale calculated by hand; the legend has exactly our five names; the project layers have not lost their names; the attributions on the sheet match the attributions of the data; the attributions do not run past the bottom margin.
 
 We open a new file in the console editor (**New Editor**), type the text and save it in `scripts` in the workspace under the name `06_05_print_map.py`. This is the **print map script**; that is what we will call it for the rest of the book.
@@ -679,6 +679,9 @@ margin_mm = 10
 title_text = "Lena: residential buildings by distance to the nearest power line"
 map_top_mm = 20
 map_height_mm = 180
+legend_below_map_mm = 4                  # from the bottom edge of the map down to the legend,
+scale_bar_below_map_mm = 52              # to the scale bar
+credits_below_map_mm = 70                # and to the attributions
 map_layers = ["buildings_points", "lines_btn", "lines_osm", "lines_ideas", "boundary"]  # the first is drawn on top
 line_colours = {"lines_btn": "#1f78b4", "lines_osm": "#33a02c", "lines_ideas": "#6a3d9a"}
 legend_names = {
@@ -696,7 +699,8 @@ credit_lines = [
     "© OpenStreetMap contributors, https://www.openstreetmap.org/copyright",
     "Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 "
     "(Líneas eléctricas, Mapa Topográfico de Asturias 1:5.000, vuelo 2003)",
-    "límites municipales: Instituto Geográfico Nacional (IGN)",
+    "Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 "
+    "(Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN)",
 ]
 target_crs = "EPSG:25830"                # ETRS89 / UTM zone 30N, metres
 
@@ -774,7 +778,7 @@ for layer in layers:
 legend.setTitle("")
 legend.setColumnCount(2)
 layout.addLayoutItem(legend)
-legend.attemptMove(QgsLayoutPoint(margin_mm, map_top_mm + map_height_mm + 4))
+legend.attemptMove(QgsLayoutPoint(margin_mm, map_top_mm + map_height_mm + legend_below_map_mm))
 
 scale_bar = QgsLayoutItemScaleBar(layout)
 scale_bar.setStyle("Single Box")
@@ -785,7 +789,7 @@ scale_bar.setNumberOfSegments(segments)
 scale_bar.setNumberOfSegmentsLeft(0)
 scale_bar.setUnitLabel("km")
 layout.addLayoutItem(scale_bar)
-scale_bar.attemptMove(QgsLayoutPoint(margin_mm, map_top_mm + map_height_mm + 52))
+scale_bar.attemptMove(QgsLayoutPoint(margin_mm, map_top_mm + map_height_mm + scale_bar_below_map_mm))
 
 credits = QgsLayoutItemLabel(layout)
 credits.setText("\n".join(credit_lines))
@@ -793,7 +797,7 @@ credits_format = credits.textFormat()
 credits_format.setSize(7)                # points
 credits.setTextFormat(credits_format)
 layout.addLayoutItem(credits)
-credits.attemptMove(QgsLayoutPoint(margin_mm, map_top_mm + map_height_mm + 70))
+credits.attemptMove(QgsLayoutPoint(margin_mm, map_top_mm + map_height_mm + credits_below_map_mm))
 credits.adjustSizeToText()
 manager.addLayout(layout)
 
@@ -831,7 +835,7 @@ Lines that were not in the console:
 | `if layer.name() in line_colours:` | we set a line symbol only on the layers that have a colour in the dictionary of colours: the three lines layers |
 | `layer.triggerRepaint()` | asks QGIS to redraw the layer in the map window with the new symbol |
 | `"Origen ... CC BY 4.0 "` and `"(Líneas ...)"` on two lines | Python glues two quoted strings in a row into one: this way the long attribution fits the width of the screen |
-| `map_top_mm + map_height_mm + 4` | the legend 4 millimetres below the bottom edge of the map |
+| `map_top_mm + map_height_mm + legend_below_map_mm` | the top of the legend: the bottom edge of the map plus the distance from the data section, 4 millimetres |
 | `credits.text().split("\n") != credit_lines` | `split("\n")` cuts the text of the label back into lines; we compare them with the list of attributions |
 | `credits.positionWithUnits().y() + credits.sizeWithUnits().height()` | where on the sheet the attributions end: the top of the label plus its height |
 
@@ -844,10 +848,10 @@ layers on the map: buildings_points, lines_btn, lines_osm, lines_ideas, boundary
 the old layout LineReach bands removed from the project
 layout LineReach bands: map 190 x 180 mm, scale 1:149118
 legend: 5 entries; scale bar: 3 x 2 km; attributions: 5 lines, end at 285 mm
-saved: lena_bands.pdf, 694 KB
+saved: lena_bands.pdf, 734 KB
 ```
 
-The second line: the script removed the print layout we had assembled in the console and built it again. Scale 1:149,118, five entries in the legend, a scale bar of three segments of 2 kilometres, five attribution lines ending at 285 millimetres. The file size may differ a little on another computer: it depends on the fonts in the system. We save the project (**Project → Save**): it now holds both the finished print layout and the new symbols of the lines and the boundary.
+The second line: the script removed the print layout we had assembled in the console and built it again. Scale 1:149,118, five layer names in the legend, a scale bar of three segments of 2 kilometres, five attribution lines ending at 285 millimetres. The file size may differ a little on another computer: it depends on the fonts in the system. We save the project (**Project → Save**): it now holds both the finished print layout and the new symbols of the lines and the boundary.
 
 ## Checking the result a second way
 
@@ -869,7 +873,7 @@ sorted(items)
 ['QGraphicsRectItem', 'QgsLayoutItemLabel', 'QgsLayoutItemLabel', 'QgsLayoutItemLegend', 'QgsLayoutItemMap', 'QgsLayoutItemPage', 'QgsLayoutItemScaleBar']
 ```
 
-Two labels, a legend, a map, a scale bar. `QgsLayoutItemPage` is the page itself, and `QGraphicsRectItem` is a service rectangle QGIS uses to draw the page shadow in the layout window; it is not in the PDF.
+Two labels, a legend, a map, a scale bar. `QgsLayoutItemPage` is the page itself, and `QGraphicsRectItem` is the helper rectangle of the page grid: QGIS draws the guide grid in it in the layout window, when the grid is switched on; it is not in the PDF [8].
 
 **The scale and the scale bar by hand.** We take the map and the scale bar from the print layout. `isinstance(item, QgsLayoutItemMap)` answers `True` if the item is a map:
 
@@ -921,7 +925,7 @@ round(2000 / maps[0].scale() * 1000, 1)
 13.4
 ```
 
-13.4 millimetres per segment, the whole scale bar about 40 millimetres. Put a ruler on the printout or measure in a PDF program at 100% zoom: the segment from 0 to 2 will be 13–14 millimetres.
+13.4 millimetres per segment, the whole scale bar about 40 millimetres. We put a ruler on the printout or measure in a PDF program at 100% zoom: the segment from 0 to 2 will be 13–14 millimetres.
 
 **The legend.** The names of the legend entries in the saved print layout:
 
@@ -953,24 +957,24 @@ labels = [item for item in saved_layout.items() if isinstance(item, QgsLayoutIte
 ['Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21', 'Lena: residential buildings by distance to the nearest power line']
 ```
 
-The source attributions and the title. That all five attribution lines match the attributions of the data word for word, the script has already checked itself.
+The source attributions and the title. The script itself has already checked that all five attribution lines match the attributions of the data word for word.
 
 **By eye.** We open `output/lena_bands.pdf`. At the top is the title. The map: the municipal boundary as a black outline with no fill, the BTN lines blue, OpenStreetMap green, IDEAS purple, and on top the building points in the colours of the bands. Below the map is the legend in two columns: on the left the five bands, on the right the three line maps and the boundary. Below that, the scale bar 0–2–4–6 km and the five lines of source attributions.
 
 ```{figure} ../images/ch06-05-print-map.png
-:alt: The finished bands map PDF: a portrait A4 sheet with a title, a map of the municipality of Lena (residential buildings as points in the colours of the bands, BTN, OpenStreetMap and IDEAS lines in different colours, the municipal boundary), a legend in two columns, a scale bar and the source attributions. Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21; Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Líneas eléctricas, Mapa Topográfico de Asturias 1:5.000, vuelo 2003); Obra derivada de BTN 2026 CC-BY 4.0 ign.es; © OpenStreetMap contributors; límites municipales: Instituto Geográfico Nacional (IGN)
+:alt: The finished bands map PDF: a portrait A4 sheet with a title, a map of the municipality of Lena (residential buildings as points in the colours of the bands, BTN, OpenStreetMap and IDEAS lines in different colours, the municipal boundary), a legend in two columns, a scale bar and the source attributions. Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21; Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Líneas eléctricas, Mapa Topográfico de Asturias 1:5.000, vuelo 2003); Obra derivada de BTN 2026 CC-BY 4.0 ign.es; © OpenStreetMap contributors; Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN)
 :width: 80%
 
-The finished bands map PDF: a portrait A4 sheet with a title, a map of the municipality of Lena (residential buildings as points in the colours of the bands, BTN, OpenStreetMap and IDEAS lines in different colours, the municipal boundary), a legend in two columns, a scale bar and the source attributions. Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21; Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Líneas eléctricas, Mapa Topográfico de Asturias 1:5.000, vuelo 2003); Obra derivada de BTN 2026 CC-BY 4.0 ign.es; © OpenStreetMap contributors; límites municipales: Instituto Geográfico Nacional (IGN).
+The finished bands map PDF: a portrait A4 sheet with a title, a map of the municipality of Lena (residential buildings as points in the colours of the bands, BTN, OpenStreetMap and IDEAS lines in different colours, the municipal boundary), a legend in two columns, a scale bar and the source attributions. Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21; Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Líneas eléctricas, Mapa Topográfico de Asturias 1:5.000, vuelo 2003); Obra derivada de BTN 2026 CC-BY 4.0 ign.es; © OpenStreetMap contributors; Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN).
 ```
 
 ## Did you know
 
-Why do the source attributions sound so different from one another, and why can they not be shortened to a single "sources: cadastre, IGN, OSM"? Each attribution is dictated by the licence of its data.
+Why do the source attributions sound so different from one another, and why can they not be shortened to a single "sources: cadastre, IGN, OSM"? Each attribution is dictated by the terms of use of its data.
 
 The BTN lines and the IDEAS lines are released under the Creative Commons Attribution 4.0 licence, CC BY 4.0. Its main condition is the one in its name, attribution: whoever shares the data must keep the author's name, say that the data have been changed if they have, and link to the licence [6]. That is why the BTN attribution begins with the words "Obra derivada", a derived work: we do not show BTN as it is, we have processed it. OpenStreetMap releases its data under another licence, the Open Database License, and asks for the attribution "© OpenStreetMap contributors" with a link to its copyright page [4]. And the cadastre sets its own condition: Dirección General del Catastro is to be named as the author and owner of the data [1].
 
-So there are five lines on the sheet, not one. Each meets the condition of its own licence, and if it were removed, using the data would become a breach, even if everything else were done right.
+So there are five lines on the sheet, not one. Each meets the condition of its own source, and if it were removed, using the data would become a breach, even if everything else were done right.
 
 ## Programmer's secrets
 
@@ -1032,7 +1036,7 @@ Twelve entries: linking to the map does not by itself select the layers. Manual 
 
 The print map script works for any municipality that has a points layer, lines layers and a boundary layer. On other data we look at three things.
 
-**Does the legend fit.** The legend has ten entries in two columns. With more bands or longer names, the legend becomes taller and may run into the scale bar. We look at the sheet in the layout window (**Project → Layouts → LineReach bands**) and, if needed, move the scale bar and the attributions: in the data section of the script that is one number, the height of the map.
+**Does the legend fit.** The legend has ten entries in two columns. With more bands or longer names, the legend becomes taller and may run into the scale bar. We look at the sheet in the layout window (**Project → Layouts → LineReach bands**) and, if needed, move the scale bar and the attributions down: in the data section of the script these are two numbers, `scale_bar_below_map_mm` and `credits_below_map_mm`. If the attributions then run past the bottom margin, the result check stops the script; in that case we reduce the height of the map, `map_height_mm`: everything below the map moves up with its bottom edge.
 
 **Is the scale bar convenient.** Three segments of 2 kilometres suit a municipality 20–30 kilometres across. For a small municipality, segments of 500 metres; for a large one, 5 kilometres: the scale bar on the sheet should be a few centimetres long.
 
@@ -1112,4 +1116,5 @@ QgsProject.instance().mapLayersByName("lines_btn")[0].featureCount()
 4. OpenStreetMap, Copyright and License: the attribution "© OpenStreetMap contributors", the ODbL licence. <https://www.openstreetmap.org/copyright>
 5. C. Brewer, M. Harrower, ColorBrewer 2.0: qualitative scheme Paired. <https://colorbrewer2.org/> (accessed 22.12.2026).
 6. Creative Commons, Attribution 4.0 International, legal code, section 3(a): attribution conditions. <https://creativecommons.org/licenses/by/4.0/legalcode>
-7. The code answers were obtained by us on 22.12.2026 in QGIS 4.4.0 (macOS) on the points layer (cadastre, release of 21.08.2026; BTN lines, release of 26.06.2026; OpenStreetMap lines, data up to 13.12.2026; IDEAS 1:5000 lines).
+7. The code answers were obtained by us on 22.12.2026 in QGIS 4.4.0 (macOS) on the points layer (cadastre, release of 21.08.2026; BTN lines, release of 26.06.2026; OpenStreetMap lines, data up to 13.12.2026; IDEAS 1:5000 lines). The cells added later were run in the same place on 27.12.2026.
+8. QGIS, source code, branch `release-4_4`, `src/core/layout/qgslayoutitempage.cpp`: the class `QgsLayoutItemPageGrid`, derived from `QGraphicsRectItem`, draws the page grid, and only in the layout window. <https://github.com/qgis/QGIS/blob/release-4_4/src/core/layout/qgslayoutitempage.cpp> (accessed 27.12.2026).

@@ -17,7 +17,7 @@ Los archivos y las capas de la lección. Uno de ellos es nuevo, y así lo llamar
 
 ## Preparación: ¿hemos encontrado Lena?
 
-Abrimos el proyecto `linereach_lena.qgz`, la consola de Python y, en el editor, el script de búsqueda del municipio `scripts/04_02_find_municipality.py`. Pulsamos **Run Script**:
+Abrimos el proyecto `linereach_lena.qgz`, la consola de Python y, en el editor, el script de búsqueda del municipio `scripts/04_02_find_municipality.py`. Pulsamos **Run Script** (las respuestas del código de esta lección son las nuestras [1]):
 
 ```
 municipalities: 78 features
@@ -27,11 +27,11 @@ selected in the layer: 1
 
 El número del objeto puede salir distinto en cada caso. Ahora la consola conoce tres cosas que necesita la lección: la capa `municipalities`, el objeto encontrado `municipality` y la función `find_by_code`.
 
-**Si el script se ha detenido con `IndexError`**, la capa de municipios no está en el proyecto. Ejecutamos el script de municipios `scripts/04_01_municipalities.py`, guardamos el proyecto y volvemos a ejecutar el script de búsqueda.
+**Si el script se ha detenido con `ValueError: the project has no layer municipalities…`**, la capa de municipios no está en el proyecto. Ejecutamos el script de municipios `scripts/04_01_municipalities.py`, guardamos el proyecto y volvemos a ejecutar el script de búsqueda.
 
 ## Qué queremos saber
 
-A partir de aquí la herramienta va a medir: distancias de las viviendas a las líneas, longitudes de líneas, superficies de territorios. Antes de fiarnos de sus mediciones, las comprobamos con una cifra que tiene respuesta oficial: la superficie del propio municipio.
+A partir de aquí la herramienta va a medir: distancias de los edificios a las líneas, longitudes de líneas, superficies de territorios. Antes de fiarnos de sus mediciones, las comprobamos con una cifra que tiene respuesta oficial: la superficie del propio municipio.
 
 Hoy calculamos la superficie de Lena con nuestro propio código y la cotejamos con la oficial. De paso averiguamos por qué un mismo polígono puede tener varias superficies. Y decidimos de cuál se fía la herramienta.
 
@@ -127,7 +127,7 @@ Nuestra cifra es 318,355. La diferencia es de 0,159 km², casi 16 hectáreas. No
 
 ## Pieza 3. De dónde sale la diferencia: UTM estira
 
-Miramos qué sistema de referencia de coordenadas tiene la capa:
+Miramos qué sistema de referencia de coordenadas tiene la capa. El método `toProj()` da su descripción en una sola línea, en la notación de PROJ, la biblioteca de transformación de coordenadas [3]:
 
 ```python
 crs = municipalities.crs()
@@ -141,9 +141,9 @@ crs.toProj()
 '+proj=utm +zone=30 +ellps=GRS80 +units=m +no_defs'
 ```
 
-UTM, huso 30, elipsoide GRS80. Un huso UTM es una franja de 6 grados de longitud. Por su centro pasa el meridiano central, que en el huso 30 es el de 3° de longitud oeste. En el mapa, ese meridiano tiene la coordenada x = 500 000 m [3]. A lo largo del meridiano central, UTM encoge el mapa a propósito, un poco: lo multiplica por 0,9996. Y cuanto más lejos de él, más se estira el mapa [3, 4].
+UTM, huso 30, elipsoide GRS80. Un huso UTM es una franja de 6 grados de longitud. Por su centro pasa el meridiano central, que en el huso 30 es el de 3° de longitud oeste. En el mapa, ese meridiano tiene la coordenada x = 500 000 m [3]. A lo largo del meridiano central, UTM encoge el mapa a propósito, un poco: lo multiplica por 0,9996, que es el factor de escala en el meridiano central. Y cuanto más lejos de él, más se estira el mapa [3, 4].
 
-¿Dónde está Lena respecto al meridiano central? Miramos la x del centro de su polígono:
+¿Dónde está Lena respecto al meridiano central? Miramos la x del centro de su polígono. La línea se lee por los puntos, de izquierda a derecha: `centroid()` da una geometría de punto en el centro del polígono, `asPoint()` saca de ella el propio punto con sus coordenadas, y `x()`, la coordenada x de ese punto.
 
 ```python
 geometry.centroid().asPoint().x()
@@ -179,7 +179,7 @@ transform = QgsCoordinateTransform(crs, laea, QgsProject.instance())
 
 `QgsCoordinateTransform` recibe tres cosas: desde dónde, hacia dónde y el proyecto. Del proyecto toma la configuración de las transformaciones.
 
-El método `transform` cambia la propia geometría, en su sitio. No queremos estropear el límite de Lena, así que primero hacemos una copia, un objeto `QgsGeometry` nuevo a partir del antiguo, y lo que transformamos es la copia:
+El método `transform` modifica la propia geometría, sin crear una copia. No queremos estropear el límite de Lena, así que primero hacemos una copia, un objeto `QgsGeometry` nuevo a partir del antiguo, y lo que transformamos es la copia:
 
 ```python
 geometry_laea = QgsGeometry(geometry)
@@ -225,7 +225,7 @@ distance_area = QgsDistanceArea()
 distance_area.setSourceCrs(crs, QgsProject.instance().transformContext())
 ```
 
-El elipsoide lo tomamos del propio sistema de referencia de coordenadas de la capa:
+`setSourceCrs` tiene dos argumentos: el sistema de referencia de coordenadas de la geometría y el `transformContext()` del proyecto, es decir, la configuración de las transformaciones, la misma que `QgsCoordinateTransform` tomaba del proyecto. El elipsoide lo tomamos del propio sistema de referencia de coordenadas de la capa:
 
 ```python
 crs.ellipsoidAcronym()
@@ -346,7 +346,7 @@ for name, value in [("plane, UTM 30N", plane_km2), ("plane, LAEA Europe", laea_k
 
 ## Lo ejecutamos
 
-Guardamos el script. Ejecutamos primero el script de búsqueda del municipio, y después el script de la superficie (**Run Script**):
+Guardamos el script (**Cmd+S** en macOS, **Ctrl+S** en Windows y Linux). Ejecutamos primero el script de búsqueda del municipio, y después el script de la superficie (**Run Script**):
 
 ```
 municipalities: 78 features, EPSG:25830, ellipsoid EPSG:7019
@@ -371,7 +371,7 @@ Dos de las vías coinciden con la cifra oficial hasta la milésima de kilómetro
 - El límite: Unidades Administrativas, servicio WFS de IDEAS, CC BY 4.0. Atribución: «Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN)».
 - La superficie oficial: SADEI, «Evolución de la superficie municipal», 2026, con datos del IGN [5]. El conjunto lo ha publicado el Principado de Asturias en el catálogo nacional de datos abiertos con la licencia CC BY 4.0: se puede usar citando la fuente [7].
 
-Las atribuciones de los mapas y las tablas de esta lección remiten al titular de los datos: Administración del Principado de Asturias, <https://www.asturias.es/>.
+El titular de los datos de los límites es la Administración del Principado de Asturias, <https://www.asturias.es/>.
 
 ## Dato curioso
 
@@ -383,7 +383,7 @@ Hasta 2020, las superficies municipales de la tabla de SADEI se tomaban del Regi
 
 **Las distancias junto a los edificios se pueden medir en UTM.** El estiramiento de UTM en Lena es del 0,025 % de la longitud. En 100 metros son 2,5 centímetros, mucho menos que el error de posición de una línea en el mapa. Para los intervalos de distancia, UTM sirve; para la superficie de un municipio, la diferencia ya se nota.
 
-**Antes de transformar, una copia.** `transform` cambia la geometría en su sitio. Si todavía hace falta el original, transformamos una copia: `QgsGeometry(geometry)`.
+**Antes de transformar, una copia.** `transform` modifica la propia geometría, sin crear una copia. Si todavía hace falta el original, transformamos una copia: `QgsGeometry(geometry)`.
 
 **Decir siempre cómo se ha medido la superficie.** «318 km²» sin el método es media respuesta. «318,196 km² sobre el elipsoide GRS80» es la respuesta entera.
 
@@ -394,7 +394,7 @@ Hasta 2020, las superficies municipales de la tabla de SADEI se tomaban del Regi
 | geometry (geometría) | el plano de un objeto de la capa: un punto, una línea, un polígono; en PyQGIS, `QgsGeometry` |
 | `area()`, `length()` | la superficie y la longitud (en un polígono, el perímetro) en las unidades del sistema de referencia de coordenadas de la capa |
 | meridiano central | el meridiano del centro de un huso UTM; en el huso 30, 3° O, y en el mapa, x = 500 000 m |
-| factor de escala | cuántas veces es mayor la longitud en el mapa que la real; en UTM, 0,9996 en el meridiano central y más lejos de él |
+| factor de escala | cuántas veces es mayor la longitud en el mapa que la real; en UTM, 0,9996 en el meridiano central y mayor lejos de él |
 | proyección equivalente | una proyección que conserva las superficies; para Europa, LAEA, EPSG:3035 |
 | elipsoide | un modelo de la forma de la Tierra; el de ETRS89 es GRS80 (EPSG:7019) |
 | `QgsCoordinateTransform` | la transformación de coordenadas de un sistema a otro |
@@ -410,9 +410,9 @@ Hasta 2020, las superficies municipales de la tabla de SADEI se tomaban del Regi
 
 **La superficie sobre el elipsoide coincide con la superficie en UTM**: `QgsDistanceArea` calcula en el plano si no se le ha indicado un elipsoide. Comprobamos `distance_area.willUseEllipsoid()`: tiene que dar `True`.
 
-## Tus datos
+## Sus datos
 
-En el script de la superficie cambiamos `municipality_code` por nuestro código INE. La superficie oficial la tomamos del servicio de estadística de nuestra región o del IGN, y la escribimos en `official_km2`, con la fuente en un comentario. El límite está a unos 180 km del meridiano central: allí la reducción de 0,9996 y el estiramiento se compensan, 0,9996 × (1 + 180² / (2 × 6371²)) ≈ 1. Si el municipio está más cerca del meridiano central, la superficie en UTM será menor que la oficial. Si está más lejos, mayor. Y sobre el elipsoide, si el límite es el mismo, la superficie tiene que cuadrar.
+En el script de la superficie cambie `municipality_code` por su código INE. Tome la superficie oficial del servicio de estadística de su región o del IGN y escríbala en `official_km2`, con la fuente en un comentario. A unos 180 km del meridiano central, la reducción de 0,9996 y el estiramiento se compensan: 0,9996 × (1 + 180² / (2 × 6371²)) ≈ 1. Si el municipio está más cerca del meridiano central, la superficie en UTM será menor que la oficial. Si está más lejos, mayor. Y sobre el elipsoide, si el límite es el mismo, la superficie tiene que cuadrar.
 
 ## Tres preguntas para pensar
 
@@ -425,7 +425,7 @@ Lena está unos 230 km al oeste del meridiano central del huso 30. Ahí el mapa 
 2. ¿Para qué hacer una copia de la geometría antes de `transform`?
 
 :::{dropdown} Respuesta
-`transform` cambia la geometría en su sitio. Sin una copia perderíamos el límite en nuestro sistema de referencia de coordenadas, y nos hace falta después: para las distancias y para el mapa.
+`transform` modifica la propia geometría. Sin una copia perderíamos el límite en nuestro sistema de referencia de coordenadas, y nos hace falta después: para las distancias y para el mapa.
 :::
 
 3. ¿Qué superficie de un territorio usará la herramienta, y por qué?
@@ -436,7 +436,7 @@ La superficie sobre el elipsoide (`QgsDistanceArea`), con el elipsoide del siste
 
 ## Tres ejercicios
 
-1. Calcular la superficie del municipio de comprobación, Cabrales (código 33008), sobre el elipsoide y en UTM. ¿Es mayor o menor en UTM, y por qué? La superficie oficial de Cabrales en SADEI para 2026 es de 238,828 km² [5].
+1. Calcule la superficie del municipio de comprobación, Cabrales (código 33008), sobre el elipsoide y en UTM. ¿Es mayor o menor en UTM, y por qué? La superficie oficial de Cabrales en SADEI para 2026 es de 238,828 km² [5].
 
 :::{dropdown} Respuesta
 ```python
@@ -467,7 +467,7 @@ round(cabrales.geometry().centroid().asPoint().x())
 351654
 ```
 
-Sobre el elipsoide, exactamente la superficie oficial. En UTM, la superficie es 0,062 km² menor. Cabrales está a 500 000 − 351 654 ≈ 148 km del meridiano central, más cerca que Lena. Ahí el encogimiento de 0,9996 todavía pesa más que el estiramiento: 0,9996 × (1 + 148² / (2 × 6371²)) ≈ 0,99987. Para la superficie, eso es 0,99987² ≈ 0,99974, y 238,828 × 0,99974 ≈ 238,766. Una sola causa explica las dos diferencias: el más de Lena y el menos de Cabrales.
+Sobre el elipsoide, exactamente la superficie oficial. En UTM, la superficie es 0,062 km² menor. Cabrales está a 500 000 − 351 654 ≈ 148 km del meridiano central, más cerca que Lena. Ahí la reducción de 0,9996 todavía pesa más que el estiramiento: 0,9996 × (1 + 148² / (2 × 6371²)) ≈ 0,99987. Para la superficie, eso es 0,99987² ≈ 0,99974, y 238,828 × 0,99974 ≈ 238,766. Una sola causa explica las dos diferencias: el más de Lena y el menos de Cabrales.
 :::
 
 2. La suma de las superficies de los 78 municipios sobre el elipsoide: ¿cuánto es, y cómo cuadra con la superficie de Asturias en SADEI (10 605,234 km² para 2026 [5])?
@@ -490,10 +490,10 @@ round(sum(areas.values()), 3)
 10605.23
 ```
 
-10 605,230 frente a 10 605,234: una diferencia de 0,004 km², menos de media hectárea para toda Asturias. Python no imprime el último cero, por eso se ve `10605.23`.
+Después de la línea del bucle pulsamos **Enter** una vez más, en una línea vacía. 10 605,230 frente a 10 605,234: una diferencia de 0,004 km², menos de media hectárea para toda Asturias. Python no imprime el último cero, por eso se ve `10605.23`.
 :::
 
-3. El diccionario `areas` del ejercicio anterior ya está en la consola. Reunir con una lista por comprensión los municipios mayores que Lena. ¿Cuántos son?
+3. El diccionario `areas` del ejercicio anterior ya está en la consola. Reúna con una lista por comprensión los municipios mayores que Lena. ¿Cuántos son?
 
 :::{dropdown} Respuesta
 ```python

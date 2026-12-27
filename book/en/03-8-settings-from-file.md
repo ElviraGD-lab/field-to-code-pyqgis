@@ -105,7 +105,7 @@ An example. In the second band line of the bands file there is `1O` instead of `
 |---|---|---|
 | what it does with `1O` | skips the line or puts 0 | stops |
 | what a person sees | a table of numbers, as usual | `distance_bands.csv, line 3: '1O' is not a number` |
-| what happens to a building at 12 m | it falls into the wrong band, and nobody knows | no calculation until the file is fixed |
+| what happens to a building at 12 m | if the line was skipped, it falls into no band; if 0 was put, it falls into its own band only by chance. And nobody knows | no calculation until the file is fixed |
 | what it costs to find the error | unknown: maybe it is never found | a minute: open the file, line 3 |
 
 For a tool that is meant to help decide where to drive first, the silent variant is unacceptable. So today we learn not to avoid errors but to make them **loud and with an address**.
@@ -122,6 +122,9 @@ The starting point is the workspace. The QGIS project knows its address, so the 
 
 ```python
 project_folder = Path(QgsProject.instance().homePath())
+```
+
+```python
 project_folder
 ```
 
@@ -129,7 +132,7 @@ project_folder
 PosixPath('/Users/<name>/linereach_lena')
 ```
 
-On another computer the path will be different, for example `/Users/<name>/linereach_lena`: we keep both folders inside the folder with the book's files, while normally they lie in the home folder. All that matters is that the tool folder and the workspace lie side by side. `PosixPath` is how `Path` looks on macOS and Linux. On Windows it will be `WindowsPath('C:/...')` (from the documentation, not tested on our computer). From here on the code is the same on all systems.
+On another computer the path will be different. All that matters is that the tool folder and the workspace lie side by side. `PosixPath` is how `Path` looks on macOS and Linux. On Windows it will be `WindowsPath('C:/...')` (from the documentation, not tested on our computer). From here on the code is the same on all systems.
 
 A path has parts:
 
@@ -153,6 +156,9 @@ PosixPath('/Users/<name>')
 
 ```python
 bands_file = project_folder.parent / 'linereach' / 'config' / 'distance_bands.csv'
+```
+
+```python
 bands_file
 ```
 
@@ -172,7 +178,7 @@ bands_file.exists()
 True
 ```
 
-**If we get `False`**, there is no file at this address, and opening it is pointless: `open` will stop with `FileNotFoundError` and name the same address. We compare the address with what Finder (File Explorer on Windows) shows: do `linereach` and `linereach_lena` lie side by side, does `linereach` have a folder `config`, is the file named exactly so. If the file is missing, we create it as in "Preparation" and ask `exists()` again.
+**If we get `False`**, there is no file at this address, and opening it is pointless: `open` will stop with `FileNotFoundError` and name the same address. We compare the address with what Finder on macOS, File Explorer on Windows or the file manager on Linux shows: do `linereach` and `linereach_lena` lie side by side, does `linereach` have a folder `config`, is the file named exactly so. If the file is missing, we create it as in "Preparation" and ask `exists()` again.
 
 The name of the file and its extension:
 
@@ -199,12 +205,15 @@ Why do we build the address from the QGIS project instead of typing it out in fu
 
 A file is opened, read and, without fail, closed. An open file takes up a place in the system, and a forgotten close is a common error. So files are opened with `with`: it closes the file itself when the block ends, even if an error happens inside [3].
 
-There is no need to split a CSV at the commas by hand: Python has the module `csv` [2]. Its `DictReader` takes the first line of the file as the column names, and gives each following line as a dictionary "column → entry".
-
-A `with` block takes two lines. In the console, after the first line, the one with the colon, `...` appears: the console is waiting for the continuation. We type the second line shifted by four spaces, and then press Enter once more on an empty line: that is how the console knows the block is finished.
+There is no need to split a CSV at the commas by hand: Python has the module `csv` [2]. Its `DictReader` takes the first line of the file as the column names, and gives each following line as a dictionary "column → entry". First we import the module, as a command of its own:
 
 ```python
 import csv
+```
+
+A `with` block takes two lines. In the console, after the first line, the one with the colon, `...` appears: the console is waiting for the continuation. We type the second line shifted by four spaces, and then press **Enter** once more, on an empty line: that is how the console knows the block is finished.
+
+```python
 with open(bands_file, encoding='utf-8', newline='') as f:
     rows = list(csv.DictReader(f))
 
@@ -305,7 +314,7 @@ The spaces at the edges are removed by the text method `strip`:
 'very close'
 ```
 
-There is a catch with the third row of the table. `float` already stops, but its message `could not convert string to float: '1O'` does not say the main thing: in which file and on which line. To catch an error and replace its note with our own, there is the pair `try` / `except` [4]. It is a block of four lines: we type it with the shifts as written, and press Enter on an empty line at the end.
+There is a catch with the third row of the table. `float` already stops, but its message `could not convert string to float: '1O'` does not say the main thing: in which file and on which line. To catch an error and replace its note with our own, there is the pair `try` / `except` [4]. It is a block of four lines: we type it with the shifts as written, and after the last line press **Enter** once more, on an empty line.
 
 ```python
 try:
@@ -376,7 +385,7 @@ if number > 1 and band["from_m"] != bands[number - 2]["to_m"]:
     raise ValueError(f"{where}: starts at {band['from_m']} m, but the band before ends at {bands[number - 2]['to_m']} m")
 ```
 
-`raise` stops the function at once, like `return`, only instead of an answer it raises an error. The lines below are not carried out, and neither is the whole calculation. In the example `number` is the number of the band in order, from one, while places in a list are counted from zero, so the previous band is `bands[number - 2]`.
+`raise` stops the function at once, like `return`, only instead of an answer it raises an error. The lines below are not carried out, and neither is the whole calculation. In the example `number` is the number of the band in order, from one, while positions in a list are counted from zero, so the previous band is `bands[number - 2]`.
 
 For the note to name the line of the file, we need the line number. It is given by the built-in function `enumerate`, "number them" [5]:
 
@@ -424,7 +433,7 @@ ValueError: distance_bands.csv, line 3: '1O' is not a number   <- 1. WHAT went w
 2. **The line above it says where it stopped**: the function `to_number`, line 69 of the core.
 3. **Higher up is who called whom**: `to_number` was called by `read_bands`, and that was called by the check script on line 15.
 
-The first line of the traceback, `File "<input>", line 1`, is the service line `exec(...)` with which QGIS runs the script. Line numbers may be different on another computer, for example if the core has `is_near`. In the scheme below the lines with the `^^^` marks are left out, to keep it short.
+The first line of the traceback, `File "<input>", line 1`, is the service line `exec(...)` with which QGIS runs the script. Line numbers may be different on another computer, for example if the core has comments of its own or empty lines above these functions. In the scheme above the lines with the `^^^` marks are left out, to keep it short.
 
 If we had not caught the `float` error, the last line would read `could not convert string to float: '1O'`: what is wrong is clear, but not where. The whole work of building block 3 is there so that the very first line of the traceback we read answers both "what" and "where".
 
@@ -620,7 +629,7 @@ We open the check script `scripts/check_core.py` and change four places.
 1. **The header.** We replace the third comment line at the top: the check script now needs the QGIS project to be open, since it takes the address of the bands file from it.
 2. **Under `import importlib`** we add `from pathlib import Path`.
 3. **In "Take the data"**, as the first lines, come the address of the bands file and the reading of the bands. If the bands file is bad, the check script stops here, before any calculation. This is "acceptance first, then calculation".
-4. **In "Check the input"** we print the bands that were read: a person sees by which boundaries the calculation will run. In the calculation, `band_for_distance` receives the bands as a second parameter, the list of answers is called `building_bands`, and the labels for the table are collected from the bands file.
+4. **In "Check the input"** we print the bands that were read: a person sees by which boundaries the calculation will run. In the calculation, `band_for_distance` receives the bands as a second parameter, the list of answers is called `building_bands`, and the labels for the table are collected from the bands file. The table at the end is printed by the loop `for band_number in band_labels:` instead of the earlier `range(1, 6)`: a loop over a dictionary gives its keys in the order in which they were written [7], and `range(1, 6)` no longer fits, because there are now as many bands as there are in the bands file.
 
 The whole check script:
 
@@ -698,7 +707,9 @@ print(f"{near_count} of {len(building_bands)} buildings are closer than 25 m")
 print(band_counts)
 for band_number in band_labels:
     print(f"band {band_number} ({band_labels[band_number]}): {band_counts.get(band_number, 0)}")
-print(f"{sum(band_counts.values())} buildings in all bands, {len(distances_m)} distances")
+in_bands_count = sum([band_counts.get(band_number, 0) for band_number in band_labels])
+no_band_count = band_counts.get(None, 0)
+print(f"{in_bands_count} buildings in all bands, {no_band_count} without a band, {len(distances_m)} distances")
 
 if segment_min is None:
     print(f"road class {road_class} has no speed in the settings")
@@ -736,14 +747,29 @@ band 2 (very close): 2
 band 3 (close): 1
 band 4 (near): 1
 band 5 (beyond 100 m): 2
-7 buildings in all bands, 7 distances
+7 buildings in all bands, 0 without a band, 7 distances
 tertiary road, 2.4 km at 80 km/h -> 1.8 min
 ```
 
-Now that the core is in memory, we check `to_number` in the console on the three cells from building block 3. The lines with `scripts_folder` are not needed: the check script has just imported the core.
+Now that the core is in memory, we check `to_number` in the console on the three cells from building block 3. The check script has just imported the core, so the lines with `scripts_folder` are not needed now. But if QGIS has been restarted in the meantime, we first show the console where the core lies, with two lines, one at a time:
+
+```python
+scripts_folder = QgsProject.instance().homePath() + '/scripts'
+```
+
+```python
+sys.path.append(scripts_folder)
+```
+
+We import the core under the name `core`:
 
 ```python
 import linereach_core as core
+```
+
+And we check the three cells:
+
+```python
 core.to_number(' 25 ', 'test')
 ```
 
@@ -765,13 +791,6 @@ core.to_number('1O', 'test')
 
 ```
 ValueError: test: '1O' is not a number
-```
-
-If QGIS has been restarted in the meantime, we first show the console where the core lies, with two lines, and then import the core:
-
-```python
-scripts_folder = QgsProject.instance().homePath() + '/scripts'
-sys.path.append(scripts_folder)
 ```
 
 ## Checking the result a second way
@@ -860,7 +879,7 @@ We check: whether the tool folder has a folder `config` with `distance_bands.csv
 ValueError: distance_bands.csv, line 3: '1O' is not a number
 ```
 
-We open the bands file and look at line 3. Common causes are the letter O instead of a zero, a comma in a number (`2,5` cuts the cell in two), a stray character.
+We open the bands file and look at line 3. Common causes are the letter O instead of a zero, or a stray character.
 
 **An empty cell where there should not be one:**
 
@@ -876,7 +895,15 @@ Only the upper boundary of the last band may be empty: two commas in a row, `5,1
 ValueError: distance_bands.csv, band 3: starts at 30.0 m, but the band before ends at 25.0 m
 ```
 
-The lower boundary of each band equals the upper boundary of the previous one.
+The lower boundary of each band equals the upper boundary of the previous one. A decimal comma gives the same message, only about another band. In the line `2,12,5,25,very close` the comma in the number `12,5` cuts it into two cells, and the cells to the right shift: the lower boundary becomes 12 and the upper one 5. The check script stops with `band 2: starts at 12.0 m, but the band before ends at 10.0 m`. A comma in the upper boundary is more treacherous: the line `2,10,25,5,very close` passes the acceptance. The extra, fifth cell is set aside by the module `csv` [2]; the boundaries are read as 10 and 25, and the label becomes `5`. It can be noticed only by eye, in the "Check the input" line: `band 2: from 10.0 m to 25.0 m, 5`. In a settings file we write fractional numbers with a point: `12.5`.
+
+**A line has fewer than four cells:**
+
+```
+AttributeError: 'NoneType' object has no attribute 'strip'
+```
+
+This message comes from Python itself, not from a note of ours, so it names neither the file nor the line. It appears when a line of the bands file is missing a cell, for example `2,10,25` without the label. In place of the missing cell the module `csv` puts `None` [2], and `None` has no method `strip`. We open the bands file and count the commas: every line has three.
 
 **A `float` error without our note:** if the last line of the traceback is `could not convert string to float`, a number from the file is being read without going through `to_number`. We read all numbers from settings files only through it.
 
@@ -886,14 +913,14 @@ The lower boundary of each band equals the upper boundary of the previous one.
 
 ## Your data
 
-In the folder `config` we make a copy of the bands file under another name, for example `distance_bands_test.csv`, with other boundaries: 0–15, 15–30, 30–60, 60–120 and beyond 120 m. In the check script we change the file name in the line `bands_file`. We run it. If the line `bands as worked out by hand` shows `False`, that is right: the answer by hand was worked out for the old boundaries. We work it out again for the new ones and compare. This is what the robustness check from the tool's rules of checking looks like: the same buildings, other boundaries – and we can see which buildings the boundary touches. We leave the bands file itself alone, and afterwards put the name in the check script back.
+In the folder `config`, make a copy of the bands file under another name, for example `distance_bands_test.csv`, with other boundaries: 0–15, 15–30, 30–60, 60–120 and beyond 120 m. In the check script, change the file name in the line `bands_file`. Run it. If the line `bands as worked out by hand` shows `False`, that is right: the answer by hand was worked out for the old boundaries. Work it out again for the new ones and compare. This is what the robustness check from the tool's rules of checking looks like: the same buildings, other boundaries – and you can see which buildings the boundary touches. Leave the bands file itself alone, and afterwards put the name in the check script back.
 
 ## Three questions to think about
 
 1. Why does the core stop on the cell `1O` instead of skipping it or putting 0?
 
 :::{dropdown} Answer
-A boundary that is skipped or replaced with zero gives wrong bands, while the calculation looks as usual. Nobody will know that a building fell into the wrong place. A stop with an address costs a minute of work: open the file, fix the line. For a tool that is meant to help decide where to drive first, a silent error is unacceptable.
+A boundary that is skipped or replaced with zero gives wrong bands, while the calculation looks as usual. Nobody will know that some buildings fell into no band at all, or into their own only by chance. A stop with an address costs a minute of work: open the file, fix the line. For a tool that is meant to help decide where to drive first, a silent error is unacceptable.
 :::
 
 2. Why does `to_number` catch the `ValueError` if it raises the error again at once anyway?
@@ -913,12 +940,17 @@ A gap is a link between two bands: the lower boundary of this one and the upper 
 1. Write in the console a function `read_speeds(path)` that reads the speeds file `linereach/config/road_speeds.csv` into a dictionary "road class → speed". Read the speed through `core.to_number`, and do not let an empty speed through. Does what was read agree with the dictionary `core.road_speeds_kmh` in the core?
 
 :::{dropdown} Answer
-First we run the check script: after it, the console has `core` and `project_folder`. The function definition is a multi-line block, with Enter on an empty line at the end.
+First we run the check script: after it, the console has `core` and `project_folder`. We type the commands one at a time. The function definition is a multi-line block: after its last line we press **Enter** once more, on an empty line.
 
 ```python
 import csv
-speeds_file = project_folder.parent / 'linereach' / 'config' / 'road_speeds.csv'
+```
 
+```python
+speeds_file = project_folder.parent / 'linereach' / 'config' / 'road_speeds.csv'
+```
+
+```python
 def read_speeds(path):
     speeds = {}
     with open(path, encoding='utf-8', newline='') as f:
@@ -934,6 +966,9 @@ def read_speeds(path):
 
 ```python
 speeds = read_speeds(speeds_file)
+```
+
+```python
 len(speeds), speeds['tertiary'], speeds['track']
 ```
 
@@ -998,3 +1033,4 @@ In the last place stands `None`: for the fifth band the column `to_m` in the ban
 4. Python Software Foundation, "The Python Tutorial", 8. Errors and Exceptions: `try` / `except`, `raise`, an exception inside an exception and `from None`. <https://docs.python.org/3/tutorial/errors.html>
 5. Python Software Foundation, "Built-in Functions": `enumerate`, `float`. <https://docs.python.org/3/library/functions.html>
 6. LineReach, settings file `config/distance_bands.csv` and the tool's specification `docs/SPEC.md` (section 4, the band rule). <https://github.com/ElviraGD-lab/linereach>
+7. Python Software Foundation, "Built-in Types", Mapping Types — dict: a loop over a dictionary goes through its keys (`iter(d)`); a dictionary keeps the order of writing. <https://docs.python.org/3/library/stdtypes.html#mapping-types-dict>

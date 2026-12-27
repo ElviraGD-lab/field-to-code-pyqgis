@@ -55,7 +55,7 @@ title: "Реестр данных и лицензии"
 
 **Коротко:** делаем что угодно, но с подписью точно по формуле хозяина.
 
-CC BY 4.0 — лицензия Creative Commons «с указанием авторства». Так раздают данные IGN и CNIG: базу BTN, ортофото PNOA, границы. Основание — Orden FOM/2807/2015. Её статья 4 говорит, что пользоваться цифровыми географическими продуктами IGN можно свободно и бесплатно, если указаны происхождение и собственник данных так, как требует лицензия [4][5].
+CC BY 4.0 — лицензия Creative Commons «с указанием авторства». Так раздают свои данные IGN и CNIG (Centro Nacional de Información Geográfica, центр, который распространяет данные IGN): базу BTN, ортофото PNOA, границы. Основание — Orden FOM/2807/2015. Её статья 4 говорит, что пользоваться цифровыми географическими продуктами IGN можно свободно и бесплатно, если указаны происхождение и собственник данных так, как требует лицензия [4][5].
 
 Подпись IGN не пишется своими словами. В лицензии дана формула: идентификатор продукта, дата, `CC-BY 4.0` и производитель. Пример из самой лицензии:
 
@@ -75,7 +75,7 @@ BTN <date> CC-BY 4.0 ign.es
 Obra derivada de BTN <date> CC-BY 4.0 ign.es
 ```
 
-С сервисом своя деталь. Ортофото PNOA мы будем не скачивать, а смотреть через картографический сервис IGN. Для сервиса лицензия велит брать формулу из его собственного описания [4]. У сервиса ортофото PNOA там записано `CC BY 4.0 scne.es` [8].
+У служб своя особенность. Ортофото PNOA мы будем не скачивать, а смотреть через картографическую службу IGN. Такая служба по запросу присылает готовую картинку карты нужного места; стандарт, по которому она работает, называется WMS (Web Map Service). Для службы лицензия велит брать формулу из её собственного описания [4]. У службы ортофото PNOA там записано `CC BY 4.0 scne.es` [8].
 
 Той же лицензией, CC BY 4.0, пользуется и IDEAS, инфраструктура данных Principado de Asturias. Оттуда мы возьмём границу муниципалитета и приходы. Условия IDEAS просят назвать источником данных Administración del Principado de Asturias такими словами: «Origen de los datos: Administración del Principado de Asturias», со ссылкой на её официальный сайт, и указать дату последнего обновления данных [6]. Готовой формулы с названием продукта, как у IGN, там нет. Поэтому слова IDEAS мы пишем точно, а лицензию, название службы и год дописываем сами:
 
@@ -123,7 +123,7 @@ Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unid
 
 ## Свои и присланные данные
 
-Остаются данные, которых в открытом доступе нет. Таблицу пожарных частей с часами работы мы составим сами. Это наши данные, и лицензию для них мы выберем, когда будем их публиковать. Бывают и данные, которые служба присылает по запросу. Условия тогда записаны в её ответе, и их переносят в реестр слово в слово. Сами такие файлы в папку инструмента не кладут никогда.
+Остаются данные, которых в открытом доступе нет. Таблицу пожарных частей с часами работы мы составим сами. Это наши данные, и лицензию для них мы выберем, когда будем их публиковать. Бывают и данные, которые какое-нибудь ведомство присылает по запросу. Условия тогда записаны в его ответе, и их переносят в реестр слово в слово. Сами такие файлы в папку инструмента не кладут никогда.
 
 ## Две половины реестра
 
@@ -150,6 +150,8 @@ Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unid
 
 В предпросмотре останется слово OpenStreetMap, и по нему можно будет перейти на страницу условий [9].
 
+В таблице источников встретятся два названия, которых у нас ещё не было. Geofabrik — немецкая компания, которая каждый день собирает данные OpenStreetMap в готовые файлы по регионам; такой файл называют выгрузкой (extract). CNIG Download Centre — это Centro de Descargas, сайт CNIG, с которого скачивают файлы IGN.
+
 Теперь сам реестр:
 
 ```markdown
@@ -164,7 +166,7 @@ Version 0.1, <date>. Every source the tool reads: what it is, where it is offere
 | D1 | IDEAS, Principado de Asturias: Unidades Administrativas | municipality boundary; parishes as sub-areas | IDEAS map services | CC BY 4.0 |
 | D2 | OpenStreetMap | overhead power lines (`power=line`, `power=minor_line`); roads (`highway=*`) | regional extract, Geofabrik | ODbL 1.0 |
 | D3 | BTN, IGN | power lines, entity 0710L | CNIG Download Centre | CC BY 4.0 |
-| D4 | Dirección General del Catastro, INSPIRE Buildings | buildings: current use, number of dwellings | INSPIRE download service, by province | Cadastre INSPIRE licence 1.0, July 2016 |
+| D4 | Dirección General del Catastro, INSPIRE Buildings | buildings: current use, number of dwellings | INSPIRE download service, by territorial office of the cadastre | Cadastre INSPIRE licence 1.0, July 2016 |
 | D5 | PNOA orthophoto, IGN | background for the distance check | IGN map service (WMS) | CC BY 4.0 |
 | D6 | Fire stations | stations and their operating hours | our own table | ours |
 
@@ -172,7 +174,7 @@ Version 0.1, <date>. Every source the tool reads: what it is, where it is offere
 
 Copied exactly; `<date>` and `<year>` are filled in from the downloaded data.
 
-- D1: `Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, <year>)`, linked to [asturias.es](https://www.asturias.es/); for the municipal boundaries we add `límites municipales: Instituto Geográfico Nacional (IGN)`, the holder named in the description of that layer
+- D1: `Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, <year>)`, linked to [asturias.es](https://www.asturias.es/); the service states no date of last update, so `<year>` is the year in which the data were taken; for the municipal boundaries we add `límites municipales: Instituto Geográfico Nacional (IGN)`, the holder named in the description of that layer
 - D2: `© OpenStreetMap contributors`, linked to [openstreetmap.org/copyright](https://www.openstreetmap.org/copyright)
 - D3: the data as it is: `BTN <date> CC-BY 4.0 ign.es`; our results: `Obra derivada de BTN <date> CC-BY 4.0 ign.es`
 - D4: not required by the licence; we write `Derived from Dirección General del Catastro, INSPIRE Buildings, <date>`
@@ -197,7 +199,7 @@ Copied exactly; `<date>` and `<year>` are filled in from the downloaded data.
 | D6 | not yet | | | |
 ```
 
-Вместо `<date>` в строке версии пишем сегодняшнюю дату, например `2026-12-06`. Остальные `<date>` и `<year>` оставляем как есть: их заменит дата данных, когда мы её узнаем.
+Вместо `<date>` в строке версии пишем сегодняшнюю дату, например `2026-12-06`. Остальные `<date>` и `<year>` оставляем как есть. `<date>` заменит дата данных, когда мы её узнаем, а `<year>` у источника D1 — год, в котором мы возьмём данные: даты обновления эта служба не называет.
 
 ## Проверяем результат
 
@@ -235,7 +237,7 @@ linereach/
 
 ## Это интересно
 
-Данные IGN открыты не всегда. Нынешний порядок задала Orden FOM/2807/2015 от 18 декабря 2015 года. Она отменила и заменила прежнюю, FOM/956/2008, и сделала цифровые продукты IGN свободными и бесплатными при одном строгом условии: указать их происхождение и собственника [4][5]. Поэтому подпись IGN — не вежливость, а вся цена этих данных. И платим её мы тем, что пишем формулу точно.
+Данные IGN были открыты не всегда. Нынешний порядок задала Orden FOM/2807/2015 от 18 декабря 2015 года. Она отменила и заменила прежнюю, FOM/956/2008, и сделала цифровые продукты IGN свободными и бесплатными при одном строгом условии: указать их происхождение и собственника [4][5]. Поэтому подпись IGN — не вежливость, а вся цена этих данных. И платим её мы тем, что пишем формулу точно.
 
 ## Секреты программиста
 
@@ -276,7 +278,7 @@ linereach/
 
 ## Проверьте на своих данных
 
-Пройдём по реестру глазами своей территории. Граница и части муниципалитета в другом регионе придут из его инфраструктуры данных. У каждой такой службы есть своя страница условий, и формула подписи у неё своя. Её находим и копируем в D1. Если муниципалитет в País Vasco или Navarra, здания придут не из общего кадастра, а из кадастровой службы этой территории. Тогда D4 пишем заново, по её лицензии. И одно честное замечание: мы инженеры, а не юристы. Для книги и открытого отчёта реестра достаточно. Если инструмент будет работать на компанию, условия стоит один раз показать юристу.
+Пройдите по реестру глазами своей территории. Граница и части муниципалитета в другом регионе придут из его инфраструктуры данных. У каждой такой службы есть своя страница условий, и формула подписи у неё своя. Найдите её и скопируйте в D1. Если муниципалитет в País Vasco или Navarra, здания придут не из общего кадастра, а из кадастровой службы этой территории. Тогда D4 напишите заново, по её лицензии. И одно честное замечание: мы инженеры, а не юристы. Для книги и открытого отчёта реестра достаточно. Если инструмент будет работать на компанию, условия стоит один раз показать юристу.
 
 ## Три вопроса
 
@@ -316,10 +318,22 @@ Derived from Dirección General del Catastro, INSPIRE Buildings, <date>
 Кадастр на рисунке не виден, но число жилищ взято из него, поэтому источник называем. При этом рисунок нигде не называем «información catastral».
 :::
 
-2. Дом на карте BTN стоит в 4 метрах от линии, а линия может отстоять от настоящего места на 5 метров. В каких интервалах может оказаться дом на самом деле?
+2. Представим, что файл BTN мы скачали 10 января 2027 года, а на странице скачивания сказано, что это выпуск от 26 июня 2026 года. Заполните для этого случая строку D3 таблицы «Downloads» и напишите подпись под картой с нашими результатами. Свой файл `DATA.md` пока не меняйте: настоящую строку мы заполним в день скачивания.
 
 :::{dropdown} Ответ
-Настоящее расстояние лежит между 4 − 5 и 4 + 5 метрами. Отрицательного расстояния не бывает: оно означает, что дом может стоять под самой линией, на нуле. Значит, расстояние от 0 до 9 метров, и дом в любом случае в первом интервале, от 0 до 10 метров. Ради этого первый интервал и сделан вдвое шире наибольшей ошибки BTN.
+Дата данных — 26 июня 2026 года, дата скачивания — 10 января 2027 года:
+
+```markdown
+| D3 | BTN file from the CNIG Download Centre | release of 26 June 2026 | 2027-01-10 | |
+```
+
+В подпись IGN идёт дата данных, а не дата скачивания. В примере из лицензии дата записана годом, поэтому и мы пишем год данных. Результаты — производная работа, значит, впереди «Obra derivada de»:
+
+```
+Obra derivada de BTN 2026 CC-BY 4.0 ign.es
+```
+
+Файл скачан уже в 2027 году, но в подписи стоит 2026: подпись говорит о данных, а не о дне, когда мы их взяли.
 :::
 
 3. В этом куске реестра две ошибки разметки. Найдите и исправьте их.
@@ -349,7 +363,7 @@ Derived from Dirección General del Catastro, INSPIRE Buildings, <date>
 5. Orden FOM/2807/2015, de 18 de diciembre, por la que se aprueba la política de difusión pública de la información geográfica generada por la Dirección General del Instituto Geográfico Nacional. BOE núm. 309, 26.12.2015. <https://www.boe.es/boe/dias/2015/12/26/pdfs/BOE-A-2015-14129.pdf>
 6. IDEAS, Principado de Asturias, «Licencias y términos de uso»: CC BY 4.0, слова «Origen de los datos: Administración del Principado de Asturias» и дата последнего обновления. <https://ideas.asturias.es/licencias-terminos-uso> (открыто 14.12.2026).
 7. Dirección General del Catastro, «Licencia de acceso y uso de los servicios y conjuntos de datos INSPIRE de la Dirección General del Catastro», versión 1.0, julio 2016. <https://www.catastro.hacienda.gob.es/webinspire/documentos/Licencia.pdf> (открыто 06.12.2026).
-8. IGN, картографический сервис WMS ортофото PNOA (`pnoa-ma`), описание сервиса (GetCapabilities): `<AccessConstraints>CC BY 4.0 scne.es</AccessConstraints>`. <https://www.ign.es/wms-inspire/pnoa-ma?request=GetCapabilities&service=WMS> (открыто 06.12.2026).
+8. IGN, картографическая служба WMS ортофото PNOA (`pnoa-ma`), описание сервиса (GetCapabilities): `<AccessConstraints>CC BY 4.0 scne.es</AccessConstraints>`. <https://www.ign.es/wms-inspire/pnoa-ma?request=GetCapabilities&service=WMS> (открыто 06.12.2026).
 9. GitHub Flavored Markdown Spec, раздел «Links». <https://github.github.com/gfm/#links>
 10. LineReach, реестр данных (`docs/DATA.md`) — для сверки. <https://github.com/ElviraGD-lab/linereach>
 11. IDEAS, служба «Unidades Administrativas», описание слоя «Concejos»: правообладатель Instituto Geográfico Nacional (IGN). <https://sig.asturias.es/servicios/rest/services/UnidadesAdministrativas/MapServer/2> (открыто 14.12.2026).

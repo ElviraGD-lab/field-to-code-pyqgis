@@ -17,7 +17,7 @@ The files and layers of the lesson. One of them is new, and that is what we will
 
 ## Preparation: is Lena found?
 
-We open the project `linereach_lena.qgz`, the Python console and, in the editor, the municipality search script `scripts/04_02_find_municipality.py`. We press **Run Script**:
+We open the project `linereach_lena.qgz`, the Python console and, in the editor, the municipality search script `scripts/04_02_find_municipality.py`. We press **Run Script** (the code answers in this lesson are ours [1]):
 
 ```
 municipalities: 78 features
@@ -27,7 +27,7 @@ selected in the layer: 1
 
 The feature number may be different on another computer. Now the console knows three things the lesson needs: the layer `municipalities`, the feature found, `municipality`, and the function `find_by_code`.
 
-**If the script stopped with `IndexError`**, the project has no municipalities layer. We run the municipalities script `scripts/04_01_municipalities.py`, save the project and run the search script again.
+**If the script stopped with `ValueError: the project has no layer municipalities…`**, the project has no municipalities layer. We run the municipalities script `scripts/04_01_municipalities.py`, save the project and run the search script again.
 
 ## What we want to know
 
@@ -127,7 +127,7 @@ Our number is 318.355. The difference is 0.159 km², almost 16 hectares. Not muc
 
 ## Building block 3. Where the difference comes from: UTM stretches
 
-We look at the coordinate reference system of the layer:
+We look at the coordinate reference system of the layer. The method `toProj()` gives its description in one line, in the notation of PROJ, the library for transforming coordinates [3]:
 
 ```python
 crs = municipalities.crs()
@@ -141,9 +141,9 @@ crs.toProj()
 '+proj=utm +zone=30 +ellps=GRS80 +units=m +no_defs'
 ```
 
-UTM, zone 30, ellipsoid GRS80. A UTM zone is a strip 6 degrees of longitude wide. Down its middle runs the central meridian, for zone 30 it is 3° W. On the map this meridian has the coordinate x = 500,000 m [3]. Along the central meridian UTM deliberately shrinks the map slightly, by a factor of 0.9996. And the further from it, the more the map is stretched [3, 4].
+UTM, zone 30, ellipsoid GRS80. A UTM zone is a strip 6 degrees of longitude wide. Down its middle runs the central meridian, for zone 30 it is 3° W. On the map this meridian has the coordinate x = 500,000 m [3]. Along the central meridian UTM deliberately shrinks the map slightly, by a factor of 0.9996: this number is the scale factor on the central meridian. And the further from it, the more the map is stretched [3, 4].
 
-Where is Lena relative to the central meridian? We look at the x of the centre of its polygon:
+Where is Lena relative to the central meridian? We look at the x of the centre of its polygon. The line is read dot by dot, from left to right: `centroid()` gives a point geometry at the centre of the polygon, `asPoint()` takes out of it the point itself with its coordinates, and `x()` gives the x coordinate of that point.
 
 ```python
 geometry.centroid().asPoint().x()
@@ -225,7 +225,7 @@ distance_area = QgsDistanceArea()
 distance_area.setSourceCrs(crs, QgsProject.instance().transformContext())
 ```
 
-We take the ellipsoid from the layer's coordinate reference system itself:
+`setSourceCrs` has two arguments: the coordinate reference system of the geometry and the project's `transformContext()`, that is, the transformation settings, the same ones that `QgsCoordinateTransform` took from the project. We take the ellipsoid from the layer's coordinate reference system itself:
 
 ```python
 crs.ellipsoidAcronym()
@@ -346,7 +346,7 @@ for name, value in [("plane, UTM 30N", plane_km2), ("plane, LAEA Europe", laea_k
 
 ## Running it
 
-We save the script. We run first the municipality search script, then the area script (**Run Script**):
+We save the script (**Cmd+S** on macOS, **Ctrl+S** on Windows and Linux). We run first the municipality search script, then the area script (**Run Script**):
 
 ```
 municipalities: 78 features, EPSG:25830, ellipsoid EPSG:7019
@@ -371,7 +371,7 @@ Two methods agree with the official number to a thousandth of a square kilometre
 - Boundary: Unidades Administrativas, the IDEAS WFS service, CC BY 4.0. Attribution: "Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN)".
 - Official area: SADEI, "Evolución de la superficie municipal", 2026, from IGN data [5]. The dataset is published by the Principado de Asturias in the national open data catalogue under the CC BY 4.0 licence: it can be used with attribution of the source [7].
 
-The attributions on the maps and tables of this lesson lead to the holder of the data: Administración del Principado de Asturias, <https://www.asturias.es/>.
+The holder of the boundary data is the Administración del Principado de Asturias, <https://www.asturias.es/>.
 
 ## Did you know
 
@@ -394,7 +394,7 @@ Until 2020 the municipal areas in the SADEI table were taken from the Registro d
 | geometry | the drawing of a layer feature: a point, a line, a polygon; in PyQGIS, `QgsGeometry` |
 | `area()`, `length()` | the area and the length (for a polygon, the perimeter) in the units of the layer's coordinate reference system |
 | central meridian | the meridian in the middle of a UTM zone; for zone 30, 3° W, on the map x = 500,000 m |
-| scale factor | how many times a length on the map is larger than the true one; in UTM, 0.9996 on the central meridian and more away from it |
+| scale factor | how many times a length on the map is larger than the true one; in UTM, 0.9996 on the central meridian and larger away from it |
 | equal-area projection | a projection that keeps areas; for Europe, LAEA, EPSG:3035 |
 | ellipsoid | a model of the shape of the Earth; for ETRS89, GRS80 (EPSG:7019) |
 | `QgsCoordinateTransform` | the transformation of coordinates from one system into another |
@@ -412,7 +412,7 @@ Until 2020 the municipal areas in the SADEI table were taken from the Registro d
 
 ## Your data
 
-In the area script we change `municipality_code` to our own INE code. We take the official area from the statistics service of the region or from IGN and write it into `official_km2`, with its source in a comment. The turning point lies about 180 km from the central meridian: there the reduction to 0.9996 and the stretching balance out, 0.9996 × (1 + 180² / (2 × 6371²)) ≈ 1. If the municipality is closer to the central meridian, the area in UTM will be smaller than the official one. If further away, larger. And on the ellipsoid, if the boundary is the same, the area should agree.
+In the area script change `municipality_code` to your own INE code. Take the official area from the statistics service of your region or from IGN and write it into `official_km2`, with its source in a comment. About 180 km from the central meridian the shrinking by 0.9996 and the stretching balance out: 0.9996 × (1 + 180² / (2 × 6371²)) ≈ 1. If the municipality is closer to the central meridian, the area in UTM will be smaller than the official one. If further away, larger. And on the ellipsoid, if the boundary is the same, the area should agree.
 
 ## Three questions to think about
 
@@ -436,7 +436,7 @@ The area on the ellipsoid (`QgsDistanceArea`), with the ellipsoid from the data'
 
 ## Three exercises
 
-1. We calculate the area of the test municipality, Cabrales (code 33008), on the ellipsoid and in UTM. Is it larger or smaller in UTM, and why? The official area of Cabrales at SADEI for 2026 is 238.828 km² [5].
+1. Calculate the area of the test municipality, Cabrales (code 33008), on the ellipsoid and in UTM. Is it larger or smaller in UTM, and why? The official area of Cabrales at SADEI for 2026 is 238.828 km² [5].
 
 :::{dropdown} Answer
 ```python
@@ -490,10 +490,10 @@ round(sum(areas.values()), 3)
 10605.23
 ```
 
-10,605.230 against 10,605.234: a difference of 0.004 km², less than half a hectare for the whole of Asturias. Python does not print the last zero, so we see `10605.23`.
+After the line of the loop we press **Enter** once more, on an empty line. 10,605.230 against 10,605.234: a difference of 0.004 km², less than half a hectare for the whole of Asturias. Python does not print the last zero, so we see `10605.23`.
 :::
 
-3. The dictionary `areas` from the previous exercise is already in the console. With a list comprehension we collect the municipalities that are larger than Lena. How many are there?
+3. The dictionary `areas` from the previous exercise is already in the console. With a list comprehension collect the municipalities that are larger than Lena. How many are there?
 
 :::{dropdown} Answer
 ```python

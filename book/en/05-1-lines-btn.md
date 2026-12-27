@@ -19,7 +19,7 @@ The files and layers of the lesson. Four names are new, and that is what we will
 
 ## Preparation: the zone layers and a place for the data
 
-We open the project `linereach_lena.qgz` and the Python console (**Plugins → Python Console**) (the answers in this lesson are ours [5]):
+We open the project `linereach_lena.qgz` and the Python console (**Plugins → Python Console**). The answers in this lesson are ours [5]. We ask which layers the project has:
 
 ```python
 [layer.name() for layer in QgsProject.instance().mapLayers().values()]
@@ -61,7 +61,7 @@ The check of the lesson:
 | Power lines, all of Spain | BTN, IGN; distributed by CNIG | release of 26.06.2026 | EPSG:4258 | Centro de Descargas CNIG, we download it below |
 | 1 km zone | the 1 km zone layer from the boundary file | our own file | EPSG:25830 | already in the QGIS project |
 
-The licence of BTN is CC BY 4.0. We wrote the attribution into the data register in advance, with a blank for the date. Now the date is known:
+The licence of BTN is CC BY 4.0 [2]. We wrote the attribution into the data register in advance, with a blank for the date. Now the date is known:
 
 ```
 BTN 2026 CC-BY 4.0 ign.es
@@ -143,6 +143,8 @@ len(sublayers)
 ```
 7
 ```
+
+Now the name and the geometry type of each sublayer. A loop in the console ends as usual: after the last line we press **Enter** once more, on an empty line.
 
 ```python
 for sublayer in sublayers:
@@ -295,6 +297,8 @@ sum(feature.geometry().length() for feature in wrong.getFeatures())
 2.255701746892802
 ```
 
+The sum is 2.26: these are degrees, not kilometres. Inside `sum(...)` stands the same notation with `for` that builds a list in square brackets. When it is the only thing passed to the function, the square brackets may be left out: `sum` receives the lengths one by one and adds them up without building the list.
+
 **In short:** a layer in degrees gives no errors. It quietly gives lengths and distances that mean nothing.
 
 Our tool measures the distance from a home to a line in metres. So the lines must lie in the same coordinate reference system as everything else: EPSG:25830.
@@ -363,13 +367,13 @@ sum(feature.geometry().length() for feature in lines_btn.getFeatures()) / 1000
 
 There are 221.8 km of lines in the zone.
 
-**Clip or select?** There is a similar tool, `native:extractbylocation`: it does not cut, but selects the features that touch the zone, whole [4]. We compare:
+**Clip or select?** There is a similar tool, `native:extractbylocation`: it does not cut, but selects, whole, the features that have points in common with the zone [4]. We compare:
 
 ```python
 touching = processing.run("native:extractbylocation", {"INPUT": btn_utm, "PREDICATE": [0], "INTERSECT": zone, "OUTPUT": "memory:"})["OUTPUT"]
 ```
 
-`PREDICATE: [0]` means "intersects".
+`PREDICATE: [0]` means "intersects": the feature and the zone have at least one point in common.
 
 ```python
 touching.featureCount()
@@ -635,6 +639,8 @@ distance_area.setEllipsoid(saved.crs().ellipsoidAcronym())
 True
 ```
 
+We calculated the area on the ellipsoid with the method `measureArea`. For length the same object has the method `measureLength`: the length of a geometry on the ellipsoid, in metres [6].
+
 ```python
 round(sum(distance_area.measureLength(feature.geometry()) for feature in saved.getFeatures()) / 1000, 2)
 ```
@@ -698,7 +704,7 @@ The BTN specification states the positional accuracy of clearly identifiable poi
 
 **First bring everything into one coordinate reference system, then calculate.** All the layers of the tool are in EPSG:25830.
 
-**Clip and select are different questions.** "What lies inside?" is a clip. "What touches?" is a selection. The number of features may coincide; the length will not.
+**Clip and select are different questions.** "What lies inside?" is a clip. "What intersects the zone?" is a selection. The number of features may coincide; the length will not.
 
 **We decode codes by the specification of the source.** And we check that the data contain no codes that the specification does not list.
 
@@ -718,6 +724,7 @@ The BTN specification states the positional accuracy of clearly identifiable poi
 | `native:extractbylocation` | a Processing tool: select features by location, whole |
 | MultiLineString | a line made of several parts, as one feature |
 | `intersection` | a method of a geometry: the common part of two geometries |
+| `measureLength` | a method of `QgsDistanceArea`: the length of a geometry on the ellipsoid |
 
 ## If something goes wrong
 
@@ -737,7 +744,7 @@ The BTN specification states the positional accuracy of clearly identifiable poi
 
 ## Your data
 
-The BTN file covers all of Spain, so for another municipality in Spain the BTN lines script does not change at all: only the zone changes, and the zones script builds it from the code of the municipality. We look at three numbers: how many features there are in the zone, what the length is by class, and which dates stand in `f_alta`. If there are no lines in the zone, the script stops: we check on the map whether there really are no lines. Another country needs its own source, with its own field names and its own table of codes.
+The BTN file covers all of Spain, so for another municipality in Spain the BTN lines script does not change at all: only the zone changes, and the zones script builds it from the code of the municipality. Look at three numbers: how many features there are in the zone, what the length is by class, and which dates stand in `f_alta`. If there are no lines in the zone, the script stops: check on the map whether there really are no lines. Another country needs its own source, with its own field names and its own table of codes.
 
 ## Three questions to think about
 
@@ -826,20 +833,37 @@ One layer so far. The lines of other sources will go into the same file.
 
 :::{dropdown} Answer
 ```python
-round(221.8 - 202.5, 1)
+saved = QgsProject.instance().mapLayersByName("lines_btn")[0]
+```
+
+```python
+boundary_geometry = next(QgsProject.instance().mapLayersByName("boundary")[0].getFeatures()).geometry()
+```
+
+```python
+in_zone_km = sum(feature.geometry().length() for feature in saved.getFeatures()) / 1000
+```
+
+```python
+in_boundary_km = sum(feature.geometry().intersection(boundary_geometry).length() for feature in saved.getFeatures()) / 1000
+```
+
+```python
+in_zone_km > in_boundary_km, round(in_zone_km - in_boundary_km, 1)
 ```
 
 ```
-19.3
+(True, 19.4)
 ```
 
-In the ring 1 km wide around Lena lie 19.3 km of BTN lines. These lines stand outside the boundary of the municipality, but may turn out to be closer to a home near the boundary than any line inside. That is what the zone was built for.
+We calculate both lengths from the layer: the whole length of the lines in the zone and the length of the parts inside the boundary. The first value in the answer is `True`: there are more lines in the zone than inside the boundary. The second is the difference: in the ring 1 km wide around Lena lie 19.4 km of BTN lines. These lines stand outside the boundary of the municipality, but may turn out to be closer to a home near the boundary than any line inside. That is what the zone was built for.
 :::
 
 ## Notes and sources
 
 1. Instituto Geográfico Nacional, "Base Topográfica Nacional (BTN). Puntos de interés de la Base Topográfica Nacional (BTN-POI). Especificaciones": section 4.1, positional accuracy of clearly identifiable points, pp. 4–5; class 0710 L "Línea eléctrica", the codes of the field `TENSI_0710` and the rule on underground sections, pp. 145–146. <https://www.ign.es/resources/docs/IGNCnig/BTN/ESPBTN.pdf> (accessed 13.12.2026).
 2. Centro de Descargas del CNIG, BTN: themes, formats, licence. <https://centrodedescargas.cnig.es/CentroDescargas/btn> (accessed 14.12.2026).
-3. LineReach study, registration on OSF, analysis plan, section 10 "Prior knowledge of the data". <https://doi.org/10.17605/OSF.IO/2CF6X>
+3. LineReach study, registration on OSF (the record is dated 7 December 2026), analysis plan, section 10 "Prior knowledge of the data". <https://doi.org/10.17605/OSF.IO/2CF6X>
 4. QGIS User Guide 4.4, Processing algorithms: Reproject layer, Clip, Extract by location. <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectorgeneral.html> ; <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectoroverlay.html> ; <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectorselection.html> (accessed 14.12.2026).
-5. The answers of the code were obtained by us on 14.12.2026 in QGIS 4.4.0 (Python 3.12.11, macOS), on the BTN file of the release of 26.06.2026, downloaded the same day.
+5. The answers of the code were obtained by us on 14.12.2026 in QGIS 4.4.0 (Python 3.12.11, macOS), on the BTN file of the release of 26.06.2026, downloaded the same day. The cells added later were run in the same place on 27.12.2026.
+6. QGIS Python API 4.4, class `QgsDistanceArea` (`measureLength`). <https://qgis.org/pyqgis/4.4/core/QgsDistanceArea.html> (accessed 27.12.2026).

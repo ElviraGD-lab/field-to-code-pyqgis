@@ -10,7 +10,7 @@ En la carpeta `scripts` de la carpeta de trabajo `linereach_lena` está `linerea
 
 El archivo está dividido en los pasos «Tomamos los datos», «Calculamos» y «Comprobamos el resultado».
 
-La pregunta principal de la herramienta todavía no la hemos tocado: a qué distancia está el edificio de la línea. Los edificios no los repartimos según la franja de la norma, sino en intervalos de distancia. Los límites de los intervalos están en el archivo de intervalos: el archivo de intervalos de LineReach `config/distance_bands.csv`, en la carpeta de la herramienta `linereach`. La regla es esta: el límite inferior entra en el intervalo y el superior no.
+La pregunta principal de la herramienta todavía no la hemos tocado: a qué distancia está el edificio de la línea. Los edificios no los repartimos según la franja de la norma, sino en intervalos de distancia. Los límites de los intervalos están en el archivo de intervalos, `config/distance_bands.csv`, en la carpeta de la herramienta `linereach`. La regla es esta: el límite inferior entra en el intervalo y el superior no.
 
 ## Qué queremos saber
 
@@ -142,7 +142,7 @@ Y una trampa que ya nos encontramos al calcular el margen. La diferencia entre 6
 False
 ```
 
-Para las distancias no es un problema: casi nunca preguntamos «¿es igual?», sino «¿es menor?». Si hace falta comparar una igualdad, primero redondeamos: `round(6.1 - 5.0, 2) == 1.1` da `True`.
+Para las distancias no es un problema: casi nunca preguntamos «¿es igual?», sino «¿es menor?». Si hace falta comprobar una igualdad, primero redondeamos: `round(6.1 - 5.0, 2) == 1.1` da `True`.
 
 ## Pieza 2. La comparación encadenada: la regla del intervalo en una línea
 
@@ -170,7 +170,7 @@ True
 
 Un edificio a 25 metros no está en el segundo intervalo (10–25), sino en el tercero (25–50): el límite inferior entra y el superior no. Exactamente como en el esquema de los PK.
 
-¿Cómo lee Python una comparación encadenada? Como dos preguntas que tienen que recibir las dos un «sí» [5]. La escritura `10.0 <= distance_m < 25.0` significa lo mismo que:
+¿Cómo lee Python una comparación encadenada? Como dos preguntas que tienen que recibir las dos un «sí» [5]. La expresión `10.0 <= distance_m < 25.0` significa lo mismo que:
 
 ```python
 10.0 <= distance_m and distance_m < 25.0
@@ -326,7 +326,7 @@ La regla principal de la bifurcación: **Python va de arriba abajo, ejecuta el b
 
 Por cierto, esta bifurcación corta también funciona. Se apoya en el orden de las preguntas: a `elif distance_m < 25.0` solo llegan los edificios que ya no están por debajo de 10. Pero en la herramienta escribiremos para cada intervalo su regla completa, con el límite inferior y el superior, como en el archivo de intervalos. Así cada línea del código se puede cotejar con una línea del archivo, y la regla no depende del orden en que estén las preguntas.
 
-Sobre la consola: teclear una bifurcación en la consola es incómodo. Después de una línea con dos puntos, la consola espera la continuación (al principio de la línea aparece `...`), y para terminar hay que pulsar Enter en una línea vacía. Por eso las bifurcaciones las escribimos en un archivo, en el editor.
+Sobre la consola: teclear una bifurcación en la consola es incómodo. Después de una línea con dos puntos, la consola espera la continuación (al principio de la línea aparece `...`), y para terminar hay que pulsar **Enter** en una línea vacía. Por eso las bifurcaciones las escribimos en un archivo, en el editor.
 
 ## Al archivo
 
@@ -357,7 +357,7 @@ Nueve nombres para cinco líneas del archivo parecen aparatosos, y es verdad. M�
 distance_ok = distance_m >= 0     # a distance cannot be negative
 ```
 
-Con el nombre `distance_ok` queda guardado `True` o `False`. A una respuesta se le puede asignar un nombre igual que a un número.
+En `distance_ok` queda guardado `True` o `False`. A una respuesta se le puede asignar un nombre igual que a un número.
 
 **Calculamos.** Primero anotamos con honestidad que todavía no hay respuesta. Después va la bifurcación: la comprobación de la entrada y los cinco intervalos por orden, cada uno con su regla del archivo de intervalos. El último `else` atrapa un caso que no debería darse.
 
@@ -384,10 +384,10 @@ Vemos las líneas que no se entienden a la primera.
 - `band = None` antes de la bifurcación. La respuesta solo aparece en la rama de un intervalo: `band = 1`, `band = 2`, etc. Pero en dos ramas no hay respuesta: con una distancia negativa y en `else`. Sin la primera línea, el nombre `band` no recibiría ningún valor en esos casos, y la última línea del archivo, la que imprime `band`, fallaría con el error `NameError: name 'band' is not defined`. Con ella, en la respuesta queda un «no hay intervalo» honesto.
 - `if not distance_ok:`: «si la distancia no vale». Es la primera pregunta. Con una distancia negativa imprimimos un aviso, y `band` se queda en `None`. A los intervalos no les llega el turno.
 - En los intervalos 1–4, los dos límites son números, así que la regla está escrita como comparación encadenada, letra por letra como en el archivo de intervalos.
-- El quinto intervalo no tiene límite superior, así que la pregunta es una sola: «¿no menos de 100?».
+- El quinto intervalo no tiene límite superior, así que la pregunta es una sola: «¿100 o más?».
 - Con nuestros límites, `else` no se activará nunca: cualquier distancia no negativa cae en algún intervalo. Hace falta por si alguien deja un hueco entre los límites en el archivo de intervalos. Entonces el código no se callará, sino que lo dirá.
 
-Aquí puede surgir una pregunta legítima: ¿para qué preguntar en el quinto intervalo «¿no menos de 100?», si a esa línea solo llegan los edificios a más de 100 metros? ¿Por qué no escribirlo más corto, `else: band = 5`?
+Aquí puede surgir una pregunta legítima: ¿para qué preguntar en el quinto intervalo «¿100 o más?», si a esa línea solo llegan los edificios a 100 metros o más? ¿Por qué no escribirlo más corto, `else: band = 5`?
 
 **En pocas palabras:** con una configuración correcta las respuestas serían las mismas, pero la pregunta hace falta por si hay una errata en la configuración.
 
@@ -406,7 +406,7 @@ De 90 a 100 metros no pasa ningún intervalo. Llevamos por las preguntas un edif
 | ¿de 10 a 25? | no |
 | ¿de 25 a 50? | no |
 | ¿de 50 a 90? | no: 95 es mayor que 90 |
-| ¿no menos de 100? | no: 95 es menor que 100 |
+| ¿100 o más? | no: 95 es menor que 100 |
 | `else` | imprime «check the band boundaries» |
 
 Nos hemos enterado de la errata. Con la forma corta `else: band = 5`, el edificio a 95 metros habría recibido sin avisar el quinto intervalo, «más de 100 m». Eso no es verdad, y nadie lo habría notado. Por eso cada intervalo, también el último, tiene su propia pregunta, y `else` se queda como trampa para errores.
@@ -501,7 +501,7 @@ print(f"voltage tag {voltage_tag} -> {voltage_kv} kV")
 print(f"distance {distance_m} m -> band {band}")
 ```
 
-Guardamos (**Cmd+S** en macOS, **Ctrl+S** en Windows y Linux; en estos sistemas, según la documentación, no lo hemos comprobado) y ejecutamos con el botón **Run Script**:
+Guardamos (**Cmd+S** en macOS, **Ctrl+S** en Windows y Linux; para estos dos sistemas, según la documentación: no lo hemos comprobado) y ejecutamos con el botón **Run Script**:
 
 ```
 5.0
@@ -516,7 +516,7 @@ distance 25.0 m -> band 3
 
 ## Comprobamos el resultado por una segunda vía
 
-Una respuesta correcta no demuestra todavía nada. Los errores de un código así viven en los límites: un `<` confundido con `<=` solo se notará en un edificio justo en la marca. Por eso comprobamos las distancias más traicioneras: a los dos lados de cada marca, la propia marca, un edificio lejano y un número negativo. Primero buscamos la respuesta a mano con la regla «el límite inferior entra, el superior no»; después cambiamos en el archivo el valor de `distance_m`, ejecutamos y comparamos la última línea:
+Una respuesta correcta no demuestra todavía nada. Los errores de un código así viven en los límites: un `<` confundido con `<=` solo se notará en un edificio justo en la marca. Por eso comprobamos las distancias más traicioneras: las propias marcas de 10, 25 y 100 metros, valores justo por debajo de las marcas de 25 y 100 y, además, un edificio dentro del primer intervalo, un edificio lejano y un número negativo. Primero buscamos la respuesta a mano con la regla «el límite inferior entra, el superior no»; después cambiamos en el archivo el valor de `distance_m`, ejecutamos y comparamos la última línea:
 
 | `distance_m` | A mano | El código imprime |
 |---|---|---|
@@ -541,7 +541,7 @@ y en la última línea aparece `band None`. El hueco en la configuración no ha 
 
 ## Dato curioso
 
-El tipo `bool` lleva el nombre del matemático inglés George Boole. Boole fue casi autodidacta; en 1849, sin tener ningún título académico, lo nombraron profesor de matemáticas en el Queen's College de Cork, en Irlanda, y en 1854 publicó «An Investigation of the Laws of Thought» [9]. En ese libro, Boole escribió la lógica como un álgebra: para él, un enunciado es verdadero o falso, y con esos valores se puede calcular como con números. Antes de Boole, la lógica se basaba en un catálogo de formas correctas de razonar; él le aplicó los métodos del álgebra simbólica [9], y cien años después sobre eso creció toda la técnica digital.
+El tipo `bool` lleva el nombre del matemático inglés George Boole. Boole fue casi autodidacta; en 1849, sin título universitario, lo nombraron profesor de matemáticas en el Queen's College de Cork, en Irlanda, y en 1854 publicó «An Investigation of the Laws of Thought» [9]. En ese libro, Boole escribió la lógica como un álgebra: para él, un enunciado es verdadero o falso, y con esos valores se puede calcular como con números. Antes de Boole, la lógica se basaba en un catálogo de formas correctas de razonar; él le aplicó los métodos del álgebra simbólica [9], y cien años después sobre eso creció toda la técnica digital.
 
 Con el cálculo, la relación de `True` y `False` en Python es literal. `bool` está construido como una variante del número entero [6]: `True` se comporta como 1, y `False`, como 0.
 
@@ -629,7 +629,7 @@ SyntaxError: invalid syntax
 
 Con `True`, `False` y `None` es al revés: solo con mayúscula.
 
-**Comparación con `None`.** Si con un nombre está guardado `None` y se compara con un número sin comprobarlo, por ejemplo `band <= 2` con `band = None`:
+**Comparación con `None`.** Si un nombre guarda `None` y se compara con un número sin comprobarlo antes, por ejemplo `band <= 2` con `band = None`:
 
 ```
 TypeError: '<=' not supported between instances of 'NoneType' and 'int'
@@ -647,9 +647,9 @@ NameError: name 'band' is not defined
 
 **`<=` en lugar de `<` en el límite superior**: un error silencioso. Si en el segundo intervalo escribimos `band2_from_m <= distance_m <= band2_to_m`, un edificio justo a 25 metros recibirá `band 2`, aunque según la regla está en el tercero. No habrá mensaje: la bifurcación se ha parado en el primer «sí», y el segundo «sí», el del tercer intervalo, Python ni siquiera lo ha visto. Un error así solo se encuentra comprobando en los límites, como hemos hecho más arriba.
 
-## Tus datos
+## Sus datos
 
-Tomamos un edificio de nuestro municipio y medimos en QGIS la distancia desde su fachada hasta el conductor más cercano de la línea. Lo hace la herramienta **Measure Line**; lo más fácil es encontrarla con la barra de búsqueda de abajo a la izquierda, tecleando su nombre. Ponemos la distancia medida en `distance_m` y ejecutamos el archivo. Los intervalos son los mismos para cualquier lugar: están escritos en la configuración de la herramienta, no ligados a Lena. Intentamos encontrar un edificio que esté cerca de la marca de 10 o de 25 metros y pensamos hasta qué punto estamos seguros de su intervalo, con un mapa que tiene una precisión de varios metros.
+Tome un edificio de su municipio junto al que pase una línea eléctrica y estime la distancia desde su fachada hasta la línea. En nuestro proyecto de QGIS todavía no hay capas, así que por ahora basta con un mapa en el navegador: abra <https://www.openstreetmap.org>, busque el edificio y la línea y calcule la distancia a ojo con la barra de escala de la esquina inferior izquierda del mapa. La medición exacta en QGIS llegará más adelante, cuando el proyecto tenga capas. Ponga la distancia en `distance_m` y ejecute el archivo. Los intervalos son los mismos para cualquier lugar: están escritos en la configuración de la herramienta, no ligados a Lena. Intente encontrar un edificio que esté cerca de la marca de 10 o de 25 metros y piense hasta qué punto está seguro de su intervalo si la distancia solo se conoce con una precisión de varios metros.
 
 ## Tres preguntas para pensar
 
@@ -659,7 +659,7 @@ Tomamos un edificio de nuestro municipio y medimos en QGIS la distancia desde su
 Según la regla del intervalo semiabierto, el límite inferior entra en el intervalo y el superior no. 25 metros es el límite superior del segundo intervalo (10–25), así que no entra en el segundo. Y es el límite inferior del tercero (25–50), así que entra en el tercero. En el código: `10.0 <= 25.0 < 25.0` da `False`, y `25.0 <= 25.0 < 50.0` da `True`. Así cada edificio cae en un único intervalo.
 :::
 
-2. A la pregunta del quinto intervalo solo llegan los edificios a más de 100 metros. ¿Para qué entonces el código lleva `elif band5_from_m <= distance_m:` y no simplemente `else: band = 5`?
+2. A la pregunta del quinto intervalo solo llegan los edificios a 100 metros o más. ¿Para qué entonces el código lleva `elif band5_from_m <= distance_m:` y no simplemente `else: band = 5`?
 
 :::{dropdown} Respuesta
 Por si hay una errata en la configuración. Si entre los límites queda un hueco, por ejemplo porque el cuarto intervalo termina por error en 90 metros, un edificio a 95 metros no encajará en ninguna pregunta y caerá en `else`, que imprimirá «check the band boundaries». Con `else: band = 5`, ese edificio habría recibido sin avisar el quinto intervalo, «más de 100 m», y nadie habría notado el error.
@@ -673,11 +673,14 @@ Por si hay una errata en la configuración. Si entre los límites queda un hueco
 
 ## Tres ejercicios
 
-1. Para el informe hace falta un indicador «edificio en los dos intervalos más cercanos», es decir, en el primero o en el segundo. Escribirlo con el nombre `near_line` como una sola expresión de `band`, de forma que funcione también cuando `band` vale `None`. Comprobarlo para `band = 2`, `band = 3` y `band = None`.
+1. Para el informe hace falta un indicador «edificio en los dos intervalos más cercanos», es decir, en el primero o en el segundo. Escríbalo con el nombre `near_line` como una sola expresión de `band`, de forma que funcione también cuando `band` vale `None`. Compruébelo para `band = 2`, `band = 3` y `band = None`.
 
 :::{dropdown} Respuesta
 ```python
 band = 2
+```
+
+```python
 band is not None and band <= 2
 ```
 
@@ -687,6 +690,9 @@ True
 
 ```python
 band = 3
+```
+
+```python
 band is not None and band <= 2
 ```
 
@@ -696,6 +702,9 @@ False
 
 ```python
 band = None
+```
+
+```python
 band is not None and band <= 2
 ```
 
@@ -706,13 +715,22 @@ False
 En el archivo es una sola línea, `near_line = band is not None and band <= 2`. La comprobación de `None` va primero: con `band = None`, la parte izquierda da `False`, y `and` ya no calcula `band <= 2`. Sin esta comprobación saldría `TypeError: '<=' not supported between instances of 'NoneType' and 'int'`.
 :::
 
-2. Una línea con la etiqueta `voltage = 220000`. Obtener la tensión en kilovoltios e imprimir `voltage tag 220000 -> 220.0 kV`.
+2. Una línea con la etiqueta `voltage = 220000`. Obtenga la tensión en kilovoltios e imprima `voltage tag 220000 -> 220.0 kV`.
 
 :::{dropdown} Respuesta
 ```python
 voltage_tag = "220000"
+```
+
+```python
 voltage_parts = voltage_tag.split(";")
+```
+
+```python
 voltage_kv = int(voltage_parts[0]) / 1000
+```
+
+```python
 print(f"voltage tag {voltage_tag} -> {voltage_kv} kV")
 ```
 
@@ -723,14 +741,26 @@ voltage tag 220000 -> 220.0 kV
 No hay punto y coma, así que la lista tiene un solo trozo, y `[0]` lo toma. La etiqueta es texto, por eso va entre comillas. `int` la convierte en número, y la división entre 1000 pasa los voltios a kilovoltios.
 :::
 
-3. Calcular según la norma el margen desde el conductor extremo para una línea de 132 kV. Según la tabla 1 de la norma, en una red de 132 kV la tensión más elevada es Us = 145 kV, y según la tabla 15, para 145 kV, Del = 1,20 m [8].
+3. Calcule según la norma el margen desde el conductor extremo para una línea de 132 kV. Según la tabla 1 de la norma, en una red de 132 kV la tensión más elevada es Us = 145 kV, y según la tabla 15, para 145 kV, Del = 1,20 m [8].
 
 :::{dropdown} Respuesta
 ```python
 d_add = 3.3
+```
+
+```python
 strip_min = 5.0
+```
+
+```python
 d_el_132kv = 1.20  # 132 kV line: Us = 145 kV
+```
+
+```python
 strip_132kv = max(d_add + d_el_132kv, strip_min)
+```
+
+```python
 print(strip_132kv)
 ```
 

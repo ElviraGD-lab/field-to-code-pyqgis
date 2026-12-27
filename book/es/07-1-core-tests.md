@@ -10,20 +10,20 @@ De momento, el núcleo está entre los scripts de aprendizaje, y lo comprobábam
 
 Hoy, el núcleo se muda a la carpeta de la herramienta y le salen **pruebas**: comprobaciones que el ordenador hace solo y que dicen solas si todo está bien.
 
-Los archivos de la lección. Hay cuatro nombres nuevos:
+Los archivos de la lección. Hay tres nombres nuevos:
 
 | Archivo | Cómo lo llamamos | Qué es |
 |---|---|---|
 | `linereach/linereach_core.py` | **núcleo** | su nuevo sitio: la carpeta de la herramienta |
 | `linereach_lena/scripts/linereach_core.py` | **puntero al núcleo** | nuevo: dos líneas que leen el núcleo de la carpeta de la herramienta |
 | `linereach/tests/test_core.py` | **pruebas del núcleo** | nuevo: nueve comprobaciones de las funciones del núcleo |
-| la ventana **Terminal** de VS Code | **terminal** | la línea donde escribimos órdenes al ordenador; ahora, directamente en VS Code |
+| la ventana **Terminal** de VS Code | **terminal** | el terminal de VS Code, el mismo del trabajo con git: la ventana donde escribimos órdenes al ordenador |
 
 ## Dónde estamos en el proyecto
 
 LineReach responde a la pregunta de qué casas están cerca de las líneas eléctricas aéreas y cuánto tarda en llegarles la ayuda. La versión 0.1 funciona: la hacen scripts que ejecutamos uno a uno en QGIS. La versión 0.2 convierte los scripts en una herramienta: un núcleo con pruebas, un solo algoritmo de Processing con los ajustes en archivos y un informe de cada ejecución, y funcionamiento en QGIS 3.44 y 4.x. Hoy damos el primer paso: el núcleo se muda a la carpeta de la herramienta y recibe pruebas.
 
-Por qué empezar por el núcleo. En la descripción de la herramienta, el código está dividido en dos capas. El **núcleo**: las reglas y los cálculos sin mapa, Python normal sin QGIS. La **capa de QGIS**: todo lo que lee capas, mide geometrías y escribe resultados. El núcleo es lo más fácil de comprobar: no le hacen falta ni el mapa ni QGIS, así que se puede comprobar cuantas veces se quiera por segundo. Si el núcleo se equivoca, se equivocarán todos los resultados de la herramienta; por eso lo comprobamos primero [3].
+Por qué empezar por el núcleo. En el pliego de condiciones, el código está dividido en dos capas. El **núcleo**: las reglas y los cálculos sin mapa, Python normal sin QGIS. La **capa de QGIS**: todo lo que lee capas, mide geometrías y escribe resultados. El núcleo es lo más fácil de comprobar: no le hacen falta ni el mapa ni QGIS, así que se puede comprobar cuantas veces se quiera por segundo. Si el núcleo se equivoca, se equivocarán todos los resultados de la herramienta; por eso lo comprobamos primero [3].
 
 ## Qué queremos saber
 
@@ -64,10 +64,10 @@ No hay datos nuevos. Las pruebas solo leen el archivo de intervalos `config/dist
 
 ## Pieza 1. El núcleo, en la carpeta de la herramienta
 
-**Lo mudamos.** El núcleo es código de la herramienta, no un script de aprendizaje. Su sitio es la carpeta de la herramienta `linereach`, junto a la descripción, los ajustes y las reglas de comprobación. Así, quien tome la herramienta recibirá el núcleo con ella.
+**Lo mudamos.** El núcleo es código de la herramienta, no un script de aprendizaje. Su sitio es la carpeta de la herramienta `linereach`, junto a la descripción de la herramienta, los ajustes y las reglas de comprobación. Así, quien tome la herramienta recibirá el núcleo con ella.
 
-1. Abrimos en el Finder la carpeta `linereach_lena/scripts`.
-2. Copiamos el archivo `linereach_core.py` (**Cmd+C**) y lo pegamos (**Cmd+V**) en la carpeta de la herramienta `linereach`, junto a `README.md`.
+1. Abrimos en el Finder (en el Explorador de archivos, en Windows) la carpeta `linereach_lena/scripts`.
+2. Copiamos el archivo `linereach_core.py` (**Cmd+C** en macOS, **Ctrl+C** en Windows y Linux) y lo pegamos (**Cmd+V** o **Ctrl+V**) en la carpeta de la herramienta `linereach`, junto a `README.md`.
 3. Abrimos la carpeta de la herramienta en VS Code: **File → Open Folder…** → `linereach`.
 
 En VS Code, a la izquierda, se abrirá la lista de archivos de la carpeta, y en ella estará `linereach_core.py`. Lo abrimos y corregimos dos líneas de la descripción.
@@ -88,7 +88,7 @@ Guardamos el archivo: **Cmd+S** en macOS, **Ctrl+S** en Windows y Linux.
 
 **El puntero.** Ahora, en la carpeta de los scripts ha quedado la copia antigua del núcleo. Dos copias son un peligro: se corrige una, se olvida la otra, y los scripts calculan con las reglas antiguas. Por eso, la copia antigua la sustituimos por un **puntero**: un archivo con el mismo nombre que no calcula nada por sí mismo, sino que lee el núcleo de la carpeta de la herramienta.
 
-Abrimos en VS Code el archivo `linereach_lena/scripts/linereach_core.py` (**File → Open File…**), seleccionamos todo el texto (**Cmd+A**) y lo sustituimos por estas cuatro líneas:
+Abrimos en VS Code el archivo `linereach_lena/scripts/linereach_core.py` (**File → Open File…**), seleccionamos todo el texto (**Cmd+A** en macOS, **Ctrl+A** en Windows y Linux) y lo sustituimos por estas cuatro líneas, dos de comentario y dos de código:
 
 ```python
 # The core of LineReach lives in the tool folder: linereach/linereach_core.py.
@@ -97,7 +97,7 @@ from pathlib import Path
 exec((Path(__file__).resolve().parents[2] / "linereach" / "linereach_core.py").read_text(encoding="utf-8"))
 ```
 
-Desmontamos la última línea de dentro hacia fuera:
+Repasamos la última línea de dentro hacia fuera:
 
 - `__file__` es la ruta de este mismo archivo; Python la conoce en cada módulo.
 - `.resolve()` es la ruta completa, desde la raíz del disco.
@@ -121,14 +121,14 @@ import linereach_core as core
 ```
 
 ```python
-core.__file__.endswith("scripts/linereach_core.py"), core.band_for_distance(10.0, core.read_bands(Path(QgsProject.instance().homePath()).parent / "linereach" / "config" / "distance_bands.csv"))
+Path(core.__file__).parent.name == "scripts", core.band_for_distance(10.0, core.read_bands(Path(QgsProject.instance().homePath()).parent / "linereach" / "config" / "distance_bands.csv"))
 ```
 
 ```
 (True, 2)
 ```
 
-El módulo se ha cargado desde la carpeta de los scripts: es el puntero. Y la función `band_for_distance` ha llegado del núcleo de la carpeta de la herramienta: un edificio a 10 m justos ha caído en el segundo intervalo, como debe, ya que el límite inferior pertenece al intervalo [4].
+`core.__file__` es la ruta del archivo del que Python ha tomado el módulo; `Path(…).parent`, la carpeta de ese archivo, y `.name`, el nombre de la carpeta. Ese nombre es `scripts`: el módulo se ha cargado desde la carpeta de los scripts, es el puntero. Y la función `band_for_distance` ha llegado del núcleo de la carpeta de la herramienta: un edificio a 10 m justos ha caído en el segundo intervalo, como debe, ya que el límite inferior pertenece al intervalo [4].
 
 **En pocas palabras:** el núcleo vive en la carpeta de la herramienta; en la carpeta de los scripts hay un puntero que lo lee.
 
@@ -149,7 +149,17 @@ En Python, para eso está el módulo estándar `unittest` [1]. Viene con el prop
 | `self.assertAlmostEqual(a, b)` | `a` y `b` son iguales con una precisión de siete decimales; para números decimales |
 | `with self.assertRaises(ValueError):` | el código del bloque de debajo de `with` se detiene con el error `ValueError` |
 
-Por qué los números decimales tienen su propia comprobación: `2.4 / 80 * 60` en Python da `1.7999999999999998`, no exactamente `1.8` (lo comprobamos en el Python de QGIS). Los números decimales se guardan en binario con un error minúsculo, y `assertEqual` no lo perdona.
+¿Por qué los números decimales tienen su propia comprobación? Preguntamos a la consola de Python de QGIS cuántos minutos son 2,4 km a 80 km/h:
+
+```python
+2.4 / 80 * 60
+```
+
+```
+1.7999999999999998
+```
+
+No es exactamente `1.8`. Los números decimales se guardan en binario con un error minúsculo, y `assertEqual` no lo perdona.
 
 Creamos en la carpeta de la herramienta la carpeta `tests`: en VS Code, a la izquierda, clic derecho en el espacio vacío bajo la lista de archivos → **New Folder…** → `tests`. En ella, el archivo `test_core.py`: clic derecho en la carpeta `tests` → **New File…** → `test_core.py`. Escribimos:
 
@@ -226,7 +236,7 @@ Guardamos el archivo. Vemos de dónde sale cada respuesta esperada. Una prueba e
 
 **`test_bands_file`.** En el archivo de intervalos hay cinco filas. El primer intervalo empieza en 0 m. El último no tiene límite superior.
 
-**`test_band_boundaries`.** Las distancias están elegidas junto a los mismos límites: 10,0, justo en el límite entre el primero y el segundo; 24,9, un poco menos de 25; 25,0, justo en él; 99,99, un poco menos de 100; 100,0, justo en él. Según la regla, el límite inferior pertenece al intervalo, y el superior, no: 10,0 → 2, 25,0 → 3, 100,0 → 5. Los errores suelen vivir precisamente en los límites.
+**`test_band_boundaries`.** Las distancias están elegidas justo en los límites o pegadas a ellos: 10,0, justo en el límite entre el primero y el segundo; 24,9, un poco menos de 25; 25,0, justo en él; 99,99, un poco menos de 100; 100,0, justo en él. Según la regla, el límite inferior pertenece al intervalo, y el superior, no: 10,0 → 2, 25,0 → 3, 100,0 → 5. Los errores suelen vivir precisamente en los límites.
 
 **`test_negative_distance_has_no_band`.** No existen distancias negativas; la función responde `None`, en lugar de inventarse un intervalo.
 
@@ -248,7 +258,7 @@ Guardamos el archivo. Vemos de dónde sale cada respuesta esperada. Una prueba e
 
 ## Pieza 3. La ejecución en el terminal
 
-El **terminal** es una ventana donde las órdenes al ordenador se escriben con palabras. En VS Code se abre abajo: **Terminal → New Terminal**. Ya está situado en la carpeta abierta en VS Code, la carpeta de la herramienta `linereach`.
+Las pruebas se lanzan en el terminal, la misma ventana de VS Code para órdenes en forma de texto en la que trabajamos con git. Lo abrimos: **View → Terminal**. Ya está situado en la carpeta abierta en VS Code, la carpeta de la herramienta `linereach`.
 
 Las pruebas las lanzamos con el Python que va dentro de QGIS: así, la versión de Python es la misma que la de la herramienta en QGIS. En macOS está dentro del programa QGIS. En nuestro caso es `/Applications/QGIS-final-4_4_0.app/Contents/MacOS/python`; si su QGIS se llama de otra forma, la ruta será otra. Primero le preguntamos su versión:
 
@@ -357,7 +367,7 @@ Lo leemos de arriba abajo:
 4. `First differing element 1`: la primera diferencia está en el elemento número 1 (contando desde cero), es decir, en el segundo: la función ha respondido `2`, y esperábamos `1`.
 5. Abajo, `FAILED (failures=1)`: una prueba no se ha superado.
 
-Aquí se ha equivocado la prueba, no el núcleo: la regla de los intervalos está escrita en el archivo de intervalos y en la descripción de la herramienta, y el límite inferior pertenece al intervalo. Volvemos a poner el `2`, guardamos y lanzamos otra vez: de nuevo `OK`.
+Aquí se ha equivocado la prueba, no el núcleo: la regla de los intervalos está escrita en el archivo de intervalos y en el pliego, y el límite inferior pertenece al intervalo. Volvemos a poner el `2`, guardamos y lanzamos otra vez: de nuevo `OK`.
 
 También pasa al revés: alguien corrige el núcleo, y una prueba que antes se superaba empieza a fallar. Entonces, la prueba ha atrapado el error antes de que llegara a los resultados. Para eso se escriben las pruebas.
 
@@ -367,22 +377,30 @@ También pasa al revés: alguien corrige el núcleo, y una prueba que antes se s
 
 Las pruebas se han superado: es la primera comprobación. La segunda son los scripts anteriores: en QGIS cargamos el núcleo a través del puntero y obtuvimos `(True, 2)`. El puntero funciona, y el intervalo se sigue calculando según la regla.
 
-Completamos la descripción de la carpeta de la herramienta. En `README.md`, en la tabla de archivos, añadimos dos líneas:
+Completamos la descripción de la herramienta. En `README.md`, en la tabla de archivos, añadimos dos filas:
 
 ```
 | `linereach_core.py` | the core: rules and calculations that need no map |
 | `tests/test_core.py` | tests of the core: `python -m unittest discover -s tests -v` |
 ```
 
-Guardamos.
+Guardamos y anotamos lo hecho en el historial: el ciclo de trabajo de git, en el mismo terminal. Primero, `git status` y `git diff`; después:
+
+```
+git add linereach_core.py tests/test_core.py README.md
+git commit -m "Core in the tool folder with its first tests"
+git push
+```
+
+Al historial van tres archivos de la carpeta de la herramienta. El puntero está en la carpeta de trabajo `linereach_lena`, y esta no forma parte del repositorio.
 
 ## Dato curioso
 
-Las pruebas que comprueban por separado trozos pequeños de código se llaman **pruebas unitarias** (unit tests). El módulo `unittest` llegó a Python en la versión 2.1, en abril de 2001, con el nombre de PyUnit; lo escribió Steve Purcell [2]. Está hecho a imagen de JUnit, una biblioteca de pruebas para el lenguaje Java, y JUnit, a su vez, repite la biblioteca de pruebas que Kent Beck escribió para el lenguaje Smalltalk [2]. De ahí el aspecto de nuestras pruebas: las clases, `self` y `self.assertEqual`; así se escribían las pruebas en Java mucho antes que en Python.
+Las pruebas que comprueban por separado trozos pequeños de código se llaman **pruebas unitarias** (unit tests). El módulo `unittest` llegó a Python en la versión 2.1, en abril de 2001, con el nombre de PyUnit; lo escribió Steve Purcell [2]. Está hecho a imagen de JUnit, una biblioteca de pruebas para el lenguaje Java, y JUnit, a su vez, repite la biblioteca de pruebas que Kent Beck escribió para el lenguaje Smalltalk [2]. De ahí el aspecto de nuestras pruebas: las clases de pruebas y las comprobaciones `assert…` siguen el modelo de JUnit [1].
 
 ## Secretos del programador
 
-**La respuesta de una prueba, calculada a mano.** Si la respuesta esperada se obtiene con la misma función, la prueba solo comprobará que la función coincide consigo misma. La respuesta tiene que salir de la regla: del archivo de ajustes, de la descripción de la herramienta, de un cálculo en papel.
+**La respuesta de una prueba, calculada a mano.** Si la respuesta esperada se obtiene con la misma función, la prueba solo comprobará que la función coincide consigo misma. La respuesta tiene que salir de la regla: del archivo de ajustes, del pliego, de un cálculo en papel.
 
 **Los límites, el sitio principal de las pruebas.** 10,0 y 25,0 metros atrapan el error de poner «menor que» en lugar de «menor o igual que». En el centro de un intervalo, ese error no se ve.
 
@@ -398,33 +416,34 @@ Las pruebas que comprueban por separado trozos pequeños de código se llaman **
 | módulo `unittest` | el módulo estándar de Python para las pruebas |
 | clase de pruebas, `unittest.TestCase` | un grupo de pruebas con un mismo nombre; las pruebas son funciones `test_…` |
 | `self.assertEqual`, `assertIsNone`, `assertAlmostEqual`, `assertRaises` | las comprobaciones: igual, es `None`, casi igual, se ha detenido con un error |
-| terminal | una ventana para las órdenes al ordenador; en VS Code, **Terminal → New Terminal** |
 | `python -m unittest discover -s tests -v` | encontrar y lanzar todas las pruebas de la carpeta `tests`, con detalle |
 | puntero al núcleo | un archivo de la carpeta de los scripts que lee el núcleo de la carpeta de la herramienta |
 | `exec(texto)` | ejecutar un texto como código de Python |
 
 ## Si algo falla
 
-**`ModuleNotFoundError: No module named 'linereach_core'`** en el terminal: la orden no se ha lanzado desde la carpeta de la herramienta. En VS Code tiene que estar abierta la carpeta `linereach`; dónde está el terminal se puede comprobar con la orden `pwd`.
+**`ModuleNotFoundError: No module named 'linereach_core'`** en el terminal: las pruebas no han encontrado el núcleo: el archivo `linereach_core.py` no se ha copiado a la carpeta de la herramienta `linereach`, o tiene otro nombre. La carpeta de la herramienta la pone en la lista de búsqueda el propio archivo de pruebas, así que el problema está en el archivo del núcleo: tiene que estar junto a `README.md`.
+
+**`ImportError: Start directory is not importable: 'tests'`** en el terminal: la orden no se ha lanzado desde la carpeta de la herramienta, y al lado no hay ninguna carpeta `tests`. En VS Code tiene que estar abierta la carpeta `linereach`; dónde está el terminal se puede comprobar con la orden `pwd`.
 
 **`FileNotFoundError: … linereach/linereach_core.py`** en QGIS: el puntero no ha encontrado el núcleo: el archivo no se ha copiado a la carpeta de la herramienta, o la carpeta de la herramienta no está junto a `linereach_lena`.
 
-**`zsh: no such file or directory: /Applications/QGIS…`**: su QGIS tiene otro nombre de programa. Mire en el Finder el nombre en la carpeta **Applications** y corrija la ruta.
+**`zsh: no such file or directory: /Applications/QGIS…`**: QGIS tiene otro nombre de programa en este ordenador. Miramos en el Finder el nombre en la carpeta **Applications** y corregimos la ruta.
 
 **`Ran 0 tests`**: no se han encontrado pruebas: el archivo no se llama `test….py`, las funciones no empiezan por `test_` o el archivo no está en la carpeta `tests`.
 
-## Tus datos
+## Sus datos
 
-**Sus ajustes, sus pruebas.** Si tiene otros intervalos en `distance_bands.csv`, la prueba `test_band_boundaries` fallará: en ella están los límites de 10, 25, 50 y 100 m. Es lo correcto: la prueba dice que la regla ha cambiado. Corrija en la prueba las distancias junto a sus límites y los intervalos esperados.
+**Sus ajustes, sus pruebas.** Si tiene otros intervalos en `distance_bands.csv`, la prueba `test_band_boundaries` fallará: en ella están los límites de 10, 25 y 100 m. Es lo correcto: la prueba dice que la regla ha cambiado. Corrija en la prueba las distancias junto a sus límites y los intervalos esperados.
 
-**Sus casos.** ¿Ha encontrado en los datos una etiqueta de tensión poco habitual, por ejemplo `"20000;20000"` o `"110000"`? Añádala a la prueba `test_voltage_classes` o a una prueba nueva con la respuesta calculada a mano.
+**Sus casos.** ¿Ha encontrado en los datos una etiqueta de tensión poco habitual, por ejemplo `"20000;20000"` o `"110000"`? Añada su comprobación a la prueba `test_two_circuits_take_the_highest`, donde se comprueba `parse_voltage`, la función que lee la etiqueta, o escriba una prueba nueva con la respuesta calculada a mano.
 
 ## Tres preguntas para pensar
 
 1. ¿Por qué la respuesta esperada de una prueba no se puede obtener con la misma función que se comprueba?
 
 :::{dropdown} Respuesta
-Entonces, la prueba compararía la función consigo misma y se superaría siempre, aunque la función se equivoque. La respuesta esperada tiene que salir de la regla: de los ajustes, de la descripción, de un cálculo a mano.
+Entonces, la prueba compararía la función consigo misma y se superaría siempre, aunque la función se equivoque. La respuesta esperada tiene que salir de la regla: de los ajustes, del pliego, de un cálculo a mano.
 :::
 
 2. ¿Para qué hace falta un puntero en la carpeta de los scripts, si el núcleo ya está en la carpeta de la herramienta?
@@ -444,24 +463,63 @@ Los números decimales se guardan en el ordenador con un error minúsculo: 2,4 /
 1. ¿Qué respuesta dará `band_for_distance` para 50,0 m? Primero según la regla, después con una orden: añada la distancia a la prueba `test_band_boundaries`.
 
 :::{dropdown} Respuesta
-Según la regla, el límite inferior pertenece al intervalo: 50,0 m es el comienzo del cuarto intervalo, y la respuesta es 4. Añadimos a las listas `distances` y `expected` la pareja `50.0` y `4` y lanzamos las pruebas: `Ran 9 tests … OK`.
+Según la regla, el límite inferior pertenece al intervalo: 50,0 m es el comienzo del cuarto intervalo, y la respuesta es 4. Añadimos a las listas `distances` y `expected` la pareja `50.0` y `4`. Las dos líneas de la prueba quedan así:
+
+```python
+        distances = [4.2, 10.0, 24.9, 25.0, 50.0, 99.99, 100.0, 250.0]
+        expected = [1, 2, 2, 3, 4, 4, 5, 5]      # a band includes its lower boundary only
+```
+
+Guardamos el archivo y lanzamos las pruebas con la misma orden. La respuesta termina así:
+
+```
+Ran 9 tests in 0.001s
+
+OK
+```
+
+Siguen siendo nueve pruebas, y todas se superan: la función ha respondido 4.
 :::
 
 2. ¿En qué sitio del núcleo está escrito que el límite inferior pertenece al intervalo, y el superior, no?
 
 :::{dropdown} Respuesta
-En el método `contains` de la clase `DistanceBand`: `self.from_m <= distance_m and (self.to_m is None or distance_m < self.to_m)`. A la izquierda, `<=`; a la derecha, `<`.
+En el método `contains` de la clase `DistanceBand`: `self.from_m <= distance_m and (self.to_m is None or distance_m < self.to_m)`. A la izquierda, `<=`; a la derecha, `<`. Lo comprobamos en la consola de QGIS con el segundo intervalo, de 10 a 25 m:
+
+```python
+band = core.DistanceBand(2, 10.0, 25.0, "very close")
+```
+
+```python
+band.contains(10.0), band.contains(25.0)
+```
+
+```
+(True, False)
+```
+
+10 m pertenece al intervalo; 25 m, ya no.
 :::
 
 3. ¿Qué clase de tensión tiene la etiqueta `"132000"`? Calcúlelo usted, y después compruébelo en la consola de QGIS o en una prueba.
 
 :::{dropdown} Respuesta
-132 kV está entre 100 y 150 kV: la clase `"02"`. En la prueba `test_voltage_classes` es el segundo caso: 132 → `"02"`.
+132 kV está entre 100 y 150 kV: la clase `"02"`. En la consola de QGIS, donde el núcleo ya está cargado con el nombre `core`:
+
+```python
+core.voltage_class(core.parse_voltage("132000"))
+```
+
+```
+'02'
+```
+
+La función `parse_voltage` ha leído la etiqueta y ha dado 132 kV, y `voltage_class` ha encontrado la clase. En la prueba `test_voltage_classes` es el segundo caso: 132 → `"02"`.
 :::
 
 ## Notas y fuentes
 
-1. Python 3.12, módulo `unittest`: las clases de pruebas, las comprobaciones `assert…` y la ejecución `python -m unittest discover`. <https://docs.python.org/3.12/library/unittest.html>
+1. Python 3.12, módulo `unittest`: las clases de pruebas, las comprobaciones `assert…` y la ejecución `python -m unittest discover`; el modelo del módulo fue JUnit. <https://docs.python.org/3.12/library/unittest.html>
 2. What's New in Python 2.1 (A. M. Kuchling): PyUnit se añadió a la biblioteca estándar, su autor es Steve Purcell; está hecho a imagen de JUnit, y este, de la biblioteca de pruebas de Kent Beck para Smalltalk; Python 2.1 salió el 17 de abril de 2001. <https://docs.python.org/3/whatsnew/2.1.html>
-3. LineReach, descripción de la herramienta `docs/SPEC.md`, apartado 8: dos capas de código, el núcleo sin QGIS; supuestos `docs/ASSUMPTIONS.md`, A1. <https://github.com/ElviraGD-lab/linereach>
-4. Las respuestas las obtuvimos el 23.12.2026: las pruebas, con Python 3.12.11 de QGIS 4.4.0 (macOS) en el terminal de VS Code; la comprobación del puntero, en la consola de QGIS 4.4.0.
+3. LineReach, pliego de condiciones `docs/SPEC.md`, apartado 8: dos capas de código, el núcleo sin QGIS; supuestos `docs/ASSUMPTIONS.md`, A1. <https://github.com/ElviraGD-lab/linereach>
+4. Las respuestas las obtuvimos el 23.12.2026: las pruebas, con Python 3.12.11 de QGIS 4.4.0 (macOS) en el terminal de VS Code; la comprobación del puntero, en la consola de QGIS 4.4.0. Las respuestas de los tres ejercicios y de la celda `2.4 / 80 * 60` las obtuvimos el 27.12.2026 con las mismas funciones del núcleo y las mismas pruebas; no dependen de la versión de Python.

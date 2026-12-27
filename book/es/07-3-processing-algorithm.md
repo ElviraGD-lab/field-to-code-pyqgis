@@ -6,7 +6,7 @@ title: "El algoritmo de Processing: el cálculo con un solo botón"
 
 La herramienta tiene dos módulos en su carpeta, `linereach`. En el núcleo están las reglas sin mapa: los intervalos de distancia, la clase de tensión, la supresión de las celdas pequeñas y el tiempo en un tramo de carretera; el núcleo tiene diez pruebas. En el módulo de la capa QGIS están las funciones que necesitan el mapa: la búsqueda de un objeto por su código, `find_by_code`, y la línea más cercana, `nearest_line`.
 
-Pero para calcular seguimos dependiendo de los scripts: abrir el script de distancias en el editor de la consola, pulsar **Run Script**, y después el script de intervalos. Los nombres de las capas y el sistema de coordenadas están escritos dentro de los scripts. Alguien que no programa, un ingeniero de la distribuidora o quien atiende el 112, no puede trabajar así.
+Pero para calcular seguimos dependiendo de los scripts: abrir el script de distancias en el editor de la consola, pulsar **Run Script**, y después ejecutar igual el script de la tabla. Los nombres de las capas y el sistema de coordenadas están escritos dentro de los scripts. Alguien que no programa, un ingeniero de la distribuidora o quien atiende el 112, no puede trabajar así.
 
 Hoy el cálculo de distancias e intervalos se convierte en un **algoritmo de Processing**: una ventana con campos donde se eligen las capas y el sistema de coordenadas, un botón **Run**, una barra de progreso y un botón para cancelar. Igual que cualquier algoritmo del panel Processing Toolbox.
 
@@ -18,15 +18,15 @@ Los archivos de la lección. Hay un nombre nuevo:
 | `linereach/linereach_qgis.py` | **módulo de la capa QGIS** | módulo: funciones con capas y geometría de QGIS |
 | `linereach/config/distance_bands.csv` | **archivo de intervalos** | archivo de ajustes: los límites de los intervalos de distancia |
 | `linereach/linereach_algorithm.py` | **módulo del algoritmo** | nuevo: el algoritmo de Processing y el grupo LineReach del panel Processing Toolbox; así lo llamaremos hasta el final del libro |
-| `linereach_lena.qgz` | **proyecto QGIS** | archivo del proyecto en la carpeta de trabajo `linereach_lena` |
+| `linereach_lena.qgz` | **proyecto de QGIS** | archivo del proyecto en la carpeta de trabajo `linereach_lena` |
 
 ## Dónde estamos en el proyecto
 
 LineReach responde a la pregunta de qué casas están cerca de las líneas eléctricas aéreas y cuánto tarda en llegarles la ayuda. La versión 0.1 está lista y se calcula con scripts. La versión 0.2 convierte los scripts en una herramienta: el mismo cálculo con un solo algoritmo de Processing, con los ajustes en archivos y un informe de ejecución, en QGIS 3.44 y 4.x [1].
 
-Hoy el primer resultado de la herramienta, los edificios con la distancia a la línea más cercana y su intervalo, recibe su propio algoritmo. En la descripción de la herramienta es el resultado 1, de momento sin el tiempo de llegada [1]. El algoritmo no calcula nada por sí mismo: toma las funciones del núcleo y del módulo de la capa QGIS. Su trabajo es pedir a la persona los datos de entrada, pasar el cálculo por todos los edificios, mostrar el progreso y entregar la capa.
+Hoy el primer resultado de la herramienta, los edificios con la distancia a la línea más cercana y su intervalo, recibe su propio algoritmo. En el pliego de condiciones es el resultado 1, de momento sin el tiempo de llegada [1]. El algoritmo no calcula nada por sí mismo: toma las funciones del núcleo y del módulo de la capa QGIS. Su trabajo es pedir a la persona los datos de entrada, pasar el cálculo por todos los edificios, mostrar el progreso y entregar la capa.
 
-Hay algo en la descripción de la herramienta que se ha vuelto especialmente importante después de la comprobación con la ortofoto: los mapas abiertos de líneas están incompletos, y el usuario tiene que poder aportar sus propios datos de líneas, por ejemplo los de la distribuidora [1]. Por eso, en nuestro algoritmo, las capas de líneas no son dos capas con nombre fijo, sino una lista cualquiera de capas de líneas, tantas como haya.
+Hay algo en el pliego que se ha vuelto especialmente importante después de la comprobación con la ortofoto: los mapas abiertos de líneas están incompletos, y el usuario tiene que poder aportar sus propios datos de líneas, por ejemplo los de la distribuidora [1]. Por eso, en nuestro algoritmo, las capas de líneas no son dos capas con nombre fijo, sino una lista cualquiera de capas de líneas, tantas como haya.
 
 Para LineReach study el algoritmo también importa: un cálculo con los parámetros en una ventana se puede repetir en otro municipio sin cambiar nada del código. Esa es precisamente la condición del registro: la herramienta se desarrolla en Lena y después se ejecuta sin cambios en Cabrales [6].
 
@@ -37,7 +37,7 @@ Empezamos con un QGIS limpio: Python recuerda los módulos cargados antes.
 | N.º | Dónde | Qué hacer | Qué debe pasar |
 |---|---|---|---|
 | 1 | QGIS | cerrar QGIS del todo: **QGIS → Quit QGIS** en macOS, **Project → Exit QGIS** en Windows y Linux | la ventana de QGIS se ha cerrado |
-| 2 | Finder (el Explorador en Windows) | abrir la carpeta de trabajo `linereach_lena` y abrir `linereach_lena.qgz` con doble clic | se ha abierto el proyecto QGIS con las capas del proyecto |
+| 2 | Finder (el Explorador de archivos en Windows) | abrir la carpeta de trabajo `linereach_lena` y abrir `linereach_lena.qgz` con doble clic | se ha abierto el proyecto de QGIS con las capas del proyecto |
 | 3 | QGIS | **Plugins → Python Console** | abajo se ha abierto la consola de Python |
 | 4 | VS Code | **File → Open Folder…** → carpeta de la herramienta `linereach` → **Open** | a la izquierda, la lista de archivos de la carpeta de la herramienta |
 
@@ -84,24 +84,24 @@ Paso a paso:
 4. **El trabajo: el cálculo y la comunicación con la persona.** El bucle por los edificios, el progreso, la cancelación y el log.
 5. **El grupo en el panel y la ejecución.** Lo registramos y lo ejecutamos desde la consola y desde la ventana.
 
-La habilidad nueva de la lección es convertir un cálculo en un algoritmo de Processing. El código de la lección pertenece a la capa QGIS.
+La habilidad nueva de la lección es convertir un cálculo en un algoritmo de Processing. El código de la lección pertenece a la capa de QGIS.
 
 La comprobación de la lección: el algoritmo da, en los 4183 edificios, las mismas distancias y los mismos intervalos que los scripts.
 
 ## Datos de partida
 
-No hay datos nuevos. Trabajamos con las capas del proyecto QGIS en EPSG:25830:
+No hay datos nuevos. Trabajamos con las capas del proyecto de QGIS en EPSG:25830:
 
 | Capa | De dónde | Atribución |
 |---|---|---|
 | `residential_buildings` | catastro, edición del 21.08.2026 | Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21 |
 | `lines_btn` | BTN, edición del 26.06.2026 | Obra derivada de BTN 2026 CC-BY 4.0 ign.es |
 | `lines_osm` | OpenStreetMap, datos hasta el 13.12.2026 | © OpenStreetMap contributors |
-| `buildings_distance`, `buildings_bands` | capas que calcularon el script de distancias y el script de intervalos con los mismos datos | hacen falta para la segunda comprobación |
+| `buildings_distance`, `buildings_bands` | capas que calcularon el script de distancias y el script de la tabla con los mismos datos | hacen falta para la segunda comprobación |
 
 ## Pieza 1. Qué es un algoritmo de Processing
 
-Cada herramienta del panel Processing Toolbox (Buffer, Clip, Join attributes by location) es un **algoritmo de Processing**: un objeto que sabe hacer tres cosas. Decir quién es. Describir qué datos de entrada necesita y qué entregará. Hacer el trabajo. A partir de esas descripciones, QGIS dibuja por sí solo una ventana con campos, el botón **Run**, la barra de progreso y el botón para cancelar. El mismo algoritmo se puede ejecutar desde la consola con la orden `processing.run` y meter en un modelo de Model Builder.
+Cada herramienta del panel Processing Toolbox (Buffer, Clip, Join attributes by location) es un **algoritmo de Processing**: un objeto que sabe hacer tres cosas. Decir quién es. Describir qué datos de entrada necesita y qué entregará. Hacer el trabajo. A partir de esas descripciones, QGIS dibuja por sí solo una ventana con campos, el botón **Run**, la barra de progreso y el botón para cancelar. El mismo algoritmo se puede ejecutar desde la consola con la orden `processing.run` y meter en un modelo, una cadena de algoritmos que se monta en la ventana **Processing → Model Designer** [10].
 
 Un algoritmo propio se escribe como una **clase**. Una clase es la descripción de un tipo de objetos: qué funciones tienen. Las funciones de dentro de una clase se llaman métodos [5]. El núcleo ya contiene una clase, `DistanceBand`: la descripción de un intervalo, con el método `contains`. Un algoritmo de Processing también es una clase, pero no desde cero: lo construimos sobre una clase ya hecha de QGIS, `QgsProcessingAlgorithm` (Qgs + Processing + Algorithm). Se escribe así:
 
@@ -163,9 +163,9 @@ buffer.displayName(), buffer.provider().name()
 ['INPUT', 'DISTANCE', 'SEGMENTS', 'END_CAP_STYLE', 'JOIN_STYLE', 'MITER_LIMIT', 'DISSOLVE', 'SEPARATE_DISJOINT', 'OUTPUT']
 ```
 
-Ahí está el formulario del buffer: nueve parámetros, y entre ellos los que rellenábamos en el diccionario. El buffer vive en el grupo «QGIS (native c++)»: son los algoritmos que QGIS ha escrito en el lenguaje C++. Nuestro algoritmo estará organizado exactamente igual: nombre, grupo, parámetros. La única diferencia es que lo escribimos nosotros.
+Ahí está el formulario del buffer: nueve parámetros, y entre ellos los que rellenábamos en el diccionario. El buffer vive en el grupo «QGIS (native c++)»: son los algoritmos de QGIS escritos en el lenguaje C++. Nuestro algoritmo estará organizado exactamente igual: nombre, grupo, parámetros. La única diferencia es que lo escribimos nosotros.
 
-**La plantilla de QGIS.** QGIS trae un modelo de algoritmo ya hecho, una plantilla desde la que conviene empezar el propio. La abrimos [8]:
+**La plantilla de QGIS.** QGIS trae un ejemplo de algoritmo ya hecho, una plantilla desde la que conviene empezar el propio. La abrimos [8]:
 
 | N.º | Dónde | Qué hacer | Qué debe pasar |
 |---|---|---|---|
@@ -191,7 +191,7 @@ El algoritmo de ejemplo toma una capa y copia sus objetos en una capa nueva. No 
 
 El esqueleto coincide casi línea por línea. O sea, la mayor parte del archivo no la inventamos: la tomamos de la plantilla y cambiamos los nombres.
 
-**Las clases de los parámetros, por la referencia y por los modelos.** Cada campo del formulario tiene su clase `QgsProcessingParameter…`, y cada una tiene su página en la referencia de PyQGIS [3]. Pero es más sencillo fijarse en un algoritmo ya hecho que tenga el mismo campo. Necesitamos un campo donde se eligen varias capas. Ese campo lo tiene el algoritmo Merge vector layers, que une capas:
+**Las clases de los parámetros, por la referencia y por los ejemplos.** Cada campo del formulario tiene su clase `QgsProcessingParameter…`, y cada una tiene su página en la referencia de PyQGIS [3]. Pero es más sencillo fijarse en un algoritmo ya hecho que tenga el mismo campo. Necesitamos un campo donde se eligen varias capas. Ese campo lo tiene el algoritmo Merge vector layers, que une capas:
 
 ```python
 [(p.name(), type(p).__name__) for p in registry.algorithmById("native:mergevectorlayers").parameterDefinitions()][:1]
@@ -213,7 +213,7 @@ El esqueleto coincide casi línea por línea. O sea, la mayor parte del archivo 
 
 Su capa de entrada es la misma fuente de objetos que en la plantilla, y el sistema de coordenadas es `QgsProcessingParameterCrs`. Así se encuentra cualquier campo: buscamos en el panel un algoritmo que tenga en su ventana un campo parecido y preguntamos al registro qué clase tiene ese campo.
 
-**El cálculo es nuestro.** Dentro del bucle no habrá nada nuevo: la línea más cercana es la función del módulo de la capa QGIS `nearest_line`; el intervalo, la función del núcleo `band_for_distance`; el recuento por intervalos, `count_by_band`. Es el mismo cálculo que en el script de distancias y en el script de intervalos.
+**El cálculo es nuestro.** Dentro del bucle no habrá nada nuevo: la línea más cercana es la función del módulo de la capa QGIS `nearest_line`; el intervalo, la función del núcleo `band_for_distance`; el recuento por intervalos, `count_by_band`. Es el mismo cálculo que en el script de distancias y en el script de la tabla.
 
 De ahí viene lo universal del método. El esqueleto y la manera de encontrar un campo sirven para cualquier cálculo: cambiamos los campos del formulario y el interior del bucle, y tenemos otro algoritmo.
 
@@ -226,7 +226,7 @@ Creamos el módulo del algoritmo en VS Code:
 | N.º | Dónde | Qué hacer | Qué debe pasar |
 |---|---|---|---|
 | 1 | VS Code, lista de archivos de la izquierda | clic derecho en el espacio vacío bajo los archivos → **New File…** | ha aparecido un campo para el nombre del archivo |
-| 2 | campo del nombre | escribir `linereach_algorithm.py` y pulsar Enter | el archivo se ha abierto vacío a la derecha; en la lista está junto a `linereach_core.py` y `linereach_qgis.py` |
+| 2 | campo del nombre | escribir `linereach_algorithm.py` y pulsar **Enter** | el archivo se ha abierto vacío a la derecha; en la lista está junto a `linereach_core.py` y `linereach_qgis.py` |
 | 3 | archivo `linereach_algorithm.py` | escribir todo el texto de abajo | el texto está en el archivo |
 | 4 | VS Code | **Cmd+S** en macOS, **Ctrl+S** en Windows y Linux | el punto junto al nombre del archivo en la pestaña ha desaparecido: el archivo está guardado |
 
@@ -354,7 +354,7 @@ El archivo es largo, pero está organizado como en el esquema. Vamos de arriba a
 
 **El comienzo del archivo.** La descripción del módulo y las líneas `import`. Las clases de QGIS las carga el propio módulo: no pertenece a la consola. `QMetaType`, de `qgis.PyQt.QtCore`, da los nombres de los tipos de campo: número decimal, texto, entero. `import linereach_core as core` e `import linereach_qgis` son nuestros dos módulos; están en la misma carpeta, y Python los encontrará cuando la carpeta de la herramienta esté en la lista `sys.path`.
 
-**`BANDS_FILE`.** La ruta del archivo de intervalos. `Path(__file__).resolve().parent` es la carpeta donde está el propio módulo del algoritmo, es decir, la carpeta de la herramienta; después viene `config/distance_bands.csv`. La ruta se construye a partir del módulo, no del proyecto QGIS, así que el algoritmo encontrará el archivo de intervalos sea cual sea el proyecto abierto.
+**`BANDS_FILE`.** La ruta del archivo de intervalos. `Path(__file__).resolve().parent` es la carpeta donde está el propio módulo del algoritmo, es decir, la carpeta de la herramienta; después viene `config/distance_bands.csv`. La ruta se construye a partir del módulo, no del proyecto de QGIS, así que el algoritmo encontrará el archivo de intervalos sea cual sea el proyecto abierto.
 
 **Quién es.** `name`, `displayName` y `createInstance`, según la tabla de la pieza 1. `shortHelpString` es un método opcional: el texto de ayuda que QGIS muestra a la derecha en la ventana del algoritmo.
 
@@ -389,20 +389,20 @@ El método está dividido con los mismos comentarios que todos nuestros scripts.
 
 **Comprobamos la entrada.** Dos comprobaciones:
 - no hay ninguna capa de líneas: no hay con qué calcular;
-- el sistema de coordenadas está en grados (`crs.isGeographic()` da `True`), por ejemplo EPSG:4326: una distancia en grados no tiene sentido cuando queremos metros.
+- el sistema de coordenadas está en grados (`crs.isGeographic()` da `True`), por ejemplo EPSG:4326: una distancia en grados no se puede comparar con intervalos en metros.
 
 La detención se hace con `raise QgsProcessingException(...)`, un error especial de Processing. QGIS mostrará su texto allí donde se haya ejecutado el algoritmo: en la ventana del algoritmo, en un modelo o en la consola [2].
 
 **Calculamos.** Primero, la preparación:
 
 - `QgsFeatureRequest().setDestinationCrs(crs, context.transformContext())`: una consulta de objetos que devuelve sus geometrías ya transformadas al sistema de coordenadas de la ejecución. Si los edificios o las líneas están en otro sistema, el algoritmo los pasará él solo al sistema métrico; si están en el mismo, no cambiará nada [4];
-- un índice espacial por cada capa de líneas, en el diccionario `indexes`: nombre de la capa → índice. El indicador `FlagStoreFeatureGeometries` le dice al índice que guarde las geometrías de las líneas: sin ellas, `nearest_line` no podrá calcular la distancia;
+- un índice espacial por cada capa de líneas, en el diccionario `indexes`: nombre de la capa → índice. La opción `FlagStoreFeatureGeometries` le dice al índice que guarde las geometrías de las líneas: sin ellas, `nearest_line` no podrá calcular la distancia;
 - los campos del resultado, `fields`: todos los campos de la capa de edificios (`QgsFields(buildings.fields())` es una copia de ellos) y tres nuevos, `QgsField(nombre, tipo)`: `distance_m`, número decimal; `line_source`, texto; `band`, entero;
 - el destino: `self.parameterAsSink(...)` devuelve dos valores, el propio destino `sink` y su dirección `dest_id`, que el algoritmo devolverá al final. Al destino le pasamos los campos, el tipo de geometría de los edificios y el sistema de coordenadas.
 
 Después, el bucle por los edificios. `enumerate(...)` da, junto con cada edificio, su número de orden `i`, desde cero: lo necesitamos para el progreso [5].
 
-1. `if feedback.isCanceled(): break`: ¿se ha pulsado el botón de cancelar? Si es así, `break` sale del bucle. La comprobación está al principio de cada vuelta, así que la cancelación actúa entre dos edificios [2].
+1. `if feedback.isCanceled(): break`: ¿se ha pulsado el botón de cancelar? Si es así, `break` sale del bucle. La comprobación está al principio de cada pasada, así que la cancelación actúa entre dos edificios [2].
 2. `min((nearest_line(...)[0], name) for name, index in indexes.items())`: para cada capa de líneas, una pareja (distancia a la línea más cercana de esa capa, nombre de la capa); `min` elige la pareja con la distancia más pequeña. Obtenemos la distancia y la fuente. Se comparan tantas parejas como capas se hayan dado: dos, una o cinco.
 3. `core.band_for_distance(distance, bands)`: el intervalo según la regla del núcleo.
 4. `QgsFeature(fields)`: un objeto nuevo con los campos del resultado; le ponemos la geometría del edificio y los valores: todos los campos anteriores del edificio y los tres nuevos (`building.attributes() + [...]`, dos listas seguidas).
@@ -413,7 +413,7 @@ Después, el bucle por los edificios. `enumerate(...)` da, junto con cada edific
 
 `return {"OUTPUT": dest_id}`: lo que entrega el algoritmo, la dirección de la capa de resultado con el nombre del parámetro `OUTPUT`.
 
-El cálculo es el mismo que en el script de distancias y en el script de intervalos. Lo único nuevo es que los nombres de las capas y el sistema de coordenadas ya no están escritos en el código: los elige la persona.
+La distancia y el intervalo se calculan igual que en el script de distancias y en el script de la tabla. Hay tres diferencias. Los nombres de las capas y el sistema de coordenadas ya no están escritos en el código: los elige la persona. En el campo `line_source` no pone `BTN` u `OSM`, sino el nombre de la capa en la que se ha encontrado la línea más cercana: ahora vale cualquier capa, y ese es el único nombre que tiene. Y el campo `voltage_class`, que escribía el script de distancias, no está en el resultado del algoritmo. Cada capa de líneas anota la tensión a su manera: la BTN, con el código de la clase; OpenStreetMap, con una etiqueta, y en los datos de la distribuidora el campo puede llamarse de cualquier forma o no existir. Para escribir la clase, el algoritmo tendría que conocer el campo de tensión de cada capa, y no tiene ese parámetro. La clase de tensión de la línea más cercana la sigue dando el script de distancias.
 
 **`LineReachProvider`** es el grupo LineReach del panel Processing Toolbox. Es una clase basada en `QgsProcessingProvider` (Qgs + Processing + Provider, proveedor de algoritmos) [3]. Tiene tres métodos: `id`, el nombre corto del grupo para el código; `name`, el título en el panel; `loadAlgorithms`, qué algoritmos hay en el grupo: `self.addAlgorithm(DistanceToLines())`. La dirección completa del algoritmo para el código se compone del nombre del grupo y del nombre del algoritmo: `linereach:distances`.
 
@@ -471,7 +471,7 @@ registry.addProvider(provider)
 True
 ```
 
-El grupo lo guardamos primero en la variable `provider` y después se lo damos al registro. La variable mantiene el grupo mientras QGIS está abierto. Si le damos al registro el grupo sin variable, Python puede tirarlo por inútil, y entonces la ejecución del algoritmo terminará con el error `Error creating algorithm from createInstance()`. Así se hace en los complementos de QGIS: el grupo se guarda en una variable [9].
+El grupo lo guardamos primero en la variable `provider` y después se lo damos al registro. La variable mantiene el grupo mientras QGIS está abierto. Si le damos al registro el grupo sin variable, Python puede descartarlo por inútil, y entonces la ejecución del algoritmo terminará con el error `Error creating algorithm from createInstance()`. Así se hace en los complementos de QGIS: el grupo se guarda en una variable [9].
 
 `True`: el grupo está registrado. Preguntamos al registro por el algoritmo con su dirección completa:
 
@@ -507,7 +507,7 @@ registry.addProvider(linereach_algorithm.LineReachProvider())
 False
 ```
 
-Ya existe un grupo con el nombre `linereach`. El registro dura hasta que se cierra QGIS: después de reiniciarlo, estas órdenes se repiten. El grupo será permanente cuando la herramienta se convierta en un complemento.
+Ya existe un grupo con el nombre `linereach`. La inscripción del grupo dura hasta que se cierra QGIS: después de reiniciarlo, estas órdenes se repiten. El grupo será permanente cuando la herramienta se convierta en un complemento.
 
 **La ejecución desde la consola.** `processing.run` recibe la dirección del algoritmo y un diccionario de parámetros, los mismos que en el formulario:
 
@@ -600,7 +600,7 @@ La línea del log es la misma que escribe `feedback.pushInfo`. En el log, QGIS a
 
 ## Comprobamos el resultado por una segunda vía
 
-El script de distancias y el script de intervalos ya calcularon lo mismo y lo guardaron en las capas `buildings_distance` y `buildings_bands`. Comparamos con ellas el resultado del algoritmo en cada edificio. Para encontrar un edificio por su referencia catastral, construimos un diccionario: referencia → objeto del resultado.
+El script de distancias y el script de la tabla ya calcularon lo mismo y lo guardaron en las capas `buildings_distance` y `buildings_bands`. Comparamos con ellas el resultado del algoritmo en cada edificio. Para encontrar un edificio por su referencia catastral, construimos un diccionario: referencia → objeto del resultado.
 
 ```python
 by_id = {f["localId"]: f for f in output.getFeatures()}
@@ -632,23 +632,29 @@ sum(1 for f in bands_layer.getFeatures() if by_id[f["localId"]]["band"] != f["ba
 
 Las distancias difieren como mucho en medio centímetro: el campo del script guarda la distancia al centímetro, y el redondeo al centímetro desplaza un número como mucho 0,005 m. Los intervalos no han divergido en ningún edificio. El algoritmo calcula lo mismo que los scripts, y las cifras del log (53, 175, 395, 950 y 2610 edificios por intervalo) son las mismas que dio la tabla de intervalos. Son cifras exploratorias de Lena.
 
-Añadimos el módulo del algoritmo a la descripción de la carpeta de la herramienta. En `README.md`, en la tabla de archivos, después de la línea `linereach_qgis.py`, añadimos:
+Añadimos el módulo del algoritmo a la descripción de la herramienta. En `README.md`, en la tabla de archivos, después de la fila `linereach_qgis.py`, añadimos:
 
 ```
 | `linereach_algorithm.py` | the Processing algorithm "Distance to power lines" and the LineReach group of the Processing Toolbox |
 ```
 
-Guardamos.
+Guardamos y anotamos lo hecho en el historial: el ciclo de trabajo de git en el terminal de VS Code (**View → Terminal**). Primero, `git status` y `git diff`; después:
+
+```
+git add linereach_algorithm.py README.md
+git commit -m "Processing algorithm Distance to power lines and the LineReach group"
+git push
+```
 
 ## Dato curioso
 
-Un algoritmo lanzado desde el panel Processing Toolbox QGIS lo ejecuta por defecto en un hilo aparte, en segundo plano, para que la ventana del programa no se congele mientras dura el cálculo [2]. Por eso, durante el cálculo se puede mover el mapa y el botón de cancelar responde. Los demás algoritmos de Processing usan ese mismo mecanismo: nuestro algoritmo lo ha recibido junto con la clase `QgsProcessingAlgorithm`, sin escribir para ello ni una línea.
+Un algoritmo lanzado desde el panel Processing Toolbox, QGIS lo ejecuta por defecto en un hilo aparte, en segundo plano, para que la ventana del programa no se congele mientras dura el cálculo [2]. Por eso, durante el cálculo se puede mover el mapa y el botón de cancelar responde. Los demás algoritmos de Processing usan ese mismo mecanismo: nuestro algoritmo lo ha recibido junto con la clase `QgsProcessingAlgorithm`, sin escribir para ello ni una línea.
 
 ## Secretos del programador
 
 **Nada que dependa del lugar en el código.** Los nombres de las capas, el sistema de coordenadas y el municipio son parámetros, no cadenas en el código. Un código en el que está escrito `lines_btn` funciona solo en nuestro proyecto; un código con un parámetro, en cualquiera.
 
-**La cancelación, al principio de cada vuelta.** La comprobación `feedback.isCanceled()` al principio del bucle no cuesta casi nada, y la persona no tiene que esperar al final de un cálculo que ya no necesita.
+**La cancelación, al principio de cada pasada.** La comprobación `feedback.isCanceled()` al principio del bucle no cuesta casi nada, y la persona no tiene que esperar al final de un cálculo que ya no necesita.
 
 **Un error de Processing en lugar de uno normal.** QGIS muestra un `QgsProcessingException` a la persona como un mensaje comprensible en la ventana del algoritmo; un error normal de Python parece una avería del programa.
 
@@ -660,29 +666,29 @@ Un algoritmo lanzado desde el panel Processing Toolbox QGIS lo ejecuta por defec
 |---|---|
 | algoritmo de Processing, `QgsProcessingAlgorithm` | clase: quién es, el formulario (parámetros) y el trabajo (cálculo); la ventana la dibuja QGIS solo |
 | parámetro del algoritmo, `QgsProcessingParameter…` | un campo del formulario: nombre para el código y etiqueta para la ventana; fuente, varias capas, sistema de coordenadas, destino |
-| destino de objetos (feature sink) | adonde el algoritmo deja los objetos del resultado: una capa temporal o un archivo, a elección de la persona |
+| destino de objetos (feature sink) | donde el algoritmo deja los objetos del resultado: una capa temporal o un archivo, a elección de la persona |
 | `feedback` | la comunicación del algoritmo con la persona: el progreso `setProgress`, la cancelación `isCanceled`, el log `pushInfo` |
 | `QgsProcessingException` | el error con el que el algoritmo se detiene con un mensaje comprensible |
 | grupo de algoritmos, `QgsProcessingProvider` | proveedor de algoritmos: el grupo LineReach del panel Processing Toolbox |
 | módulo del algoritmo, `linereach_algorithm.py` | archivo de la carpeta de la herramienta con el algoritmo y el grupo LineReach |
 | registro de Processing | `QgsApplication.processingRegistry()`: la lista de todos los grupos y algoritmos de QGIS |
-| plantilla del algoritmo | el modelo de algoritmo de QGIS (**Create New Script from Template…**): un esqueleto de cinco métodos, fuente, destino y bucle |
+| plantilla del algoritmo | el ejemplo de algoritmo de QGIS (**Create New Script from Template…**): un esqueleto de cinco métodos, fuente, destino y bucle |
 
 ## Si algo falla
 
 **`ModuleNotFoundError: No module named 'linereach_algorithm'`**: la carpeta de la herramienta no se ha añadido a `sys.path` o el archivo tiene otro nombre.
 
-**`registry.addProvider(...)` responde `False`**: el grupo `linereach` ya está registrado en esta sesión de QGIS. Si se ha corregido el módulo del algoritmo, cerramos QGIS, volvemos a abrir el proyecto y repetimos `sys.path.append`, `import` y el registro del grupo con `provider`.
+**`registry.addProvider(...)` responde `False`**: el grupo `linereach` ya está registrado en esta sesión de QGIS. Si se ha corregido el módulo del algoritmo, cerramos QGIS, volvemos a abrir el proyecto y repetimos `sys.path.append`, `import` y la inscripción del grupo con `provider`.
 
 **`QgsProcessingException: EPSG:4326 is in degrees: give a projected CRS in metres`**: en el campo del sistema de coordenadas se ha elegido un sistema en grados. Elegimos uno métrico: para Asturias, EPSG:25830.
 
 **`QgsProcessingException: no power line layer given`**: en el campo de las capas de líneas no se ha elegido nada.
 
-**El grupo LineReach no está en el panel Processing Toolbox**: el grupo no se ha registrado en esta sesión: el registro dura hasta que se cierra QGIS.
+**El grupo LineReach no está en el panel Processing Toolbox**: el grupo no se ha registrado en esta sesión: la inscripción del grupo dura hasta que se cierra QGIS.
 
-**`QgsProcessingException: Error creating algorithm from createInstance()`**: se le dio al registro el grupo sin variable, `registry.addProvider(linereach_algorithm.LineReachProvider())`, y Python lo tiró. Cerramos QGIS, volvemos a abrir el proyecto y registramos el grupo con la variable `provider`.
+**`QgsProcessingException: Error creating algorithm from createInstance()`**: se le dio al registro el grupo sin variable, `registry.addProvider(linereach_algorithm.LineReachProvider())`, y Python lo descartó. Cerramos QGIS, volvemos a abrir el proyecto y registramos el grupo con la variable `provider`.
 
-## Tus datos
+## Sus datos
 
 **Los datos de la distribuidora.** Si tiene una capa de líneas de la distribuidora, añádala en el campo **Power line layers** junto con los mapas abiertos o en su lugar. En el campo `line_source` se verá en qué edificios la línea más cercana solo aparece en esos datos.
 
@@ -707,7 +713,7 @@ Los mapas abiertos están incompletos, y el usuario puede aportar sus propios da
 3. ¿Por qué la comprobación `feedback.isCanceled()` está dentro del bucle y no una sola vez antes de él?
 
 :::{dropdown} Respuesta
-La persona pulsa cancelar durante el cálculo. Una comprobación antes del bucle vería el botón todavía sin pulsar; una comprobación al principio de cada vuelta detiene el cálculo entre dos edificios.
+La persona pulsa cancelar durante el cálculo. Una comprobación antes del bucle vería el botón todavía sin pulsar; una comprobación al principio de cada pasada detiene el cálculo entre dos edificios.
 :::
 
 ## Tres ejercicios
@@ -762,12 +768,13 @@ lines[0].featureCount(), lines[1].featureCount()
 
 ## Notas y fuentes
 
-1. LineReach, descripción de la herramienta `docs/SPEC.md`, versión 0.8: apartado 3 (datos de entrada: capas de líneas, incluidos los datos de la distribuidora), apartado 5 (resultado 1), apartado 8 (dos capas de código); plan de versiones `docs/ROADMAP.md`, versión 0.2. <https://github.com/ElviraGD-lab/linereach>
+1. LineReach, pliego de condiciones `docs/SPEC.md`, versión 0.8: apartado 3 (datos de entrada: capas de líneas, incluidos los datos de la distribuidora), apartado 5 (resultado 1), apartado 8 (dos capas de código); plan de versiones `docs/ROADMAP.md`, versión 0.2. <https://github.com/ElviraGD-lab/linereach>
 2. QGIS User Guide, Writing new Processing algorithms as Python scripts: métodos obligatorios, `feedback` (cancelación, progreso, log), `QgsProcessingException`, ejecución en un hilo aparte. <https://docs.qgis.org/4.4/en/docs/user_manual/processing/scripts.html> (consultado el 24.12.2026).
 3. QGIS Python API 4.4: `QgsProcessingAlgorithm` <https://qgis.org/pyqgis/4.4/core/QgsProcessingAlgorithm.html> ; `QgsProcessingProvider` <https://qgis.org/pyqgis/4.4/core/QgsProcessingProvider.html> ; `QgsProcessingParameterFeatureSink` <https://qgis.org/pyqgis/4.4/core/QgsProcessingParameterFeatureSink.html> ; `QgsProcessingParameterMultipleLayers` <https://qgis.org/pyqgis/4.4/core/QgsProcessingParameterMultipleLayers.html> ; `QgsProcessingParameterCrs` <https://qgis.org/pyqgis/4.4/core/QgsProcessingParameterCrs.html>
 4. QGIS Python API 4.4: `QgsFeatureRequest.setDestinationCrs` <https://qgis.org/pyqgis/4.4/core/QgsFeatureRequest.html>
 5. Python 3.12: clases <https://docs.python.org/3.12/tutorial/classes.html> ; `enumerate` <https://docs.python.org/3.12/library/functions.html#enumerate>
-6. LineReach study, registro en OSF: apartados 12.1–12.2 (desarrollo en Lena, ejecución sin cambios en Cabrales). <https://doi.org/10.17605/OSF.IO/2CF6X>
+6. LineReach study, registro en OSF (lleva fecha de 7 de diciembre de 2026): apartados 12.1–12.2 (desarrollo en Lena, ejecución sin cambios en Cabrales). <https://doi.org/10.17605/OSF.IO/2CF6X>
 7. Las respuestas las obtuvimos el 24.12.2026 en QGIS 4.4.0 (macOS) con las capas del proyecto (catastro, edición del 21.08.2026; líneas BTN, edición del 26.06.2026; líneas de OpenStreetMap, datos hasta el 13.12.2026).
 8. QGIS 4.4.0: la plantilla del algoritmo `python/plugins/processing/script/ScriptTemplate.py` y la opción de menú Create New Script from Template… (`AddScriptFromTemplateAction.py`) en el programa instalado; el mismo código en el repositorio de QGIS <https://github.com/qgis/QGIS/tree/master/python/plugins/processing/script> (consultado el 25.12.2026).
 9. QGIS 4.4, PyQGIS Developer Cookbook, Writing a Processing plugin: el proveedor se guarda en una variable (`self.provider = Provider()`) y se pasa a `addProvider`. <https://docs.qgis.org/4.4/en/docs/pyqgis_developer_cookbook/processing.html> (consultado el 25.12.2026).
+10. QGIS User Guide 4.4, The model designer: un modelo es una cadena de algoritmos que se ejecuta como un solo algoritmo; la ventana se abre con el menú Processing → Model Designer. <https://docs.qgis.org/4.4/en/docs/user_manual/processing/modeler.html> (consultado el 27.12.2026).

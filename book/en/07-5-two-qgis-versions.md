@@ -17,11 +17,12 @@ Files of the lesson. New names are given only to the files that appear today:
 | `linereach/linereach_algorithm.py` | **algorithm module** | module: the Processing algorithm and the LineReach group |
 | `output/run_report_qgis44.txt`, `output/run_report_qgis344.txt` | **run reports** | the reports of two runs: in QGIS 4.4 and in QGIS 3.44 |
 | `output/distances_qgis344.gpkg` | **buildings layer from QGIS 3.44** | the result of the run in QGIS 3.44, saved to a file so that it can be compared in QGIS 4.4 |
+| `linereach/CHANGELOG.md` | **changelog** | the entries for the versions of the tool; today it gets the entry for version 0.2 |
 | `linereach_lena.qgz` | **QGIS project** | the project file in the workspace `linereach_lena` |
 
 ## Where we are in the project
 
-LineReach answers the question: which residential buildings stand close to overhead power lines, and how far away help is. In the tool description the platform is written like this: QGIS 3.44 and 4.x; development and checks in 4.4, and checks in 3.44 as well, because most organisations work on it until the 4 series enters the long-term release channel [1].
+LineReach answers the question: which residential buildings stand close to overhead power lines, and how far away help is. In the specification the platform is written like this: QGIS 3.44 and 4.x; development and checks in 4.4, and checks in 3.44 as well, because most organisations work on it until the 4 series enters the long-term release channel [1].
 
 By the version plan, version 0.2 is the core with tests, the same calculation as one Processing algorithm, settings in files, a run report, and working in QGIS 3.44 and 4.x [1]. All of it is there except the last item. The last item is what we check today.
 
@@ -32,10 +33,21 @@ For the LineReach study this matters too: the registration requires the tool to 
 | No. | Where | What to do | What should happen |
 |---|---|---|---|
 | 1 | QGIS 4.4 | close QGIS completely: **QGIS → Quit QGIS** on macOS, **Project → Exit QGIS** on Windows and Linux | the QGIS window has closed |
-| 2 | Finder (File Explorer on Windows) | open the workspace `linereach_lena` and double-click `linereach_lena.qgz` | the project has opened in QGIS 4.4 |
-| 3 | QGIS 4.4 | **Plugins → Python Console** | the Python console has opened at the bottom |
+| 2 | Finder on macOS, the **Start** menu on Windows, the applications menu on Linux | start QGIS 4.4 as a program, not by double-clicking the project file: with two versions of QGIS on the computer, a double-click may open the project in the other one | QGIS 4.4 has opened with an empty project |
+| 3 | QGIS 4.4 | **Project → Open…** → the workspace `linereach_lena` → `linereach_lena.qgz` → **Open** | the project has opened with its layers |
+| 4 | QGIS 4.4 | **Plugins → Python Console** | the Python console has opened at the bottom |
 
-We already have QGIS 3.44 installed next to 4.4: both versions can be kept on one computer, and they have different profile folders, `QGIS3` and `QGIS4` [5]. If 3.44 is not installed, it is installed from the QGIS download page, the Long Term Release version.
+Which version we are in is always told by the program itself: the console entry `Qgis.version()`. We start with it both in QGIS 4.4 and in QGIS 3.44.
+
+**The second QGIS version.** We already have QGIS 3.44 installed next to 4.4: both versions can be kept on one computer, and they have different profile folders, `QGIS3` and `QGIS4` [5]. If 3.44 is not installed, it is installed from the QGIS download page, the Long Term Release section [8]:
+
+| System | What to install | How to start QGIS 3.44 | Checked |
+|---|---|---|---|
+| macOS | the file `qgis_ltr_final-3_44_16.dmg`: open it and drag QGIS into the **Applications** folder | Finder → **Applications** → double-click the application of version 3.44 | we have 3.44 and 4.4 installed side by side; we have not checked what name the current installer gives the application: on our computer version 3.44 is called **QGIS**, and version 4.4 **QGIS-final-4_4_0** |
+| Windows | the network installer `osgeo4w-setup.exe`, which is made for keeping several versions at once: in it the long-term release is the package `qgis-ltr`, and the latest release the package `qgis` [8, 9]. There is also the standalone installer `QGIS-OSGeo4W-3.44.16-1.msi`; the download page does not say whether it installs next to 4.4 | from the **Start** menu | from the documentation; not checked on our computer |
+| Linux | the package `qgis` from the QGIS project's repository for the long-term release: `https://qgis.org/debian-ltr` for Debian, `https://qgis.org/ubuntu-ltr` for Ubuntu [9]. The package of the latest release has the same name, and the installation guide does not say whether the two can be kept side by side | from the applications menu | from the documentation; not checked on our computer |
+
+The number `16` in the file names is the bug-fix release on the day we opened the page; it grows with time [8]. If the two versions cannot live on one computer, the run in 3.44 can be made on another one, taking both folders there, `linereach_lena` and `linereach`: everything the comparison needs is saved by the run in 3.44 to files in the folder `output`, and all that remains is to bring them back.
 
 The answers in this lesson are ours [7].
 
@@ -94,6 +106,8 @@ Qgis.version()
 '4.4.0-Auckland'
 ```
 
+The answer starts with `4.4`: we are in the right version. Now Qt:
+
 ```python
 from qgis.PyQt import QtCore
 ```
@@ -135,7 +149,7 @@ from qgis.PyQt.QtCore import QMetaType
 
 This is the only place where the module turns to Qt, and it goes through the adapter. `QMetaType` is needed for the types of the new fields: `QMetaType.Type.Double`, `QMetaType.Type.QString`, `QMetaType.Type.Int`. The core has no Qt at all: the core is plain Python.
 
-The second thing to look at when moving between versions is how enumerations are written, that is, sets of named values such as the type of a layer or the flag of an index. From the very start we have written them with the **full name**, with the name of the set in the middle:
+The second thing to look at when moving between versions is how **enumerations** are written, that is, sets of named values such as the type of a layer or the flag of an index. From the very start we have written them with the **full name**, with the name of the set in the middle:
 
 | In the module | Set | Value |
 |---|---|---|
@@ -144,7 +158,7 @@ The second thing to look at when moving between versions is how enumerations are
 | `QgsFeatureSink.Flag.FastInsert` | `Flag`, the sink flag | fast insertion |
 | `QMetaType.Type.Double` | `Type`, the field type | decimal number |
 
-In QGIS 4.4 the short names work for us as well, for example `QgsSpatialIndex.FlagStoreFeatureGeometries`. But the full name works in both versions and does not depend on whether QGIS keeps the short one in future.
+There is also a short form, without the name of the set: `QgsSpatialIndex.FlagStoreFeatureGeometries`. We do not use it: the full name works in both versions and does not depend on whether QGIS keeps the short one in future.
 
 So, by its code, the module should run in QGIS 3.44 without edits. We check it by running it.
 
@@ -218,7 +232,7 @@ Now QGIS 3.44.
 
 | No. | Where | What to do | What should happen |
 |---|---|---|---|
-| 1 | Finder | **Applications** → double-click **QGIS**: that is the name of version 3.44; version 4.4 is called **QGIS-final-4_4_0** | QGIS 3.44 has opened with an empty project |
+| 1 | Finder on macOS, the **Start** menu on Windows, the applications menu on Linux | start QGIS 3.44; on our macOS computer this is a double-click on **QGIS** in the **Applications** folder: that is what version 3.44 is called on our computer, while version 4.4 is called **QGIS-final-4_4_0**; on another computer the names may differ | QGIS has opened with an empty project; that it is version 3.44 we check with the first console entry |
 | 2 | QGIS 3.44 | **Project → Open…** → the workspace `linereach_lena` → `linereach_lena.qgz` → **Open** | the same project has opened; QGIS 3.44 warns that the project was saved in a newer version and that not all layers may open; this is expected: our buildings and lines layers open |
 | 3 | QGIS 3.44 | **Plugins → Python Console** | the QGIS 3.44 Python console has opened at the bottom |
 
@@ -233,6 +247,8 @@ Qgis.version()
 ```
 '3.44.16-Solothurn'
 ```
+
+The answer starts with `3.44`: the right program has opened. If it started with `4.4`, it would be a second copy of QGIS 4.4: we would close it and start the other application.
 
 ```python
 from qgis.PyQt import QtCore
@@ -355,7 +371,7 @@ The `QGIS` line says `3.44.16-Solothurn`, and the rest looks familiar: the same 
 
 | No. | Where | What to do | What should happen |
 |---|---|---|---|
-| 1 | QGIS 3.44 | close QGIS 3.44: **QGIS → Quit QGIS**; if QGIS asks whether to save the project, decline | QGIS 3.44 has closed, the project is not saved |
+| 1 | QGIS 3.44 | close QGIS 3.44: **QGIS → Quit QGIS** on macOS, **Project → Exit QGIS** on Windows and Linux; if QGIS asks whether to save the project, decline | QGIS 3.44 has closed, the project is not saved |
 
 **In short:** the algorithm module loaded and calculated in QGIS 3.44 without edits; the output layer went into `distances_qgis344.gpkg`, the report into `run_report_qgis344.txt`.
 
@@ -397,11 +413,23 @@ layer_344.featureCount()
 4183
 ```
 
-We build a dictionary: the cadastral reference of the building → its feature from the 3.44 layer. Each building has its own `localId`, and by it we find the pair:
+We build a dictionary: the cadastral reference of the building → its feature from the 3.44 layer. By `localId` we will find the pair of each building:
 
 ```python
 by_id = {f["localId"]: f for f in layer_344.getFeatures()}
 ```
+
+The reference must be different for every building: if two buildings had the same one, the dictionary would silently keep only the second, and the comparison would be incomplete. We check that the dictionary holds as many buildings as the layer:
+
+```python
+len(by_id)
+```
+
+```
+4183
+```
+
+4183, as in the layer: no reference is repeated.
 
 The largest difference in distance over all the buildings:
 
@@ -433,21 +461,41 @@ sum(1 for f in output_44.getFeatures() if f["line_source"] != by_id[f["localId"]
 
 None. For all 4183 buildings QGIS 3.44 and 4.4 gave the same distance, the same band and the same layer for the nearest line.
 
-**Version 0.2.** Everything the version plan promises for 0.2 is now there [1]. We record it in the module:
+**Version 0.2.** Everything the version plan promises for 0.2 is now there, and checked [1]. We record it in three places: in the algorithm module, in the changelog and in the git history.
+
+First the module:
 
 | No. | Where | What to do | What should happen |
 |---|---|---|---|
 | 1 | VS Code, the file `linereach_algorithm.py` | in the line `TOOL_VERSION = "0.2.dev0"` replace `"0.2.dev0"` with `"0.2"` | the line reads `TOOL_VERSION = "0.2"` |
-| 2 | VS Code, the same line, above it | in the comment above it replace the text with `# Version of LineReach as PEP 440 writes it.` | the comment no longer mentions the work towards 0.2 |
+| 2 | VS Code, the comment line above `TOOL_VERSION` | replace the text of the comment with `# Version of LineReach as PEP 440 writes it.` | the comment no longer mentions the work towards 0.2 |
 | 3 | VS Code | **Cmd+S** on macOS, **Ctrl+S** on Windows and Linux | the file is saved |
 
-From the next run the report will say `tool: LineReach 0.2`.
+In the open QGIS 4.4 this edit changes nothing yet: the algorithm module is already loaded, and Python remembers a module loaded earlier. The report will say `tool: LineReach 0.2` only after QGIS is restarted and the module is loaded afresh. We do not restart QGIS now: the console variables are still needed for the exercises.
 
-**In short:** in the two reports only the time and the QGIS version differ; for each of the 4183 buildings the distance, band and line source are the same in the two versions; the tool has version 0.2.
+Now the changelog. The file `CHANGELOG.md` in the tool folder already exists, with the entry for version 0.1. We open it in VS Code and, between the line `# Changelog` and the entry `## 0.1, …`, write the entry for version 0.2: in a changelog the newest goes on top:
+
+```markdown
+## 0.2, <date>
+
+The second version. It is not a release: the first release, with a DOI, is planned for 1.0. The core in plain Python with tests; the calculation of distance and band as one Processing algorithm, "Distance to power lines", with any number of line layers (the open maps, the network operator's data or both), settings in files and a run report (output 6). The same module runs unchanged in QGIS 3.44.16 and 4.4.0; checked on Lena: on all 4183 residential buildings the distance, the band and the line source are identical in both, and the two run reports differ only in the time of the run and the version of QGIS.
+```
+
+Instead of `<date>` we write the day the two versions were compared; ours is `25 December 2026`. The entry says that version 0.2 is not yet a release; what it contains: the core in plain Python with tests, the calculation of distance and band as one Processing algorithm with any number of lines layers, settings in files and a run report; and what was checked today: one and the same module runs unchanged in QGIS 3.44.16 and 4.4.0, for all 4183 residential buildings of Lena the distance, band and line source match, and the reports differ only in the time and the QGIS version. With other QGIS versions or another number of buildings, we write our own.
+
+We save the file and record the version in the history. In the VS Code terminal, in the tool folder, first `git status` and `git diff`, then:
+
+```
+git add linereach_algorithm.py CHANGELOG.md
+git commit -m "Version 0.2: the same module runs in QGIS 3.44 and 4.4"
+git push
+```
+
+**In short:** in the two reports only the time and the QGIS version differ; for each of the 4183 buildings the distance, band and line source are the same in the two versions; the tool has version 0.2, recorded in the module, in the changelog and in the git history.
 
 ## Checking the result a second way
 
-We have already checked in two independent ways. The run reports compare what the algorithm itself recorded about its inputs and result: the same files, the same sums, the same result by band. The comparison by `localId` goes past the reports, straight through the layers, building by building. Both ways gave the same answer: the only differences are the time and the QGIS version. For one more look, the number of buildings in the first band in the layer from 3.44, the first exercise of the lesson: 53, as in both reports.
+We have already checked in two independent ways. The run reports compare what the algorithm itself recorded about its inputs and result: the same files, the same sums, the same result by band. The comparison by `localId` goes past the reports, straight through the layers, building by building. Both ways gave the same answer: the only differences are the time and the QGIS version. As one more check, the number of buildings in the first band in the layer from 3.44, the first exercise of the lesson: 53, as in both reports.
 
 ## Did you know
 
@@ -468,6 +516,7 @@ QGIS 4.4 becomes the long-term release on 26 March 2027, as 4.4.4 [2]. Until tha
 | Qt | the library that draws the windows of QGIS; Qt 5 in QGIS 3.44, Qt 6 in QGIS 4.4 |
 | PyQt | the package through which Python works with Qt: `PyQt5` for Qt 5, `PyQt6` for Qt 6 |
 | `qgis.PyQt` | the QGIS adapter: in each version it leads to that version's PyQt; the tool's code takes Qt only through it |
+| enumeration | a set of named values, such as the source type or the flag of an index; we write it with its full name, including the name of the set: `QgsFeatureSink.Flag.FastInsert` |
 
 ## If something goes wrong
 
@@ -551,10 +600,12 @@ sum(1 for f in layer_344.getFeatures() if f["line_source"] == "lines_btn")
 
 ## Notes and sources
 
-1. LineReach, tool description `docs/SPEC.md`, version 0.8: section 8 (platform: QGIS 3.44 and 4.x); version plan `docs/ROADMAP.md`, version 0.2. <https://github.com/ElviraGD-lab/linereach>
+1. LineReach, specification `docs/SPEC.md`, version 0.8: section 8 (platform: QGIS 3.44 and 4.x); version plan `docs/ROADMAP.md`, version 0.2. <https://github.com/ElviraGD-lab/linereach>
 2. QGIS Roadmap: QGIS 4.4 is the first long-term release of the 4 series, entering the long-term release channel on 26.03.2027 (4.4.4); until then, 3.44. <https://qgis.org/resources/roadmap/>
 3. QGIS 4.4.0 and QGIS 3.44.16: the adapter file `qgis/PyQt/QtCore.py` in the installed programs (`from PyQt6.QtCore import *` and `from PyQt5.QtCore import *`); the same code in the QGIS repository <https://github.com/qgis/QGIS/tree/master/python/PyQt> (accessed 25.12.2026).
 4. QGIS 4.4, PyQGIS Developer Cookbook, Writing a Processing plugin: the provider is kept in a variable and passed to `addProvider`. <https://docs.qgis.org/4.4/en/docs/pyqgis_developer_cookbook/processing.html>
 5. QGIS Python API, class `QgsUserProfileManager` (user profiles). <https://qgis.org/pyqgis/4.4/core/QgsUserProfileManager.html> ; the folders `QGIS3` and `QGIS4` in `~/Library/Application Support/QGIS/`, on our macOS computer.
-6. LineReach study, registration on OSF: sections 12.1–12.2 (development on Lena, run without changes on Cabrales). <https://doi.org/10.17605/OSF.IO/2CF6X>
-7. The answers were obtained by us on 25.12.2026 in QGIS 4.4.0 and QGIS 3.44.16 (macOS) on the project layers (cadastre, release of 21.08.2026; BTN lines, release of 26.06.2026; OpenStreetMap lines, data up to 13.12.2026).
+6. LineReach study, registration on OSF (the record is dated 7 December 2026): sections 12.1–12.2 (development on Lena, run without changes on Cabrales). <https://doi.org/10.17605/OSF.IO/2CF6X>
+7. The answers were obtained by us on 25.12.2026 in QGIS 4.4.0 and QGIS 3.44.16 (macOS) on the project layers (cadastre, release of 21.08.2026; BTN lines, release of 26.06.2026; OpenStreetMap lines, data up to 13.12.2026). The cells added later were run in the same place on 27.12.2026.
+8. QGIS, download page: Long Term Release 3.44.16, the files `qgis_ltr_final-3_44_16.dmg` (macOS) and `QGIS-OSGeo4W-3.44.16-1.msi` (Windows); the OSGeo4W network installer `osgeo4w-setup.exe` allows several versions on one computer. <https://qgis.org/download/> (accessed 27.12.2026).
+9. QGIS, installation guide: OSGeo4W, the packages `qgis` and `qgis-ltr`, several versions in parallel; Debian and Ubuntu, the repositories `https://qgis.org/debian-ltr` and `https://qgis.org/ubuntu-ltr`, the package `qgis`. <https://qgis.org/resources/installation-guide/> (accessed 27.12.2026).

@@ -4,9 +4,9 @@ title: "El módulo de la capa QGIS: cada función en su sitio"
 
 ## Dónde lo dejamos
 
-El núcleo de la herramienta está en la carpeta de la herramienta `linereach`, junto a la descripción y los ajustes. En el núcleo están las reglas y los cálculos que no necesitan un mapa: los intervalos de distancia, la tensión a partir de la etiqueta de OpenStreetMap, la clase de tensión, la supresión de las celdas pequeñas de la tabla y el tiempo en un tramo de carretera. El núcleo tiene pruebas: nueve comprobaciones que, con una sola orden en el terminal de VS Code, responden `OK`.
+El núcleo de la herramienta está en la carpeta de la herramienta `linereach`, junto a la descripción de la herramienta y los ajustes. En el núcleo están las reglas y los cálculos que no necesitan un mapa: los intervalos de distancia, la tensión a partir de la etiqueta de OpenStreetMap, la clase de tensión, la supresión de las celdas pequeñas de la tabla y el tiempo en un tramo de carretera. El núcleo tiene pruebas: nueve comprobaciones que, con una sola orden en el terminal de VS Code, responden `OK`.
 
-Pero la herramienta también tiene funciones que sí necesitan el mapa. De momento viven dentro de los scripts de aprendizaje, cada una en el suyo: la función que busca el municipio por su código, en un script; la función de la línea más cercana, en otro; una función casi igual, en un tercero. Hoy las reunimos en un solo sitio y repartimos todas las funciones de los scripts entre los dos módulos de la herramienta.
+Pero la herramienta también tiene funciones que sí necesitan el mapa. De momento viven dentro de los scripts de aprendizaje, cada una en el suyo: la función que busca el municipio por su código, en un script; la función de la línea más cercana, en otro; una función casi igual, en un tercero. Hoy las reunimos en un solo sitio y las repartimos entre los dos módulos de la herramienta.
 
 Los archivos de la lección. Hay un nombre nuevo:
 
@@ -18,13 +18,13 @@ Los archivos de la lección. Hay un nombre nuevo:
 | `linereach_lena/scripts/04_02_find_municipality.py` | **script de búsqueda del municipio** | script con la función `find_by_code` |
 | `linereach_lena/scripts/06_01_distance.py` | **script de distancias** | script con las funciones `class_of_tag` y `nearest_line` |
 | `linereach_lena/scripts/06_08_line_completeness.py` | **script de completitud** | script con la función `nearest_distance` |
-| `linereach_lena.qgz` | **proyecto QGIS** | archivo del proyecto en la carpeta de trabajo `linereach_lena` |
+| `linereach_lena.qgz` | **proyecto de QGIS** | archivo del proyecto en la carpeta de trabajo `linereach_lena` |
 
 ## Dónde estamos en el proyecto
 
 LineReach responde a la pregunta de qué casas están cerca de las líneas eléctricas aéreas y cuánto tarda en llegarles la ayuda. La versión 0.1 está lista: sus resultados los dan los scripts de aprendizaje, que ejecutamos uno a uno. Ahora estamos con la versión 0.2: el mismo cálculo tiene que convertirse en una herramienta que se ejecute con un solo botón en el panel de Processing, con los ajustes en archivos y un informe de ejecución, y que funcione en QGIS 3.44 y 4.x [1].
 
-La herramienta tiene dos capas de código [1]. El **núcleo**: Python normal sin QGIS; ya lo hemos llevado a la carpeta de la herramienta y lo hemos comprobado con pruebas. La **capa QGIS**: todo lo que lee capas, busca objetos y mide geometrías. El núcleo tiene su propio archivo; la capa QGIS todavía no: sus funciones están repartidas por los scripts. Hoy la capa QGIS recibe su módulo. Sin este paso, la herramienta no tendría en qué apoyarse: el algoritmo de Processing tomará las funciones de los dos módulos, no de los scripts.
+La herramienta tiene dos capas de código [1]. El **núcleo**: Python normal sin QGIS; ya lo hemos llevado a la carpeta de la herramienta y lo hemos comprobado con pruebas. La **capa de QGIS**: todo lo que lee capas, busca objetos y mide geometrías. El núcleo tiene su propio archivo; la capa de QGIS todavía no: sus funciones están repartidas por los scripts. Hoy la capa de QGIS recibe su módulo. Sin este paso, la herramienta no tendría en qué apoyarse: el algoritmo de Processing tomará las funciones de los dos módulos, no de los scripts.
 
 ## Preparación
 
@@ -33,7 +33,7 @@ Para que Python no tome la copia antigua de los módulos que recuerda del trabaj
 | N.º | Dónde | Qué hacer | Qué debe pasar |
 |---|---|---|---|
 | 1 | QGIS | cerrar QGIS del todo: **QGIS → Quit QGIS** en macOS, **Project → Exit QGIS** en Windows y Linux | la ventana de QGIS se ha cerrado |
-| 2 | Finder (el Explorador en Windows) | abrir la carpeta de trabajo `linereach_lena` y abrir `linereach_lena.qgz` con doble clic | se ha abierto el proyecto QGIS con las capas del proyecto |
+| 2 | Finder (el Explorador de archivos en Windows) | abrir la carpeta de trabajo `linereach_lena` y abrir `linereach_lena.qgz` con doble clic | se ha abierto el proyecto de QGIS con las capas del proyecto |
 | 3 | QGIS | **Plugins → Python Console** | abajo se ha abierto la consola de Python |
 | 4 | VS Code | **File → Open Folder…** → carpeta de la herramienta `linereach` → **Open** | a la izquierda, la lista de archivos de la carpeta de la herramienta |
 
@@ -57,7 +57,7 @@ tool_folder.exists(), (tool_folder / "linereach_core.py").exists()
 (True, True)
 ```
 
-`project.homePath()` es la carpeta del proyecto QGIS, es decir, la carpeta de trabajo `linereach_lena`. `.parent` es la carpeta un nivel más arriba, la común a la carpeta de trabajo y a la carpeta de la herramienta. `/ "linereach"` es la carpeta de la herramienta. Las dos respuestas son `True`: la carpeta existe y el núcleo está en ella. Si alguna respuesta es `False`, la carpeta de la herramienta no está junto a la carpeta de trabajo; hay que moverla para que las dos carpetas estén dentro de la misma carpeta común.
+`project.homePath()` es la carpeta del proyecto de QGIS, es decir, la carpeta de trabajo `linereach_lena`. `.parent` es la carpeta un nivel más arriba, la común a la carpeta de trabajo y a la carpeta de la herramienta. `/ "linereach"` es la carpeta de la herramienta. Las dos respuestas son `True`: la carpeta existe y el núcleo está en ella. Si alguna respuesta es `False`, la carpeta de la herramienta no está junto a la carpeta de trabajo; hay que moverla para que las dos carpetas estén dentro de la misma carpeta común.
 
 ## Qué queremos saber
 
@@ -82,11 +82,11 @@ console: sys.path.append(tool folder), import linereach_core, import linereach_q
 check:   the module gives the same distance and the same voltage class as the distance script
 ```
 
-El esquema se lee de arriba abajo. Arriba, cuatro funciones que ahora están escritas dentro de tres scripts de aprendizaje. A cada una le hacemos una sola pregunta: ¿necesita QGIS? Si no, la función va al núcleo y recibe una prueba. Si sí, va al nuevo módulo de la capa QGIS. Debajo, cómo la consola toma los dos módulos: añadimos la carpeta de la herramienta a la lista donde Python busca los módulos y escribimos `import`. Abajo, la comprobación: las funciones del módulo dan las mismas distancias y las mismas clases de tensión que anotó el script de distancias.
+El esquema se lee de arriba abajo. Arriba, cuatro funciones que ahora están escritas dentro de tres scripts de aprendizaje. A cada una le hacemos una sola pregunta: ¿necesita QGIS? Si no, la función va al núcleo y recibe una prueba. En caso afirmativo, va al nuevo módulo de la capa QGIS. Debajo, cómo la consola toma los dos módulos: añadimos la carpeta de la herramienta a la lista donde Python busca los módulos y escribimos `import`. Abajo, la comprobación: las funciones del módulo dan las mismas distancias y las mismas clases de tensión que anotó el script de distancias.
 
 Paso a paso:
 
-1. **Qué funciones viven en los scripts.** Las encontramos todas y decidimos adónde va cada una.
+1. **Qué funciones viven en los scripts.** Encontramos las funciones de tres scripts y decidimos adónde va cada una.
 2. **Una función sin QGIS va al núcleo.** `class_of_tag` se muda al núcleo y recibe una prueba.
 3. **El módulo de la capa QGIS.** Un archivo nuevo con las funciones `find_by_code` y `nearest_line`.
 4. **El módulo en marcha.** Lo tomamos en la consola y lo comprobamos con los 4183 edificios.
@@ -97,11 +97,11 @@ La comprobación de la lección: las pruebas del núcleo se superan, y las funci
 
 ## Datos de partida
 
-No hay datos nuevos. Trabajamos con las capas del proyecto QGIS en EPSG:25830: la capa de municipios (servicio WFS de IDEAS, Unidades Administrativas; «Origen de los datos: Administración del Principado de Asturias, CC BY 4.0»; límites municipales: Instituto Geográfico Nacional), la capa de distancias `buildings_distance` en el archivo de edificios (catastro, edición del 21.08.2026; «Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21»), y las capas de líneas `lines_btn` (BTN, edición del 26.06.2026; «Obra derivada de BTN 2026 CC-BY 4.0 ign.es») y `lines_osm` (datos hasta el 13.12.2026; © OpenStreetMap contributors).
+No hay datos nuevos. Trabajamos con las capas del proyecto de QGIS en EPSG:25830: la capa de municipios (servicio WFS de IDEAS, Unidades Administrativas; «Origen de los datos: Administración del Principado de Asturias, CC BY 4.0»; límites municipales: Instituto Geográfico Nacional), la capa de distancias `buildings_distance` en el archivo de edificios (catastro, edición del 21.08.2026; «Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21»), y las capas de líneas `lines_btn` (BTN, edición del 26.06.2026; «Obra derivada de BTN 2026 CC-BY 4.0 ign.es») y `lines_osm` (datos hasta el 13.12.2026; © OpenStreetMap contributors).
 
 ## Pieza 1. Qué funciones viven en los scripts
 
-En Python, una función empieza por la palabra `def`, y esa palabra va al principio de la línea. Así que todas las funciones de un archivo se pueden encontrar así: leemos el archivo línea a línea y nos quedamos con las líneas que empiezan por `def `. Lo hacemos de una vez para los tres scripts de aprendizaje que tienen funciones.
+En Python, una función empieza por la palabra `def`, y esa palabra va al principio de la línea. Así que todas las funciones de un archivo se pueden encontrar así: leemos el archivo línea a línea y nos quedamos con las líneas que empiezan por `def `. Hay funciones en varios scripts de aprendizaje. Tomamos tres de ellos, los que tienen las funciones que la herramienta necesita en adelante: la búsqueda de un objeto por su código, la clase de tensión de una línea y la distancia a la línea más cercana. Las funciones del script de la superficie, del script de comparación de mapas y del script del resultado de la comprobación calculan lo que solo necesita su propio script (la superficie del municipio, la coincidencia de los mapas, el resultado de la comprobación) y se quedan en él.
 
 ```python
 scripts = Path(project.homePath()) / "scripts"
@@ -114,7 +114,7 @@ for name in ["04_02_find_municipality.py", "06_01_distance.py", "06_08_line_comp
             print(name + ":", line.split("(")[0])
 ```
 
-Después de la última línea del bucle pulsamos Enter otra vez: la línea vacía le dice a la consola que el bucle ha terminado.
+El bucle es una sola celda de cuatro líneas. Después de la última pulsamos **Enter** otra vez, en la línea vacía: esa línea le dice a la consola que el bucle ha terminado.
 
 ```
 04_02_find_municipality.py: def find_by_code
@@ -123,7 +123,7 @@ Después de la última línea del bucle pulsamos Enter otra vez: la línea vací
 06_08_line_completeness.py: def nearest_distance
 ```
 
-Desmontamos el bucle:
+Repasamos el bucle:
 
 - `scripts / name` es la ruta del script en la carpeta `scripts`;
 - `.read_text(encoding="utf-8")` es todo el texto del archivo, en una sola cadena;
@@ -131,7 +131,7 @@ Desmontamos el bucle:
 - `line.startswith("def ")` da `True` si la línea empieza por `def` y un espacio;
 - `line.split("(")[0]` es la línea cortada por los paréntesis, y su primera parte, todo lo que hay antes del primer paréntesis: `def` y el nombre de la función sin parámetros.
 
-Cuatro funciones en tres archivos. Por qué esto está mal se ve ya en la primera. La función de búsqueda del municipio, `find_by_code`, está escrita dentro del script de búsqueda del municipio. El script de superficie la usa, pero no tiene su propia copia. Por eso el script de superficie solo funciona si antes, en la misma sesión de QGIS, se ha ejecutado el script de búsqueda; si no, se detiene con `NameError: name 'find_by_code' is not defined`. Es una trampa: un código correcto falla solo porque no se ha ejecutado otro archivo.
+Cuatro funciones en tres archivos. Por qué esto está mal se ve ya en la primera. La función de búsqueda del municipio, `find_by_code`, está escrita dentro del script de búsqueda del municipio. El script de la superficie la usa, pero no tiene su propia copia. Por eso el script de la superficie solo funciona si antes, en la misma sesión de QGIS, se ha ejecutado el script de búsqueda; si no, se detiene con `NameError: name 'find_by_code' is not defined`. Es una trampa: un código correcto falla solo porque no se ha ejecutado otro archivo.
 
 El segundo problema son las copias. `nearest_distance`, en el script de completitud, hace lo mismo que `nearest_line` en el script de distancias, solo que devuelve una distancia sin el número de la línea. Dos funciones para una misma regla acabarán divergiendo: se corrige una y se olvida la otra.
 
@@ -146,7 +146,7 @@ Ahora decidimos adónde va cada función. La pregunta es una: **¿necesita QGIS 
 
 Los nombres que empiezan por `Qgs` son clases de QGIS: Qgs (QGIS) + Vector + Layer, capa vectorial; Qgs + Feature + Request, consulta de objetos; Qgs + Feature, objeto de la capa; Qgs + Spatial + Index, índice espacial. Donde aparecen, la función no funciona sin QGIS.
 
-**En pocas palabras:** cuatro funciones viven en los scripts; una va al núcleo, dos al nuevo módulo de la capa QGIS, y una sobra.
+**En pocas palabras:** en los tres scripts hay cuatro funciones: una va al núcleo, dos al nuevo módulo de la capa QGIS, y una sobra.
 
 ## Pieza 2. Una función sin QGIS va al núcleo
 
@@ -179,9 +179,9 @@ def class_of_tag(voltage_tag: str | None) -> str:
     return code
 ```
 
-Después de la función dejamos una línea vacía, y antes de `def to_number`, dos: así están separadas todas las funciones del núcleo. Guardamos: **Cmd+S** en macOS, **Ctrl+S** en Windows y Linux.
+Entre `class_of_tag` y `def to_number`, igual que antes de `def class_of_tag`, dejamos dos líneas vacías: así están separadas todas las funciones del núcleo. Guardamos: **Cmd+S** en macOS, **Ctrl+S** en Windows y Linux.
 
-La desmontamos línea a línea:
+La repasamos línea a línea:
 
 - `voltage_tag: str | None`: la etiqueta puede ser un texto o `None`; en una línea sin etiqueta, el campo está vacío;
 - `if not voltage_tag:`: `not` da `True` tanto para `None` como para el texto vacío `""`; en los dos casos, en la práctica, no hay etiqueta;
@@ -211,7 +211,7 @@ Las respuestas esperadas las calculamos según la regla, sin la función:
 | `"132000"` | 132 kV, entre 100 y 150 kV | `"02"` |
 | `"30000;12000"` | dos circuitos, tomamos el mayor: 30 kV, por debajo de 100 kV | `"01"` |
 
-Guardamos las pruebas y las lanzamos en el terminal de VS Code (**Terminal → New Terminal**; el terminal se abre en la carpeta de la herramienta). Usamos el Python que va dentro de QGIS; en nuestro caso es `/Applications/QGIS-final-4_4_0.app/Contents/MacOS/python`, aunque el programa de su QGIS puede llamarse de otra forma:
+Guardamos las pruebas y las lanzamos en el terminal de VS Code (**View → Terminal**; el terminal se abre en la carpeta de la herramienta). Usamos el Python que va dentro de QGIS; en nuestro caso es `/Applications/QGIS-final-4_4_0.app/Contents/MacOS/python`, aunque el programa de su QGIS puede llamarse de otra forma:
 
 ```bash
 "/Applications/QGIS-final-4_4_0.app/Contents/MacOS/python" -m unittest discover -s tests -v
@@ -242,7 +242,7 @@ OK
 El terminal de VS Code en la carpeta de la herramienta `linereach`: la orden que lanza las pruebas con el Python de QGIS 4.4, diez líneas con `ok` y el resultado `Ran 10 tests in 0.001s` y `OK`.
 ```
 
-Ahora hay diez pruebas, y la nueva, `test_class_of_tag`, se ha superado [5]. El tiempo puede ser distinto en su caso. En Windows y Linux, las pruebas se lanzan con el Python con el que está instalado QGIS; según la documentación, no lo hemos comprobado.
+Ahora hay diez pruebas, y la nueva, `test_class_of_tag`, se ha superado [5]. El tiempo puede ser distinto en su caso. En Windows y Linux, las pruebas se lanzan con el Python con el que está instalado QGIS; en nuestro ordenador no lo hemos comprobado.
 
 Ahora comprobamos el núcleo en la consola de QGIS. Añadimos la carpeta de la herramienta a la lista donde Python busca los módulos, `sys.path`, y tomamos el núcleo directamente de allí:
 
@@ -283,7 +283,7 @@ Las dos funciones que necesitan QGIS, `find_by_code` y `nearest_line`, tendrán 
 | N.º | Dónde | Qué hacer | Qué debe pasar |
 |---|---|---|---|
 | 1 | VS Code, lista de archivos de la izquierda | clic derecho en el espacio vacío bajo los archivos → **New File…** | ha aparecido un campo para el nombre del archivo |
-| 2 | campo del nombre | escribir `linereach_qgis.py` y pulsar Enter | el archivo se ha abierto vacío a la derecha; en la lista está junto a `linereach_core.py` |
+| 2 | campo del nombre | escribir `linereach_qgis.py` y pulsar **Enter** | el archivo se ha abierto vacío a la derecha; en la lista está junto a `linereach_core.py` |
 | 3 | archivo `linereach_qgis.py` | escribir el texto de abajo | el texto está en el archivo |
 | 4 | VS Code | **Cmd+S** en macOS, **Ctrl+S** en Windows y Linux | el punto junto al nombre del archivo en la pestaña ha desaparecido: el archivo está guardado |
 
@@ -324,7 +324,7 @@ def nearest_line(index: QgsSpatialIndex, geometry: QgsGeometry) -> tuple[float, 
     return min([(index.geometry(line_id).distance(geometry), line_id) for line_id in ids])
 ```
 
-Desmontamos el archivo de arriba abajo.
+Repasamos el archivo de arriba abajo.
 
 **La descripción del módulo.** El texto entre comillas triples al principio del archivo es la descripción del módulo: qué contiene y dónde está lo demás.
 
@@ -358,7 +358,7 @@ Dentro hay dos líneas:
 
 La distancia entre geometrías, `distance`, se mide en las unidades del sistema de coordenadas. En EPSG:25830 son metros, por eso importa que los edificios y las líneas estén en un mismo sistema métrico: así lo dice la descripción de la función.
 
-Las funciones están copiadas palabra por palabra de los scripts. Solo ha cambiado una cosa: el parámetro `geometry` de `nearest_line` tiene ahora la indicación de tipo `QgsGeometry`. En el script no la tenía; en un módulo de la herramienta, cada parámetro tiene que tener su indicación, para que en la primera línea de la función se vea qué recibe.
+El cálculo de las funciones está copiado palabra por palabra de los scripts. Han cambiado dos cosas, las dos en `nearest_line`. El parámetro `geometry` tiene ahora la indicación de tipo `QgsGeometry`: en el script no la tenía, y en un módulo de la herramienta cada parámetro tiene que tener la suya, para que en la primera línea de la función se vea qué recibe. Y la descripción de la función tiene dos líneas más: sobre la opción del índice y sobre el sistema de coordenadas.
 
 **En pocas palabras:** el módulo de la capa QGIS es un archivo junto al núcleo; carga él mismo las clases de QGIS que necesita y guarda las funciones que necesitan el mapa.
 
@@ -406,7 +406,7 @@ lena["CONCEJO"], lena["CODIGO_INE"]
 ('LENA', 33033)
 ```
 
-La capa está cargada, en ella están los 78 municipios de Asturias, y la función ha encontrado Lena. El nombre del campo `CONCEJO` está en mayúsculas: así lo guarda el servicio.
+La capa está cargada, en ella están los 78 municipios de Asturias, y la función ha encontrado Lena. El nombre, en el campo `CONCEJO`, está escrito en mayúsculas: así lo guarda el servicio.
 
 Lo importante aquí no es la respuesta, sino lo que no hemos hecho: no hemos ejecutado el script de búsqueda del municipio. La función ha llegado del módulo. La trampa del `NameError: name 'find_by_code' is not defined` ya no amenaza a ningún código nuevo: quien necesite la función la toma él mismo del módulo.
 
@@ -444,7 +444,7 @@ lines = {name: project.mapLayersByName("lines_" + name)[0] for name in ["btn", "
 [('buildings_distance', 'EPSG:25830'), ('lines_btn', 'EPSG:25830'), ('lines_osm', 'EPSG:25830')]
 ```
 
-Las tres capas están en EPSG:25830, en metros. `*lines.values()` mete las dos capas de líneas del diccionario en la lista, justo detrás de la capa de edificios. Construimos un índice espacial por cada capa de líneas; el indicador `FlagStoreFeatureGeometries` le dice al índice que guarde las geometrías de las líneas, y sin él `index.geometry(line_id)` no devolverá nada:
+Las tres capas están en EPSG:25830, en metros. `*lines.values()` mete las dos capas de líneas del diccionario en la lista, justo detrás de la capa de edificios. Construimos un índice espacial por cada capa de líneas; la opción `FlagStoreFeatureGeometries` le dice al índice que guarde las geometrías de las líneas, y sin él `index.geometry(line_id)` no devolverá nada:
 
 ```python
 flags = QgsSpatialIndex.Flag.FlagStoreFeatureGeometries
@@ -484,7 +484,7 @@ for f in buildings.getFeatures():
     differences.append(abs(distance - f["distance_m"]))
 ```
 
-Después de la última línea del bucle, Enter otra vez.
+El bucle es una sola celda de tres líneas. Después de la última pulsamos **Enter** otra vez, en la línea vacía.
 
 ```python
 len(differences), max(differences)
@@ -523,7 +523,7 @@ for f in buildings.getFeatures():
             mismatches += 1
 ```
 
-Enter otra vez.
+El bucle es una sola celda de seis líneas. Después de la última pulsamos **Enter** otra vez, en la línea vacía.
 
 ```python
 osm_buildings, mismatches
@@ -537,13 +537,19 @@ En 1939 edificios la línea más cercana es de OpenStreetMap, y en ninguno la cl
 
 Las funciones se han mudado y calculan igual que en los scripts.
 
-Falta añadir el archivo nuevo a la descripción de la carpeta de la herramienta. En `README.md`, en la tabla de archivos, después de la línea `linereach_core.py`, añadimos:
+Falta añadir el archivo nuevo a la descripción de la herramienta. En `README.md`, en la tabla de archivos, después de la fila `linereach_core.py`, añadimos:
 
 ```
 | `linereach_qgis.py` | the QGIS layer: functions that work with layers and geometry |
 ```
 
-Guardamos.
+Guardamos y anotamos lo hecho en el historial: el ciclo de trabajo de git en el terminal de VS Code. Primero, `git status` y `git diff`; después:
+
+```
+git add linereach_qgis.py linereach_core.py tests/test_core.py README.md
+git commit -m "QGIS layer module; class_of_tag in the core with its test"
+git push
+```
 
 Los scripts de aprendizaje no los tocamos: son el registro de los pasos dados, y siguen funcionando como antes con sus propias copias de las funciones. Todo el código nuevo de la herramienta toma las funciones solo de los dos módulos.
 
@@ -581,13 +587,13 @@ Los demás nombres de la lección ya habían aparecido y se explican de nuevo en
 
 **`IndexError: list index out of range` después de `mapLayersByName(...)[0]`**: en el proyecto no hay ninguna capa con ese nombre. Comprobamos que está abierto el proyecto `linereach_lena.qgz` y que en el panel **Layers** están `municipalities`, `buildings_distance`, `lines_btn` y `lines_osm`.
 
-## Tus datos
+## Sus datos
 
-**Su municipio.** `find_by_code` funciona con cualquier capa cuyos objetos tengan un código: parcelas del catastro, parroquias, secciones censales. Basta con pasarle la capa, el nombre del campo con el código y el código.
+**Su municipio.** `find_by_code` funciona con cualquier capa en la que el código de cada objeto sea un número entero: basta con pasarle la capa, el nombre del campo con el código y el código. Con un código de letras y cifras, como una referencia catastral, la función, tal como está, no funcionará: en una expresión de QGIS el texto va entre comillas simples, y la función no las pone.
 
-**Sus funciones.** Si ha añadido una función a su script, hágale la misma pregunta: ¿necesita QGIS? Si no, su sitio es el núcleo, junto a una prueba; si sí, el módulo de la capa QGIS.
+**Sus funciones.** Si ha añadido una función a su script, hágale la misma pregunta: ¿necesita QGIS? Si no, su sitio es el núcleo, junto a una prueba; en caso afirmativo, el módulo de la capa QGIS.
 
-**Sus capas de líneas.** `nearest_line` funciona con cualquier capa de líneas en un sistema de coordenadas métrico: por ejemplo, con los datos de la distribuidora. Basta con construir sobre ella un índice con el indicador `FlagStoreFeatureGeometries`.
+**Sus capas de líneas.** `nearest_line` funciona con cualquier capa de líneas en un sistema de coordenadas métrico: por ejemplo, con los datos de la distribuidora. Basta con construir sobre ella un índice con la opción `FlagStoreFeatureGeometries`.
 
 ## Tres preguntas para pensar
 
@@ -653,7 +659,7 @@ len([f for f in buildings.getFeatures() if f["distance_m"] < 10])
 
 ## Notas y fuentes
 
-1. LineReach, descripción de la herramienta `docs/SPEC.md`, apartado 8 (dos capas de código: el núcleo sin QGIS y la capa QGIS), y plan de versiones `docs/ROADMAP.md`, versión 0.2. <https://github.com/ElviraGD-lab/linereach>
+1. LineReach, pliego de condiciones `docs/SPEC.md`, apartado 8 (dos capas de código: el núcleo sin QGIS y la capa de QGIS), y plan de versiones `docs/ROADMAP.md`, versión 0.2. <https://github.com/ElviraGD-lab/linereach>
 2. QGIS Python API 4.4, índice: módulos `core`, `gui`, `analysis`, `server`, `processing`, `_3d`. <https://qgis.github.io/pyqgis-api-docs-builder/4.4/> (consultado el 24.12.2026).
 3. QGIS Python API 4.4: `QgsFeatureRequest` <https://qgis.org/pyqgis/4.4/core/QgsFeatureRequest.html> ; `QgsSpatialIndex` <https://qgis.org/pyqgis/4.4/core/QgsSpatialIndex.html> ; `QgsGeometry` <https://qgis.org/pyqgis/4.4/core/QgsGeometry.html>
 4. Python 3.12: `sys.path` <https://docs.python.org/3.12/library/sys.html#sys.path> ; la instrucción `try` <https://docs.python.org/3.12/reference/compound_stmts.html#the-try-statement>

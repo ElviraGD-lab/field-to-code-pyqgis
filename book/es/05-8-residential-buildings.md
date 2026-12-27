@@ -59,7 +59,7 @@ cadastre archive (ZIP)          layer of buildings              residential buil
 
 El código nuevo pertenece a la capa de QGIS: trabaja con una capa, sus campos y su geometría. El núcleo hoy no cambia.
 
-La comprobación de la lección: el número de edificios residenciales de la capa guardada y su número de viviendas coinciden con lo contado sobre todos los edificios, y la suma de viviendas de todos los usos es igual al número de viviendas de todo el archivo.
+La comprobación de la lección: el número de edificios residenciales de la capa guardada y su número de viviendas coinciden con lo contado sobre todos los edificios, y los edificios, sumados por todos los usos, dan el número de edificios de todo el archivo.
 
 ## Datos de partida
 
@@ -82,7 +82,7 @@ El canal de la gerencia 33 (Oviedo), a la que pertenece Lena, está en la direcc
 
 <https://www.catastro.hacienda.gob.es/INSPIRE/buildings/33/ES.SDGC.bu.atom_33.xml>
 
-El número `33` de la dirección es el de la gerencia; en la de Oviedo coincide con el de la provincia. Abrimos esta dirección en el navegador. El navegador mostrará un texto con etiquetas entre ángulos: así es el XML. Buscamos en él Lena (**Cmd+F** en macOS, **Ctrl+F** en Windows y Linux) por el código `33033`. En Lena, el código del canal del catastro coincide con el código del INE con el que buscamos su límite. No siempre es así: Oviedo (código del INE 33044) figura en el canal como `33900-OVIEDO` [10].
+El número `33` de la dirección es el de la gerencia; en la de Oviedo coincide con el de la provincia. Abrimos esta dirección en el navegador. El navegador mostrará un texto con etiquetas entre los signos `<` y `>`: así es el XML. Buscamos en él Lena (**Cmd+F** en macOS, **Ctrl+F** en Windows y Linux) por el código `33033`. En Lena, el código del canal del catastro coincide con el código del INE con el que buscamos su límite. No siempre es así: Oviedo (código del INE 33044) figura en el canal como `33900-OVIEDO` [10].
 
 Lena tiene en el canal tres líneas que nos hacen falta:
 
@@ -96,7 +96,7 @@ La fecha de `<updated>` es la versión de los datos que anotaremos en el registr
 
 **El ZIP no se descomprime.** Lo ponemos tal cual en la carpeta `data` de la carpeta de trabajo. A este archivo lo llamamos **archivo del catastro** hasta el final del libro.
 
-**macOS, Safari:** Safari puede descomprimir el ZIP por su cuenta nada más descargarlo, si en **Safari → Settings → General** está activado **Open "safe" files after downloading**. Entonces en la carpeta de descargas habrá una carpeta en lugar del ZIP. Quitamos esa casilla y volvemos a descargar el archivo. En Chrome y en Firefox, el ZIP sigue siendo un ZIP.
+**macOS, Safari:** Safari puede descomprimir el ZIP por su cuenta nada más descargarlo, si en **Safari → Settings → General** está activado **Open "safe" files after downloading**. Entonces en la carpeta de descargas habrá una carpeta en lugar del ZIP. Desmarcamos esa casilla y volvemos a descargar el archivo. En Chrome y en Firefox, el ZIP sigue siendo un ZIP.
 
 Comprobamos desde la consola que el archivo del catastro está en su sitio:
 
@@ -167,7 +167,7 @@ Tres archivos GML. GML es XML para datos geográficos: cada objeto está escrito
 | Parte | Qué significa |
 |---|---|
 | `A` | el tipo de archivo del servicio de descarga |
-| `ES.SDGC` | España, Subdirección General de Catastro |
+| `ES.SDGC` | España (ES) y el catastro: SDGC es Spanish Directorate General for Cadastre, el nombre en inglés de la Dirección General del Catastro en la descripción de sus conjuntos INSPIRE [11] |
 | `BU` | Buildings, el tema INSPIRE «edificios» |
 | `33033` | el código del municipio |
 | `building` / `buildingpart` / `otherconstruction` | qué contiene el archivo |
@@ -180,7 +180,7 @@ En el ZIP hay además un cuarto archivo, `A.ES.SDGC.BU.MD.33033.xml`, con la des
 
 ## Pieza 2. La capa de edificios
 
-Abrimos el archivo de los edificios como capa. La ruta es la misma, con `/vsizip/`, solo que detrás del ZIP añadimos el nombre del archivo que hay dentro:
+Abrimos como capa el archivo `building`, el que está dentro del archivo del catastro. La ruta es la misma, con `/vsizip/`, solo que detrás del ZIP añadimos el nombre del archivo que hay dentro:
 
 ```python
 buildings = QgsVectorLayer(f"/vsizip/{cadastre_file}/A.ES.SDGC.BU.33033.building.gml", "buildings", "ogr")
@@ -234,7 +234,7 @@ first["currentUse"], first["numberOfDwellings"], first["conditionOfConstruction"
 ('1_residential', 2, 'functional')
 ```
 
-Un edificio residencial con dos viviendas, en buen estado (`functional`). El número de viviendas ha llegado como número, no como texto: se puede contar con él enseguida.
+Un edificio residencial con dos viviendas, en condiciones de uso (`functional`). El número de viviendas ha llegado como número, no como texto: se puede contar con él enseguida.
 
 **En pocas palabras:** 5155 edificios en EPSG:25830; nos hacen falta los campos `localId`, `currentUse` y `numberOfDwellings`.
 
@@ -248,7 +248,7 @@ Contamos con un diccionario: la clave es el valor del campo, y el valor del dicc
 buildings_by_use = {}
 ```
 
-Después recorremos todos los edificios. Es una sola celda de tres líneas:
+Después recorremos todos los edificios. Es una sola celda de tres líneas; después de la última línea pulsamos **Enter** otra vez, en una línea vacía:
 
 ```python
 for feature in buildings.getFeatures():
@@ -385,7 +385,7 @@ len([f for f in buildings.getFeatures() if f["currentUse"] == "1_residential" an
 137
 ```
 
-137 edificios. Por qué los anotó así el catastro no se ve en los datos, y no vamos a adivinarlo. Qué hacer con ellos lo decidimos de antemano, antes de la descarga, en el plan del LineReach study: un edificio así se queda en la capa de edificios residenciales, aporta cero viviendas, y el número de esos edificios se da en el informe [5]. Un edificio sin viviendas no influye en la distancia a la línea, pero quitarlo en silencio sería esconder información sobre los datos.
+137 edificios. Por qué los anotó así el catastro no se ve en los datos, y no vamos a adivinarlo. Qué hacer con ellos lo decidimos de antemano, antes de la descarga, en el plan del LineReach study: un edificio así se queda en la capa de edificios residenciales, aporta cero viviendas, y el número de esos edificios se da en el informe [5]. Un edificio sin viviendas no influye en el número de viviendas junto a las líneas, pero quitarlo en silencio sería esconder información sobre los datos.
 
 **El campo de viviendas vacío.** ¿Hay edificios en los que el número de viviendas no esté anotado en absoluto, es decir, `None`?
 
@@ -466,9 +466,9 @@ Tres de los cuatro edificios cruzan la línea límite o están a unos metros por
 
 Ahora, la decisión. Se podrían dejar solo los edificios que están estrictamente dentro de nuestro límite. Pero entonces estos cuatro edificios, con cinco viviendas, desaparecerían. Y no solo de Lena: el catastro distribuye cada municipio en un archivo aparte, y en el archivo del vecino no están. Al calcular toda Asturias, no entrarían en ninguna parte. Por eso los edificios los tomamos tal como los ha repartido el catastro entre los municipios: en el archivo de Lena, los edificios de Lena. Cada edificio entra exactamente en un municipio, ninguno se pierde y ninguno se cuenta dos veces. El límite sirve para tomar las líneas y para comprobar los edificios: cuántos edificios residenciales no están dentro de él lo imprimirá el script.
 
-Es un supuesto. Lo anotaremos en el documento de supuestos como A8.
+Es un supuesto. Lo anotaremos en el documento de supuestos con el siguiente número libre, A8: los números del A1 al A7 ya están ocupados.
 
-**En pocas palabras:** 4 edificios residenciales con 5 viviendas no están dentro del límite de IDEAS; tres de ellos, junto a la misma línea límite, y uno, a 148 m por fuera; los edificios los tomamos según el archivo del catastro y mostramos cuántos quedan fuera del límite.
+**En pocas palabras:** 4 edificios residenciales con 5 viviendas no están dentro del límite de IDEAS; tres de ellos, justo al lado de la línea límite, y uno, a 148 m por fuera; los edificios los tomamos según el archivo del catastro y mostramos cuántos quedan fuera del límite.
 
 ## Pieza 6. Un objeto, de varias partes
 
@@ -494,7 +494,7 @@ geometry_types
 
 En 4777 edificios, el contorno es un solo polígono (Polygon). En 378, varios polígonos en un solo objeto (MultiPolygon): el edificio es uno, pero en el plano tiene varios contornos. Un edificio así no se puede dividir en partes, porque sus viviendas se contarían varias veces.
 
-La capa, por su parte, se declara a sí misma capa de polígonos simples. En un archivo GeoPackage, una capa tiene un solo tipo de geometría para todos sus objetos. Si se escriben ahí contornos multiparte, GDAL avisa de que el estándar GeoPackage no lo admite. Por eso, antes de guardar, hacemos multiparte todos los contornos: la herramienta `native:promotetomulti` convierte un Polygon en un MultiPolygon de una sola parte y no cambia nada en los que ya son multiparte [8]. El número de objetos y su forma siguen siendo los mismos.
+En un archivo GeoPackage, una capa tiene un solo tipo de geometría para todos sus objetos, y nosotros tenemos dos. Si en una capa de polígonos simples se escriben contornos multiparte, GDAL avisa de que el estándar GeoPackage no lo admite. Por eso, antes de guardar, hacemos multiparte todos los contornos: la herramienta `native:promotetomulti` convierte un Polygon en un MultiPolygon de una sola parte y no cambia nada en los que ya son multiparte [8]. El número de objetos y su forma siguen siendo los mismos.
 
 **En pocas palabras:** 378 edificios son multiparte (MultiPolygon); antes de guardar, hacemos multiparte todos los contornos, sin dividir ningún edificio.
 
@@ -503,7 +503,7 @@ La capa, por su parte, se declara a sí misma capa de polígonos simples. En un 
 Lo reunimos todo en el script de edificios. Qué tiene de nuevo respecto a la consola:
 
 - **La selección según la regla, con una herramienta de Processing**, `native:extractbyexpression`. La expresión es la misma de nuestra regla: `"currentUse" = '1_residential'`.
-- **La reproyección a EPSG:25830, siempre.** Los edificios de Lena ya están en EPSG:25830, y este paso no cambiará nada. Pero el catastro entrega los municipios más occidentales en otro huso UTM, EPSG:25829. El script tiene que funcionar para cualquier municipio, así que lleva por su cuenta los edificios al sistema de referencia de coordenadas del cálculo.
+- **La reproyección a EPSG:25830, siempre.** Los edificios de Lena ya están en EPSG:25830, y este paso no cambiará nada. Pero el catastro distribuye cada municipio en la proyección UTM de su huso [12], y entre los sistemas de referencia del conjunto no está solo EPSG:25830, sino también EPSG:25829: es el huso 29, el vecino del nuestro por el oeste [11]. El script tiene que funcionar para cualquier municipio, así que lleva por su cuenta los edificios al sistema de referencia de coordenadas del cálculo.
 - **Solo los campos necesarios.** La herramienta `native:retainfields` deja los campos indicados y quita los demás [8]. De los 26 campos del catastro, en la capa de edificios residenciales quedarán tres. La capa pasa a ser nuestro resultado, y no una copia del archivo del catastro.
 - **Las cifras de la lección se imprimen en cada ejecución:** los edificios residenciales y las viviendas, los edificios sin viviendas, las viviendas que pierde la regla y los edificios fuera del límite.
 - **Las comprobaciones del resultado, en el propio script:** todos los edificios están contados, la selección y el recuento dan el mismo número de edificios y de viviendas, y el sistema de referencia de coordenadas es el que toca.
@@ -624,15 +624,15 @@ Lo nuevo del script, línea a línea:
 | `municipality_code = "33033"` | el código del municipio se escribe una sola vez; con él se montan el nombre del ZIP y el nombre del archivo que contiene |
 | `residential_rule = "\"currentUse\" = '1_residential'"` | nuestra regla como expresión de QGIS. El nombre del campo va entre comillas dobles, y el valor, entre simples. Las comillas exteriores de la cadena de Python también son dobles, así que las dobles de dentro se escriben como `\"`: la barra invertida le dice a Python que la cadena no termina ahí |
 | `kept_fields = [...]` | los tres campos que quedarán en la capa; la misma lista se comprueba a la entrada |
-| `f"/vsizip/{cadastre_file}/{gml_name}"` | el archivo de los edificios dentro del archivo del catastro, sin descomprimir |
+| `f"/vsizip/{cadastre_file}/{gml_name}"` | el archivo `building` dentro del archivo del catastro, sin descomprimir |
 | `for field in kept_fields: ... if field not in ...` | si al archivo le falta un campo necesario, el script se detiene y nombra el campo |
 | `"native:extractbyexpression"` | selecciona los objetos para los que la expresión es cierta: los edificios residenciales |
-| `"native:reprojectlayer"` | lleva la capa a EPSG:25830; para Lena no cambia nada, para el occidente de Asturias la pasa desde EPSG:25829 |
+| `"native:reprojectlayer"` | lleva la capa a EPSG:25830; para Lena no cambia nada, y los edificios de un municipio del huso 29 los pasa desde EPSG:25829 |
 | `"native:promotetomulti"` | hace multiparte, MultiPolygon, cada contorno, sin dividir nada |
 | `"native:retainfields"`, `"FIELDS": kept_fields` | deja en la capa solo tres campos |
 | `dwellings_by_use[use] = ... + feature["numberOfDwellings"]` | en un solo bucle se cuentan los edificios y las viviendas de cada uso |
 | `not_inside = [...]` | los edificios residenciales que el límite no contiene enteros |
-| los tres `if ... != ...: raise ValueError` | la selección y el recuento tienen que coincidir: en el número de todos los edificios, de los edificios residenciales y de las viviendas |
+| los cuatro `if ... != ...: raise ValueError` | los tres primeros: la selección y el recuento tienen que coincidir en el número de todos los edificios, de los edificios residenciales y de las viviendas; el cuarto comprueba el sistema de referencia de coordenadas del resultado |
 | `"OVERWRITE": False` | si el archivo de edificios ya existe, la capa se sustituye dentro de él, y el archivo no se borra |
 
 ## Lo ejecutamos
@@ -729,10 +729,10 @@ hashlib.sha256(cadastre_file.read_bytes()).hexdigest()
 Abrimos en VS Code la carpeta de la herramienta `linereach`, el archivo `docs/DATA.md`. En la tabla «Downloads» sustituimos la fila D4; en lugar de `<date>` escribimos el día de la descarga:
 
 ```markdown
-| D4 | Catastro INSPIRE download service, ATOM feed of province 33: file `A.ES.SDGC.BU.33033.zip`, layer `building` | release of 21 August 2026 | <date> | 5,155 buildings, of which 4,183 residential, EPSG:25830; SHA-256 `dbe62c85a8263a498dbbb9633997303392096f203767df4f2f5676b3fd4239ae`; opened inside the ZIP, never unpacked; kept in `data/` of the workspace, not in this folder |
+| D4 | Catastro INSPIRE download service, ATOM feed of territorial office 33 (Oviedo): file `A.ES.SDGC.BU.33033.zip`, layer `building` | release of 21 August 2026 | <date> | 5,155 buildings, of which 4,183 residential, EPSG:25830; SHA-256 `dbe62c85a8263a498dbbb9633997303392096f203767df4f2f5676b3fd4239ae`; opened inside the ZIP, never unpacked; kept in `data/` of the workspace, not in this folder |
 ```
 
-En el apartado «Attribution», en la fila D4, sustituimos `<date>` por `2026-08-21`. Arriba del archivo subimos el número de versión y ponemos la fecha.
+En el apartado «Attribution», en la fila D4, sustituimos `<date>` por `2026-08-21`. Arriba del archivo actualizamos la línea de la versión: `Version 0.6` y la fecha.
 
 Ahora, el archivo `docs/ASSUMPTIONS.md`. Al final añadimos el supuesto nuevo:
 
@@ -748,7 +748,7 @@ The description of the boundary layer (IDEAS, Unidades Administrativas, layer Co
 **Check.** The number of residential buildings not inside the boundary, printed by the buildings script and stated in the run report.
 ```
 
-Arriba del archivo subimos el número de versión y ponemos la fecha.
+Arriba del archivo actualizamos la línea de la versión: `Version 0.4` y la fecha.
 
 Anotamos los cambios en el historial. En el terminal de VS Code:
 
@@ -816,9 +816,9 @@ El catastro actualiza sus conjuntos INSPIRE dos veces al año [1]. Por eso, en c
 
 **`ValueError: the project has no layer boundary: run the zones script first`**: primero el script de zonas, y después guardar el proyecto.
 
-## Tus datos
+## Sus datos
 
-Para otro municipio de España, en el script de edificios cambia una línea, `municipality_code`. El número de la dirección del canal es el número de la gerencia territorial del catastro, que no siempre es el de la provincia. En Asturias hay dos: 33 (Oviedo) y 52 (Gijón: Carreño, Colunga, Gijón, Gozón y Villaviciosa). Todas aparecen en el canal general <https://www.catastro.hacienda.gob.es/INSPIRE/buildings/ES.SDGC.BU.atom.xml>. En el canal de nuestra gerencia buscamos el municipio por su nombre y tomamos el código del canal: en el catastro no siempre coincide con el del INE. Miramos la fecha de edición y descargamos el ZIP en `data`.
+Para otro municipio de España, en el script de edificios cambia una línea, `municipality_code`. El número de la dirección del canal es el número de la gerencia territorial del catastro, que no siempre es el de la provincia. En Asturias hay dos: 33 (Oviedo) y 52 (Gijón: Carreño, Colunga, Gijón, Gozón y Villaviciosa). Todas aparecen en el canal general <https://www.catastro.hacienda.gob.es/INSPIRE/buildings/ES.SDGC.BU.atom.xml>. En el canal de su gerencia, busque el municipio por su nombre y tome el código del canal: en el catastro no siempre coincide con el del INE. Mire la fecha de edición y descargue el ZIP en `data`.
 
 Merece la pena mirar tres líneas de las que imprime el script.
 
@@ -826,9 +826,9 @@ Merece la pena mirar tres líneas de las que imprime el script.
 
 **Los edificios fuera del límite.** Cuántos edificios residenciales no están dentro de su límite y a qué distancia de él están. Unas distancias de pocos metros las explica la precisión de las líneas límite; unos cientos de metros, ya no. Conviene abrir esos edificios en la ortofoto y ver dónde están.
 
-**El sistema de referencia de coordenadas.** Si su municipio está en la parte occidental de Asturias o en Galicia, en la primera línea del script aparecerá EPSG:25829. El script llevará los edificios a EPSG:25830 por su cuenta. Si su región publica los datos oficiales en otro sistema de referencia de coordenadas, hay que cambiar `target_crs` en todos los scripts a la vez.
+**El sistema de referencia de coordenadas.** Figura en la primera línea que imprime el script. Si su municipio está en el huso UTM 29, como el occidente de Asturias y Galicia, ahí puede aparecer EPSG:25829 [11, 12]. El script llevará los edificios a EPSG:25830 por su cuenta. Si su región publica los datos oficiales en otro sistema de referencia de coordenadas, hay que cambiar `target_crs` en todos los scripts a la vez.
 
-En el País Vasco y en Navarra, el catastro lo llevan esos propios territorios, y los edificios llegarán de sus servicios, con sus propios nombres de campos. Entonces cambian también la expresión de la regla y la lista `kept_fields`.
+En el País Vasco y en Navarra, el catastro lo llevan esos propios territorios [11, 12], y los edificios llegarán de sus servicios, con sus propios nombres de campos. Entonces cambian también la expresión de la regla y la lista `kept_fields`.
 
 ## Tres preguntas para pensar
 
@@ -866,7 +866,7 @@ len([f for f in residential if f["conditionOfConstruction"] == "ruin"]), sum(f["
 11 edificios residenciales figuran como ruinas, y tienen 12 viviendas. Nuestra regla los toma: solo mira el uso, no el estado.
 :::
 
-2. Importar el núcleo y averiguar a qué clase de tensión de la BTN se asigna una línea de OpenStreetMap con la etiqueta `voltage` = `"400000;220000"`.
+2. Importe el núcleo y averigüe a qué clase de tensión de la BTN se asigna una línea de OpenStreetMap con la etiqueta `voltage` = `"400000;220000"`.
 
 :::{dropdown} Respuesta
 Primero le mostramos a la consola la carpeta `scripts` e importamos el núcleo:
@@ -890,7 +890,7 @@ core.voltage_class(core.parse_voltage("400000;220000"))
 `parse_voltage` toma la mayor de las dos tensiones, 400 kV, y `voltage_class` asigna 400 kV a la clase `04`.
 :::
 
-3. Calcular la superficie de Lena en kilómetros cuadrados a partir de la geometría del límite, con una precisión de décimas.
+3. Calcule la superficie de Lena en kilómetros cuadrados a partir de la geometría del límite, con un decimal.
 
 :::{dropdown} Respuesta
 ```python
@@ -906,13 +906,15 @@ round(boundary_geometry.area() / 1_000_000, 1)
 
 ## Notas y fuentes
 
-1. Dirección General del Catastro, «Servicios INSPIRE de Cartografía Catastral»: ATOM de Edificios (BU), descarga por conjuntos completos de cada municipio, actualización dos veces al año. <https://www.catastro.hacienda.gob.es/webinspire/index.html> ; canal de la provincia 33: <https://www.catastro.hacienda.gob.es/INSPIRE/buildings/33/ES.SDGC.bu.atom_33.xml> (consultado el 18.12.2026; entrada «33033-LENA buildings», updated 2026-08-21).
+1. Dirección General del Catastro, «Servicios INSPIRE de Cartografía Catastral»: ATOM de Edificios (BU), descarga por conjuntos completos de cada municipio, actualización dos veces al año. <https://www.catastro.hacienda.gob.es/webinspire/index.html> ; canal de la gerencia 33 (Oviedo): <https://www.catastro.hacienda.gob.es/INSPIRE/buildings/33/ES.SDGC.bu.atom_33.xml> (consultado el 18.12.2026; entrada «33033-LENA buildings», updated 2026-08-21).
 2. Dirección General del Catastro, «Licencia de acceso y uso de los servicios y conjuntos de datos INSPIRE de la Dirección General del Catastro», versión 1.0, julio de 2016. <https://www.catastro.hacienda.gob.es/webinspire/documentos/Licencia.pdf>
 3. GDAL documentation, «GDAL Virtual File Systems»: `/vsizip/`. <https://gdal.org/en/stable/user/virtual_file_systems.html> (consultado el 18.12.2026).
 4. P. Gómez, A. Velasco, J. M. Olivares, F. Serrano (Dirección General del Catastro), «Conjunto de datos de edificios (BU) en la Dirección General del Catastro», JIIDE 2017: los valores del campo `currentUse`. <https://www.idee.es/resources/presentaciones/JIIDE17/Apresentacoes_JIIDE2017_Conjunto_datos_edificios_BU_en_la_Direccion_General_del_Catastro_Pablo_Gomez_Dominguez.pdf>
-5. LineReach study, registro en OSF: plan de análisis, apartado 11 (edificios: uso residencial; un edificio residencial sin viviendas se queda y aporta cero). <https://doi.org/10.17605/OSF.IO/2CF6X>
+5. LineReach study, registro en OSF (lleva fecha de 7 de diciembre de 2026): plan de análisis, apartado 11 (edificios: uso residencial; un edificio residencial sin viviendas se queda y aporta cero). <https://doi.org/10.17605/OSF.IO/2CF6X>
 6. Las respuestas del código las obtuvimos el 18.12.2026 en QGIS 4.4.0 (macOS) con el archivo del catastro de Lena de la edición del 21.08.2026 y con el archivo de límites.
 7. Gobierno del Principado de Asturias, SITPA-IDEAS, servicio «UnidadesAdministrativas», capa «Concejos», descripción de la capa (Copyright Text: Instituto Geográfico Nacional). <https://sig.asturias.es/servicios/rest/services/UnidadesAdministrativas/MapServer/layers> (consultado el 18.12.2026).
 8. QGIS User Guide 4.4, Processing algorithms, Vector geometry: Promote to multipart; Vector table: Retain fields. <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectorgeometry.html> ; <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectortable.html> (consultado el 18.12.2026).
 9. QGIS Python API 4.4, `QgsVectorLayer.aggregate`. <https://qgis.org/pyqgis/4.4/core/QgsVectorLayer.html> (consultado el 18.12.2026).
 10. Dirección General del Catastro, canales ATOM de edificios (BU): gerencia territorial 33 (Oviedo), campo `rights` («…as long as that the D. G. of the Cadastre (Ministry of Finance) is mentioned as author and owner of the information»), entradas `33033-LENA` y `33900-OVIEDO`; canal general con todas las gerencias. <https://www.catastro.hacienda.gob.es/INSPIRE/buildings/33/ES.SDGC.bu.atom_33.xml> ; <https://www.catastro.hacienda.gob.es/INSPIRE/buildings/ES.SDGC.BU.atom.xml> (consultado el 20.12.2026).
+11. Catálogo Oficial de Datos y Servicios INSPIRE (CODSI), registro ES_SDGC_BU «Buildings of DG Cadastre. Spain», descripción elaborada por la Dirección General del Catastro: el nombre «Spanish Directorate General for Cadastre (SDGC)»; los sistemas de referencia del conjunto, entre ellos EPSG:25829, EPSG:25830 y EPSG:25831; el conjunto cubre el territorio del que se ocupa la Dirección General del Catastro, es decir, toda España salvo el País Vasco y Navarra. <https://www.idee.es/csw-codsi-idee/srv/api/records/ES_SDGC_BU> (consultado el 27.12.2026).
+12. F. Goerlich (Ivie, Instituto Valenciano de Investigaciones Económicas), «Catastro INSPIRE», 12.02.2026: los archivos del catastro se distribuyen en la proyección UTM del huso que corresponde a cada municipio; Navarra y las provincias del País Vasco tienen su propio catastro. <https://www.uv.es/goerlich/Ivie/CatastroINSPIRE.html> (consultado el 27.12.2026).

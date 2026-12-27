@@ -77,12 +77,15 @@ QgsProject.instance().homePath()
 '/Users/<name>/linereach_lena'
 ```
 
-У вас будет свой путь. На Windows он начнётся с буквы диска, на Linux — с `/home/…` (по документации, на нашем компьютере не проверено).
+У каждого будет свой путь. На Windows он начнётся с буквы диска, на Linux — с `/home/…` (по документации, на нашем компьютере не проверено).
 
-Теперь две строки, которые нам ещё не раз понадобятся:
+Теперь две строки, которые нам ещё не раз понадобятся. Набираем их по одной: консоль принимает одну команду за раз, поэтому у каждой строки своя ячейка.
 
 ```python
 scripts_folder = QgsProject.instance().homePath() + '/scripts'
+```
+
+```python
 sys.path.append(scripts_folder)
 ```
 
@@ -312,7 +315,9 @@ print(f"{near_count} of {len(bands)} buildings are closer than 25 m")
 print(band_counts)
 for band_number in range(1, 6):
     print(f"band {band_number} ({core.band_labels[band_number]}): {band_counts.get(band_number, 0)}")
-print(f"{sum(band_counts.values())} buildings in all bands, {len(distances_m)} distances")
+in_bands_count = sum([band_counts.get(band_number, 0) for band_number in range(1, 6)])
+no_band_count = band_counts.get(None, 0)
+print(f"{in_bands_count} buildings in all bands, {no_band_count} without a band, {len(distances_m)} distances")
 
 if segment_min is None:
     print(f"road class {road_class} has no speed in the settings")
@@ -330,6 +335,9 @@ else:
 
 ```python
 scripts_folder = QgsProject.instance().homePath() + '/scripts'
+```
+
+```python
 sys.path.append(scripts_folder)
 ```
 
@@ -359,6 +367,9 @@ import linereach_core
 
 ```python
 from linereach_core import band_for_distance, strip_width
+```
+
+```python
 band_for_distance(24.9)
 ```
 
@@ -390,6 +401,9 @@ ImportError: cannot import name 'band_for_distanse' from 'linereach_core' (…/s
 
 ```python
 import linereach_core as core
+```
+
+```python
 help(core)
 ```
 
@@ -423,13 +437,13 @@ DATA
 
 **Первое следствие.** Скрипт проверки и ядро лежат в одной папке `scripts`, поэтому при запуске скрипта проверки ядро находится само. Две строки со `scripts_folder` в скрипте проверки не нужны: они нужны только в консоли.
 
-**Второе следствие, менее очевидное.** Если в скрипте есть несохранённые изменения, QGIS запускает не наш файл, а его временную копию во временной папке системы [7]. Из той папки ядро не видно. Если в этом сеансе QGIS ядро ещё не подключали, получим:
+**Второе следствие, менее очевидное.** Если в скрипте есть несохранённые изменения, QGIS запускает не наш файл, а его временную копию во временной папке системы [7]. Из той папки ядро не видно. Если в этом сеансе QGIS ядро ещё не подключали и две строки со `scripts_folder` не выполняли, например сразу после запуска QGIS, получим:
 
 ```
 ModuleNotFoundError: No module named 'linereach_core'
 ```
 
-Поэтому порядок всегда один: **сохранить** (**Cmd+S** на macOS, **Ctrl+S** на Windows и Linux), потом **Run Script**.
+В сеансе, где две строки со `scripts_folder` уже выполнены, папка `scripts` есть в `sys.path`, и несохранённый скрипт ядро найдёт. Рассчитывать на это нельзя: в следующем сеансе этих строк не будет. Поэтому порядок всегда один: **сохранить** (**Cmd+S** на macOS, **Ctrl+S** на Windows и Linux), потом **Run Script**.
 
 **Третье, самое коварное: правка ядра.** Представим: скрипт проверки уже запускали, ядро лежит в памяти. Мы поправили в ядре границу `band2_to_m = 25.0` на `25.1` и сохранили ядро. Если бы в скрипте проверки не было строки `reload`, он напечатал бы:
 
@@ -487,7 +501,7 @@ band 2 (very close): 2
 band 3 (close): 1
 band 4 (near): 1
 band 5 (beyond 100 m): 2
-7 buildings in all bands, 7 distances
+7 buildings in all bands, 0 without a band, 7 distances
 tertiary road, 2.4 km at 80 km/h -> 1.8 min
 ```
 
@@ -499,6 +513,9 @@ tertiary road, 2.4 km at 80 km/h -> 1.8 min
 
 ```python
 import linereach_core as core
+```
+
+```python
 core.band_for_distance(24.9)
 ```
 
@@ -547,7 +564,7 @@ core.__name__
 
 **Новый сеанс — две строки.** Работаем с ядром из консоли — сначала `scripts_folder` и `sys.path.append`. Для **Run Script** не нужно.
 
-**Имя модуля — допустимое имя Python.** Строчные буквы, цифры и подчёркивание, первым символом не цифра [4]. Поэтому `check_core.py`, а не `03-07 check core.py`: такой файл нельзя подключить через `import`.
+**Имя модуля — допустимое имя Python.** Имя, которое пишут после `import`, подчиняется правилу имён языка: буквы, цифры и подчёркивание, первым символом не цифра, без пробелов и дефисов [9]. Кроме того, имена модулей принято делать короткими и писать строчными буквами, с подчёркиванием там, где так легче читать [4]. Поэтому `check_core.py`, а не `03-07 check core.py`: такой файл нельзя подключить через `import`.
 
 **Сохранил — запустил.** Несохранённый скрипт QGIS запускает из временной папки, и ядро не находится.
 
@@ -662,7 +679,13 @@ def is_near(band: int | None) -> bool:
 
 ```python
 scripts_folder = QgsProject.instance().homePath() + '/scripts'
+```
+
+```python
 sys.path.append(scripts_folder)
+```
+
+```python
 import linereach_core as core
 ```
 
@@ -680,12 +703,21 @@ AttributeError: module 'linereach_core' has no attribute 'is_near'
 
 ```python
 import importlib
+```
+
+```python
 importlib.reload(core)
-core.is_near(2), core.is_near(3), core.is_near(None)
 ```
 
 ```
 <module 'linereach_core' from '.../scripts/linereach_core.py'>
+```
+
+```python
+core.is_near(2), core.is_near(3), core.is_near(None)
+```
+
+```
 (True, False, False)
 ```
 
@@ -738,3 +770,4 @@ core.parse_voltage('400000;220000')
 6. QGIS, исходный код консоли Python, ветка `release-4_4`, `python/console/console_sci.py`, метод `runFile`: папка скрипта добавляется в `sys.path` на время запуска. <https://github.com/qgis/QGIS/blob/release-4_4/python/console/console_sci.py>
 7. QGIS, `python/console/console_editor.py`, ветка `release-4_4`, методы `runScriptCode` и `createTempFile`: несохранённый скрипт запускается из временного файла. <https://github.com/qgis/QGIS/blob/release-4_4/python/console/console_editor.py>
 8. G. van Rossum, D. Goodger, «PEP 257 — Docstring Conventions»: описание модуля. <https://peps.python.org/pep-0257/>
+9. Python Software Foundation, «The Python Language Reference», Names (identifiers and keywords): из каких знаков состоит имя; The import statement: после `import` стоит имя. <https://docs.python.org/3/reference/lexical_analysis.html#identifiers> ; <https://docs.python.org/3/reference/simple_stmts.html#the-import-statement>

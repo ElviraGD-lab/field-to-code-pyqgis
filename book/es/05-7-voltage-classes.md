@@ -4,7 +4,7 @@ title: "Las clases de tensión en dos mapas"
 
 ## Dónde lo dejamos
 
-Los tres mapas de líneas de Lena están comparados cada uno con cada uno, en seis direcciones. Los que mejor coinciden son la BTN y OpenStreetMap: en el 86,9 % de la longitud de las líneas de la BTN hay una línea de OpenStreetMap a no más de 10 metros, y en sentido contrario, en el 84,4 %. Esta comparación la hace el script de comparación de mapas, `scripts/05_06_compare_lines.py`.
+Los tres mapas de líneas de Lena están comparados cada uno con los otros dos, en seis direcciones. Los que mejor coinciden son la BTN y OpenStreetMap: en el 86,9 % de la longitud de las líneas de la BTN hay una línea de OpenStreetMap a no más de 10 metros, y en sentido contrario, en el 84,4 %. Esta comparación la hace el script de comparación de mapas, `scripts/05_06_compare_lines.py`.
 
 Pero es una sola cifra para todas las líneas a la vez, desde la línea de pueblo sobre postes hasta la línea de transporte de 400 kV. Y son redes distintas: apoyos distintos, anchuras distintas, gente distinta que las dibuja. La coincidencia puede depender mucho de la clase de tensión. Hoy dividimos la comparación por clases.
 
@@ -65,6 +65,22 @@ Hasta qué punto coinciden la BTN y OpenStreetMap dentro de cada clase de tensi�
 
 Para calcularlo, hay que saber en cada punto la clase de su línea. Los puntos de la BTN ya tienen la clase: es el código del campo `tensi_0710`. Los puntos de OpenStreetMap solo tienen el texto de la tensión en voltios. Así que hace falta una traducción: texto → kilovoltios → código de clase de la BTN.
 
+En este camino hay tres sitios donde uno se puede equivocar, y una pieza para cada uno:
+
+1. **Qué cuenta como línea.** En OpenStreetMap se dibujan dentro de las subestaciones conductores que no son líneas eléctricas. Hay que dejarlos fuera de la comparación.
+2. **Varios circuitos.** Si en los apoyos hay dos circuitos, la línea pertenece a la clase de la tensión más alta. La función tiene que tomar el valor mayor, no el primero.
+3. **Un texto ilegible.** Quien mapea puede escribir en `voltage` cualquier cosa. Esos valores hay que encontrarlos y mostrarlos, no perderlos en silencio.
+
+La habilidad nueva de la lección: llevar dos mapas a un mismo idioma de clases y dividir la comparación por clases. El código nuevo está en dos capas: la traducción de la tensión a clase pertenece al núcleo, en Python puro; el reparto de las distancias por clases, a la capa de QGIS, en el script de comparación de mapas.
+
+La comprobación de la lección: la suma de los puntos por clases es igual al número de todos los puntos, y la longitud de cada clase de la BTN calculada con los puntos coincide con la calculada con las propias líneas.
+
+## Datos de partida
+
+No hay datos nuevos: trabajamos con la capa de líneas BTN (edición del 26.06.2026) y la capa de líneas OSM (datos hasta el 13.12.2026) del archivo de líneas, las dos en EPSG:25830. Las atribuciones de las fuentes: «Obra derivada de BTN 2026 CC-BY 4.0 ign.es»; «© OpenStreetMap contributors», <https://www.openstreetmap.org/copyright>.
+
+## La idea de la lección
+
 ```text
 OSM point                      BTN point
 voltage "30000;12000"          tensi_0710 "01"
@@ -76,23 +92,11 @@ voltage "30000;12000"          tensi_0710 "01"
 "01"  ------------------- same language -------------------  "01"
 ```
 
-En este camino hay tres sitios donde uno se puede equivocar, y una pieza para cada uno:
-
-1. **Qué cuenta como línea.** En OpenStreetMap se dibujan dentro de las subestaciones conductores que no son líneas eléctricas. Hay que no tomarlos.
-2. **Varios circuitos.** Si en los apoyos hay dos circuitos, la línea pertenece a la clase de la tensión más alta. La función tiene que tomar el valor mayor, no el primero.
-3. **Un texto ilegible.** Quien mapea puede escribir en `voltage` cualquier cosa. Esos valores hay que encontrarlos y mostrarlos, no perderlos en silencio.
-
-La habilidad nueva de la lección: llevar dos mapas a un mismo idioma de clases y dividir la comparación por clases. El código nuevo está en dos capas: la traducción de la tensión a clase pertenece al núcleo, en Python puro; el reparto de las distancias por clases, a la capa de QGIS, en el script de comparación de mapas.
-
-La comprobación de la lección: la suma de las longitudes por clases es igual a la longitud de todas las líneas, y la longitud de cada clase de la BTN calculada con los puntos coincide con la calculada con las propias líneas.
-
-## Datos de partida
-
-No hay datos nuevos: trabajamos con la capa de líneas BTN (edición del 26.06.2026) y la capa de líneas OSM (datos hasta el 13.12.2026) del archivo de líneas, las dos en EPSG:25830. Las atribuciones de las fuentes: «Obra derivada de BTN 2026 CC-BY 4.0 ign.es»; «© OpenStreetMap contributors», <https://www.openstreetmap.org/copyright>.
+A la izquierda, un punto de OpenStreetMap: el texto de su tensión pasa por dos funciones del núcleo y se convierte en un código de clase. A la derecha, un punto de la BTN: ya tiene el código. Cuando los dos puntos hablan el mismo idioma, las distancias se pueden repartir por clases.
 
 ## Pieza 1. Los conductores de las subestaciones: comprobamos la entrada
 
-En OpenStreetMap, la clave `power=line` puede llevar una precisión, `line`: el valor `busbar` es una barra colectora, y `bay`, una posición, que une el circuito que entra con las barras colectoras [3]. Lo uno y lo otro son conductores dentro de una subestación, no líneas entre apoyos. En el diario de registro del LineReach study anotamos que esos conductores no los tomamos, y que su número lo damos en el informe [5].
+En OpenStreetMap, las líneas con la etiqueta `power=line` pueden llevar además la clave `line`: el valor `busbar` es una barra colectora, y `bay`, una posición, que une el circuito que entra con las barras colectoras [3]. Lo uno y lo otro son conductores dentro de una subestación, no líneas entre apoyos. Para el LineReach study anotamos que esos conductores no los tomamos, y que su número lo damos en el informe [5]. La anotación está en el diario de registro del estudio: es el archivo `docs/OSF-LOG.md` del repositorio de LineReach, y lo llevamos nosotros para nuestro estudio registrado. Quien repite el trabajo con sus propios datos, sin un estudio registrado, no necesita llevarlo.
 
 ¿Dónde buscar esa clave? Las etiquetas que no tienen un campo propio en la capa están en el campo `other_tags` como un solo texto. El script de líneas OSM copió `power` y `voltage` a campos propios, pero en `other_tags` también se quedaron. Miramos una línea:
 
@@ -121,13 +125,13 @@ Ni una. Dos detalles de la línea:
 | `'"line"=>' in texto` | si ese trozo está dentro del texto: `True` o `False` |
 | `(feature["other_tags"] or "")` | si el campo está vacío (`None`), tomamos un texto vacío: a `None` no se le puede preguntar con `in` |
 
-En la capa de líneas OSM de Lena no hay ni barras colectoras ni posiciones, así que la capa no cambia. La herramienta las excluirá en su código para cualquier municipio: donde las haya, su número irá al informe.
+En la capa de líneas OSM de Lena no hay ni barras colectoras ni posiciones: no hay nada que quitar, y la capa no cambia. Conviene recordar que esto es una comprobación de la entrada, no una exclusión ya hecha. No tenemos código que quite esas líneas por su cuenta: el script de líneas OSM no las descarta, y la herramienta calcula con las capas de líneas que se le dan. Por eso, para otro municipio, esta cuenta se repite antes de la comparación. Si no es cero, esas líneas se quitan de la capa, y su número se da en el informe; cómo hacerlo se muestra más abajo, en el apartado sobre los datos propios.
 
-**En pocas palabras:** los conductores de las subestaciones en OpenStreetMap llevan la clave `line`; en Lena hay 0.
+**En pocas palabras:** los conductores de las subestaciones en OpenStreetMap llevan la clave `line`; en Lena hay 0, y en otro municipio esta cuenta se repite antes de la comparación.
 
 ## Pieza 2. Dos circuitos: tomamos el mayor
 
-Conectamos el núcleo. Le mostramos a la consola la carpeta `scripts` e importamos el módulo:
+Importamos el núcleo: le mostramos a la consola la carpeta `scripts` y cargamos el módulo:
 
 ```python
 sys.path.append(QgsProject.instance().homePath() + "/scripts")
@@ -193,7 +197,7 @@ max([int(part) for part in "12000;30000".split(";")])
 "12000;30000" --split(";")--> ["12000", "30000"] --int()--> [12000, 30000] --max--> 30000 --/1000--> 30.0
 ```
 
-Ahora corregimos el propio núcleo. Abrimos `scripts/linereach_core.py` en el editor de la consola (**Open Script…**), buscamos la función `parse_voltage` y la sustituimos entera por la nueva. Justo después escribimos una segunda función, `voltage_class`, de la que hablamos en la pieza 4. En el comentario sobre las fuentes, arriba del archivo, después de la línea sobre la etiqueta `voltage`, añadimos una línea sobre la fuente de las clases. Guardamos el archivo (**Cmd+S**; en Windows y Linux, **Ctrl+S**).
+Ahora corregimos el propio núcleo. Abrimos `scripts/linereach_core.py` en el editor de la consola (**Open Script…**), buscamos la función `parse_voltage` y la sustituimos entera por la nueva. Justo después escribimos una segunda función, `voltage_class`, de la que hablamos en la pieza 4. En el comentario sobre las fuentes, arriba del archivo, después de la línea sobre la etiqueta `voltage`, añadimos una línea sobre la fuente de las clases. Guardamos el archivo (**Cmd+S** en macOS, **Ctrl+S** en Windows y Linux).
 
 ```python
 # Voltage classes: BTN specification, class 0710 L, field TENSI_0710 (IGN).
@@ -301,6 +305,8 @@ for feature in lines_osm.getFeatures():
         except ValueError:
             unreadable.append(voltage_tag)
 ```
+
+El bucle se pega entero en la consola; después de la última línea pulsamos **Enter** otra vez, en una línea vacía.
 
 | Línea | Qué hace |
 |---|---|
@@ -596,7 +602,9 @@ Qué se ve:
 - **Las líneas de transporte de 220 y 400 kV son casi iguales en los dos mapas**: del 98,6 al 99,6 % a 10 metros o menos en los dos sentidos, y las longitudes casi coinciden.
 - **Las que no coinciden son las líneas de menos de 100 kV**: el 78–80 %. Y son más de la mitad de toda la longitud, y son las líneas que pasan junto a los pueblos.
 - **Las líneas de OpenStreetMap sin etiqueta de tensión son las que peor coinciden con la BTN**: el 44,7 %. Más de la mitad de su longitud no está en la BTN. Qué líneas son no se puede decir con las cifras; es una pregunta para comprobar en la ortofoto.
-- **La clase 02 es pequeña**: 4,8 y 2,7 km. Con longitudes así, la proporción cambia con una sola línea, y no conviene leerla como una regularidad.
+- **La clase 02 es pequeña**: 4,8 y 2,7 km. Con longitudes así, la proporción cambia con una sola línea, y no conviene leerla como una tendencia.
+
+Y una salvedad sobre esta tabla. Hemos contado una pareja si cerca hay cualquier línea del otro mapa, sea de la clase que sea. Donde una línea de 30 kV va por el mismo pasillo que una de 400 kV, un punto de la línea de 30 kV de un mapa puede encontrar pareja en la línea de 400 kV del otro, aunque allí no esté su propia línea de 30 kV. Por eso la coincidencia de la clase 01 puede estar sobrestimada. Cuánto, no lo hemos calculado para Lena; cómo comprobarlo se explica más abajo, en el apartado sobre los datos propios.
 
 La cifra general del 86,9 % se formaba con partes muy distintas. Para las líneas de transporte, los mapas son intercambiables; para las de distribución, no. Son cifras exploratorias de Lena: según el plan del LineReach study, no cuentan como prueba [5].
 
@@ -640,7 +648,7 @@ for feature in lines_btn.getFeatures():
 
 Añadimos al script de comparación de mapas, `scripts/05_06_compare_lines.py`, un apartado por clases. Qué cambia:
 
-- **El núcleo está conectado:** `import linereach_core as core`. El script está en la misma carpeta `scripts` que el núcleo, así que la línea con `sys.path` no hace falta en el script.
+- **El núcleo está importado:** `import linereach_core as core`. El script está en la misma carpeta `scripts` que el núcleo, así que la línea con `sys.path` no hace falta en el script.
 - **Dos funciones:** `class_of_tag` y `split_by_class`, iguales que en la consola, con anotaciones de tipo y descripción.
 - **Las clases de los puntos:** el diccionario `codes`, la lista de clases de los puntos de la BTN y de los puntos de OpenStreetMap.
 - **Un apartado nuevo en lo que se imprime:** para BTN → OSM y OSM → BTN, una línea por clase.
@@ -751,7 +759,7 @@ print("share of the length of the first map that has a line of the second map ne
 for key in results:
     shares = [share_within(results[key], limit) for limit in tolerances_m]
     far_km = len([d for d in results[key] if d > max(tolerances_m)]) * step_m / 1000
-    print(f"  {key:14} within 5 m {shares[0]:.1%}   within 10 m {shares[1]:.1%}   beyond 10 m {far_km:.1f} km")
+    print(f"  {key:14} within {tolerances_m[0]} m {shares[0]:.1%}   within {tolerances_m[1]} m {shares[1]:.1%}   beyond {max(tolerances_m)} m {far_km:.1f} km")
 
 print("by voltage class (BTN codes: 01 below 100 kV, 02 100-150 kV, 03 220 kV, 04 400 kV):")
 for name, other in [("BTN", "OSM"), ("OSM", "BTN")]:
@@ -759,20 +767,20 @@ for name, other in [("BTN", "OSM"), ("OSM", "BTN")]:
     for code in sorted(groups):
         shares = [share_within(groups[code], limit) for limit in tolerances_m]
         km = len(groups[code]) * step_m / 1000
-        print(f"  {name} -> {other}  class {code:10} {km:6.1f} km   within 5 m {shares[0]:.1%}   within 10 m {shares[1]:.1%}")
+        print(f"  {name} -> {other}  class {code:10} {km:6.1f} km   within {tolerances_m[0]} m {shares[0]:.1%}   within {tolerances_m[1]} m {shares[1]:.1%}")
 ```
 
 Lo nuevo del script, línea a línea:
 
 | Línea | Qué hace |
 |---|---|
-| `import linereach_core as core` | conectamos el núcleo, que ahora tiene `voltage_class` |
+| `import linereach_core as core` | importamos el núcleo, que ahora tiene `voltage_class` |
 | `def class_of_tag(...) -> str:` | la función recibe el texto de la etiqueta o `None` y siempre responde con un texto |
 | `codes = {"BTN": [...], "OSM": [...]}` | las clases de los puntos de cada mapa, en el orden en que van los puntos |
 | `for name, other in [("BTN", "OSM"), ("OSM", "BTN")]:` | por clases solo calculamos los dos mapas que tienen clases; IDEAS no tiene tensión |
 | `groups = split_by_class(results[...], codes[name])` | las distancias de la dirección que toca, repartidas según la clase de los puntos |
 
-Guardamos (**Cmd+S**) y pulsamos **Run Script**. Al cabo de un rato:
+Guardamos (**Cmd+S** en macOS, **Ctrl+S** en Windows y Linux) y pulsamos **Run Script**. Al cabo de un rato:
 
 ```
 BTN: 57 lines, 221.8 km, 44396 points
@@ -801,7 +809,7 @@ La primera parte es la misma que antes; la segunda es lo que hemos calculado hoy
 
 ## Dato curioso
 
-En los mismos apoyos pueden ir varios circuitos de distinta tensión. OpenStreetMap escribe sus tensiones en una sola etiqueta separadas por punto y coma [4], y en nuestra capa se ve que el número de circuitos quienes mapean lo escriben además en una clave aparte: la línea número 2 tiene en `other_tags` `"circuits"=>"1"`. En la BTN, en cambio, una línea es un código de clase. Por eso «una línea» no siempre es lo mismo en los dos mapas: donde OpenStreetMap tiene la etiqueta `"30000;12000"`, en los apoyos hay dos circuitos, y la línea tiene una sola clase, la de la tensión más alta.
+En los mismos apoyos pueden ir varios circuitos de distinta tensión. OpenStreetMap escribe sus tensiones en una sola etiqueta separadas por punto y coma [4], y en nuestra capa se ve que quienes mapean escriben además el número de circuitos en una clave aparte: la línea número 2 tiene en `other_tags` `"circuits"=>"1"`. En la BTN, en cambio, una línea es un código de clase. Por eso «una línea» no siempre es lo mismo en los dos mapas: donde OpenStreetMap tiene la etiqueta `"30000;12000"`, en los apoyos hay dos circuitos, y la línea tiene una sola clase, la de la tensión más alta.
 
 ## Secretos del programador
 
@@ -826,7 +834,7 @@ En los mismos apoyos pueden ir varios circuitos de distinta tensión. OpenStreet
 
 ## Si algo falla
 
-**Después de corregir el núcleo, `parse_voltage("12000;30000")` sigue respondiendo `12.0`.** La consola trabaja con la versión antigua del módulo. Ejecutamos `import importlib` e `importlib.reload(core)`. Si aun así sale `12.0`, el archivo del núcleo no está guardado: **Cmd+S** en el editor.
+**Después de corregir el núcleo, `parse_voltage("12000;30000")` sigue respondiendo `12.0`.** La consola trabaja con la versión antigua del módulo. Ejecutamos `import importlib` e `importlib.reload(core)`. Si aun así sale `12.0`, el archivo del núcleo no está guardado: lo guardamos en el editor (**Cmd+S** en macOS, **Ctrl+S** en Windows y Linux) y repetimos `importlib.reload(core)`.
 
 **`ValueError: invalid literal for int() with base 10: 'medium'`** al llamar a `core.parse_voltage`. En la etiqueta no hay un número. No es un error del núcleo, sino una señal: esa etiqueta hay que mostrarla en el informe. Llamamos al núcleo dentro de `try` / `except ValueError`, como en la pieza 3.
 
@@ -842,13 +850,29 @@ len(list(zip([1, 2, 3], ["a", "b"])))
 
 El tercer elemento ha desaparecido en silencio. Antes de `zip` comprobamos las longitudes: `len(btn_to_osm), len(btn_codes)`.
 
-## Tus datos
+## Sus datos
 
-El script de comparación de mapas por clases funciona para cualquier municipio, si en el proyecto están las tres capas de líneas. Con sus datos, merece la pena mirar dos cosas.
+El script de comparación de mapas por clases funciona para cualquier municipio, si en el proyecto están las tres capas de líneas. Con sus datos, mire tres cosas.
 
 **Las etiquetas ilegibles.** Ejecute el bucle de la pieza 3 con su capa de líneas OSM. Si la lista `unreadable` no está vacía, son valores que quienes mapean no han escrito según la regla. Conviene abrir cada uno en el mapa de OpenStreetMap y entender qué se quiso decir.
 
 **Las parejas falsas en los pasillos compartidos.** Hemos contado una pareja si cerca hay cualquier línea del otro mapa, sea de la clase que sea. Pero donde una línea de 30 kV va por el mismo pasillo que una de 400 kV, un punto de la línea de 30 kV de un mapa puede encontrar pareja en la línea de 400 kV del otro, aunque allí no esté su propia línea de 30 kV. Así, la coincidencia de la clase 01 sale inflada. Para comprobarlo, cuente una pareja solo si la clase de la línea más cercana coincide con la clase del punto: para eso, el índice se construye por separado con las líneas de cada clase. Si las proporciones casi no cambian, en su territorio hay pocos pasillos compartidos.
+
+**Los conductores de las subestaciones.** Ejecute con su capa de líneas OSM la cuenta de la pieza 1. Si la respuesta no es cero, quite esas líneas antes de la comparación. Lo hace la herramienta `native:extractbyexpression`, la misma con la que el script de líneas OSM selecciona las líneas por sus etiquetas. La condición se lee así: el valor de la clave `line` no es `busbar` ni `bay`; `NOT IN` significa «no está en esta lista», y `coalesce` pone un texto vacío a las líneas que no tienen la clave `line`, para que se queden en la selección:
+
+```python
+without_substations = processing.run("native:extractbyexpression", {"INPUT": lines_osm, "EXPRESSION": """coalesce(hstore_to_map("other_tags")['line'], '') NOT IN ('busbar', 'bay')""", "OUTPUT": "memory:"})["OUTPUT"]
+```
+
+```python
+without_substations.featureCount(), lines_osm.featureCount()
+```
+
+```
+(132, 132)
+```
+
+En Lena los dos números son iguales: no hay nada que quitar. Con sus datos, la diferencia entre ellos es el número de conductores de subestaciones; ese es el número que se da en el informe. La comparación se calcula ya sin ellos: en las celdas de la pieza 5, en lugar de la capa `lines_osm` se toma `without_substations`. Para que el script de comparación de mapas calcule igual, la misma condición se añade a la expresión de selección del script de líneas OSM, junto a la condición sobre `location=underground`.
 
 ## Tres preguntas para pensar
 
@@ -872,7 +896,7 @@ No. Las líneas junto a los pueblos son sobre todo de la clase 01, de menos de 1
 
 ## Tres ejercicios
 
-1. Imprimir, para cada clase de la BTN, la proporción de distancias a OpenStreetMap a 25 metros o menos.
+1. Imprima, para cada clase de la BTN, la proporción de distancias a OpenStreetMap a 25 metros o menos.
 
 :::{dropdown} Respuesta
 ```python
@@ -890,7 +914,7 @@ class 04: within 25 m 100.0%
 En 220 y 400 kV, a 25 metros o menos, todos los puntos encuentran pareja. En la clase 01, incluso a 25 metros, casi una quinta parte de la longitud se queda sin pareja.
 :::
 
-2. Construir un índice espacial de la capa de líneas OSM guardando las geometrías, buscar la línea de OpenStreetMap más cercana al primer punto de la BTN y comparar su clase con la del propio punto.
+2. Construya un índice espacial de la capa de líneas OSM guardando las geometrías, busque la línea de OpenStreetMap más cercana al primer punto de la BTN y compare su clase con la del propio punto.
 
 :::{dropdown} Respuesta
 ```python
@@ -920,7 +944,7 @@ class_of_tag(lines_osm.getFeature(index_osm.nearestNeighbor(first_point.geometry
 La línea de OpenStreetMap más cercana es la número 5, de la clase 01, igual que la línea de la BTN de ese punto.
 :::
 
-3. Contar con un diccionario cuántas líneas de OpenStreetMap hay de cada valor del campo `power`.
+3. Cuente con un diccionario cuántas líneas de OpenStreetMap hay de cada valor del campo `power`.
 
 :::{dropdown} Respuesta
 ```python
@@ -947,5 +971,5 @@ power_counts
 2. QGIS User Guide 4.4, Processing algorithms, Vector geometry: Points along geometry. <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectorgeometry.html> (consultado el 17.12.2026).
 3. OpenStreetMap Wiki, «Key:line»: `line=busbar`, `line=bay`. <https://wiki.openstreetmap.org/wiki/Key:line> (consultado el 17.12.2026).
 4. OpenStreetMap Wiki, «Key:voltage»: voltios, varios valores separados por punto y coma, el mayor primero. <https://wiki.openstreetmap.org/wiki/Key:voltage> (consultado el 14.12.2026).
-5. LineReach study, registro en OSF: plan de análisis, apartados 8.3, 10 y 11; diario de registro, anotación sobre la exclusión de `line=busbar` y `line=bay`. <https://doi.org/10.17605/OSF.IO/2CF6X> ; <https://github.com/ElviraGD-lab/linereach/blob/main/docs/OSF-LOG.md>
-6. Las respuestas del código las obtuvimos el 17.12.2026 en QGIS 4.4.0 (macOS) con las capas del archivo de líneas: la BTN de la edición del 26.06.2026 y la descarga de OpenStreetMap con datos hasta el 13.12.2026.
+5. LineReach study, registro en OSF (lleva fecha de 7 de diciembre de 2026): plan de análisis, apartados 8.3, 10 y 11; diario de registro `docs/OSF-LOG.md` del repositorio de LineReach, anotación del 16 de diciembre de 2026 sobre la exclusión de `line=busbar` y `line=bay`. <https://doi.org/10.17605/OSF.IO/2CF6X> ; <https://github.com/ElviraGD-lab/linereach/blob/main/docs/OSF-LOG.md>
+6. Las respuestas del código las obtuvimos el 17.12.2026 en QGIS 4.4.0 (macOS) con las capas del archivo de líneas: la BTN de la edición del 26.06.2026 y el extracto de OpenStreetMap con datos hasta el 13.12.2026. Las celdas añadidas después se ejecutaron allí mismo el 27.12.2026.

@@ -24,6 +24,8 @@ LineReach answers the question: which residential buildings stand close to overh
 
 The code of the lesson belongs to the QGIS layer: the graph is built by a QGIS library, and our rules (which service, which margin, which stations at night) come from the fire stations table and from the settings of the script.
 
+In the tool folder `linereach` one document changes today: the assumptions `docs/ASSUMPTIONS.md`.
+
 ## Preparation
 
 There is no need to restart QGIS: the core does not change today. We open the project `linereach_lena.qgz` and the Python console.
@@ -51,9 +53,9 @@ for name, file_name in [("roads", "roads.gpkg"), ("boundary", "boundary.gpkg")]:
 
 ```
 
-After the second line of the loop we press **Enter** once more, on an empty line. If there is no file `roads.gpkg`, we first run the roads script `08_01_roads.py`, and if there is no `boundary.gpkg`, the zones script `04_04_zones.py`.
+After the last line of the loop we press **Enter** once more, on an empty line. If there is no file `roads.gpkg`, we first run the roads script `08_01_roads.py`, and if there is no `boundary.gpkg`, the zones script `04_04_zones.py`.
 
-The network analysis library does not load into the console by itself. We take five classes from it:
+The console already knows the classes of the network analysis library: at start-up it imports the whole module `qgis.analysis`. We run the import line all the same: in the script it is required, and it shows which five classes we need today:
 
 ```python
 from qgis.analysis import QgsGraph, QgsGraphAnalyzer, QgsGraphBuilder, QgsNetworkSpeedStrategy, QgsVectorLayerDirector
@@ -61,7 +63,7 @@ from qgis.analysis import QgsGraph, QgsGraphAnalyzer, QgsGraphBuilder, QgsNetwor
 
 What each one does, we see as the lesson goes on.
 
-The answers in this lesson are ours [5].
+The answers in this lesson are ours [6].
 
 ## What we want to know
 
@@ -153,7 +155,7 @@ for x, y in [(0, 0), (2, 0), (1, 1), (3, 1)]:
 
 ```
 
-`addVertex` adds a node and returns its number. We put the number into the name `vertex`, otherwise the console would print it at each step of the loop.
+After the line of the loop we press **Enter** once more, on an empty line: that is how the console knows the loop has ended. `addVertex` adds a node and returns its number. We put the number into the name `vertex`, otherwise the console would print it at each step of the loop.
 
 ```python
 for start, end, minutes in [(0, 1, 5), (0, 2, 2), (2, 1, 2), (1, 3, 4), (2, 3, 7)]:
@@ -216,7 +218,7 @@ D (node 3) was reached from B (node 1), and B from C (node 2). Going back like t
 
 There is no need to build the road graph by hand, edge by edge: three classes of the library do it [2].
 
-The **director** `QgsVectorLayerDirector` reads a line layer and decides how each line can be driven. For this it needs a direction field and three values: what means "in the direction of the line", "against it" and "both ways". For us this is the field `oneway` with the OpenStreetMap values: `yes`, only in the direction in which the line is drawn; `-1`, only against it; `no`, both ways [3]. The last parameter says what to do if the value is empty: `DirectionBoth`, both ways. That is how it is in OpenStreetMap: a road without the `oneway` tag is two-way [3].
+The **director** `QgsVectorLayerDirector` reads a line layer and decides how each line can be driven. For this it needs a direction field and three values: the ones that mean "in the direction of the line", "against it" and "both ways". For us this is the field `oneway` with the OpenStreetMap values: `yes`, only in the direction in which the line is drawn; `-1`, only against it; `no`, both ways [3]. The last parameter says what to do if the value is empty: `DirectionBoth`, both ways. In OpenStreetMap the `oneway` tag is put where traffic may go in one direction only, so a road without it is usually two-way. We recorded the exceptions when we made the roads layer: on a motorway (`highway=motorway`) and on a roundabout (`junction=roundabout`) one-way traffic is implied, and the `oneway` tag is optional there [3]. The director looks only at the field `oneway`: it reads neither the road class nor the `junction` tag. So a motorway or a roundabout without the `oneway` tag counts as two-way in our graph. This can only make a time shorter: the graph gains an extra permitted path and loses none. For a lower bound on the time, that is an error on the safe side.
 
 ```python
 roads = project.mapLayersByName("roads")[0]
@@ -230,7 +232,7 @@ director = QgsVectorLayerDirector(roads, roads.fields().indexOf("oneway"), "yes"
 
 One segment in the layer has the value `reversible`: its direction is changed according to a timetable. It is not `yes`, not `-1` and not `no`; the director treats such a segment as two-way, like an empty one. On one segment in the 20 km zone this does not noticeably affect the result, and we keep it in mind.
 
-The **strategy** says what counts as the cost of an edge. `QgsNetworkSpeedStrategy` calculates time: it divides the length of the edge by the speed from a field [2]. Our speed is in km/h, and the length in metres. To get seconds, we convert the speed into metres per second: 1 km/h = 1000 m in 3600 seconds. This factor, `1000 / 3600`, is the third parameter. The second, `0`, is the speed if the field is empty; there are no empty speeds in the roads layer, as we checked when we made it.
+The **strategy** says what counts as the cost of an edge. `QgsNetworkSpeedStrategy` calculates time: it divides the length of the edge by the speed from a field [2]. Our speed is in km/h, and the length in metres. To get seconds, we convert the speed into metres per second: 1 km/h = 1000 m in 3600 seconds. This factor, `1000 / 3600`, is the third parameter. The second, `0`, is the speed if the field is empty; there are no empty speeds in the roads layer: the roads script would have stopped if even one road had no speed.
 
 ```python
 director.addStrategy(QgsNetworkSpeedStrategy(roads.fields().indexOf("speed_kmh"), 0, 1000 / 3600))
@@ -290,6 +292,14 @@ round(tied[0].distance(mieres), 1)
 
 The point of the station is tied to the road 18.1 m from the station itself. These 18 metres from the station gates to the road are not part of the calculation: a couple of seconds, which we do not count.
 
+**We record it in the assumptions.** The graph is built, and it follows one-way traffic. But the tool's assumptions still say that there are no such rules yet. In VS Code we open the tool folder `linereach`, the file `docs/ASSUMPTIONS.md`, and in section A6 we remove the words `no one-way rules yet, `, together with the comma and the space after it. At the top of the file we raise the version number and put the date. We save (**Cmd+S** on macOS, **Ctrl+S** on Windows and Linux) and record the change in the history: the git working cycle in the VS Code terminal. First `git status` and `git diff`, then:
+
+```
+git add docs/ASSUMPTIONS.md
+git commit -m "Assumption A6: one-way roads are followed"
+git push
+```
+
 **In short:** the director reads the layer and the direction of traffic, the strategy makes seconds the cost of an edge, the graph builder assembles the graph; the stations are tied to the nearest road while the graph is built.
 
 ## Building block 3. Time from one station
@@ -340,7 +350,7 @@ The nearest node is 263 m from the centre of Lena, and from Mieres it takes 20.6
 
 ## Building block 4. The nearest of several stations
 
-**The nearest is the fastest.** For each node we need not Mieres but whichever station can reach it fastest. The rule is simple: we run `dijkstra` from each station and, for each node, take the smallest time. As in the small example: if there were two stations, at A and at D, the time to B would be the smaller of "4 from A" and "4 from D".
+**The nearest is the fastest.** For each node we need not Mieres but whichever station can reach it fastest. The rule is simple: we run `dijkstra` from each station and, for each node, take the smallest time. As in the small example: if there were two stations, at A and at D, the time to C would be the smaller of "2 from A" and "6 from D" (from D it is faster through B: 4 + 2), that is 2, and the nearest station for C would be the one at A.
 
 **Day and night.** By day all the stations work; at night only the round-the-clock ones. So the night time follows the same rule, but the smallest time is taken only from the round-the-clock stations. There is no need to run `dijkstra` again: the times from each station have already been calculated, and only the set of stations we choose from changes.
 
@@ -510,7 +520,7 @@ saved: roads.gpkg, layer road_times
 added to the project: road_times, 288825 features, EPSG:25830
 ```
 
-By day and by night, the same three stations. The graph has one node and two edges more than when we tied Mieres alone: one of the two new points fell on an edge and split it, which gives a new node and two new edges, since a two-way piece of road is two edges; the other fell exactly on an existing node, and the graph did not grow from it. All three stations are tied to roads 18–22 m from the stations themselves. A road leads to 288,825 nodes, and to 5516 none does. Inside Lena there are 36,413 nodes, and the longest path to a node in Lena is 42.9 minutes.
+By day and by night, the same three stations. The graph has one node and two edges more than when we tied Mieres alone. A point that falls on an edge splits it: that gives a new node and two new edges, since a two-way piece of road is two edges. There are two new points, and only one node has been added; so one of them split an edge, and the other fell exactly on an existing node, and the graph did not grow from it. All three stations are tied to roads 18–22 m from the stations themselves. A road leads to 288,825 nodes, and to 5516 none does. Inside Lena there are 36,413 nodes, and the longest path to a node in Lena is 42.9 minutes.
 
 Which station is nearest for the nodes of Lena? The script left the list `inside` in the console: the nodes inside the municipality:
 
@@ -604,7 +614,7 @@ while tree[node] != -1:
 
 ```
 
-`while` means "as long as": the loop repeats as long as the condition holds. As long as the node has an incoming edge (not −1), we put that edge into the list and move to the node it came from. The node of the station has no incoming edge, and the loop ends.
+After the last line we again press **Enter** on an empty line. `while` means "as long as": the loop repeats as long as the condition holds. As long as the node has an incoming edge (not −1), we put that edge into the list and move to the node it came from. The node of the station has no incoming edge, and the loop ends.
 
 ```python
 len(route_edges)
@@ -634,7 +644,7 @@ round(route.length() / 1000, 2), round(route.length() / 1000 / (cost[end] / 3600
 (38.14, 53.3)
 ```
 
-38.14 km in 42.9 minutes is an average of 53.3 km/h: part of the way on highways at 80–90, part on village roads and unpaved tracks. Plausible.
+38.14 km in 42.9 minutes is an average of 53.3 km/h: part of the way on main roads at 80–90, part on village roads and unpaved tracks. Plausible.
 
 **Minutes by hand.** We go through the roads layer and, for each road the route crosses, take the shared piece: we divide the length of the piece by the speed of that road and convert it into minutes.
 
@@ -665,7 +675,23 @@ round(shared_km, 2), round(by_hand, 2)
 (38.12, 42.85)
 ```
 
-By hand, 42.85 minutes; from the graph, 42.90. The difference is 0.05 minutes, three seconds. Where does it come from? The shared pieces of the roads and the route came to 38.12 km, while the route itself is 38.14 km: at the joins between roads `intersection` loses a few metres, about twenty over the whole path. Twenty metres at 30–80 km/h is a second or two. The rest is in the small details of how the graph and we measure length: the graph adds up the lengths of its edges, and we add up the lengths of the shared pieces. The difference lies in the way of measuring, not in the time calculation: the graph and the count by hand applied the "length / speed" rule in the same way, and the result agreed to within three seconds over 43 minutes.
+By hand, 42.85 minutes; from the graph, 42.90. The difference is 0.05 minutes, three seconds. Where does it come from? The graph and we measure length differently, and there are two reasons.
+
+The first. The shared pieces of the roads and the route came to 38.12 km, while the route itself is 38.14 km: `intersection` does not find the shared part of two lines to the metre everywhere, and over the whole path it loses about twenty metres. Twenty metres is anything from one second on a main road, where we count 80–90 km/h, to three and a half seconds on an access road of the class `service`, where we count 20 km/h. The count by hand is short by that much.
+
+The second reason pulls the other way. The graph builder measures each edge not on the plane of the map but on the ellipsoid: `QgsGraphBuilder` has the parameter `ellipsoidID` for this, and by default it is `"WGS84"` [5]. `length()` and `intersection`, by contrast, calculate on the UTM plane, which is slightly stretched in Lena: when we measured the length of the BTN lines, it came to 221.85 km on the plane and 221.79 km on the ellipsoid, a difference of 0.03%. For our route of 38 km that is about ten metres, and for 43 minutes less than a second. We check: we ask the builder which ellipsoid it measured on and by how many metres the route is longer on the plane than by its measure. The script left the builder in the console under the name `builder`; its measuring tool, `distanceArea()`, is the `QgsDistanceArea` we already know:
+
+```python
+builder.distanceArea().ellipsoid(), round(route.length() - builder.distanceArea().measureLength(route), 1)
+```
+
+```
+('WGS84', 8.6)
+```
+
+The first item of the answer is the ellipsoid; the second is the metres: that is how much longer the route is on the plane than on the ellipsoid. The graph calculated the time from the smaller length, so its time is slightly smaller than it would be with the length on the plane.
+
+Both reasons lie in the way length is measured, and both amount to seconds. The graph and the count by hand applied the "length / speed" rule in the same way, and the result agreed to within three seconds over 43 minutes.
 
 We show the route on the map as a temporary layer:
 
@@ -737,8 +763,6 @@ The algorithm that found almost three hundred thousand paths today was invented 
 
 ## If something goes wrong
 
-**`NameError: name 'QgsGraph' is not defined`** (or another class from the list): the console entry `from qgis.analysis import …` was not run. The network analysis library does not load into the console by itself.
-
 **`ValueError: the layer roads has no field oneway`**: the roads layer was made by an old version of the roads script, without the one-way tag. We remove the layer `roads` from the project, move `output/roads.gpkg` into the folder `archive` and run the roads script again.
 
 **All the times are `inf`, or almost all the nodes are unreachable**: the station is tied to a bit of road not connected to the network, or the speed field has zeros. We look at which road the point of the station is tied to (`tied`), and check the field `speed_kmh` of the roads layer.
@@ -799,6 +823,7 @@ The lower limit belongs to the band: 25.0 m is the start of the third. `core.ban
 
 1. Dijkstra E. W. A note on two problems in connexion with graphs. Numerische Mathematik, 1959, vol. 1, pp. 269–271. <https://doi.org/10.1007/BF01386390>
 2. PyQGIS Developer Cookbook, Network analysis library: `QgsVectorLayerDirector`, strategies (`QgsNetworkSpeedStrategy`: speed field, default speed, conversion factor), `QgsGraphBuilder`, tying points in `makeGraph`, `QgsGraphAnalyzer.dijkstra` (shortest-path tree, −1 where there is no incoming edge, DOUBLE_MAX for unreachable nodes). <https://docs.qgis.org/latest/en/docs/pyqgis_developer_cookbook/network_analysis.html>
-3. OpenStreetMap Wiki, Key:oneway: `yes`, `-1`, `no`, `reversible`; a road without the tag is two-way. <https://wiki.openstreetmap.org/wiki/Key:oneway>
+3. OpenStreetMap Wiki, Key:oneway: the values `yes`, `-1`, `no`, `reversible`; section "Implied oneway restriction": `junction=roundabout` and `highway=motorway` imply `oneway=yes`, and the tag is optional on them; read on 27.12.2026. <https://wiki.openstreetmap.org/wiki/Key:oneway>
 4. Frana P. L., Misa T. J. An interview with Edsger W. Dijkstra. Communications of the ACM, 2010, vol. 53, no. 8, pp. 41–47. <https://doi.org/10.1145/1787234.1787249>
-5. The answers were obtained by us on 26.12.2026: the console and the script in QGIS 4.4.0 (macOS).
+5. QGIS, source code of the network analysis library, branch `release-4_4`, file `src/analysis/network/qgsgraphbuilderinterface.h`: the parameter `ellipsoidID`, the ellipsoid for edge measurement, is `"WGS84"` by default; read on 27.12.2026. <https://github.com/qgis/QGIS/blob/release-4_4/src/analysis/network/qgsgraphbuilderinterface.h>
+6. The answers were obtained by us on 26.12.2026: the console and the script in QGIS 4.4.0 (macOS). The cells added later were run in the same place on 27.12.2026.

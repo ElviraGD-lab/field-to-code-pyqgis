@@ -19,6 +19,9 @@ margin_mm = 10
 title_text = "Lena: residential buildings by distance to the nearest power line"
 map_top_mm = 20
 map_height_mm = 180
+legend_below_map_mm = 4                  # from the bottom edge of the map down to the legend,
+scale_bar_below_map_mm = 52              # to the scale bar
+credits_below_map_mm = 70                # and to the attributions
 map_layers = ["buildings_points", "lines_btn", "lines_osm", "lines_ideas", "boundary"]  # the first is drawn on top
 line_colours = {"lines_btn": "#1f78b4", "lines_osm": "#33a02c", "lines_ideas": "#6a3d9a"}
 legend_names = {
@@ -36,7 +39,8 @@ credit_lines = [
     "© OpenStreetMap contributors, https://www.openstreetmap.org/copyright",
     "Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 "
     "(Líneas eléctricas, Mapa Topográfico de Asturias 1:5.000, vuelo 2003)",
-    "límites municipales: Instituto Geográfico Nacional (IGN)",
+    "Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 "
+    "(Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN)",
 ]
 target_crs = "EPSG:25830"                # ETRS89 / UTM zone 30N, metres
 
@@ -114,7 +118,7 @@ for layer in layers:
 legend.setTitle("")
 legend.setColumnCount(2)
 layout.addLayoutItem(legend)
-legend.attemptMove(QgsLayoutPoint(margin_mm, map_top_mm + map_height_mm + 4))
+legend.attemptMove(QgsLayoutPoint(margin_mm, map_top_mm + map_height_mm + legend_below_map_mm))
 
 scale_bar = QgsLayoutItemScaleBar(layout)
 scale_bar.setStyle("Single Box")
@@ -125,7 +129,7 @@ scale_bar.setNumberOfSegments(segments)
 scale_bar.setNumberOfSegmentsLeft(0)
 scale_bar.setUnitLabel("km")
 layout.addLayoutItem(scale_bar)
-scale_bar.attemptMove(QgsLayoutPoint(margin_mm, map_top_mm + map_height_mm + 52))
+scale_bar.attemptMove(QgsLayoutPoint(margin_mm, map_top_mm + map_height_mm + scale_bar_below_map_mm))
 
 credits = QgsLayoutItemLabel(layout)
 credits.setText("\n".join(credit_lines))
@@ -133,7 +137,7 @@ credits_format = credits.textFormat()
 credits_format.setSize(7)                # points
 credits.setTextFormat(credits_format)
 layout.addLayoutItem(credits)
-credits.attemptMove(QgsLayoutPoint(margin_mm, map_top_mm + map_height_mm + 70))
+credits.attemptMove(QgsLayoutPoint(margin_mm, map_top_mm + map_height_mm + credits_below_map_mm))
 credits.adjustSizeToText()
 manager.addLayout(layout)
 

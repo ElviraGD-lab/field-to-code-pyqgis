@@ -9,11 +9,11 @@ Every residential building in Lena now has a distance to the nearest line. The d
 The tool's specification lists the results the tool delivers. Two of them are results of the first version [1]:
 
 - **result 1**: the residential buildings with their distance, distance band and number of dwellings (travel time will be added later);
-- **result 3**: a table by sub-area of the municipality, for us by parish.
+- **result 3**: a table by sub-area of the municipality, for us by parish. In the specification it has two forms, GeoPackage and CSV; for now it is a CSV file, and the GeoPackage layer with the same totals will come later.
 
 The buildings already have their distance. Two things are missing. The first is the band: in the specification the houses are grouped not by metres but into five distance bands, because the error in the position of a line on a map is a matter of metres. The second is the table itself, and a table that can be published. The layer with every house stays with whoever runs the tool; only totals by territory go out, and totals that rest on fewer than five residential buildings are not shown [1, 2].
 
-Today we give every building its band, build the table "parish × band" and hide numbers in it so that they can be neither read nor worked out.
+Today we give every building its band, build the table "parish × band" and hide numbers in it so that they can be neither read nor obtained by subtraction from the total of a row or a column.
 
 Files and layers of the lesson. Three names are new, and that is what we will call them for the rest of the book:
 
@@ -60,7 +60,7 @@ The diagram reads like this. Two branches come out of the tool.
 
 The left branch is the bands layer, result 1. It holds every residential building: where it stands, how many dwellings it has, how many metres it is from the line, which distance band it is in, which map the nearest line comes from and what voltage class that line is. Nothing in it is hidden. This layer stays with whoever runs the tool: the fire service and 112, the distribution company, the municipality. They are the ones who will act, and they need every house. The tool's specification says exactly this: the fire service and 112 work at the level of buildings, the distribution company at the level of line sections [1].
 
-The right branch is the table by parish, result 3. This is what goes out: into the book, onto the website, into the paper, into open tables, that is, to anyone. Here the numbers that rest on fewer than five residential buildings are not shown.
+The right branch is the table by parish, result 3. This is what goes out: into the book, onto the website, into the paper, into open tables, that is, to anyone. Here the numbers that rest on fewer than five residential buildings are not shown. In the specification the recipient of result 3 is the municipality: it is the one that needs totals by sub-area [1]. But a table with the small numbers hidden is also fit for open publication, so in the diagram its recipient is wider.
 
 Why can everything not go out? There are three reasons.
 
@@ -70,7 +70,7 @@ The second is the study's commitment. The plan, registered before any calculatio
 
 The third is the security of the network. An open, detailed map of "here houses stand under the lines" is useful not only to rescuers. That is why the same plan states that the study does not draw up a ranking of network assets by vulnerability [2].
 
-The public still keeps the main thing: the scale. How many dwellings in Lena stand near lines, and in which parishes there are many of them. The public does not see addresses. Addresses are seen by those who will act.
+The public still keeps the main thing, the scale of the problem: how many dwellings in Lena stand near lines, and in which parishes there are many of them. The public does not see addresses. Addresses are seen by those who will act.
 
 ## Preparation: two layers and the core
 
@@ -170,7 +170,7 @@ Step by step:
 5. **Which numbers cannot be published.** The small ones, and those that can be worked out by subtraction from the public totals.
 6. **The rule goes into the core.** A new core function decides which cells to hide.
 
-The new skill of the lesson is a table for publication in which the small numbers are hidden so that they cannot be recovered from what is published next to them. The rule for which cells to hide is a calculation without a map, so it goes into the core. The QGIS layer does what needs a map: it finds the parish of every building.
+The new skill of the lesson is a table for publication in which the small numbers are hidden so that they cannot be obtained by subtraction from the total of their row or column. The rule for which cells to hide is a calculation without a map, so it goes into the core. The QGIS layer does what needs a map: it finds the parish of every building.
 
 The check of the lesson: another QGIS tool, `native:statisticsbycategories`, counts the buildings and dwellings by band in its own way, and the sums by parish are compared with the totals of the parishes layer.
 
@@ -233,7 +233,7 @@ first["distance_m"], first["numberOfDwellings"]
 (15.7, 2)
 ```
 
-15.7 metres, two dwellings. The core function `band_for_distance` answers with its band: it receives a distance and the list of bands and answers with the band number:
+15.7 metres, two dwellings. The core function `band_for_distance` gives its band: it receives a distance and the list of bands and answers with the band number:
 
 ```python
 core.band_for_distance(first["distance_m"], bands)
@@ -340,7 +340,7 @@ len([f for f in with_parish.getFeatures() if f["code"] is None])
 2
 ```
 
-Two. These are the two residential buildings of the Lena cadastre that stand outside the boundary of the municipality: outside the boundary there are no parishes of Lena. We do not lose them; we count them as a separate row of the table, "outside every parish".
+Two. These are the two residential buildings of the Lena cadastre that stand outside the boundary of the municipality: outside the boundary there are no parishes of Lena. We do not lose them; we count them as a separate row of the table, "outside every parish". We do name the number of buildings in this row, two: without it the buildings in the table would not add up to the buildings in the layer. Its dwellings, however, will not appear in the table: the row rests on fewer than five residential buildings, and the rule of the specification applies to it as to any cell.
 
 **In short:** `native:joinattributesbylocation` with `METHOD: 2` gives every building exactly one parish; the 2 buildings outside the boundary are left without a parish and go into a separate row.
 
@@ -373,7 +373,7 @@ An empty dictionary:
 cells = {}
 ```
 
-And a loop over the buildings with their parish. This is one console entry of four lines; after the last line, an empty line (**Enter** once more):
+And a loop over the buildings with their parish. This is one console entry of four lines; after the last line we press **Enter** once more, on the empty line:
 
 ```python
 for f in with_parish.getFeatures():
@@ -517,7 +517,7 @@ parish        [ ? ]   shown   shown   shown   shown       shown
                 |   total - shown cells = the hidden cell
 ```
 
-The way out: in such a row, hide one more cell. Then subtraction gives the sum of the two hidden cells, and they cannot be told apart. We take the smallest of the shown cells in the row: it costs the least information. But the newly hidden cell also lies in its column, and that column may now have exactly one hidden cell. So we repeat the check over all the rows and columns until no row and no column is left with a single hidden cell.
+The way out: in such a row, hide one more cell. Then subtraction from the row total gives only the sum of the two hidden cells, not each of them. We take the smallest of the shown cells in the row: it costs the least information. But the newly hidden cell also lies in its column, and that column may now have exactly one hidden cell. So we repeat the check over all the rows and columns until no row and no column is left with a single hidden cell.
 
 **In short:** we hide every cell with fewer than five buildings, empty ones too; and as long as a row or column has exactly one hidden cell, it can be worked out from the public total, and one more cell has to be hidden.
 
@@ -663,7 +663,7 @@ len([key for key in hidden if cells.get(key, [0, 0])[0] < 5])
 43
 ```
 
-43, the same 24 small and 19 empty ones. Another 12 cells are hidden by the second step, so that the hidden ones cannot be worked out.
+43, the same 24 small and 19 empty ones. Another 12 cells are hidden by the second step, so that the hidden ones cannot be obtained by subtraction from the total of a row or a column.
 
 What happened to Cabezón?
 
@@ -998,7 +998,7 @@ import csv
 table_file = Path(QgsProject.instance().homePath()) / "output" / "table_by_parish.csv"
 ```
 
-`csv.DictReader` reads the lines of a file as dictionaries, with the names from the first line as keys. One console entry of two lines, then an empty line:
+`csv.DictReader` reads the lines of a file as dictionaries, with the names from the first line as keys. One console entry of two lines; after the last line we press **Enter** once more, on the empty line:
 
 ```python
 with open(table_file, encoding="utf-8", newline="") as f:
@@ -1035,7 +1035,7 @@ As in the console. Which parishes are shown in band 1, right next to the lines?
 ['CAMPUMANES', 'POLA, LA']
 ```
 
-Only two, Campumanes and La Pola. In the other parishes there are fewer than five residential buildings right next to the lines, or none at all, or the cell had to be hidden by the second step.
+Only two, Campumanes and La Pola. In the other parishes there are fewer than five residential buildings right next to the lines, or none at all.
 
 The rows of La Pola:
 
@@ -1057,7 +1057,7 @@ And Cabezón:
 [('1', '', '', 'yes'), ('2', '', '', 'yes'), ('3', '9', '9', 'no'), ('4', '27', '26', 'no'), ('5', '', '', 'yes')]
 ```
 
-Three cells of Cabezón are empty. From the parish total, 57 dwellings, subtraction now gives only the sum of the three hidden cells, and they cannot be told apart. In band 4 there are fewer dwellings than buildings: some residential buildings of the cadastre have no dwellings.
+Three cells of Cabezón are empty. From the parish total, 57 dwellings, subtraction now gives only the sum of the three hidden cells, not each of them. In band 4 there are fewer dwellings than buildings: some residential buildings of the cadastre have no dwellings.
 
 **Parish sums against the parishes layer.** For each parish we add up the dwellings of its five cells and compare them with the total `sum` of the parishes layer; the list will contain the parishes where they differ:
 
@@ -1082,7 +1082,7 @@ parish_code,parish,band,band_label,buildings,dwellings,hidden
 
 ## Recording the rule in the specification
 
-The second step of the rule is new in the tool, and it has to be recorded in the specification: the specification is the only description of what the tool does. We open the tool folder `linereach` in VS Code, the file `docs/SPEC.md`, section `7. Privacy`. After the sentence that is there, we add:
+The second step of the rule is new in the tool, and it has to be recorded in the specification: the specification is the only description of what the tool does. We open the tool folder `linereach` in VS Code, the file `docs/SPEC.md`, section `7. Privacy`. After the text that is there, we add:
 
 ```markdown
 If a table is published together with its totals, more cells are hidden: while a row or a column has exactly one hidden cell, the shown cell with the fewest buildings in it is hidden too, so that no hidden number can be found by subtraction.
@@ -1090,10 +1090,10 @@ If a table is published together with its totals, more cells are hidden: while a
 
 At the top of the file we raise the version number and put the date.
 
-The rule concerns the study too: its plan says that no value is published for a cell or sub-area with fewer than five buildings [2]. That stays in force, and the second step only makes the rule stricter. Such clarifications are written into the study's registration log, dated the day they are made:
+The rule concerns the study too: its plan says that no value is published for a cell or sub-area with fewer than five buildings [2]. That stays in force, and the second step only makes the rule stricter. Such clarifications are written into the study's registration log, the file `docs/OSF-LOG.md` in the LineReach repository [7], dated the day they are made. We keep this log, for the registered LineReach study; anyone repeating the work on other data without a registered study does not need to keep one. Our entry:
 
 ```markdown
-- <date>. NOTE (privacy, section 15). Tables by sub-area are published together with their totals, so besides the cells with fewer than 5 residential buildings, more cells are hidden: while a row or a column has exactly one hidden cell, the shown cell with the fewest buildings in it is hidden too, so that no hidden number can be found by subtraction. The registered rule holds; this makes it stricter. To be stated in the update of the registration.
+- 20 December 2026. NOTE (privacy, section 15). Tables by sub-area are published together with their totals, so besides the cells with fewer than 5 residential buildings, more cells are hidden: while a row or a column has exactly one hidden cell, the shown cell with the fewest buildings in it is hidden too, so that no hidden number can be found by subtraction. The registered rule holds; this makes it stricter. To be stated in the update of the registration.
 ```
 
 We record the change to the specification in the history. In the VS Code terminal:
@@ -1120,9 +1120,9 @@ git push
 
 ## Did you know
 
-Statistical offices hide small numbers in tables in exactly the same way, and their steps have the same names as ours. Hiding the risky cells is primary suppression. Hiding additional cells, so that the risky ones cannot be worked out from the totals, is secondary suppression. The European statistical offices have gathered these methods into a common handbook [5]. It also explains why the second step exists: additional cells are hidden so that the risky ones cannot be derived by subtraction from the published totals. Our parish and band totals are public, so we need it.
+Statistical offices hide small numbers in tables by the same scheme, in two steps, and their steps have the same names as ours. Hiding the risky cells is primary suppression. Hiding additional cells, so that the risky ones cannot be worked out from the totals, is secondary suppression. The European statistical offices have gathered these methods into a common handbook [5]. It also explains why the second step exists: additional cells are hidden so that the risky ones cannot be derived by subtraction from the published totals. Our parish and band totals are public, so we need it.
 
-Our second step is the simplest variant: it looks at each row and each column separately. Offices with bigger and more complex tables use programs that choose the additional cells so as to lose as little information as possible. For a 25 × 5 table the simple rule is enough, and its check is in the script itself: no row and no column is left with a single hidden cell.
+Our second step is the simplest variant: it looks at each row and each column separately. So it promises exactly that much: a hidden number cannot be obtained by subtraction from the total of a single row or a single column. The script itself checks this: no row and no column is left with a single hidden cell. Against a calculation that uses several totals at once, adding and subtracting row and column totals together, this rule gives no guarantee. Nor does it cover one simple case: if subtraction gives zero as the sum of the hidden cells of a row, all of them are clearly empty. Statistical offices use programs for this, τ-ARGUS for example: they choose the additional cells with all the totals of the table in view, and so as to lose as little information as possible [5]. The same handbook describes how a protected table is checked: for every hidden cell, all the totals are used to calculate the limits between which its value lies. Our script has no such full check; a table that an office or a company is going to publish is worth putting through such a program.
 
 ## Programmer's secrets
 
@@ -1159,7 +1159,7 @@ Our second step is the simplest variant: it looks at each row and each column se
 
 ## Your data
 
-The table script works for any municipality that has a distances layer and a layer of sub-areas with the fields `code` and `topo_ofi`. On other data we look at three things.
+The table script works for any municipality that has a distances layer and a layer of sub-areas named `parishes` with the fields `code` and `topo_ofi`. On other data we look at three things.
 
 **How many cells are hidden.** If most of the table is hidden, the sub-areas are too small for five bands. Then the table for those sub-areas is better given with fewer bands, leaving the fine detail to the buildings layer, which we have anyway.
 
@@ -1175,7 +1175,7 @@ len(core.cells_to_hide(cells, codes, [1, 2, 3, 4, 5], 10))
 
 With a threshold of 10 there are 62 hidden cells out of 125, seven more than with a threshold of 5.
 
-**Other sub-areas.** Instead of parishes there may be census tracts or districts. The script needs only two fields: a code and a name; if they are called something else, the names in `JOIN_FIELDS` and in the line `parish_rows` change.
+**Other sub-areas.** Instead of parishes there may be census tracts or districts. The script looks in the project for a layer named `parishes` and takes two fields from it: the code, `code`, and the name, `topo_ofi`. If the names are different, they change in five places in the script: the layer name in the list of the input check `["buildings_distance", "parishes"]` and in the line `parishes = layers["parishes"]`; the field names in `JOIN_FIELDS`, in `feature["code"]` in the loop over the cells, and in the line `parish_rows`.
 
 ## Three questions to think about
 
@@ -1254,8 +1254,9 @@ core.voltage_class(core.parse_voltage("132000"))
 ## Notes and sources
 
 1. LineReach, specification `docs/SPEC.md`: section 4 (distance bands, the limits rule), section 5 (results 1 and 3), section 7 (small numbers are not published). <https://github.com/ElviraGD-lab/linereach/blob/main/docs/SPEC.md>
-2. LineReach study, registration on OSF: "Open power-line data and dwellings near overhead lines in Asturias: study protocol and analysis plan", section 15: "no value is shown for a cell or sub-area with fewer than 5 buildings". <https://doi.org/10.17605/OSF.IO/2CF6X>
+2. LineReach study, registration on OSF (the record is dated 7 December 2026): "Open power-line data and dwellings near overhead lines in Asturias: study protocol and analysis plan", section 15: "no value is shown for a cell or sub-area with fewer than 5 buildings". <https://doi.org/10.17605/OSF.IO/2CF6X>
 3. QGIS User Guide 4.4, Processing algorithms: Vector general, Join attributes by location. <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectorgeneral.html#join-attributes-by-location> ; Vector analysis, Statistics by categories. <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectoranalysis.html#statistics-by-categories> (accessed 20.12.2026).
 4. Python Software Foundation, The Python Language Reference, "The while statement". <https://docs.python.org/3/reference/compound_stmts.html#the-while-statement> ; The Python Tutorial, "Tuples and Sequences". <https://docs.python.org/3/tutorial/datastructures.html#tuples-and-sequences> ; "csv — CSV File Reading and Writing", `csv.DictWriter`. <https://docs.python.org/3/library/csv.html#csv.DictWriter> (accessed 20.12.2026).
-5. A. Hundepool, J. Domingo-Ferrer, L. Franconi, S. Giessing, R. Lenz, J. Naylor, E. Schulte Nordholt, G. Seri, P.-P. de Wolf, R. Tent, A. Młodak, J. Gussenbauer, K. Wilak, *Handbook on Statistical Disclosure Control*, second edition, 2026, chapter 5 "Frequency tables": primary and secondary suppression. <https://sdctools.github.io/HandbookSDC/05-frequency-tables.html> (accessed 20.12.2026).
+5. A. Hundepool, J. Domingo-Ferrer, L. Franconi, S. Giessing, R. Lenz, J. Naylor, E. Schulte Nordholt, G. Seri, P.-P. de Wolf, R. Tent, A. Młodak, J. Gussenbauer, K. Wilak, *Handbook on Statistical Disclosure Control*, second edition, 2026 (on the title page: "2026, June"). Chapter 5 "Frequency tables", section 5.3 "Methods": primary and secondary suppression, in brief. <https://sdctools.github.io/HandbookSDC/05-frequency-tables.html> ; chapter 4 "Magnitude tabular data", sections 4.2.2 "Secondary tabular data protection methods" and 4.3 "The τ-ARGUS Implementation of Cell Suppression": secondary suppression in detail, the limits within which a hidden cell can be calculated, and the program τ-ARGUS. <https://sdctools.github.io/HandbookSDC/04-magnitude-tabular-data.html> (accessed 27.12.2026).
 6. The code answers were obtained by us on 20.12.2026 in QGIS 4.4.0 (macOS) on the distances layer (cadastre, release of 21.08.2026; BTN lines, release of 26.06.2026; OpenStreetMap lines, data up to 13.12.2026) and the parishes layer (IDEAS service, queried on 19.12.2026).
+7. LineReach, registration log of the study `docs/OSF-LOG.md`, entry "20 December 2026. NOTE (privacy, section 15)". <https://github.com/ElviraGD-lab/linereach/blob/main/docs/OSF-LOG.md>

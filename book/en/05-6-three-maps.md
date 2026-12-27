@@ -6,7 +6,7 @@ title: "Three maps, six directions"
 
 The lines file holds three maps of the same ground, Lena and the 1 km zone around it: BTN (57 lines, 221.8 km), OpenStreetMap (132 lines, 231.0 km) and the regional map IDEAS 1:5000 (381 lines, 252.5 km). Two of them, BTN and OpenStreetMap, we have already compared. We marked every line of one map with points every 5 metres, found for each point the distance to the nearest line of the other map through the spatial index, and counted the share of points closer than 5 and 10 metres. The result: for 83.0% of the length of the BTN lines an OpenStreetMap line is no more than 5 metres away, for 86.9% no more than 10; in the other direction, 80.2% and 84.4%.
 
-The IDEAS map has not been compared with anything yet. Today we compare all three maps with one another, each with each, and write the comparison into a script so that the tool can repeat it for any municipality.
+The IDEAS map has not been compared with anything yet. Today we compare all three maps with one another, each with the other two, and write the comparison into a script so that the tool can repeat it for any municipality.
 
 Files and layers of the lesson:
 
@@ -15,11 +15,11 @@ Files and layers of the lesson:
 | `linereach_lena.qgz` | **QGIS project** | the project file in the workspace `linereach_lena` |
 | `output/lines.gpkg` | **lines file** | result file: the lines in the zone, one layer per source |
 | layers `lines_btn`, `lines_osm`, `lines_ideas` | **BTN lines layer**, **OSM lines layer**, **IDEAS lines layer** | the lines of the three maps in the 1 km zone |
-| `scripts/05_06_compare_lines.py` | **map comparison script** | a new script: compares the three maps each with each |
+| `scripts/05_06_compare_lines.py` | **map comparison script** | a new script: compares the three maps, each with the other two |
 
 ## Preparation: three layers
 
-We open the project `linereach_lena.qgz` and the Python console (**Plugins → Python Console**) (the answers in this lesson are ours [5]):
+We open the project `linereach_lena.qgz` and the Python console (**Plugins → Python Console**) (the answers in this lesson are ours [4]):
 
 ```python
 [layer.name() for layer in QgsProject.instance().mapLayers().values()]
@@ -71,7 +71,7 @@ All three are in EPSG:25830, in metres. IDEAS has three times as many lines as O
 
 ## What we want to know
 
-How far the three maps agree with one another, each with each.
+How far the three maps agree with one another, each with the other two.
 
 Why can we not make do with one number per pair of maps? Because the question "is there a line of the other map nearby" is not symmetric. We take two maps, A and B. If A has a line that B does not, then in the direction "from A to B" its points are left without a match, while in the direction "from B to A" it simply does not appear: B has no points where it has no lines. So we count every pair in both directions.
 
@@ -164,7 +164,7 @@ for name in layers:
     points[name] = processing.run("native:pointsalonglines", {"INPUT": layers[name], "DISTANCE": 5, "OUTPUT": "memory:"})["OUTPUT"]
 ```
 
-After the last line we press Enter on an empty line. The loop calls the tool three times, for `"BTN"`, `"OSM"`, `"IDEAS"`, and each time puts the layer of points into the dictionary `points` under the same name.
+After the last line we press **Enter** once more, on an empty line. The loop calls the tool three times, for `"BTN"`, `"OSM"`, `"IDEAS"`, and each time puts the points layer into the dictionary `points` under the same name.
 
 How many points each map has:
 
@@ -341,9 +341,9 @@ IDEAS -> BTN   within 5 m 68.1%   within 10 m 72.6%
 IDEAS -> OSM   within 5 m 64.8%   within 10 m 70.9%
 ```
 
-Two new entries inside the f-string:
+Two new notations inside the f-string:
 
-| Entry | What it does |
+| Notation | What it does |
 |---|---|
 | `{key:14}` | the text takes 14 characters, padded with spaces; this lines the columns up |
 | `{...:.1%}` | the number is printed as a percentage with one decimal place: 0.8688 → `86.9%` |
@@ -381,9 +381,11 @@ What we see:
 
 - **BTN and OpenStreetMap agree best**: 84–87% within 10 metres in both directions.
 - **IDEAS agrees with the others less well, and not symmetrically.** From BTN to IDEAS it is 82.0%, but from IDEAS to BTN only 72.6%. So IDEAS has many lines that BTN does not: 69.5 km. BTN lines missing from IDEAS are fewer: 40.0 km.
-- **Why, these numbers cannot tell.** The table says only where the maps disagree, not which one is right. The IDEAS map is drawn from the 2003 flight, the other two are 2026 releases: a line built after 2003 is only on the new maps, and a line removed since then may remain only on IDEAS. And in the assumptions of the tool we recorded that IDEAS does not know the voltage and may include village lines on poles [4]. Which cause is at work is checked on the orthophoto, on a sample of the places where the maps disagree.
+- **Why, these numbers cannot tell.** The table says only where the maps disagree, not which one is right. The IDEAS map is drawn from the 2003 flight, the other two are 2026 releases: a line built after 2003 is only on the new maps, and a line removed since then may remain only on IDEAS. Besides, the maps hold different parts of the network: IDEAS does not know the voltage and may include village lines on poles; this is how it is recorded in the assumptions of the tool, in the LineReach repository [3]. Which cause is at work is checked on the orthophoto, on a sample of the places where the maps disagree.
 
-These are exploratory numbers for Lena: under the plan of the LineReach study they do not count as proof [3].
+And one caveat about the table itself: the edge of the zone. All three maps are clipped to the same 1 km zone. A line that runs along the very edge may end up inside the zone on one map and a few metres outside it on another. Then its points are left without a match although the line is on both maps, and so the shares in the table may be understated. By how much, we have not estimated for Lena; how to estimate it is explained in the section "Your data".
+
+These are exploratory numbers for Lena: under the plan of the LineReach study they do not count as proof [1].
 
 **In short:** two nested loops give six directions; one and the same function counts the distances for each; agreement is not symmetric, so every pair is counted in both directions.
 
@@ -518,7 +520,7 @@ print("share of the length of the first map that has a line of the second map ne
 for key in results:
     shares = [share_within(results[key], limit) for limit in tolerances_m]
     far_km = len([d for d in results[key] if d > max(tolerances_m)]) * step_m / 1000
-    print(f"  {key:14} within 5 m {shares[0]:.1%}   within 10 m {shares[1]:.1%}   beyond 10 m {far_km:.1f} km")
+    print(f"  {key:14} within {tolerances_m[0]} m {shares[0]:.1%}   within {tolerances_m[1]} m {shares[1]:.1%}   beyond {max(tolerances_m)} m {far_km:.1f} km")
 ```
 
 What is new compared with the console, line by line:
@@ -535,6 +537,7 @@ What is new compared with the console, line by line:
 | `if len(results[key]) != points[name].featureCount():` | there are not as many distances as points: something went wrong, so we stop |
 | `shares = [share_within(results[key], limit) for limit in tolerances_m]` | the shares for each tolerance in the list: `[share within 5 m, share within 10 m]` |
 | `max(tolerances_m)` | the largest tolerance, 10 m: beyond it a point is "without a match" |
+| `within {tolerances_m[0]} m`, `beyond {max(tolerances_m)} m` in the print line | the captions come from the same list of tolerances as the shares: if we change a tolerance at the top, the caption changes too |
 
 ## Running it
 
@@ -557,7 +560,7 @@ The same numbers as in the console. The script saves nothing to a file: it answe
 
 ## Did you know
 
-The three maps of Lena were drawn at different times. IDEAS 1:5000 comes from the 2003 survey [6], BTN is the release of June 2026, OpenStreetMap has data up to 13 December 2026. Between the IDEAS flight and the releases of the other two maps there are 23 years: in that time a line can be built, moved, put underground or removed altogether. So a disagreement between maps is not always an error in one of them. Sometimes it is just different dates, and both maps are right, each for its own date.
+The three maps of Lena were drawn at different times. IDEAS 1:5000 comes from the 2003 survey [5], BTN is the release of June 2026, OpenStreetMap has data up to 13 December 2026. Between the IDEAS flight and the releases of the other two maps there are 23 years: in that time a line can be built, moved, put underground or removed altogether. So a disagreement between maps is not always an error in one of them. Sometimes it is just different dates, and both maps are right, each for its own date.
 
 ## Programmer's secrets
 
@@ -567,7 +570,7 @@ The three maps of Lena were drawn at different times. IDEAS 1:5000 comes from th
 
 **After generalising, the old answer first.** The general function must first repeat what other code has already counted: 83.0% and 86.9%. Only then can its new numbers be trusted.
 
-**Settings go at the top of the script.** The step, the tolerances, the coordinate system and the layer names stand at the start. To try a tolerance of 25 metres, there is no need to hunt for it in the code.
+**Settings go at the top of the script.** The step, the tolerances, the coordinate system and the layer names stand at the start. To try a tolerance of 25 metres, there is no need to hunt for it in the code: we change the number in the list `tolerances_m`, and the captions in the print lines change with it.
 
 ## New terms
 
@@ -601,13 +604,13 @@ len(wrong)
 
 **The script stops: `ValueError: the project has no layer lines_ideas: run the script that makes it first`.** One of the three layers is missing from the project. We run the script that makes it (IDEAS needs the internet), save the project and run the map comparison script again.
 
-**After `def` or `for` the console shows `...` and nothing happens.** The console is waiting for the end of the block. We press Enter on an empty line.
+**After `def` or `for` the console shows `...` and nothing happens.** The console is waiting for the end of the block. We press **Enter** on an empty line.
 
 ## Your data
 
-The map comparison script does not know that this is Lena: it takes three lines layers from the project. If we make the three layers for another municipality with the same scripts, the comparison script works without changes.
+The map comparison script does not know that this is Lena: it takes three lines layers from the project. If your three layers were made for your own municipality with the same scripts, the comparison script works without changes.
 
-On other data we check **the edge of the zone**. All three maps are clipped to the same 1 km zone. A line that runs along the very edge of the zone may end up inside it on one map and a few metres outside on another, and its points are left without a match, although the line is on both maps. To see how much is lost this way, we clip the second map with a zone 10 metres wider (a 10 m buffer around the zone) and compare the shares. If they have hardly changed, the edge of the zone does not affect the result.
+On your own data, check **the edge of the zone**. All three maps are clipped to the same 1 km zone. A line that runs along the very edge of the zone may end up inside it on one map and a few metres outside on another, and its points are left without a match, although the line is on both maps. To see how much is lost this way, clip the second map with a zone 10 metres wider (a 10 m buffer around the zone) and compare the shares. If they have hardly changed, the edge of the zone does not affect your result.
 
 ## Three questions to think about
 
@@ -691,9 +694,8 @@ One value for all 381 lines: IDEAS has no voltage class, so it cannot be compare
 
 ## Notes and sources
 
-1. LineReach study, registration on OSF: analysis plan, section 8.3 (points every 5 m, tolerances of 5 and 10 m, both directions). <https://doi.org/10.17605/OSF.IO/2CF6X>
+1. LineReach study, registration on OSF (the record is dated 7 December 2026), analysis plan, section 8.3 (points every 5 m, tolerances of 5 and 10 m, both directions); section 10: Lena is the exploratory municipality, Cabrales the test municipality. <https://doi.org/10.17605/OSF.IO/2CF6X>
 2. QGIS User Guide 4.4, Processing algorithms: Points along geometry (Vector geometry), Buffer (Vector geometry), Clip (Vector overlay). <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectorgeometry.html> ; <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectoroverlay.html> (accessed 17.12.2026).
-3. LineReach study, registration on OSF, analysis plan, section 10: Lena is the exploratory municipality, Cabrales the confirmatory one. <https://doi.org/10.17605/OSF.IO/2CF6X>
-4. LineReach, assumptions of the tool, A4 "Not every mapped line is overhead". <https://github.com/ElviraGD-lab/linereach/blob/main/docs/ASSUMPTIONS.md>
-5. The code answers were obtained by us on 17.12.2026 in QGIS 4.4.0 (macOS) on the layers of the lines file: BTN release of 26.06.2026, the OpenStreetMap extract with data up to 13.12.2026, and the IDEAS 1:5000 lines (survey of 2003), read from the service on 14.12.2026.
-6. IDEAS, service "Servicios e Instalaciones", layer 6 "Líneas eléctricas": description, survey year 2003. <https://sig.asturias.es/servicios/rest/services/ServiciosInstalaciones/MapServer/6> (accessed 14.12.2026).
+3. LineReach, assumptions of the tool in the LineReach repository, A4 "Not every mapped line is overhead". <https://github.com/ElviraGD-lab/linereach/blob/main/docs/ASSUMPTIONS.md>
+4. The code answers were obtained by us on 17.12.2026 in QGIS 4.4.0 (macOS) on the layers of the lines file: BTN release of 26.06.2026, the OpenStreetMap extract with data up to 13.12.2026, and the IDEAS 1:5000 lines (survey of 2003), read from the service on 14.12.2026.
+5. IDEAS, service "Servicios e Instalaciones", layer 6 "Líneas eléctricas": description, survey year 2003. <https://sig.asturias.es/servicios/rest/services/ServiciosInstalaciones/MapServer/6> (accessed 14.12.2026).

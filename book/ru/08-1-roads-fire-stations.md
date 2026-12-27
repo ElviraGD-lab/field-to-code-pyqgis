@@ -51,7 +51,7 @@ for name in ["boundary", "zone_20km"]:
 
 ```
 
-После второй строки цикла в консоли нажимаем **Enter** ещё раз, на пустой строке. Если файла `boundary.gpkg` нет, сначала запустим скрипт зон `04_04_zones.py`.
+После последней строки цикла в консоли нажимаем **Enter** ещё раз, на пустой строке. Если файла `boundary.gpkg` нет, сначала запустим скрипт зон `04_04_zones.py`.
 
 Дороги скрипт возьмёт прямо из файла выгрузки, слой OpenStreetMap в проекте для этого не нужен. Нужен только сам файл:
 
@@ -108,7 +108,7 @@ asturias-latest.osm.pbf, layer lines  ->  roads with a speed class, clipped to z
 | Пожарные части SEPA: место и часы | страницы 19 частей на сайте 112 Asturias, открыты 13.12.2026 [1] | название, «где» и часы дежурства |
 | Адреса частей запада Asturias | объявление о конкурсе на уборку частей, TED, 2021 [2] | улица или посёлок, где стоит часть |
 | Точки частей, точки посёлков, дороги | выгрузка OpenStreetMap для Asturias, Geofabrik, данные до 13.12.2026 [3] | здания частей, посёлки, линии с тегом `highway` |
-| Скорости по классам дорог | файл скоростей `config/road_speeds.csv`, пределы для грузовиков по Reglamento General de Circulación [4] | 16 классов дорог |
+| Скорости по классам дорог | файл скоростей `config/road_speeds.csv`, пределы для грузовиков по Reglamento General de Circulación [4, 16] | 16 классов дорог |
 
 Данные в начале расчёта:
 
@@ -126,7 +126,7 @@ asturias-latest.osm.pbf, layer lines  ->  roads with a speed class, clipped to z
 
 **Откуда данные.** В Asturias пожарных частей одной службы — SEPA, Servicio de Emergencias del Principado de Asturias — девятнадцать. У каждой на сайте 112 Asturias своя страница со словами, где она стоит, и часами дежурства [1]. Пятнадцать дежурят круглосуточно, четыре — днём и вечером: Caso, Grandas de Salime, Ibias и Somiedo. Координат на этих страницах нет. Поэтому точку каждой части мы взяли из OpenStreetMap: здание с тегом пожарной части, подписанное именем части или стоящее там, где его описывает страница [3]. Пятнадцать частей SEPA в OpenStreetMap нашлись. Как найти часть на openstreetmap.org самому, покажем ниже.
 
-Четырёх частей в OpenStreetMap нет: Cangas del Narcea, Somiedo, Tineo и Valdés. Их адреса есть в объявлении о конкурсе на уборку частей запада Asturias [2]: часть Cangas del Narcea стоит в посёлке Tebongo, Somiedo — на Plaza del Mercado в Pola de Somiedo, Tineo — на calle El Pascón в Tineo, Valdés — на Avenida Argentina в Luarca. Для них мы взяли точку самого посёлка из OpenStreetMap и записали в таблицу, что это точка посёлка, а не здания: ошибка места у них — сотни метров. Для расчёта времени по дорогам это немного, но мы это помним.
+Четырёх частей в OpenStreetMap нет: Cangas del Narcea, Somiedo, Tineo и Valdés. Их адреса есть в объявлении о конкурсе на уборку частей запада Asturias [2]: часть Cangas del Narcea стоит в посёлке Tebongo, Somiedo — на Plaza del Mercado в Pola de Somiedo, Tineo — на calle El Pascón в Tineo, Valdés — на Avenida Argentina в Luarca. Для них мы взяли точку самого посёлка из OpenStreetMap и записали в таблицу, что это точка посёлка, а не здания. Насколько точка посёлка далеко от самой части, мы не измеряли: это могут быть сотни метров. Для расчёта времени по дорогам это немного, но мы это помним.
 
 В Oviedo и Gijón свои городские пожарные службы, они не входят в SEPA. Обе части есть в OpenStreetMap [3]. У Gijón на сайте города сказано: «Abierto 24 horas», адрес Ctra. Carbonera (As-246), 96, и даны координаты 43.515687, -5.679437 [13]. У Oviedo на сайте города есть адрес, Edificio de Seguridad Ciudadana, C/ Camino de Rubín, 39, но часов дежурства нет [14]. Поэтому у Gijón пишем `24 h`, а у Oviedo — `unknown`: что служба большого города дежурит круглосуточно, очень вероятно, но источника у нас нет. Для Lena эти две части не нужны, а для расчёта по всем муниципалитетам Asturias пробел с Oviedo придётся закрыть.
 
@@ -152,7 +152,7 @@ asturias-latest.osm.pbf, layer lines  ->  roads with a speed class, clipped to z
 | 2 | адресная строка браузера | прочитать конец адреса | `#map=19/43.237773/-5.778956`: масштаб карты, широта, долгота центра найденного объекта |
 | 3 | список результатов | щёлкнуть по строке `Fire Station …` | слева заголовок `Way: Parque de Bomberos de Mieres (266118324)`: тип объекта и его номер |
 
-Широта и долгота из адресной строки — центр найденного объекта. У Mieres это 43.237773 и -5.778956; наша точка 43.237776 и -5.778977 — центр контура здания, посчитанный по выгрузке, — отличается меньше чем на два метра. Для времени по дорогам такая разница ничего не значит. В таблице долгота идёт первой (столбец `lon`), широта второй (`lat`), а в адресе браузера наоборот: сначала широта. Это частая ошибка, поэтому при записи строки смотрим, что долгота в Asturias отрицательная, около -5…-7, а широта около 43.
+Широта и долгота из адресной строки — центр найденного объекта: у Mieres это 43.237773 и -5.778956. Их и можно записать в свою таблицу. В нашей таблице у Mieres стоят 43.237776 и -5.778977: это центр контура того же здания по данным выгрузки [3]. Разница — 0,000003° по широте и 0,000021° по долготе. Градус широты — около 111 км, градус долготы на широте Asturias — около 81 км, значит, точки расходятся примерно на 0,3 м и 1,7 м: меньше двух метров. Для времени по дорогам такая разница ничего не значит. В таблице долгота идёт первой (столбец `lon`), широта второй (`lat`), а в адресе браузера наоборот: сначала широта. Это частая ошибка, поэтому при записи строки смотрим, что долгота в Asturias отрицательная, около -5…-7, а широта около 43.
 
 ```{figure} ../images/ch08-01-osm-search.png
 :alt: Сайт openstreetmap.org после щелчка по результату поиска `Parque de Bomberos de Mieres`: слева заголовок `Way: Parque de Bomberos de Mieres (266118324)` и теги объекта (`amenity` — `fire_station`), справа здание части, выделенное на карте
@@ -171,16 +171,16 @@ asturias-latest.osm.pbf, layer lines  ->  roads with a speed class, clipped to z
 
 | № | Где | Что сделать | Что должно получиться |
 |---|---|---|---|
-| 1 | VS Code, меню **File** | **Open Folder…** → папка проекта `linereach_lena` → **Open** | слева в Explorer папка `linereach_lena` с папками `data`, `output`, `scripts` |
+| 1 | VS Code, меню **File** | **Open Folder…** → рабочая папка `linereach_lena` → **Open** | слева в Explorer папка `linereach_lena` с папками `data`, `output`, `scripts` |
 | 2 | Explorer | правый щелчок по папке `data` → **New File…**, написать имя `fire_stations.csv`, **Enter** | в папке `data` появился файл `fire_stations.csv`, справа открылась его пустая вкладка |
-| 3 | вкладка `fire_stations.csv` | вставить текст таблицы ниже (**Cmd+V**) или написать свои строки | 22 строки: заголовок и 21 часть |
+| 3 | вкладка `fire_stations.csv` | вставить текст таблицы ниже (**Cmd+V** на macOS, **Ctrl+V** на Windows и Linux) или написать свои строки | 22 строки: заголовок и 21 часть |
 | 4 | VS Code | сохранить: **Cmd+S** на macOS, **Ctrl+S** на Windows и Linux | на вкладке нет белой точки несохранённых правок |
 
 ```{figure} ../images/ch08-01-stations-csv.png
-:alt: VS Code: слева Explorer с папкой проекта `linereach_lena`, справа вкладка `fire_stations.csv` с путём `data > fire_stations.csv` и первыми строками таблицы
+:alt: VS Code: слева Explorer с рабочей папкой `linereach_lena`, справа вкладка `fire_stations.csv` с путём `data > fire_stations.csv` и первыми строками таблицы
 :width: 80%
 
-VS Code: слева Explorer с папкой проекта `linereach_lena`, справа вкладка `fire_stations.csv` с путём `data > fire_stations.csv` и первыми строками таблицы.
+VS Code: слева Explorer с рабочей папкой `linereach_lena`, справа вкладка `fire_stations.csv` с путём `data > fire_stations.csv` и первыми строками таблицы.
 ```
 
 Текст таблицы:
@@ -353,17 +353,17 @@ project.addMapLayer(stations).name()
 ```
 
 ```{figure} ../images/ch08-01-stations-map.png
-:alt: Карта QGIS со слоем `fire_stations` поверх границы `boundary` и зоны `zone_20km`, масштаб всей Asturias; видны 21 точка частей
+:alt: Карта QGIS со слоем `fire_stations` поверх границы `boundary` и зоны `zone_20km`, масштаб всей Asturias; видна 21 точка частей
 :width: 80%
 
-Карта QGIS со слоем `fire_stations` поверх границы `boundary` и зоны `zone_20km`, масштаб всей Asturias; видны 21 точка частей.
+Карта QGIS со слоем `fire_stations` поверх границы `boundary` и зоны `zone_20km`, масштаб всей Asturias; видна 21 точка частей.
 ```
 
 **Коротко:** таблица с координатами и источником в каждой строке; провайдер `delimitedtext` читает её как слой точек по адресу `file:///…?delimiter=,&xField=lon&yField=lat&crs=EPSG:4326`.
 
 ## Кирпичик 2. Какие части считаются для Lena
 
-**Правило службы.** Пожар в Lena тушит та служба, которая за Lena отвечает. SEPA обслуживает 76 из 78 муниципалитетов Asturias, все, кроме Oviedo и Gijón, у которых свои службы [7, 8]. Значит, для Lena считаются только части SEPA, даже если часть другой службы стоит ближе. То же правило записано в допущениях LineReach: части берутся только у службы, ответственной за муниципалитет [4]. В коде нет слов «Lena» или «SEPA»: служба — это значение в таблице, а какая служба отвечает за муниципалитет — решение пользователя.
+**Правило службы.** Пожар в Lena тушит та служба, которая за Lena отвечает. SEPA обслуживает 76 из 78 муниципалитетов Asturias, все, кроме Oviedo и Gijón, у которых свои службы [7, 8]. Значит, для Lena считаются только части SEPA, даже если часть другой службы стоит ближе. То же правило стоит в допущениях LineReach, в A6: части берутся только у службы, ответственной за муниципалитет [4]. В нашем файле допущений этих слов пока нет — допишем их в конце урока. В коде инструмента нет слов «Lena» или «SEPA»: служба — это значение в таблице, а какая служба отвечает за муниципалитет — решение пользователя; в расчёте оно будет одной строкой настройки.
 
 **Правило запаса.** Ближайшая часть может стоять за границей муниципалитета, и самая быстрая дорога тоже может идти снаружи. Поэтому части и дороги берутся с запасом вокруг муниципалитета, по умолчанию 20 км [4]. Зона `zone_20km` — это граница Lena, раздвинутая на 20 км. Часть, которая стоит не дальше 20 км от границы Lena, попадает в эту зону.
 
@@ -406,10 +406,14 @@ km = {station["name"]: round(lena.distance(QgsGeometry.fromPointXY(to_utm.transf
 {'Mieres': 5.0, 'Proaza': 13.3, 'San Martín del Rey Aurelio': 16.2, 'Oviedo': 18.7}
 ```
 
-Четыре части. Часть Oviedo тоже в пределах 20 км, но она не SEPA. Теперь с правилом службы:
+Четыре части. Часть Oviedo тоже в пределах 20 км, но она не SEPA. Теперь с правилом службы. Ответственную службу запишем в переменную: это та строка, которую для другого муниципалитета меняет пользователь.
 
 ```python
-[station["name"] for station in stations.getFeatures() if station["service"] == "SEPA" and km[station["name"]] <= 20]
+service = "SEPA"
+```
+
+```python
+[station["name"] for station in stations.getFeatures() if station["service"] == service and km[station["name"]] <= 20]
 ```
 
 ```
@@ -421,7 +425,7 @@ km = {station["name"]: round(lena.distance(QgsGeometry.fromPointXY(to_utm.transf
 Расстояние здесь — по прямой. По дороге всегда дальше, поэтому часть, которая по прямой в 22 км, по дороге может оказаться ближе той, что в 18 км по прямой, если к ней ведёт быстрая дорога. Запас нужен ровно на такой случай. Какие части SEPA лежат между 20 и 30 км:
 
 ```python
-[station["name"] for station in stations.getFeatures() if station["service"] == "SEPA" and 20 < km[station["name"]] <= 30]
+[station["name"] for station in stations.getFeatures() if station["service"] == service and 20 < km[station["name"]] <= 30]
 ```
 
 ```
@@ -430,7 +434,7 @@ km = {station["name"]: round(lena.distance(QgsGeometry.fromPointXY(to_utm.transf
 
 Четыре части. Когда время по дорогам будет посчитано, мы пересчитаем его с запасом 30 км. Если хоть одно время изменится, запаса в 20 км не хватило [4].
 
-**Коротко:** для муниципалитета считаются части ответственной службы в пределах запаса; расстояние меряем в одной системе координат, переведя точку части в систему границы.
+**Коротко:** для муниципалитета считаются части ответственной службы в пределах запаса; расстояние мерим в одной системе координат, переведя точку части в систему границы.
 
 ## Кирпичик 3. Скорость из файла
 
@@ -458,7 +462,7 @@ living_street,20,urban street with pedestrian priority,none: our choice
 service,20,access road,none: our choice
 ```
 
-Шестнадцать классов. `road_class` — значение тега `highway` в OpenStreetMap; `speed_kmh` — скорость; `legal_type` — какой тип дороги по правилам движения ему соответствует; `source` — статья правил или «наш выбор». Скорости — пределы для грузовиков: основная пожарная машина, цистерна с насосом, по правилам грузовик [4].
+Шестнадцать классов. `road_class` — значение тега `highway` в OpenStreetMap; `speed_kmh` — скорость; `legal_type` — какой тип дороги по правилам движения ему соответствует; `source` — статья правил или «наш выбор». Скорости — пределы для грузовиков из Reglamento General de Circulación, статьи 48 и 50 [16]: основная пожарная машина, цистерна с насосом, по правилам грузовик [4].
 
 **Функция `read_speeds`.** Устроена так же, как `read_bands`: читает файл построчно, проверяет каждую строку и останавливается с понятным сообщением, если строка нарушает правила. Возвращает словарь: класс дороги → скорость.
 
@@ -537,7 +541,7 @@ def road_speed(road_class: str, maxspeed_tag: str | None, speeds: dict[str, floa
 | `enumerate(reader, start=2)` | номер строки в файле: первая строка — заголовок, данные начинаются со второй |
 | `to_number(row["speed_kmh"], where)` | функция ядра: текст → число, `None` для пустого, понятная ошибка для «не числа» |
 | `road_class in speeds` | класс уже встречался: две строки с одним классом — ошибка, иначе неясно, какая скорость верна |
-| `speed is None or speed <= 0` | скорость обязательна и больше нуля: на нуль делить время нельзя |
+| `speed is None or speed <= 0` | скорость обязательна и больше нуля: длину на нулевую скорость делить нельзя |
 | `row["source"].strip() == ""` | у каждой скорости должен быть источник |
 
 Последняя проверка — наше правило научной работы, записанное в код: строка без источника в расчёт не попадёт, файл не прочитается вовсе.
@@ -565,7 +569,7 @@ def road_speed(road_class: str, maxspeed_tag: str | None, speeds: dict[str, floa
 
 Во втором тесте словарь скоростей маленький и записан прямо в тесте. Так тест проверяет только правило `road_speed`, а не содержимое файла: если завтра в файле поменяется скорость, этот тест не должен падать.
 
-Сохраним и запустим тесты в терминале VS Code, из папки `linereach`:
+Сохраним и запустим тесты в терминале VS Code, из папки `linereach`, той же командой, что и раньше. Python берём тот, что внутри QGIS; у нас на macOS это `/Applications/QGIS-final-4_4_0.app/Contents/MacOS/python`, у вашего QGIS путь будет своим:
 
 ```bash
 "/Applications/QGIS-final-4_4_0.app/Contents/MacOS/python" -m unittest discover -s tests -v
@@ -844,10 +848,12 @@ else:
 | `", ".join(f"'{road_class}'" for road_class in speeds)` | склеить тексты в один: `", ".join(…)` ставит между ними запятую с пробелом; `for road_class in speeds` перебирает ключи словаря скоростей, `f"'{road_class}'"` берёт каждый в одинарные кавычки; итог — `'motorway', 'motorway_link', …` |
 | `f'"highway" IN ({classes})'` | выражение QGIS: значение поля `highway` — одно из перечисленных; так отбираются только дороги, для которых есть скорость |
 | `hstore_to_map("other_tags")['oneway']` | тег одностороннего движения из поля `other_tags`, тем же способом, что тег `voltage` у линий |
+| `for name, field_type, length, precision in new_fields:` с `"FORMULA": "NULL"` | два пустых поля, `speed_kmh` и `minutes`, одним циклом, как в скрипте расстояний: `NULL` — «пусто», значения запишем ниже одним вызовом `changeAttributeValues`; `"FIELD_PRECISION"` — сколько знаков после запятой |
+| `for name, _, _, _ in new_fields` | из каждой четвёрки нужно только имя поля; `_` — имя для значения, которое нам не нужно |
 | `core.road_speed(feature["highway"], feature["maxspeed"], speeds)` | скорость отрезка по правилу ядра: класс или знак, что строже |
 | `core.segment_minutes(length_km, speed)` | минуты на отрезке: длина / скорость × 60 |
 | `f["speed_kmh"] < speeds[f["highway"]]` | отрезки, где знак снизил скорость против предела класса |
-| `f["oneway"] in ("yes", "-1")` | отрезки с односторонним движением: `yes` — по направлению линии, `-1` — против него [11] |
+| `f["oneway"] in ("yes", "-1")` | отрезки с явным тегом одностороннего движения: `yes` — по направлению линии, `-1` — против него [11] |
 | `sum(f["minutes"] …) / 60` | время, за которое можно проехать каждый отрезок один раз, часы: грубая мера размера сети |
 
 Классы в отборе берутся из файла скоростей. Если в файл добавить класс, скрипт сам начнёт его брать; если класс убрать, его дороги выпадут. Отдельного списка классов в коде нет, правило опять в одном месте.
@@ -869,7 +875,9 @@ saved: roads.gpkg, layer roads
 added to the project: roads, 22197 features, EPSG:25830
 ```
 
-Во всей Asturias 99 040 дорожных линий тех 16 классов. В зоне 20 км вокруг Lena — 22 197 отрезков общей длиной 5574,3 км. У 1592 отрезков знак `maxspeed` строже предела класса, и скорость взята по знаку. С односторонним движением — 4615 отрезков, 535,7 км. Если проехать каждый отрезок по одному разу, ушло бы 138,9 часа.
+Во всей Asturias 99 040 дорожных линий тех 16 классов. В зоне 20 км вокруг Lena — 22 197 отрезков общей длиной 5574,3 км. У 1592 отрезков знак `maxspeed` строже предела класса, и скорость взята по знаку. С явным тегом одностороннего движения — 4615 отрезков, 535,7 км. Если проехать каждый отрезок по одному разу, ушло бы 138,9 часа.
+
+Слово «явным» здесь важно. По вики OpenStreetMap автомагистраль (`highway=motorway`) и кольцевая развязка (`junction=roundabout`) односторонние по определению, и тег `oneway` у них необязателен [11]. Если у такого отрезка тега нет, в счёт 4615 он не вошёл, и, когда по дорогам будет строиться путь, он пойдёт как двусторонний. Код мы из-за этого не меняем, а записываем как есть: лишнее разрешённое направление может путь только сократить, значит, время от этого бывает только меньше настоящего, и нижняя граница времени сохраняется.
 
 ```{figure} ../images/ch08-01-roads-map.png
 :alt: Карта QGIS: слой `roads` поверх `boundary` и `zone_20km`, масштаб всей зоны; слева в Layers видны `roads`, `fire_stations`, `zone_20km`, `boundary`
@@ -904,7 +912,7 @@ for road in roads.getFeatures():
 
 ```
 
-После второй строки цикла в консоли нужно нажать **Enter** ещё раз, на пустой строке: так консоль понимает, что цикл закончен.
+После последней строки цикла в консоли нажимаем **Enter** ещё раз, на пустой строке: так консоль понимает, что цикл закончен.
 
 ```python
 sorted(((round(length, 1), road_class) for road_class, length in by_class.items()), reverse=True)[:5]
@@ -934,7 +942,7 @@ sorted({road["maxspeed"] for road in roads.getFeatures() if road["maxspeed"]})
 ['10', '100', '120', '15', '20', '25', '30', '40', '5', '50', '60', '70', '80', '90']
 ```
 
-Фигурные скобки без двоеточия — **множество**: как список, но каждое значение в нём один раз. Так мы видим, какие значения тега вообще встречаются, а не повторяем каждое тысячи раз. `sorted` превращает множество в упорядоченный список. В зоне вокруг Lena все знаки — числа. Текстовых знаков вроде `ES:urban` здесь нет, но в другом месте они могут быть, и правило `road_speed` к этому готово. Сортировка здесь — по тексту, поэтому `'100'` стоит раньше `'15'`: текст сравнивается по первой цифре.
+Фигурные скобки без двоеточия — знакомое нам множество: как список, но каждое значение в нём один раз. Так мы видим, какие значения тега вообще встречаются, а не повторяем каждое тысячи раз. `sorted` превращает множество в упорядоченный список. В зоне вокруг Lena все знаки — числа. Текстовых знаков вроде `ES:urban` здесь нет, но в другом месте они могут быть, и правило `road_speed` к этому готово. Сортировка здесь — по тексту, поэтому `'100'` стоит раньше `'15'`: текст сравнивается знак за знаком, слева направо. Первый знак у обоих один, `1`; решает второй, а `0` идёт раньше `5`.
 
 ```python
 sorted({road["oneway"] for road in roads.getFeatures() if road["oneway"]})
@@ -982,6 +990,50 @@ round(segment.geometry().length() / 1000 / segment["speed_kmh"] * 60, 2)
 
 Совпало. Сохраним проект: **Cmd+S** на macOS, **Ctrl+S** на Windows и Linux. Слой частей сохранится в проекте как ссылка на таблицу частей.
 
+## Записываем таблицу частей в реестр данных
+
+Таблица частей — наши данные, и у них, как у скачанных, должна быть запись в реестре: что это, откуда и на каких условиях. Лицензию для неё мы обещали выбрать, когда таблица появится. Её определил источник точек: точки взяты из OpenStreetMap, а условие уже записано в реестре, у D2: база, построенная на этих данных и переданная другим, отдаётся под лицензией ODbL.
+
+Откроем в VS Code папку инструмента `linereach`, файл `docs/DATA.md`. В первой таблице, «Sources», заменим строку D6:
+
+```markdown
+| D6 | Fire stations | stations, operating hours and responsible service | our own table, compiled from the list of stations published by SEPA (Servicio de Emergencias del Principado de Asturias) and from the municipal fire services of Oviedo and Gijón; the source and the date it was read are written in each row; the points are taken from OpenStreetMap | ours; as the points come from OpenStreetMap, the table is offered under ODbL 1.0 |
+```
+
+В разделе «Conditions» после строки D2 допишем:
+
+```markdown
+- **D6.** Our table; its points come from OpenStreetMap, so the table is given under the ODbL 1.0 with the attribution of D2. A row whose hours are `unknown` is not counted as a station staffed 24 h.
+```
+
+И в таблице «Downloads» заменим строку `| D6 | not yet | | | |`:
+
+```markdown
+| D6 | `data/fire_stations.csv` in the workspace, 21 rows: the 19 stations of SEPA and the stations of the municipal services of Oviedo and Gijón | operating hours of SEPA read on 2026-12-13 from 112asturias.es (one page per station); Gijón read on 2026-12-26 from gijon.es ("Abierto 24 horas"); Oviedo: oviedo.es gives the address and no hours, written `unknown` | <date> | points from the Geofabrik extract of D2 (data up to 2026-12-13): the building of the station where OpenStreetMap has it (centre of its outline), otherwise the place node of the village whose address is given in TED notice 585083-2021 (Cangas del Narcea, Somiedo, Tineo, Valdés; column `location` = `village`); every point checked against the OpenStreetMap object named in its row; the point of Gijón lies 40 m from the coordinates on gijon.es |
+```
+
+Вместо `<date>` пишем день, когда таблица собрана. Для своей таблицы службы, даты и источники пишем свои. Наверху файла поднимем номер версии и поставим дату.
+
+## Обновляем допущение A6
+
+Два правила второго кирпичика — допущения расчёта, и их место в файле допущений. Откроем `docs/ASSUMPTIONS.md`, раздел A6. В конец первого абзаца, после предложения `In a storm the real time is longer and some roads are closed.`, допишем два предложения:
+
+```markdown
+Only fire stations of the service responsible for the municipality are used; in Asturias these are the stations of SEPA and the municipal services of Oviedo and Gijón. Roads and stations are taken within 20 km; the result is recalculated with 30 km, and if any time changes the margin is widened.
+```
+
+Первое предложение — правило службы: берутся только части службы, ответственной за муниципалитет; в Asturias это части SEPA и городских служб Oviedo и Gijón. Второе — правило запаса: дороги и части берутся в пределах 20 км, результат пересчитывается с 30 км, и если хоть одно время меняется, запас увеличивают. Для другого региона вместо служб Asturias пишем свои. Слова `no one-way rules yet` в этом абзаце пока остаются: тег `oneway` мы только записали, путь по дорогам ещё не строили. Наверху файла поднимем номер версии и поставим дату.
+
+Сохраним оба документа и запишем работу урока в историю. В терминале VS Code, в папке инструмента `linereach`, сначала `git status` и `git diff`, потом:
+
+```
+git add linereach_core.py tests/test_core.py docs/ASSUMPTIONS.md docs/DATA.md
+git commit -m "Road speeds read from the settings file; road_speed rule and two tests"
+git push
+```
+
+Таблица частей и скрипт дорог лежат в рабочей папке `linereach_lena`, а не в папке инструмента, поэтому в эту запись не входят.
+
 ## Это интересно
 
 Круглосуточных частей в Asturias не всегда было пятнадцать. С 1 марта 2013 года к круглосуточному дежурству перешли семь частей: Pravia, Barres (Castropol), Tineo, Grado, Proaza, Villaviciosa и Piloña; после этого из 19 частей круглосуточно стали работать 15 [12]. Среди тех семи — Proaza, одна из трёх частей, которые сегодня считаются для Lena. Наша таблица, собранная по страницам частей в декабре 2026 года, даёт те же 15 и 4 [1]. Для времени доезда это значит: ночью вокруг четырёх частей дневного дежурства ближайшая часть другая, и время до домов там дольше.
@@ -994,7 +1046,7 @@ round(segment.geometry().length() / 1000 / segment["speed_kmh"] * 60, 2)
 
 **Честное «не знаем».** `unknown` в часах Oviedo лучше, чем догадка `24 h`. Догадка спряталась бы в расчёте, а `unknown` код увидит и не сможет молча посчитать.
 
-**Место решения — данные, не код.** Какая служба отвечает за муниципалитет, записано значением в таблице, а не словом «SEPA» в коде. Для другого региона меняется таблица, код тот же.
+**Место решения — данные и настройки, не код расчёта.** Службу каждой части хранит таблица, а какая служба отвечает за муниципалитет — одна строка настройки, `service = "SEPA"`. Для другого региона меняются таблица и эта строка, расчёт тот же.
 
 **Тест правила — на своём маленьком словаре.** В `test_road_speed` скорости записаны в самом тесте. Так тест проверяет правило, а не файл настроек, и не упадёт, если кто-то поменяет скорость в файле.
 
@@ -1006,17 +1058,15 @@ round(segment.geometry().length() / 1000 / segment["speed_kmh"] * 60, 2)
 | URL файла, `Path.as_uri()` | адрес файла в виде `file:///…`, как адрес в браузере |
 | `QgsGeometry.fromPointXY(точка)` | геометрия из точки: у геометрии есть `distance` и другие измерения |
 | `QgsPointXY(x, y)` | точка из двух чисел: X, потом Y; для градусов — долгота, потом широта |
-| множество, `{… for …}` | набор значений, где каждое встречается один раз |
-| `", ".join(тексты)` | склеить тексты в один, вставляя между ними `", "` |
 | ответственная служба | служба, которая отвечает за муниципалитет; в расчёт идут только её части |
 | запас 20 км | части и дороги берутся с этим запасом вокруг муниципалитета |
 | `read_speeds` | функция ядра: читает и проверяет файл скоростей, класс → км/ч |
 | `road_speed` | функция ядра: скорость отрезка — меньшее из скорости класса и числового знака `maxspeed` |
 | тег `maxspeed` | знак ограничения скорости на дороге в OpenStreetMap, км/ч или текстовое значение |
-| тег `oneway` | одностороннее движение в OpenStreetMap: `yes`, `-1`, `no`, `reversible` |
+| тег `oneway` | одностороннее движение в OpenStreetMap: `yes`, `-1`, `no`, `reversible`; у автомагистралей и кольцевых развязок оно подразумевается и без тега |
 | `текст.isdigit()` | `True`, если все знаки текста — цифры |
 | `hasattr(объект, "имя")` | есть ли у объекта такое имя |
-| `max(…, key=…)`, `lambda` | наибольший элемент по значению, которое считает маленькая функция без имени |
+| `max(…, key=…)` | наибольший элемент по значению, которое считает функция из `key` |
 
 ## Возможные ошибки
 
@@ -1024,19 +1074,19 @@ round(segment.geometry().length() / 1000 / segment["speed_kmh"] * 60, 2)
 
 **Названия частей с ударением выглядят как `AvilÃ©s`** — файл сохранён не в UTF-8. В VS Code кодировка видна в строке состояния внизу окна; щелчок по ней → **Save with Encoding** → **UTF-8**.
 
-**`AttributeError: module 'linereach_core' has no attribute 'read_speeds'`** — QGIS помнит ядро, загруженное до правок. Перезапустите QGIS. Или ядро сохранено не в папке инструмента `linereach`.
+**`AttributeError: module 'linereach_core' has no attribute 'read_speeds'`** — QGIS помнит ядро, загруженное до правок. Перезапускаем QGIS. Или ядро сохранено не в папке инструмента `linereach`.
 
-**`AttributeError: module 'linereach_core' has no attribute 'road_speeds_kmh'`** — какой-то скрипт ещё берёт скорость из словаря. Найдите строку со словом `road_speeds_kmh` и замените её чтением файла скоростей, как в `check_core.py`.
+**`AttributeError: module 'linereach_core' has no attribute 'road_speeds_kmh'`** — какой-то скрипт ещё берёт скорость из словаря. Находим строку со словом `road_speeds_kmh` и заменяем её чтением файла скоростей, как в `check_core.py`.
 
-**`ValueError: road_speeds.csv, line 5: source is empty`** — в строке файла скоростей нет источника. Это не ошибка кода: файл не прошёл проверку. Допишите источник.
+**`ValueError: road_speeds.csv, line 5: source is empty`** — в строке файла скоростей нет источника. Это не ошибка кода: файл не прошёл проверку. Дописываем источник.
 
-**Скрипт дорог запущен второй раз, а слой в проекте старый.** Слой `roads` в файле `roads.gpkg` заменяется новым, но слой, уже добавленный в проект, скрипт не трогает и пишет `the project already has the layer roads: nothing to add`. Чтобы увидеть новый результат, удалите слой `roads` из проекта (правый щелчок → **Remove Layer…**) и запустите скрипт ещё раз.
+**Скрипт дорог запущен второй раз, а слой в проекте старый.** Слой `roads` в файле `roads.gpkg` заменяется новым, но слой, уже добавленный в проект, скрипт не трогает и пишет `the project already has the layer roads: nothing to add`. Чтобы увидеть новый результат, удаляем слой `roads` из проекта (правый щелчок → **Remove Layer…**) и запускаем скрипт ещё раз.
 
 ## Проверьте на своих данных
 
 **Свой регион.** Соберите таблицу частей для своей территории с теми же столбцами, в VS Code, так же, как мы: список частей и часы — с сайта службы, точку — поиском на openstreetmap.org, источник — в каждой строке. Если части нет в OpenStreetMap, возьмите точку посёлка и напишите `village`. Сверьте хотя бы одну точку с независимым источником, как мы сверили Gijón.
 
-**Своя служба.** Если ваш муниципалитет обслуживает другая служба, отбирайте части по её значению в столбце `service`. Посчитайте, какие части лежат в пределах 20 км, а какие между 20 и 30 км.
+**Своя служба.** Если ваш муниципалитет обслуживает другая служба, запишите её имя в переменную `service`: части отберутся по этому значению в столбце `service`. Посчитайте, какие части лежат в пределах 20 км, а какие между 20 и 30 км.
 
 **Свои скорости.** Если у вас другие правила движения, поменяйте скорости и источники в файле скоростей и запустите тесты: `test_speeds_file` проверяет число строк и скорость `residential` — поправьте его под свой файл.
 
@@ -1065,19 +1115,67 @@ Lena обслуживает SEPA, а часть Oviedo принадлежит г
 1. Сколько отрезков дорог класса `track` в слое дорог и сколько у них минут вместе?
 
 :::{dropdown} Ответ
-В консоли: `len([road for road in roads.getFeatures() if road["highway"] == "track"])` и `round(sum(road["minutes"] for road in roads.getFeatures() if road["highway"] == "track"), 1)`. Ответы: 4170 отрезков и 4384,8 минуты. Проверим вручную: длина класса — 2189,0 км, при 30 км/ч это 2189,0 / 30 × 60 = 4378 минут. В слое на 6,8 минуты больше: на некоторых грунтовых дорогах знак `maxspeed` строже 30, и там скорость ниже. Меньше 4378 сумма быть не может: правило `road_speed` скорость только снижает.
+```python
+len([road for road in roads.getFeatures() if road["highway"] == "track"])
+```
+
+```
+4170
+```
+
+```python
+round(sum(road["minutes"] for road in roads.getFeatures() if road["highway"] == "track"), 1)
+```
+
+```
+4384.8
+```
+
+4170 отрезков и 4384,8 минуты. Проверим вручную: длина класса — 2189,0 км, при 30 км/ч это 2189,0 / 30 × 60 = 4378 минут. В слое на 6,8 минуты больше: на некоторых грунтовых дорогах знак `maxspeed` строже 30, и там скорость ниже. Меньше 4378 сумма быть не может: правило `road_speed` скорость только снижает.
 :::
 
-2. В каком интервале расстояния окажется здание ровно в 50,0 м от линии? Ответьте по правилу и проверьте функцией ядра.
+2. На грунтовой дороге `track` длиной 3 км стоит знак `20`. Какую скорость возьмёт `road_speed` и сколько минут займёт отрезок? Ответьте по правилу и проверьте функциями ядра.
 
 :::{dropdown} Ответ
-Нижняя граница входит в интервал: 50,0 м — начало четвёртого интервала. В консоли: `core.band_for_distance(50.0, core.read_bands(tool_folder / "config" / "distance_bands.csv"))` → `4`.
+Предел класса `track` — 30 км/ч, знак 20 строже: берём 20 км/ч. Время: 3 км / 20 км/ч × 60 = 9 минут. Без знака было бы 3 / 30 × 60 = 6 минут.
+
+```python
+core.road_speed("track", "20", speeds)
+```
+
+```
+20.0
+```
+
+```python
+core.segment_minutes(3.0, core.road_speed("track", "20", speeds))
+```
+
+```
+9.0
+```
+
+Если консоль отвечает `NameError`, она не помнит `core` или `speeds`: повторите ячейки третьего кирпичика, от `tool_folder = …` до `speeds = …`.
 :::
 
-3. Какой класс напряжения у тега OpenStreetMap `"20000;45000"`? Сначала по правилу, потом функцией ядра.
+3. Ночью выезжает только часть с круглосуточным дежурством. Сколько частей SEPA могут выехать ночью? Сначала посчитайте по ответам урока, потом проверьте кодом по слою частей.
 
 :::{dropdown} Ответ
-Две цепи, 20 и 45 кВ; берём большее, 45 кВ, это ниже 100 кВ — класс `"01"`. В консоли: `core.class_of_tag("20000;45000")` → `'01'`.
+Частей SEPA 19, из них четыре дежурят только днём и вечером: Caso, Grandas de Salime, Ibias и Somiedo. Остаётся 19 − 4 = 15.
+
+```python
+stations = project.mapLayersByName("fire_stations")[0]
+```
+
+```python
+sum(1 for station in stations.getFeatures() if station["service"] == "SEPA" and station["hours"] == "24 h")
+```
+
+```
+15
+```
+
+Те же 15. Часть Oviedo с её `unknown` в этот счёт не попала бы и без условия службы: `unknown` — не `24 h`.
 :::
 
 ## Источники
@@ -1085,15 +1183,16 @@ Lena обслуживает SEPA, а часть Oviedo принадлежит г
 1. 112 Asturias, пожарные части SEPA: список и страницы 19 частей, часы дежурства («Su horario de atención es…»); открыты 13.12.2026. <https://www.112asturias.es/parques-bomberos>
 2. TED, объявление 585083-2021: Servicio de limpieza de las instalaciones de la Zona Occidente — адреса частей Valdés, Castropol, Grandas de Salime, Cangas del Narcea, Tineo, Somiedo, Ibias и других. <https://ted.europa.eu/en/notice/585083-2021/pdf>
 3. OpenStreetMap, выгрузка Geofabrik для Asturias `asturias-latest.osm.pbf`, данные до 13.12.2026 (© OpenStreetMap contributors, ODbL). <https://download.geofabrik.de/europe/spain/asturias.html>
-4. LineReach, описание инструмента `docs/SPEC.md`, раздел 3 (входные данные, запас 20 км), и допущения `docs/ASSUMPTIONS.md`, A6 (ответственная служба, пересчёт с 30 км) и A7 (скорости — пределы для грузовиков, RGC, статьи 48 и 50). <https://github.com/ElviraGD-lab/linereach>
+4. LineReach, задание `docs/SPEC.md`, версия 0.8, раздел 3 (входные данные, запас 20 км), и допущения `docs/ASSUMPTIONS.md`, версия 0.8, A6 (ответственная служба, пересчёт с 30 км) и A7 (скорости — пределы для грузовиков, RGC, статьи 48 и 50). <https://github.com/ElviraGD-lab/linereach>
 5. PyQGIS Developer Cookbook, Loading Layers: слой из текстовой таблицы, провайдер `delimitedtext`, адрес `file://…` с настройками `delimiter`, `xField`, `yField`; настройку `crs` мы проверили запуском. <https://docs.qgis.org/latest/en/docs/pyqgis_developer_cookbook/loadlayer.html>
 6. Python 3.12, модуль `pathlib`: `Path.as_uri()`. <https://docs.python.org/3.12/library/pathlib.html>
 7. Área de Bomberos del SEPA, «La organización en la lucha contra los incendios forestales en Asturias», Revista Foresta, 2018, n.º 71, с. 32: консорциум Principado и 76 муниципалитетов, кроме Oviedo и Gijón, у которых свои службы. <https://www.forestales.net/revistas/articulos/287/completo/la_organizacion_en_la_lucha_contra_los_incendios_f.pdf>
 8. elDiario.es, 13.04.2023, «Los Bomberos de Asturias retoman sus protestas…»: Bomberos de Asturias обслуживают 76 муниципалитетов, у Oviedo и Gijón свои службы. <https://www.eldiario.es/1_9a5cf4>
 9. OpenStreetMap Wiki, Key:maxspeed: значение в км/ч по умолчанию, текстовые значения вроде `ES:urban` и `none`. <https://wiki.openstreetmap.org/wiki/Key:maxspeed>
 10. Python 3.12, тип `str`: `str.isdigit()`, `str.strip()`. <https://docs.python.org/3.12/library/stdtypes.html#str.isdigit>
-11. OpenStreetMap Wiki, Key:oneway: значения `yes`, `no`, `-1` (против направления линии), `reversible`. <https://wiki.openstreetmap.org/wiki/Key:oneway>
+11. OpenStreetMap Wiki, Key:oneway: значения `yes`, `no`, `-1` (против направления линии), `reversible`; у `highway=motorway` и `junction=roundabout` одностороннее движение подразумевается по определению, тег необязателен. <https://wiki.openstreetmap.org/wiki/Key:oneway>
 12. Asturias Mundial, 28.02.2013, «Quince parques de bomberos de Asturias amplían la guardia a 24 horas»: с пятницы 1 марта семь частей переходят на круглосуточное дежурство, всего круглосуточных 15 из 19. <https://www.asturiasmundial.com/noticia/39387/quince-parques-bomberos-asturias-amplian-guardia-24-horas/>
 13. Ayuntamiento de Gijón, Directorio, «Bomberos»: «Abierto 24 horas», Ctra. Carbonera (As-246), 96, координаты 43.515687, -5.679437; открыто 26.12.2026. <https://www.gijon.es/es/directorio/parque-de-bomberos>
 14. Ayuntamiento de Oviedo, «Bomberos»: Edificio de Seguridad Ciudadana, C/ Camino de Rubín, 39; часов дежурства на странице нет; открыто 26.12.2026. <https://www.oviedo.es/vive/seguridad-ciudadana/bomberos>
-15. Ответы получены у нас 26.12.2026: консоль и скрипты — QGIS 4.4.0 (macOS); тесты — Python 3.12.11 из QGIS 4.4.0 в терминале VS Code; поиск на openstreetmap.org — 26.12.2026.
+15. Ответы получены у нас 26.12.2026: консоль и скрипты — QGIS 4.4.0 (macOS); тесты — Python 3.12.11 из QGIS 4.4.0 в терминале VS Code; поиск на openstreetmap.org — 26.12.2026. Ячейки, добавленные позже, выполнены там же 27.12.2026.
+16. Real Decreto 1428/2003, Reglamento General de Circulación, консолидированный текст: статьи 48 (предельные скорости вне населённых пунктов, 48.1.a и 48.1.f) и 50 (городские улицы и travesías). BOE-A-2003-23514. <https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514> (открыто 06.12.2026).

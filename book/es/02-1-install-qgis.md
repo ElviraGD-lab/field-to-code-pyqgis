@@ -10,7 +10,7 @@ Acordamos qué construimos: la pregunta, tres usuarios, seis resultados. Tambié
 
 Con esta lección empieza el trabajo delante del ordenador. Para no tropezar después, primero ponemos en orden el propio puesto de trabajo: instalamos la versión de QGIS que necesitamos, vemos por qué precisamente esa y encontramos dentro de QGIS el lenguaje Python, en el que escribiremos todo el código del libro.
 
-Al terminar la lección tendremos abierto QGIS 4.4 y tres primeras líneas de código que nos dirán qué versión de QGIS está instalada, qué Python lleva dentro y dónde guarda QGIS nuestra configuración.
+Al terminar la lección tendremos abierto QGIS 4.4 y le habremos hecho, con código, las tres primeras preguntas: qué versión de QGIS está instalada, qué Python lleva dentro y dónde guarda QGIS nuestra configuración.
 
 ## Qué versión de QGIS instalar
 
@@ -20,7 +20,7 @@ Las versiones nuevas de QGIS salen cada cuatro meses, y una de cada tres se decl
 
 QGIS 4.4.0 salió el 20 de noviembre de 2026, y es la primera versión de largo plazo de la serie 4 [2]. De momento figura como versión nueva; al canal de largo plazo pasará el 26 de marzo de 2027, ya como 4.4.4, y hasta entonces en él sigue la 3.44 [2]. Mientras tanto, según el plan, salen las correcciones 4.4.1, 4.4.2 y 4.4.3, aproximadamente una al mes [2].
 
-Nosotros instalamos la 4.4, y por esto. La serie 4 está construida sobre una versión nueva de la biblioteca Qt, con la que están dibujadas todas las ventanas de QGIS, y en ella ha cambiado parte de lo que ve el programador. El complemento que haremos al final del libro vivirá en QGIS 4. Y la 4.4 es la versión de la serie 4 que pasará a ser de largo plazo y que más tiempo seguirá instalada. Si ahora aprendiéramos con la 3.44, dentro de unos meses habría que volver a aprender.
+Nosotros instalamos la 4.4, y he aquí por qué. La serie 4 está construida sobre una versión nueva de la biblioteca Qt, con la que están dibujadas todas las ventanas de QGIS, y en ella ha cambiado parte de lo que ve el programador. El complemento que haremos al final del libro vivirá en QGIS 4. Y la 4.4 es la versión de la serie 4 que pasará a ser de largo plazo y que más tiempo seguirá instalada. Si ahora aprendiéramos con la 3.44, dentro de unos meses habría que volver a aprender.
 
 También hay que hacer una salvedad honesta. La propia página de descarga recomienda todavía la 3.44 a quienes priorizan la estabilidad [1]. Para nosotros eso significa una cosa: en los primeros meses, en la 4.4 pueden aparecer errores que se corregirán en la 4.4.1 y siguientes. Si nos topamos con alguno, lo mostraremos.
 
@@ -36,7 +36,7 @@ Todos los instaladores están en la página de descarga de QGIS [1]. Son distint
 
 ## Dos versiones en el mismo ordenador
 
-Si en el ordenador ya hay otro QGIS, no hace falta desinstalarlo. En macOS cada versión se instala como una aplicación aparte en la carpeta **Applications**, con el número de versión en el nombre, así que dos versiones conviven sin problema. En Windows, el instalador en red de OSGeo4W permite tener varias versiones una junto a otra [1].
+Si en el ordenador ya hay otro QGIS, no hace falta desinstalarlo. En macOS cada versión se instala como una aplicación aparte en la carpeta **Applications**, así que dos versiones conviven sin problema; el nombre de la aplicación puede llevar el número de versión o no: en nuestro ordenador la 4.4 se llama `QGIS-final-4_4_0`, y la 3.44, simplemente `QGIS`. En Windows, el instalador en red de OSGeo4W permite tener varias versiones una junto a otra [1].
 
 Eso sí, hay una cosa que conviene saber: dónde se guarda la configuración. De eso trata el apartado siguiente.
 
@@ -46,19 +46,19 @@ Todo lo que configuramos en QGIS —el idioma de la interfaz, los paneles, las c
 
 En nuestro macOS, los perfiles están en la carpeta `~/Library/Application Support/QGIS/`, y dentro de ella hay dos carpetas: `QGIS3` para las versiones de la serie 3 y `QGIS4` para la serie 4. De aquí sale una conclusión práctica: la 3.44 y la 4.4 no comparten configuración, mientras que todas las versiones de la serie 4 trabajan con los mismos perfiles. Es cómodo, pero si algún complemento solo funciona en una de las versiones, se verá igualmente en las dos.
 
-No hace falta buscar esta carpeta a mano en cada sistema: QGIS mismo nos dice dónde está el perfil activo. Lo hacemos con código: será la tercera de nuestras primeras líneas.
+No hace falta buscar esta carpeta a mano en cada sistema: QGIS mismo nos dice dónde está el perfil activo. Lo hacemos con código: será la tercera de nuestras primeras preguntas.
 
 ## Python dentro de QGIS
 
-QGIS está escrito sobre todo en el lenguaje C++, pero lleva Python dentro. A través de Python funcionan todos los complementos, la consola, el editor de scripts y las herramientas de Processing. Lo importante es que Python llega junto con QGIS: no hace falta instalarlo aparte, y mejor no instalarlo por ahora; si no, en el ordenador habrá dos Python distintos, y es fácil liarse con cuál de los dos se está ejecutando.
+QGIS está escrito sobre todo en el lenguaje C++, pero lleva Python dentro. A través de Python funcionan la consola, el editor de scripts y casi todos los complementos: en C++ solo están escritos unos pocos de los que vienen incluidos, como Geometry Checker y Topology Checker [4]. Lo importante es que Python llega junto con QGIS: no hace falta instalarlo aparte, y mejor no instalarlo por ahora; si no, en el ordenador habrá dos Python distintos, y es fácil liarse con cuál de los dos se está ejecutando.
 
-Hay dos sitios donde escribiremos código. La Python Console es una ventana en la que cada línea se ejecuta en cuanto pulsamos Enter. Es como una calculadora: sirve para preguntarle algo a QGIS y ver la respuesta enseguida. Y el editor de scripts, en el que el código se escribe en un archivo y se ejecuta entero. Hoy nos basta con la consola.
+Hay dos sitios donde escribiremos código. La Python Console es una ventana en la que cada línea se ejecuta en cuanto pulsamos **Enter**. Es como una calculadora: sirve para preguntarle algo a QGIS y ver la respuesta enseguida. Y el editor de scripts, en el que el código se escribe en un archivo y se ejecuta entero. Hoy nos basta con la consola.
 
 Abrimos QGIS 4.4 y en el menú elegimos **Plugins → Python Console**. En la parte inferior de la ventana aparece un panel con el indicador `>>>`. Es la señal de que la consola espera una orden.
 
-## Las tres primeras líneas
+## Las tres primeras preguntas
 
-Tecleamos la primera línea y pulsamos Enter (las respuestas de la consola en esta lección son las nuestras [4]):
+La primera pregunta es por la versión. Tecleamos la línea y pulsamos **Enter** (las respuestas de la consola en esta lección son las nuestras [5]):
 
 ```python
 Qgis.version()
@@ -70,12 +70,17 @@ QGIS responde:
 '4.4.0-Auckland'
 ```
 
-Vemos qué hemos escrito. `Qgis` es el nombre con el que, dentro de QGIS, está guardado un conjunto de datos generales sobre el propio programa. La consola ya conoce este nombre: al abrirse, carga ella misma las partes principales de QGIS, así que no hay que añadir nada. El punto después del nombre significa «toma de él». `version` es lo que tomamos: la versión. Y los paréntesis `()` significan «ejecuta». Todo junto queda: «de Qgis, ejecuta version». La respuesta va entre comillas porque es texto: el número de versión y su nombre, Auckland.
+Veamos qué hemos escrito. `Qgis` es el nombre con el que, dentro de QGIS, está guardado un conjunto de datos generales sobre el propio programa. La consola ya conoce este nombre: al abrirse, carga ella misma las partes principales de QGIS, así que no hay que añadir nada. El punto después del nombre significa «toma de él». `version` es lo que tomamos: la versión. Y los paréntesis `()` significan «ejecuta». Todo junto queda: «de Qgis, ejecuta version». La respuesta va entre comillas porque es texto: el número de versión y su nombre, Auckland.
 
-La segunda línea pregunta qué Python lleva QGIS dentro. Python guarda los datos sobre sí mismo en el módulo `sys`. Lo cargamos:
+La segunda pregunta: qué Python lleva QGIS dentro. Python guarda los datos sobre sí mismo en el módulo `sys`. Primero lo cargamos:
 
 ```python
 import sys
+```
+
+No hay respuesta: la carga se hace en silencio, y la consola simplemente muestra un nuevo indicador `>>>`. Ahora, la pregunta:
+
+```python
 sys.version
 ```
 
@@ -85,21 +90,23 @@ A nosotros la respuesta nos empezó así:
 '3.12.11 (main, Nov 18 2026, 16:24:39) ...
 ```
 
-`import sys` significa «carga el módulo sys»; un módulo es un conjunto de herramientas ya hechas que está en Python y espera a que lo llamen. La consola de QGIS carga `sys` ella misma al abrirse, junto con las partes principales de QGIS, así que aquí la línea `import sys` no cambia nada [5]. La escribimos igualmente: en Python normal, fuera de QGIS, sin ella la línea siguiente daría un error, porque Python no conocería el nombre `sys`. `sys.version` significa: del módulo sys, toma version. Aquí no hay paréntesis, y no es una errata: `version` en `sys` no es una acción, sino simplemente un valor ya preparado que no hace falta ejecutar. A distinguir acciones de valores aprenderemos cuando lleguemos a ellos con detalle. Por ahora basta con ver que el Python de nuestro QGIS es de la versión 3.12.
+`import sys` significa «carga el módulo sys»; un módulo es un conjunto de herramientas ya hechas que está en Python y espera a que lo llamen. La consola de QGIS carga `sys` ella misma al abrirse, junto con las partes principales de QGIS, así que aquí la línea `import sys` no cambia nada [6]. La escribimos igualmente: en Python normal, fuera de QGIS, sin ella la línea siguiente daría un error, porque Python no conocería el nombre `sys`. `sys.version` significa: del módulo sys, toma version. Aquí no hay paréntesis, y no es una errata: `version` en `sys` no es una acción, sino simplemente un valor ya preparado que no hace falta ejecutar. Aprenderemos a distinguir acciones de valores cuando lleguemos a ellos con detalle. Por ahora basta con ver que el Python de nuestro QGIS es de la versión 3.12.
 
-La tercera línea pregunta dónde está el perfil:
+La tercera pregunta: dónde está el perfil.
 
 ```python
 QgsApplication.qgisSettingsDirPath()
 ```
 
-`QgsApplication` es el propio programa QGIS mientras está en marcha. El prefijo `Qgs` aparece en los nombres de casi todas las partes de QGIS a las que se puede acceder desde el código. `qgisSettingsDirPath` significa en inglés «ruta a la carpeta de configuración de QGIS», y los paréntesis vuelven a decir «ejecuta». La respuesta es la ruta a la carpeta del perfil activo. En macOS tiene este aspecto, solo que en lugar de `<name>` estará el nombre de usuario:
+La respuesta es la ruta a la carpeta del perfil activo. En macOS tiene este aspecto, solo que en lugar de `<name>` estará el nombre de usuario:
 
 ```
 '/Users/<name>/Library/Application Support/QGIS/QGIS4/profiles/default/'
 ```
 
-Al final está el nombre del perfil. Si no se ha creado ni renombrado ningún perfil, es `default`. Antes de él está la carpeta `profiles` dentro de `QGIS4`, de la que hablábamos más arriba. En cada sistema la ruta será distinta, y precisamente por eso se la preguntamos a QGIS en lugar de buscarla a mano.
+`QgsApplication` es el propio programa QGIS mientras está en marcha. El prefijo `Qgs` aparece en los nombres de casi todas las partes de QGIS a las que se puede acceder desde el código. `qgisSettingsDirPath` significa en inglés «ruta a la carpeta de configuración de QGIS», y los paréntesis vuelven a decir «ejecuta».
+
+Al final de la ruta está el nombre del perfil. Si no se ha creado ni renombrado ningún perfil, es `default`. Antes de él está la carpeta `profiles` dentro de `QGIS4`, de la que hablábamos más arriba. En cada sistema la ruta será distinta, y precisamente por eso se la preguntamos a QGIS en lugar de buscarla a mano.
 
 ## Dato curioso
 
@@ -109,7 +116,13 @@ La versión de QGIS no solo tiene un número y un nombre, sino también un núme
 Qgis.versionInt()
 ```
 
-A nosotros nos salió `40400`. En la versión 4.2.2 este número sería `40202`. El número se forma con el número de versión: dos cifras por cada parte, salvo la primera. ¿Para qué sirve un número así? Comparar los textos «4.10» y «4.4» de manera que la 4.10 resulte más nueva no es tan sencillo como parece, pero comparar 41000 y 40400 lo sabe hacer cualquiera. Por eso los complementos a los que les importa en qué versión de QGIS se ejecutan comprueban precisamente este número. El nombre de la versión también se puede obtener aparte: `Qgis.releaseName()` nos devolvió `'Auckland'`.
+A nosotros nos salió:
+
+```
+40400
+```
+
+En la versión 4.2.2 este número sería `40202`. El número se forma con el número de versión: dos cifras por cada parte, salvo la primera. ¿Para qué sirve un número así? Comparar los textos «4.10» y «4.4» de manera que la 4.10 resulte más nueva no es tan sencillo como parece, pero comparar 41000 y 40400 lo sabe hacer cualquiera. Por eso los complementos a los que les importa en qué versión de QGIS se ejecutan comprueban precisamente este número. El nombre de la versión también se puede obtener aparte: `Qgis.releaseName()` nos devolvió `'Auckland'`.
 
 ## Secretos del programador
 
@@ -140,15 +153,15 @@ Cuando en el libro o en un aviso de error haya que indicar la versión de QGIS, 
 
 **`AttributeError: module 'qgis' has no attribute 'version'`.** Sale si tecleamos `qgis.version()` con minúscula. Python distingue mayúsculas y minúsculas, y para él `qgis` y `Qgis` son nombres distintos. La consola también conoce el nombre `qgis`, pero ese no tiene versión. Lo correcto es `Qgis.version()`.
 
-**`NameError: name 'sys' is not defined`.** Así responde Python normal, fuera de QGIS, si tecleamos `sys.version` sin cargar el módulo. En la consola de QGIS este error no aparece: la consola carga `sys` ella misma. La regla es una: primero `import sys`, después `sys.version`.
+**`NameError: name 'sys' is not defined`.** Así responde Python normal, fuera de QGIS, si tecleamos `sys.version` sin cargar el módulo. Python 3.12 y las versiones posteriores añaden a este mensaje una pista: `Did you forget to import 'sys'?` [7]. En la consola de QGIS este error no aparece: la consola carga `sys` ella misma. La regla es una: primero `import sys`, después `sys.version`.
 
-**`AttributeError: type object 'Qgis' has no attribute 'Version'`.** Una errata en el nombre después del punto; aquí, la mayúscula de `Version`. Python dice que `Qgis` no tiene nada con ese nombre. La salida es la misma: revisar letra por letra.
+**`AttributeError: type object 'Qgis' has no attribute 'Version'`.** Una errata en el nombre después del punto; aquí, la mayúscula de `Version`. Python dice que `Qgis` no tiene nada con ese nombre. La salida es la misma: revisar letra por letra. Al final del mensaje, Python mismo sugiere un nombre parecido: `Did you mean: 'version'?`.
 
 **La versión no es la buena.** Si `Qgis.version()` responde `'3.44...'`, está abierto otro QGIS. Pasa cuando en el ordenador hay dos versiones y, por costumbre, hemos abierto la antigua.
 
-## Tus datos
+## Sus datos
 
-Aquí, los «datos propios» son nuestro propio ordenador. Ejecutamos en la consola las cuatro líneas —`Qgis.version()`, `import sys` y `sys.version`, `QgsApplication.qgisSettingsDirPath()`, `Qgis.versionInt()`— y anotamos las respuestas. Si el sistema es otro, las respuestas de `sys.version` y la ruta al perfil serán distintas, y es normal. Lo importante es que la versión de QGIS empiece por `4.4`. Y después conviene abrir la carpeta del perfil y mirar qué contiene: nos servirá cuando instalemos complementos.
+Aquí, los «datos propios» son su propio ordenador. Ejecute en la consola todas las órdenes de la lección, una por una —`Qgis.version()`, `import sys`, `sys.version`, `QgsApplication.qgisSettingsDirPath()` y `Qgis.versionInt()`— y anote las respuestas. Si el sistema es otro, las respuestas de `sys.version` y la ruta al perfil serán distintas, y es normal. Lo importante es que la versión de QGIS empiece por `4.4`. Y después abra la carpeta del perfil y mire qué contiene: nos servirá cuando instalemos complementos.
 
 ## Tres preguntas para pensar
 
@@ -158,7 +171,7 @@ Aquí, los «datos propios» son nuestro propio ordenador. Ejecutamos en la cons
 Porque el libro enseña QGIS 4, y el complemento del final del libro funcionará en QGIS 4. Y la 4.4 es la versión de la serie 4 que el 26 de marzo de 2027 pasará al canal de versiones de largo plazo y que más tiempo seguirá instalada. Aprender con la 3.44 supondría tener que volver a aprender después. El precio de la elección son los posibles errores de los primeros meses, que se corregirán en la 4.4.1 y siguientes.
 :::
 
-2. ¿Para qué preguntarle a QGIS por código la ruta al perfil, si se puede encontrar en el explorador de archivos?
+2. ¿Para qué preguntarle a QGIS por código la ruta al perfil, si se puede encontrar en Finder o en el Explorador de archivos?
 
 :::{dropdown} Respuesta
 Porque en cada sistema y para cada usuario la ruta es distinta, y QGIS siempre sabe qué perfil está activo en ese momento. El código da la respuesta correcta en cualquier ordenador, y este mismo recurso nos servirá después en una herramienta que tiene que funcionar no solo en nuestro ordenador.
@@ -172,13 +185,17 @@ Porque en cada sistema y para cada usuario la ruta es distinta, y QGIS siempre s
 
 ## Tres ejercicios
 
-1. Ejecutar `Qgis.versionInt()` en la consola de QGIS. ¿Qué número sale? ¿Cuál sería en la versión 4.2.2 y en la futura 4.6.0, y cuál de las tres versiones es la más nueva?
+1. Ejecute `Qgis.versionInt()` en la consola de QGIS. ¿Qué número sale? ¿Cuál sería en la versión 4.2.2 y en la futura 4.6.0, y cuál de las tres versiones es la más nueva?
 
 :::{dropdown} Respuesta
 En la 4.4.0, `40400`. En la 4.2.2 sería `40202`: 40202 es menor que 40400, así que la 4.2.2 es más antigua. El número se forma con las partes de la versión: la primera parte se escribe tal cual, y cada una de las siguientes, con dos cifras. La 4.4.0 da 4, 04 y 00, juntos `40400`; la 4.2.2 da 4, 02 y 02, juntos `40202`. En la 4.6.0 debería salir `40600`, y es la más nueva de las tres.
 
 ```python
 Qgis.versionInt()
+```
+
+```
+40400
 ```
 :::
 
@@ -199,5 +216,7 @@ Necesitan la capa de edificios residenciales: la distancia de cada uno a la lín
 1. QGIS, página de descarga (Download QGIS for your platform). <https://qgis.org/download/> (consultado el 02.12.2026).
 2. QGIS, Road Map: plan de versiones. <https://qgis.org/resources/roadmap/> (consultado el 01.12.2026).
 3. QGIS Python API, clase `QgsUserProfileManager`. <https://qgis.org/pyqgis/4.4/core/QgsUserProfileManager.html> (consultado el 05.12.2026).
-4. Las respuestas de la consola (`'4.4.0-Auckland'`, `'3.12.11 …'`, la ruta al perfil, `40400`) las obtuvimos el 02.12.2026 en la ventana de QGIS 4.4.0 (Python Console); macOS, procesador Intel.
-5. QGIS, código fuente de la consola de Python, rama `release-4_4`, `python/console/console_sci.py`, lista `_init_statements`: al abrirse, la consola carga `sys`, `os`, `Path`, `re`, `math` y las partes principales de QGIS. <https://github.com/qgis/QGIS/blob/release-4_4/python/console/console_sci.py> (consultado el 09.12.2026).
+4. QGIS, código fuente, rama `release-4_4`: los complementos en Python están en la carpeta `python/plugins`, y los complementos en C++, en la carpeta `src/plugins` (entre ellos `geometry_checker` y `topology`). <https://github.com/qgis/QGIS/tree/release-4_4> (consultado el 27.12.2026).
+5. Las respuestas de la consola (`'4.4.0-Auckland'`, `'3.12.11 …'`, la ruta al perfil, `40400`) las obtuvimos el 02.12.2026 en la ventana de QGIS 4.4.0 (Python Console); macOS, procesador Intel. Las celdas añadidas después se ejecutaron allí mismo el 27.12.2026.
+6. QGIS, código fuente de la consola de Python, rama `release-4_4`, `python/console/console_sci.py`, lista `_init_statements`: al abrirse, la consola carga `sys`, `os`, `Path`, `re`, `math` y las partes principales de QGIS. <https://github.com/qgis/QGIS/blob/release-4_4/python/console/console_sci.py> (consultado el 09.12.2026).
+7. Python, «What's New In Python 3.12», apartado «Improved Error Messages»: el mensaje `NameError: name 'sys' is not defined. Did you forget to import 'sys'?`. <https://docs.python.org/3.12/whatsnew/3.12.html> (consultado el 27.12.2026).

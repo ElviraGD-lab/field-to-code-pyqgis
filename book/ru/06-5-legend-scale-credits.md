@@ -6,11 +6,11 @@ title: "Легенда, масштаб и подписи источников"
 
 Карта интервалов уже лежит на листе. В проекте QGIS есть макет `LineReach bands`: вертикальный лист A4, 210 на 297 миллиметров, и на нём карта 190 на 277 миллиметров в масштабе 1:117 480. На карте — пять слоёв: слой точек `buildings_points` (жилые здания в цветах интервалов), три слоя линий `lines_btn`, `lines_osm`, `lines_ideas` и слой границы `boundary`. Скрипт макета сохраняет этот лист в PDF карты интервалов `output/lena_bands.pdf`.
 
-Но этот PDF — черновик. На листе нет ни одного слова: непонятно, что значат цвета точек и линий, сколько метров в сантиметре карты и откуда взяты данные. Отдать такой лист пожарной службе нельзя, а лицензии данных и вовсе запрещают показывать данные без подписи источника.
+Но этот PDF — черновик. На листе нет ни одного слова: непонятно, что значат цвета точек и линий, сколько метров в сантиметре карты и откуда взяты данные. Отдать такой лист пожарной службе нельзя, а условия, на которых выданы данные, и вовсе запрещают показывать их без подписи источника.
 
 Сегодня мы положим на лист всё, что превращает картинку в карту: заголовок, легенду, масштабную линейку и подписи источников. После этого PDF можно отдавать.
 
-Файлы и слои урока. Два имени новые, и так мы будем называть их до конца книги:
+Файлы и слои урока. Одно имя новое, и так мы будем называть его до конца книги:
 
 | Файл или слой | Как мы его называем | Что это |
 |---|---|---|
@@ -27,9 +27,9 @@ title: "Легенда, масштаб и подписи источников"
 
 LineReach отвечает на вопрос: какие жилые дома стоят близко к воздушным линиям электропередачи и как далеко до них помощь. Первая версия инструмента, 0.1, отвечает на первую половину вопроса — кто живёт рядом с линиями. Посчитано всё: расстояние от каждого жилого здания до ближайшей линии, интервал каждого здания, таблица по приходам со скрытыми малыми числами. Есть и черновой лист с картой.
 
-Сегодня карта становится результатом, который можно отдать: пожарной службе, 112, распределительной компании, муниципалитету. Для этого на листе должно быть три вещи. Легенда — чтобы человек, который видит карту впервые, понял, что значит каждый цвет. Масштабная линейка — чтобы на распечатке можно было на глаз оценить расстояние. Подписи источников — потому что этого требуют лицензии кадастра, BTN, OpenStreetMap и IDEAS: данные можно использовать, только если рядом с ними назван источник [2].
+Сегодня карта становится результатом, который можно отдать: пожарной службе, 112, распределительной компании, муниципалитету. Для этого на листе должно быть три вещи. Легенда — чтобы человек, который видит карту впервые, понял, что значит каждый цвет. Масштабная линейка — чтобы на распечатке можно было на глаз оценить расстояние. Подписи источников — потому что этого требуют условия, на которых выданы данные кадастра, BTN, OpenStreetMap и IDEAS: данные можно использовать, только если рядом с ними назван источник [1, 4, 6].
 
-После этого урока для версии 0.1 останется одно — проверка расстояний по ортофото: совпадает ли то, что посчитал инструмент, с тем, что видно на снимке, и где карты линий расходятся. Тогда версия 0.1 будет готова.
+После этого для версии 0.1 останутся два шага. Первый — проверка расстояний по ортофото: совпадает ли то, что посчитал инструмент, с тем, что видно на снимке. Второй — карта того, где три карты линий расходятся. После них версия 0.1 будет готова.
 
 Для LineReach study готовый лист тоже важен: подписи источников и масштаб — обязательная часть любой карты в научной статье, а лист, собранный скриптом, можно построить заново для любого муниципалитета.
 
@@ -104,20 +104,20 @@ the sheet, A4 portrait
 4. **Легенда.** Только пять слоёв карты, с понятными названиями.
 5. **Масштабная линейка.** Три отрезка по 2 километра.
 
-Новое умение урока — положить на лист кроме карты три других предмета, надписи, легенду и масштабную линейку, и связать легенду и линейку с картой. Код относится к слою QGIS.
+Новое умение урока — положить на лист кроме карты три других предмета, надписи, легенду и масштабную линейку [2], и связать легенду и линейку с картой. Код относится к слою QGIS.
 
 Проверка урока: масштаб карты от руки совпадает с масштабом QGIS, а длина отрезка линейки на листе — с длиной, посчитанной от руки; в легенде ровно пять строк слоёв с нашими названиями; подписи на листе совпадают с подписями данных слово в слово.
 
 ## Данные урока
 
-Новых данных нет: на листе — слой точек (кадастр, выпуск 21.08.2026), слои линий (BTN, выпуск 26.06.2026; OpenStreetMap, данные до 13.12.2026; IDEAS, карта 1:5000, съёмка 2003 года) и слой границы, все в EPSG:25830. Подписи — те, что сегодня лягут на лист:
+Новых данных нет: на листе — слой точек (кадастр, выпуск 21.08.2026), слои линий (BTN, выпуск 26.06.2026; OpenStreetMap, данные до 13.12.2026; IDEAS, карта 1:5000, съёмка 2003 года) и слой границы (служба IDEAS, Unidades Administrativas), все в EPSG:25830. Подписи — те, что сегодня лягут на лист:
 
 ```
 Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21
 Obra derivada de BTN 2026 CC-BY 4.0 ign.es
 © OpenStreetMap contributors, https://www.openstreetmap.org/copyright
 Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Líneas eléctricas, Mapa Topográfico de Asturias 1:5.000, vuelo 2003)
-límites municipales: Instituto Geográfico Nacional (IGN)
+Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN)
 ```
 
 Цвета линий мы берём из качественной схемы Paired набора ColorBrewer [5].
@@ -337,7 +337,7 @@ round(title.sizeWithUnits().width()), round(title.sizeWithUnits().height())
 Подписи источников — такая же надпись, только текст в пять строк и буквы мельче. Сначала положим пять строк подписей в список, ровно как они записаны в «Данных урока»:
 
 ```python
-credit_lines = ["Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21", "Obra derivada de BTN 2026 CC-BY 4.0 ign.es", "© OpenStreetMap contributors, https://www.openstreetmap.org/copyright", "Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Líneas eléctricas, Mapa Topográfico de Asturias 1:5.000, vuelo 2003)", "límites municipales: Instituto Geográfico Nacional (IGN)"]
+credit_lines = ["Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21", "Obra derivada de BTN 2026 CC-BY 4.0 ign.es", "© OpenStreetMap contributors, https://www.openstreetmap.org/copyright", "Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Líneas eléctricas, Mapa Topográfico de Asturias 1:5.000, vuelo 2003)", "Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN)"]
 ```
 
 Надписи нужен один текст, а у нас список строк. Метод `join` склеивает строки списка в одну, вставляя между ними то, у чего он вызван. Здесь это `"\n"` — знак перевода строки: каждая подпись встанет на свою строку.
@@ -381,10 +381,10 @@ round(credits.sizeWithUnits().width()), round(credits.sizeWithUnits().height())
 ```
 
 ```
-(149, 15)
+(169, 15)
 ```
 
-149 на 15 миллиметров: подписи начинаются в 270 миллиметрах и кончаются около 285, а лист — 297. До нижнего края остаётся 12 миллиметров.
+Первое число — ширина надписи: её задаёт самая длинная строка, и она должна быть меньше 190 миллиметров — ширины листа без полей. Второе — высота, 15 миллиметров: подписи начинаются в 270 миллиметрах и кончаются около 285, а лист — 297. До нижнего края остаётся 12 миллиметров.
 
 **Коротко:** любой текст на листе — `QgsLayoutItemLabel`; `setText` — текст, `textFormat()` и `setTextFormat` — шрифт и размер букв в пунктах, `adjustSizeToText` подгоняет размер надписи под текст.
 
@@ -426,7 +426,7 @@ legend.setSyncMode(Qgis.LegendSyncMode.Manual)
 legend_root = legend.model().rootGroup()
 ```
 
-Теперь уберём из копии все слои, которых нет на карте. Цикл идёт по всем слоям проекта; `layer not in layers` — «слоя нет в нашем списке»; `removeLayer` убирает его из дерева легенды. Ячейка из трёх строк, после неё пустая строка:
+Теперь уберём из копии все слои, которых нет на карте. Цикл идёт по всем слоям проекта; `layer not in layers` — «слоя нет в нашем списке»; `removeLayer` убирает его из дерева легенды. Это одна ячейка из трёх строк; после последней строки нажимаем **Enter** ещё раз, на пустой строке:
 
 ```python
 for layer in project.mapLayers().values():
@@ -486,7 +486,7 @@ node.name(), layers[1].name()
 legend.model().refreshLayerLegend(node)
 ```
 
-То же для всех пяти слоёв — цикл, ячейка из пяти строк:
+То же для всех пяти слоёв — цикл, одна ячейка из пяти строк; после последней строки снова **Enter** на пустой строке:
 
 ```python
 for layer in layers:
@@ -652,7 +652,7 @@ len(project.mapLayers()), [layer.name() for layer in layers]
 
 - **Всё, что можно менять, — в разделе данных:** заголовок, размеры, цвета линий, названия в легенде, отрезки линейки, подписи источников.
 - **Проверка входа:** у каждого слоя карты есть название в легенде.
-- **Положение легенды, линейки и подписей считается от карты:** легенда — на 4 миллиметра ниже карты, линейка — на 52, подписи — на 70. Если поменять высоту карты, всё под ней сдвинется само.
+- **Положение легенды, линейки и подписей считается от карты:** легенда — на 4 миллиметра ниже карты, линейка — на 52, подписи — на 70. Если поменять высоту карты, всё под ней сдвинется само. Сами три расстояния тоже записаны в разделе данных: `legend_below_map_mm`, `scale_bar_below_map_mm` и `credits_below_map_mm`.
 - **Проверка результата:** масштаб совпадает с масштабом от руки; в легенде ровно пять наших названий; слои проекта не потеряли свои имена; подписи на листе совпадают с подписями данных; подписи не вылезают за нижнее поле.
 
 Откроем в редакторе консоли новый файл (**New Editor**), впишем текст и сохраним в `scripts` рабочей папки под именем `06_05_print_map.py`. Это **скрипт карты для печати**, так мы будем называть его до конца книги.
@@ -679,6 +679,9 @@ margin_mm = 10
 title_text = "Lena: residential buildings by distance to the nearest power line"
 map_top_mm = 20
 map_height_mm = 180
+legend_below_map_mm = 4                  # from the bottom edge of the map down to the legend,
+scale_bar_below_map_mm = 52              # to the scale bar
+credits_below_map_mm = 70                # and to the attributions
 map_layers = ["buildings_points", "lines_btn", "lines_osm", "lines_ideas", "boundary"]  # the first is drawn on top
 line_colours = {"lines_btn": "#1f78b4", "lines_osm": "#33a02c", "lines_ideas": "#6a3d9a"}
 legend_names = {
@@ -696,7 +699,8 @@ credit_lines = [
     "© OpenStreetMap contributors, https://www.openstreetmap.org/copyright",
     "Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 "
     "(Líneas eléctricas, Mapa Topográfico de Asturias 1:5.000, vuelo 2003)",
-    "límites municipales: Instituto Geográfico Nacional (IGN)",
+    "Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 "
+    "(Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN)",
 ]
 target_crs = "EPSG:25830"                # ETRS89 / UTM zone 30N, metres
 
@@ -774,7 +778,7 @@ for layer in layers:
 legend.setTitle("")
 legend.setColumnCount(2)
 layout.addLayoutItem(legend)
-legend.attemptMove(QgsLayoutPoint(margin_mm, map_top_mm + map_height_mm + 4))
+legend.attemptMove(QgsLayoutPoint(margin_mm, map_top_mm + map_height_mm + legend_below_map_mm))
 
 scale_bar = QgsLayoutItemScaleBar(layout)
 scale_bar.setStyle("Single Box")
@@ -785,7 +789,7 @@ scale_bar.setNumberOfSegments(segments)
 scale_bar.setNumberOfSegmentsLeft(0)
 scale_bar.setUnitLabel("km")
 layout.addLayoutItem(scale_bar)
-scale_bar.attemptMove(QgsLayoutPoint(margin_mm, map_top_mm + map_height_mm + 52))
+scale_bar.attemptMove(QgsLayoutPoint(margin_mm, map_top_mm + map_height_mm + scale_bar_below_map_mm))
 
 credits = QgsLayoutItemLabel(layout)
 credits.setText("\n".join(credit_lines))
@@ -793,7 +797,7 @@ credits_format = credits.textFormat()
 credits_format.setSize(7)                # points
 credits.setTextFormat(credits_format)
 layout.addLayoutItem(credits)
-credits.attemptMove(QgsLayoutPoint(margin_mm, map_top_mm + map_height_mm + 70))
+credits.attemptMove(QgsLayoutPoint(margin_mm, map_top_mm + map_height_mm + credits_below_map_mm))
 credits.adjustSizeToText()
 manager.addLayout(layout)
 
@@ -831,7 +835,7 @@ print(f"saved: {pdf_file.name}, {pdf_file.stat().st_size // 1024} KB")
 | `if layer.name() in line_colours:` | знак линии ставим только тем слоям, у которых в словаре цветов есть цвет, — трём слоям линий |
 | `layer.triggerRepaint()` | просит QGIS перерисовать слой в окне карты новым знаком |
 | `"Origen ... CC BY 4.0 "` и `"(Líneas ...)"` на двух строках | две строки в кавычках подряд Python склеивает в одну: так длинная подпись помещается в ширину экрана |
-| `map_top_mm + map_height_mm + 4` | легенда на 4 миллиметра ниже нижнего края карты |
+| `map_top_mm + map_height_mm + legend_below_map_mm` | верх легенды: нижний край карты плюс расстояние из раздела данных, 4 миллиметра |
 | `credits.text().split("\n") != credit_lines` | `split("\n")` режет текст надписи обратно на строки; их сравниваем со списком подписей |
 | `credits.positionWithUnits().y() + credits.sizeWithUnits().height()` | где на листе кончаются подписи: верх надписи плюс её высота |
 
@@ -844,10 +848,10 @@ layers on the map: buildings_points, lines_btn, lines_osm, lines_ideas, boundary
 the old layout LineReach bands removed from the project
 layout LineReach bands: map 190 x 180 mm, scale 1:149118
 legend: 5 entries; scale bar: 3 x 2 km; attributions: 5 lines, end at 285 mm
-saved: lena_bands.pdf, 694 KB
+saved: lena_bands.pdf, 734 KB
 ```
 
-Вторая строка — скрипт убрал макет, который мы собрали в консоли, и построил его заново. Масштаб 1:149 118, пять строк в легенде, линейка из трёх отрезков по 2 километра, пять строк подписей кончаются на 285 миллиметрах. Размер файла у вас может немного отличаться: он зависит от шрифтов в системе. Сохраним проект (**Project → Save**): в нём теперь и готовый макет, и новые знаки линий и границы.
+Вторая строка — скрипт убрал макет, который мы собрали в консоли, и построил его заново. Масштаб 1:149 118, пять названий слоёв в легенде, линейка из трёх отрезков по 2 километра, пять строк подписей кончаются на 285 миллиметрах. Размер файла может немного отличаться: он зависит от шрифтов в системе. Сохраним проект (**Project → Save**): в нём теперь и готовый макет, и новые знаки линий и границы.
 
 ## Проверяем результат вторым способом
 
@@ -869,7 +873,7 @@ sorted(items)
 ['QGraphicsRectItem', 'QgsLayoutItemLabel', 'QgsLayoutItemLabel', 'QgsLayoutItemLegend', 'QgsLayoutItemMap', 'QgsLayoutItemPage', 'QgsLayoutItemScaleBar']
 ```
 
-Две надписи, легенда, карта, масштабная линейка. `QgsLayoutItemPage` — сама страница, а `QGraphicsRectItem` — служебный прямоугольник, которым QGIS рисует тень страницы в окне макета; в PDF его нет.
+Две надписи, легенда, карта, масштабная линейка. `QgsLayoutItemPage` — сама страница, а `QGraphicsRectItem` — служебный прямоугольник сетки страницы: в нём QGIS рисует вспомогательную сетку в окне макета, когда она включена; в PDF его нет [8].
 
 **Масштаб и линейка — от руки.** Возьмём из макета карту и линейку. `isinstance(item, QgsLayoutItemMap)` отвечает `True`, если предмет — карта:
 
@@ -921,7 +925,7 @@ round(2000 / maps[0].scale() * 1000, 1)
 13.4
 ```
 
-13,4 миллиметра на отрезок, вся линейка — около 40 миллиметров. Положите линейку на распечатку или измерьте в программе для PDF при масштабе 100 %: отрезок от 0 до 2 будет 13–14 миллиметров.
+13,4 миллиметра на отрезок, вся линейка — около 40 миллиметров. Приложим линейку к распечатке или измерим в программе для PDF при масштабе 100 %: отрезок от 0 до 2 будет 13–14 миллиметров.
 
 **Легенда.** Названия строк легенды в сохранённом макете:
 
@@ -958,19 +962,19 @@ labels = [item for item in saved_layout.items() if isinstance(item, QgsLayoutIte
 **Глазами.** Откроем `output/lena_bands.pdf`. Наверху — заголовок. Карта: граница муниципалитета чёрным контуром без заливки, линии BTN синие, OpenStreetMap зелёные, IDEAS фиолетовые, поверх — точки зданий в цветах интервалов. Под картой — легенда в два столбца: слева пять интервалов, справа три карты линий и граница. Ниже — линейка 0–2–4–6 km и пять строк подписей источников.
 
 ```{figure} ../images/ch06-05-print-map.png
-:alt: Готовый PDF карты интервалов: вертикальный лист A4 с заголовком, картой муниципалитета Lena (жилые здания — точки в цветах интервалов, линии BTN, OpenStreetMap и IDEAS разными цветами, граница муниципалитета), легендой в два столбца, масштабной линейкой и подписями источников. Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21; Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Líneas eléctricas, Mapa Topográfico de Asturias 1:5.000, vuelo 2003); Obra derivada de BTN 2026 CC-BY 4.0 ign.es; © OpenStreetMap contributors; límites municipales: Instituto Geográfico Nacional (IGN)
+:alt: Готовый PDF карты интервалов: вертикальный лист A4 с заголовком, картой муниципалитета Lena (жилые здания — точки в цветах интервалов, линии BTN, OpenStreetMap и IDEAS разными цветами, граница муниципалитета), легендой в два столбца, масштабной линейкой и подписями источников. Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21; Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Líneas eléctricas, Mapa Topográfico de Asturias 1:5.000, vuelo 2003); Obra derivada de BTN 2026 CC-BY 4.0 ign.es; © OpenStreetMap contributors; Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN)
 :width: 80%
 
-Готовый PDF карты интервалов: вертикальный лист A4 с заголовком, картой муниципалитета Lena (жилые здания — точки в цветах интервалов, линии BTN, OpenStreetMap и IDEAS разными цветами, граница муниципалитета), легендой в два столбца, масштабной линейкой и подписями источников. Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21; Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Líneas eléctricas, Mapa Topográfico de Asturias 1:5.000, vuelo 2003); Obra derivada de BTN 2026 CC-BY 4.0 ign.es; © OpenStreetMap contributors; límites municipales: Instituto Geográfico Nacional (IGN).
+Готовый PDF карты интервалов: вертикальный лист A4 с заголовком, картой муниципалитета Lena (жилые здания — точки в цветах интервалов, линии BTN, OpenStreetMap и IDEAS разными цветами, граница муниципалитета), легендой в два столбца, масштабной линейкой и подписями источников. Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21; Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Líneas eléctricas, Mapa Topográfico de Asturias 1:5.000, vuelo 2003); Obra derivada de BTN 2026 CC-BY 4.0 ign.es; © OpenStreetMap contributors; Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN).
 ```
 
 ## Это интересно
 
-Почему подписи источников звучат так по-разному и почему их нельзя сократить до одного «источники: кадастр, IGN, OSM»? Каждую подпись диктует лицензия своих данных.
+Почему подписи источников звучат так по-разному и почему их нельзя сократить до одного «источники: кадастр, IGN, OSM»? Каждую подпись диктуют условия, на которых выданы её данные.
 
 Линии BTN и линии IDEAS выданы под лицензией Creative Commons Attribution 4.0, CC BY 4.0. Её главное условие — то, что стоит в её названии, attribution, указание авторства: кто делится данными, тот должен сохранить имя автора, указать, что данные изменены, если они изменены, и дать ссылку на лицензию [6]. Поэтому подпись BTN начинается со слов «Obra derivada», производная работа: мы не показываем BTN как есть, мы её обработали. OpenStreetMap выдаёт данные под другой лицензией, Open Database License, и просит подпись «© OpenStreetMap contributors» со ссылкой на страницу авторских прав [4]. А кадастр ставит своё условие: называть Dirección General del Catastro автором и владельцем данных [1].
 
-Поэтому на листе пять строк, а не одна. Каждая выполняет условие своей лицензии, и если её убрать, использование данных станет нарушением, даже если всё остальное сделано правильно.
+Поэтому на листе пять строк, а не одна. Каждая выполняет условие своего источника, и если её убрать, использование данных станет нарушением, даже если всё остальное сделано правильно.
 
 ## Секреты программиста
 
@@ -980,7 +984,7 @@ labels = [item for item in saved_layout.items() if isinstance(item, QgsLayoutIte
 
 **Название в легенде — не имя слоя.** Имя слоя знают наши скрипты: по нему они слой и ищут. Название в легенде видит тот, кто смотрит на карту. Это две разные вещи, и `setUseLayerName(False)` их разделяет.
 
-**Всё под картой отсчитывается от карты.** Положение легенды, линейки и подписей в скрипте записано через `map_top_mm + map_height_mm`: от нижнего края карты. Поменяйте высоту карты — и всё ниже сдвинется само, ничего не налезет.
+**Всё под картой отсчитывается от карты.** Положение легенды, линейки и подписей в скрипте записано через `map_top_mm + map_height_mm`: от нижнего края карты. Стоит поменять высоту карты — и всё ниже сдвинется само, ничего не налезет.
 
 ## Новые термины
 
@@ -1032,7 +1036,7 @@ len(test_legend.model().rootGroup().children())
 
 Скрипт карты для печати работает для любого муниципалитета, где есть слой точек, слои линий и слой границы. На своих данных посмотрите на три вещи.
 
-**Помещается ли легенда.** В легенде десять строк в два столбца. Если интервалов у вас больше или названия длиннее, легенда станет выше и может налезть на линейку. Посмотрите на лист в окне макета (**Project → Layouts → LineReach bands**) и при необходимости сдвиньте линейку и подписи: в разделе данных скрипта это одно число, высота карты.
+**Помещается ли легенда.** В легенде десять строк в два столбца. Если интервалов у вас больше или названия длиннее, легенда станет выше и может налезть на линейку. Посмотрите на лист в окне макета (**Project → Layouts → LineReach bands**) и при необходимости сдвиньте линейку и подписи ниже: в разделе данных скрипта это два числа, `scale_bar_below_map_mm` и `credits_below_map_mm`. Если подписи при этом выйдут за нижнее поле, проверка результата остановит скрипт; тогда уменьшите высоту карты `map_height_mm`: всё под картой поднимется вместе с её нижним краем.
 
 **Удобна ли линейка.** Три отрезка по 2 километра хороши для муниципалитета размером в 20–30 километров. Для маленького муниципалитета возьмите отрезки по 500 метров, для большого — по 5 километров: линейка на листе должна быть длиной в несколько сантиметров.
 
@@ -1112,4 +1116,5 @@ QgsProject.instance().mapLayersByName("lines_btn")[0].featureCount()
 4. OpenStreetMap, Copyright and License: подпись «© OpenStreetMap contributors», лицензия ODbL. <https://www.openstreetmap.org/copyright>
 5. C. Brewer, M. Harrower, ColorBrewer 2.0: качественная схема Paired. <https://colorbrewer2.org/> (открыто 22.12.2026).
 6. Creative Commons, Attribution 4.0 International, юридический текст, раздел 3(a): условия указания авторства. <https://creativecommons.org/licenses/by/4.0/legalcode>
-7. Ответы кода получены у нас 22.12.2026 в QGIS 4.4.0 (macOS) на слое точек (кадастр, выпуск 21.08.2026; линии BTN, выпуск 26.06.2026; линии OpenStreetMap, данные до 13.12.2026; линии IDEAS 1:5000).
+7. Ответы кода получены у нас 22.12.2026 в QGIS 4.4.0 (macOS) на слое точек (кадастр, выпуск 21.08.2026; линии BTN, выпуск 26.06.2026; линии OpenStreetMap, данные до 13.12.2026; линии IDEAS 1:5000). Ячейки, добавленные позже, выполнены там же 27.12.2026.
+8. QGIS, исходный код, ветка `release-4_4`, `src/core/layout/qgslayoutitempage.cpp`: класс `QgsLayoutItemPageGrid`, наследник `QGraphicsRectItem`, рисует сетку страницы и только в окне макета. <https://github.com/qgis/QGIS/blob/release-4_4/src/core/layout/qgslayoutitempage.cpp> (открыто 27.12.2026).

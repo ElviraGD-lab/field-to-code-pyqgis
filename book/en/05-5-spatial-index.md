@@ -207,7 +207,7 @@ def nearest_by_search(point):
     return min(distances)
 ```
 
-After the last line we press Enter on an empty line.
+After the last line we press **Enter** once more, on an empty line.
 
 | Line | What it does |
 |---|---|
@@ -406,7 +406,7 @@ boxes_only.nearestNeighbor(first_point.geometry(), 1)
 |---|---|
 | `first_point.geometry()` | the geometry we search from |
 | `1` | how many nearest ones we need |
-| answer `[3, 38, 6, 11, 53]` | a list of numbers of lines in the layer `lines_osm` |
+| answer `[3, 38, 6, 11, 53]` | a list of numbers of lines in the layer `lines_osm`. These are the numbers of the features inside the layer, the ones `feature.id()` answers with; not the number of a BTN line from the field `id` and not the OpenStreetMap number from the field `osm_id` |
 
 We asked for one and got five. And the nearest line, by the direct way, was 33.1 metres away. What is happening here?
 
@@ -669,7 +669,7 @@ There is an R-tree in our lines file too. The GeoPackage standard describes the 
 
 **A fast way is checked against a slow one on the same data.** The slow but simple way is the reference. Until `nearest_fast == nearest_m` has answered `True`, the fast way cannot be trusted.
 
-**An index is built once.** Building it takes a fraction of a second; asking it takes thousands of times. Building the index inside the function, anew for every point, means losing the whole speed-up.
+**An index is built once.** Building it once is enough, and we ask it tens of thousands of times. Building the index inside the function, anew for every point, means losing the whole speed-up.
 
 **Warnings in the documentation are worth reading.** That an index without stored geometries searches by boxes only is written in the help for `nearestNeighbor`. In the console it can be opened like this: `help(QgsSpatialIndex.nearestNeighbor)`.
 
@@ -725,7 +725,7 @@ We write `first_point.geometry()`.
 
 **`nearestNeighbor(..., 1)` answers with several numbers.** This is not an error: with equal distances the index returns all the equal ones. With boxes and no geometries this happens often, with geometries rarely (51 points for us). The function with `min` gives one answer in any case.
 
-**After `def` the console shows `...` and nothing happens.** The console is waiting for the end of the function. We press Enter on an empty line.
+**After `def` the console shows `...` and nothing happens.** The console is waiting for the end of the function. We press **Enter** on an empty line.
 
 ## Your data
 
@@ -762,7 +762,7 @@ len(nearest_back), back_10, back_10 / len(nearest_back)
 (46258, 39034, 0.8438324181763155)
 ```
 
-For 84.4% of the length of the OpenStreetMap lines a BTN line is no more than 10 metres away. On another territory we compare the time of the direct way and of the way with the index: the more lines, the bigger the difference. And we check with `==` that the lists match.
+For 84.4% of the length of the OpenStreetMap lines a BTN line is no more than 10 metres away. On your own territory, compare the time of the direct way and of the way with the index: the more lines, the bigger the difference. And check with `==` that the lists match.
 
 ## Three questions to think about
 
@@ -873,7 +873,7 @@ Your numbers will be different: the time depends on the computer.
 2. QGIS User Guide 4.4, Processing algorithms, Vector geometry: Points along geometry, Explode lines. <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectorgeometry.html> (accessed 17.12.2026).
 3. Python 3.12 documentation, module `time`, function `perf_counter`. <https://docs.python.org/3.12/library/time.html#time.perf_counter>
 4. A. Guttman, "R-trees: a dynamic index structure for spatial searching", Proceedings of the 1984 ACM SIGMOD International Conference on Management of Data, pp. 47–57. <https://doi.org/10.1145/602259.602266>
-5. LineReach study, registration on OSF, analysis plan, section 10: Lena is the exploratory municipality, Cabrales the confirmatory one. <https://doi.org/10.17605/OSF.IO/2CF6X>
+5. LineReach study, registration on OSF (the record is dated 7 December 2026), analysis plan, section 10: Lena is the exploratory municipality, Cabrales the test municipality. <https://doi.org/10.17605/OSF.IO/2CF6X>
 6. The code answers were obtained by us on 17.12.2026 in QGIS 4.4.0 (macOS) on the layers of the lines file: BTN release of 26.06.2026 and the OpenStreetMap extract with data up to 13.12.2026. The calculation time depends on the computer.
 7. N. Roussopoulos, S. Kelley, F. Vincent, "Nearest neighbor queries", Proceedings of the 1995 ACM SIGMOD International Conference on Management of Data, pp. 71–79. <https://doi.org/10.1145/223784.223794>
 8. OGC GeoPackage Encoding Standard, version 1.4, annex F.3 "R-tree Spatial Indexes", extension `gpkg_rtree_index`. <https://www.geopackage.org/spec/> (accessed 17.12.2026).

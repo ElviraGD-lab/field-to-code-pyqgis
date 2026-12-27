@@ -24,7 +24,7 @@ title: "Отчёт о запуске: что, на чём и с какими н�
 
 LineReach отвечает на вопрос, какие жилые дома стоят близко к воздушным линиям электропередачи и как далеко до них помощь. Версия 0.2 делает из скриптов инструмент: тот же расчёт одним алгоритмом Processing, с настройками в файлах и **отчётом о запуске**, в QGIS 3.44 и 4.x [1].
 
-В описании инструмента отчёт о запуске — результат 6: входные данные, их даты и версии, версия инструмента, параметры; формат — текст; нужен он тому, кто повторяет расчёт [1]. Это единственный новый результат версии 0.2 [1].
+В задании отчёт о запуске — результат 6: входные данные, их даты и версии, версия инструмента, параметры; формат — текст; нужен он тому, кто повторяет расчёт [1]. Это единственный новый результат версии 0.2 [1].
 
 Для LineReach study отчёт — доказательство. По регистрации инструмент разрабатывается на Lena, а потом запускается без изменений на Cabrales [6]. «Без изменений» нужно уметь показать: та же версия инструмента, тот же файл интервалов, та же система координат. Два отчёта о запуске, положенные рядом, показывают это строка в строку.
 
@@ -35,7 +35,7 @@ LineReach отвечает на вопрос, какие жилые дома с�
 | № | Где | Что сделать | Что должно получиться |
 |---|---|---|---|
 | 1 | QGIS | закрыть QGIS полностью: **QGIS → Quit QGIS** на macOS, **Project → Exit QGIS** на Windows и Linux | окно QGIS закрылось |
-| 2 | Finder (Проводник на Windows) | открыть рабочую папку `linereach_lena` и двойным щелчком открыть `linereach_lena.qgz` | открылся проект QGIS со слоями проекта |
+| 2 | Finder на macOS, Проводник на Windows, файловый менеджер на Linux | открыть рабочую папку `linereach_lena` и двойным щелчком открыть `linereach_lena.qgz` | открылся проект QGIS со слоями проекта |
 | 3 | QGIS | **Plugins → Python Console** | внизу открылась консоль Python |
 | 4 | VS Code | **File → Open Folder…** → папка инструмента `linereach` → **Open** | слева список файлов папки инструмента |
 
@@ -163,6 +163,8 @@ hashlib.sha256((output_folder / "buildings.gpkg").read_bytes()).hexdigest()
 
 `read_bytes()` читает все байты файла. Это отпечаток нашего файла зданий: у любого другого файла, в котором поменялось хоть одно здание, сумма будет другой.
 
+У вас сумма будет другой, и это не ошибка. Файл `buildings.gpkg` на вашем компьютере записали ваши запуски скриптов, а GeoPackage хранит внутри время последней записи [10]. Здания те же, но байты файла у каждого свои, а значит, и сумма своя.
+
 Одна особенность. В одном файле GeoPackage может лежать несколько слоёв: в `lines.gpkg` — и линии BTN, и линии OpenStreetMap. Сумма считается по всему файлу, поэтому у обоих слоёв линий она будет одна и та же. И если поменять любой из этих слоёв, сменится сумма у обоих.
 
 **Коротко:** контрольная сумма SHA-256 — отпечаток файла из 64 знаков; одинаковые суммы — одинаковые файлы, изменился один байт — другая сумма.
@@ -227,7 +229,7 @@ registry = QgsApplication.processingRegistry()
 
 ## Кирпичик 4. Алгоритм пишет отчёт
 
-Откуда слой знает свой файл? У каждого слоя QGIS есть метод `source()` — адрес источника [3]. У слоя из GeoPackage адрес состоит из двух частей через черту `|`: путь к файлу и имя слоя внутри файла. Посмотрим на вторую часть и на имя файла из первой:
+Откуда слой знает свой файл? У каждого слоя QGIS есть метод `source()` — адрес источника [3]. У слоя из GeoPackage адрес состоит из двух частей через вертикальную черту `|`: путь к файлу и имя слоя внутри файла. Посмотрим на вторую часть и на имя файла из первой:
 
 ```python
 buildings = project.mapLayersByName("residential_buildings")[0]
@@ -249,7 +251,7 @@ Path(buildings.source().split("|")[0]).name
 'buildings.gpkg'
 ```
 
-`split("|")` режет адрес по черте, `[0]` — путь к файлу, `Path(...).name` — только имя файла, без папок. В отчёт пойдёт имя файла, а не полный путь: путь содержит имя пользователя компьютера и у каждого свой, а для опознания файла хватает имени и контрольной суммы.
+`split("|")` режет адрес по вертикальной черте, `[0]` — путь к файлу, `Path(...).name` — только имя файла, без папок. В отчёт пойдёт имя файла, а не полный путь: путь содержит имя пользователя компьютера и у каждого свой, а для опознания файла хватает имени и контрольной суммы.
 
 Теперь новый текст модуля алгоритма. Изменения — в шести местах:
 
@@ -566,7 +568,7 @@ result: 4183 buildings of 4183; buildings by band: {1: 53, 2: 175, 3: 395, 4: 95
 
 Всё на месте. Наш инструмент, версия `0.2.dev0`, полный адрес алгоритма. Время запуска — у вас будет своё. QGIS 4.4.0 и Python 3.12.11. Заметка о территории и датах. Система координат EPSG:25830. 4183 здания из файла `buildings.gpkg`, 57 линий BTN и 132 линии OpenStreetMap — оба слоя из `lines.gpkg`, поэтому сумма у них одна. Файл интервалов с суммой. И итог — те же 53, 175, 395, 950 и 2610 зданий по интервалам, что в журнале.
 
-Контрольные суммы у вас должны совпасть с нашими до знака, если файлы проекта не менялись: те же байты — та же сумма.
+Контрольные суммы у вас будут свои, и с нашими они не совпадут. Это не ошибка. Файлы `buildings.gpkg` и `lines.gpkg` записали ваши запуски скриптов, а GeoPackage хранит внутри время последней записи [10]: здания и линии те же, но байты у каждого свои. Файл интервалов — текст, и в нём сумму меняет даже невидимое: пробел в конце строки или другой знак конца строки. Совпасть должно другое, и это мы проверим ниже: суммы в вашем отчёте — с суммами, которые посчитает на тех же файлах другая программа, и два ваших запуска — между собой.
 
 **Запуск из окна.**
 
@@ -577,8 +579,8 @@ result: 4183 buildings of 4183; buildings by band: {1: 53, 2: 175, 3: 395, 4: 95
 | 3 | поле **Residential buildings** | выбрать `residential_buildings` | слой выбран |
 | 4 | поле **Power line layers** | кнопка **…** справа от поля → отметить `lines_btn` и `lines_osm` → **OK** | в поле написано `2 input(s) selected` |
 | 5 | поле **Area and data dates, for the run report [optional]** | вписать `Lena (INE 33033); cadastre 2026-08-21; BTN 2026-06-26; OpenStreetMap to 2026-12-13` | заметка в поле |
-| 6 | поля **Buildings with distance and band** и **Run report** | ничего не менять | QGIS сам положит слой и отчёт во временную папку |
-| 7 | окно алгоритма | **Run** | окно переходит на вкладку **Log**; в журнале строка `4183 buildings of 4183; buildings by band: {1: 53, 2: 175, 3: 395, 4: 950, 5: 2610}`, а в разделе **Results** — `REPORT:` и путь к файлу `REPORT.txt` во временной папке QGIS; путь — ссылка, щелчок по ней открывает в Finder папку с этим файлом |
+| 6 | поля **Buildings with distance and band** и **Run report** | ничего не менять | в поле слоя стоит `[Create temporary layer]`: слой будет временным, в памяти; отчёт QGIS сам положит в файл во временной папке |
+| 7 | окно алгоритма | **Run** | окно переходит на вкладку **Log**; в журнале строка `4183 buildings of 4183; buildings by band: {1: 53, 2: 175, 3: 395, 4: 950, 5: 2610}`, а в разделе **Results** — `REPORT:` и путь к файлу `REPORT.txt` во временной папке QGIS; путь — ссылка, щелчок по ней открывает папку с этим файлом (у нас на macOS — в Finder) |
 
 ```{figure} ../images/ch07-04-report-fields.png
 :alt: Окно алгоритма Distance to Power Lines, вкладка Parameters, после шага 5: поле Area and data dates, for the run report с вписанной заметкой, ниже раздел Outputs с полями Buildings with distance and band и Run report
@@ -598,12 +600,12 @@ result: 4183 buildings of 4183; buildings by band: {1: 53, 2: 175, 3: 395, 4: 95
 
 ## Проверяем результат вторым способом
 
-**Суммы другой программой.** Контрольные суммы в отчёте посчитал Python. Посчитаем их программой операционной системы — `shasum` на macOS — и сравним.
+**Суммы другой программой.** Контрольные суммы в отчёте посчитал Python. Посчитаем их программой операционной системы и сравним. У нас на macOS это `shasum`; команды для Linux и Windows — в таблице под ответом.
 
 | № | Где | Что сделать | Что должно получиться |
 |---|---|---|---|
 | 1 | VS Code | **Terminal → New Terminal** | внизу открылся терминал в папке инструмента `linereach` |
-| 2 | терминал | вписать команду ниже и нажать Enter | три строки: сумма и имя файла |
+| 2 | терминал | вписать команду своей системы и нажать **Enter**; у нас, на macOS, — команда ниже | три строки: сумма и имя файла |
 
 ```bash
 shasum -a 256 ../linereach_lena/output/buildings.gpkg ../linereach_lena/output/lines.gpkg config/distance_bands.csv
@@ -622,7 +624,17 @@ dea403dbaf6d178f29b95fc71aebc0c6f84ffcc4d91f45f9932f6b8fa8b61c97  config/distanc
 Терминал VS Code в папке `linereach`: команда `shasum -a 256` и три суммы — те же, что в отчёте.
 ```
 
-`-a 256` — способ SHA-256; `../` — на папку выше, туда, где рядом с папкой инструмента лежит рабочая папка `linereach_lena`. Все три суммы совпадают с отчётом знак в знак. На Linux та же проверка — команда `sha256sum` с теми же файлами. В Windows PowerShell — `Get-FileHash ..\linereach_lena\output\buildings.gpkg`: по умолчанию она считает SHA-256 [8]. Эти две команды — по документации, на нашем компьютере не проверены.
+`-a 256` — способ SHA-256; `../` — на папку выше, туда, где рядом с папкой инструмента лежит рабочая папка `linereach_lena`. Все три суммы совпадают с отчётом знак в знак. У вас суммы свои, а сравнивать их надо так же: со строками `buildings`, `lines` и `settings` вашего отчёта.
+
+Та же проверка в трёх системах:
+
+| Система | Команда в терминале VS Code, в папке инструмента `linereach` | Проверено |
+|---|---|---|
+| macOS | `shasum -a 256 ../linereach_lena/output/buildings.gpkg ../linereach_lena/output/lines.gpkg config/distance_bands.csv` | у нас |
+| Linux | `sha256sum ../linereach_lena/output/buildings.gpkg ../linereach_lena/output/lines.gpkg config/distance_bands.csv` [11] | по документации, на нашем компьютере не проверено |
+| Windows, PowerShell | `Get-FileHash ..\linereach_lena\output\buildings.gpkg, ..\linereach_lena\output\lines.gpkg, config\distance_bands.csv` [8] | по документации, на нашем компьютере не проверено |
+
+`Get-FileHash` по умолчанию считает SHA-256 и печатает сумму прописными буквами, от `A` до `F` вместо `a`–`f` [8]: знаки те же, регистр букв при сравнении не важен.
 
 **Второй запуск — тот же отчёт.** Запустим алгоритм ещё раз на тех же файлах, с отчётом в другой файл, и сравним два отчёта построчно:
 
@@ -652,7 +664,13 @@ second = second_file.read_text(encoding="utf-8").splitlines()
 
 `splitlines()` режет текст на список строк. `zip(first, second)` идёт по двум спискам парами: первая строка с первой, вторая со второй. Отбираем пары, где строки разные, и печатаем подпись строки — то, что до двоеточия. Разошлась только строка `run`: время запуска. Версии, файлы, суммы, настройки и итог — те же. Это и значит «запуск повторён без изменений».
 
-Сохраним.
+Модуль алгоритма изменился — запишем это в историю. В терминале VS Code, в папке инструмента, сначала `git status` и `git diff`, потом команды, которые мы уже знаем:
+
+```
+git add linereach_algorithm.py
+git commit -m "Run report: versions, note on area and data dates, input files with SHA-256, settings and result"
+git push
+```
 
 ## Это интересно
 
@@ -673,6 +691,8 @@ second = second_file.read_text(encoding="utf-8").splitlines()
 | Термин | Что значит |
 |---|---|
 | отчёт о запуске | текстовый файл, который алгоритм пишет при каждом запуске: версии, заметка, система координат, входные файлы с контрольными суммами, настройки, итог; результат 6 инструмента |
+| контрольная сумма, SHA-256 | короткая строка, посчитанная по всем байтам файла; у SHA-256 в ней 64 знака; изменился один байт — сумма другая |
+| байты, `b"…"` | сырое содержимое файла или текста, как оно лежит на диске; буква `b` перед кавычками |
 | текстовое поле, `QgsProcessingParameterString` | поле формы для строки, которую пишет человек |
 | поле файла результата, `QgsProcessingParameterFileDestination` | поле формы: куда алгоритм запишет файл |
 | версия инструмента, `TOOL_VERSION` | номер версии LineReach по правилам PEP 440; `0.2.dev0` — работа над версией 0.2 |
@@ -732,7 +752,7 @@ linereach_algorithm.sha256_of(linereach_algorithm.BANDS_FILE)
 'dea403dbaf6d178f29b95fc71aebc0c6f84ffcc4d91f45f9932f6b8fa8b61c97'
 ```
 
-Та же сумма, что в строке `settings`.
+Та же сумма, что в строке `settings`. У вас она может быть другой, чем у нас: важно, что ответ ячейки совпадает со строкой `settings` вашего отчёта.
 :::
 
 2. У скольких зданий ближайшая линия нашлась в слое линий OpenStreetMap? Возьмите слой результата последнего запуска.
@@ -773,12 +793,14 @@ core.band_for_distance(100.0, core.read_bands(linereach_algorithm.BANDS_FILE))
 
 ## Источники
 
-1. LineReach, описание инструмента `docs/SPEC.md`, версия 0.8: раздел 5 (результат 6, отчёт о запуске); план версий `docs/ROADMAP.md`, версия 0.2 (+ результат 6). <https://github.com/ElviraGD-lab/linereach>
+1. LineReach, задание `docs/SPEC.md`, версия 0.8: раздел 5 (результат 6, отчёт о запуске); план версий `docs/ROADMAP.md`, версия 0.2 (+ результат 6). <https://github.com/ElviraGD-lab/linereach>
 2. QGIS User Guide: Writing new Processing algorithms as Python scripts <https://docs.qgis.org/4.4/en/docs/user_manual/processing/scripts.html> ; The graphical modeler (Model Designer, какие алгоритмы попадают в модель) <https://docs.qgis.org/4.4/en/docs/user_manual/processing/modeler.html> (открыто 25.12.2026).
 3. QGIS Python API 4.4: `QgsProcessingParameterString` <https://qgis.org/pyqgis/4.4/core/QgsProcessingParameterString.html> ; `QgsProcessingParameterFileDestination` <https://qgis.org/pyqgis/4.4/core/QgsProcessingParameterFileDestination.html> ; `QgsProcessingAlgorithm` (`parameterAsString`, `parameterAsFileOutput`, `parameterAsVectorLayer`, `id`) <https://qgis.org/pyqgis/4.4/core/QgsProcessingAlgorithm.html> ; `QgsMapLayer.source` <https://qgis.org/pyqgis/4.4/core/QgsMapLayer.html> ; `Qgis.version` <https://qgis.org/pyqgis/4.4/core/Qgis.html>
 4. Python 3.12: `hashlib` <https://docs.python.org/3.12/library/hashlib.html> ; `pathlib.Path.write_text` <https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.write_text> ; `datetime.astimezone`, `isoformat` <https://docs.python.org/3.12/library/datetime.html> ; `platform.python_version` <https://docs.python.org/3.12/library/platform.html#platform.python_version>
 5. PEP 440 — Version Identification and Dependency Specification: developmental releases (`X.Y.devN`, идут раньше версии `X.Y`). <https://peps.python.org/pep-0440/>
-6. LineReach study, регистрация на OSF: раздел 12.1–12.2 (разработка на Lena, запуск без изменений на Cabrales). <https://doi.org/10.17605/OSF.IO/2CF6X>
+6. LineReach study, регистрация на OSF (запись датирована 7 декабря 2026 года): раздел 12.1–12.2 (разработка на Lena, запуск без изменений на Cabrales). <https://doi.org/10.17605/OSF.IO/2CF6X>
 7. Ответы получены у нас 25.12.2026 в QGIS 4.4.0 (macOS) на слоях проекта (кадастр, выпуск 21.08.2026; линии BTN, выпуск 26.06.2026; линии OpenStreetMap, данные до 13.12.2026).
-8. Microsoft, PowerShell: `Get-FileHash` (алгоритм по умолчанию SHA256). <https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash>
+8. Microsoft, PowerShell: `Get-FileHash` (алгоритм по умолчанию SHA256; параметр `-Path` принимает несколько файлов; сумма печатается прописными буквами). <https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash>
 9. QGIS 4.4, PyQGIS Developer Cookbook, Writing a Processing plugin: провайдер хранится в переменной (`self.provider = Provider()`) и передаётся в `addProvider`. <https://docs.qgis.org/4.4/en/docs/pyqgis_developer_cookbook/processing.html> (открыто 25.12.2026).
+10. OGC GeoPackage Encoding Standard, версия 1.4: таблица `gpkg_contents`, столбец `last_change` — время последнего изменения содержимого. <https://www.geopackage.org/spec/> (открыто 27.12.2026).
+11. GNU Coreutils, руководство: sha2 utilities (`sha256sum`). <https://www.gnu.org/software/coreutils/manual/html_node/sha2-utilities.html> (открыто 27.12.2026).

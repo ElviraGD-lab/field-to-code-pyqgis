@@ -6,7 +6,7 @@ title: "La ortofoto y la muestra para comprobar las distancias"
 
 Cada edificio residencial de Lena tiene su distancia a la línea más cercana y su intervalo. La capa de intervalos `buildings_bands` son 4183 edificios con los campos `distance_m` (la distancia en metros de la pared al eje de la línea más cercana) y `band` (el número de intervalo, del 1 al 5). El mapa de intervalos está listo y guardado en PDF, con leyenda, barra de escala y atribuciones de las fuentes.
 
-Todo esto está calculado con mapas: las líneas salen de los mapas BTN y OpenStreetMap, y los edificios, del catastro. Pero el mapa no es el terreno. La línea pudo dibujarse a unos metros de la real, y el edificio pudo derribarse o construirse después del vuelo. ¿Es verdad que una casa que para nosotros está a menos de 10 metros de una línea lo está también en la realidad?
+Todo esto está calculado con mapas: las líneas salen de los mapas BTN y OpenStreetMap, y los edificios, del catastro. Pero el mapa no es el terreno. La línea pudo dibujarse a unos metros de la real, y el edificio pudo derribarse o construirse después del levantamiento de los datos. ¿Es verdad que una casa que para nosotros está a menos de 10 metros de una línea lo está también en la realidad?
 
 Hoy preparamos la comprobación que responderá a esta pregunta: conectamos una fotografía aérea y elegimos, con honradez y al azar, las casas que comprobaremos en ella a simple vista.
 
@@ -27,7 +27,7 @@ LineReach responde a la pregunta: qué casas están cerca de las líneas eléctr
 
 Cómo comprobarlas lo decidimos de antemano, antes del primer cálculo, y lo escribimos en el archivo de reglas de comprobación de la herramienta, `CHECKS.md`, y después en el registro del LineReach study en OSF. La regla es esta: una muestra al azar de casas junto a las líneas y lejos de ellas se comprueba a simple vista en la ortofoto del PNOA; la comprobación falla si en la imagen una casa está claramente en otro intervalo que el que calculó la herramienta. El 16 de diciembre, la regla se hizo medible: 20 casas de cada intervalo, 100 en total, elegidas al azar con una semilla anotada; la comprobación falla si menos de 90 de las 100 resultan estar en su intervalo.
 
-La comprobación va en tres pasos. Hoy, la ortofoto, la regla de selección y la propia muestra: 100 casas. Después, el trabajo a mano: encontrar cada una de las 100 casas en la ortofoto y medir la distancia a la línea. Y a continuación, el recuento: cuántas casas se han confirmado, con qué precisión lo sabemos y el resultado de la comprobación. Después, la versión 0.1 estará lista.
+La comprobación va en tres pasos. Hoy, la ortofoto, la regla de selección y la propia muestra: 100 casas. Después, el trabajo a mano: encontrar cada una de las 100 casas en la ortofoto y medir la distancia a la línea. Y a continuación, el recuento: cuántas casas se han confirmado, con qué precisión lo sabemos y el resultado de la comprobación. Después, para la versión 0.1 quedará el último paso: un mapa de dónde no coinciden los tres mapas de líneas.
 
 ¿Por qué todo esto es tan estricto, con una semilla anotada de antemano y una comprobación «a ciegas»? Porque una comprobación que se ajusta al resultado no demuestra nada. Si elegimos las casas nosotros, sin querer tomaremos aquellas en las que todo se ve bien. Si sabemos qué intervalo calculó la herramienta, sin querer mediremos de forma que coincida. La selección al azar con una semilla publicada antes de elegir y la medición sin pistas cierran los dos agujeros. Para el LineReach study es la primera de las comprobaciones registradas, y su resultado es un resultado del estudio, sea el que sea. Lena es el municipio exploratorio, así que el resultado de la comprobación en Lena también es exploratorio [6].
 
@@ -160,6 +160,8 @@ El método `identify` del proveedor responde con lo que el servicio sabe de ese 
 answer = dates.dataProvider().identify(centre, Qgis.RasterIdentifyFormat.Text)
 ```
 
+`answer.results()` es el diccionario de la respuesta: tiene una entrada por cada capa del servicio por la que hemos preguntado [3]. Hemos preguntado por una, y su clave es `0`. `print` muestra el texto de esa clave tal cual, con sus saltos de línea:
+
 ```python
 print(answer.results()[0])
 ```
@@ -253,7 +255,7 @@ Como semilla tomaremos `20261222`, la fecha en la que se hace la muestra. No es 
 
 La semilla y la forma en que juzgaremos cada casa tienen que estar anotadas y publicadas **antes** de elegir las casas. Si no, nadie podrá asegurarse de que no hemos probado varias semillas y nos hemos quedado con la que daba casas cómodas.
 
-Los tamaños de la muestra y el umbral de fallo ya están anotados en las reglas de comprobación de la herramienta desde el 16 de diciembre, antes de procesar un solo edificio [2]. Los pasamos a nuestra carpeta de la herramienta y añadimos la semilla. Abrimos en VS Code la carpeta de la herramienta `linereach`, creamos en la carpeta `config` el archivo `checks.csv` (**File → New File** y después **File → Save As…**, con el nombre `checks.csv`) y escribimos en él ocho líneas, exactamente así, sin espacios después de las comas dentro de los campos:
+Los tamaños de las muestras y los umbrales de fallo están anotados en las reglas de comprobación de la herramienta, `CHECKS.md`, desde el 16 de diciembre de 2026, antes de procesar un solo edificio para el estudio [2]. Las cifras mismas, las reglas las guardan en un archivo de ajustes. Lo creamos en nuestra carpeta de la herramienta y le añadimos la semilla. Abrimos en VS Code la carpeta de la herramienta `linereach`, creamos en la carpeta `config` el archivo `checks.csv` (**File → New File** y después **File → Save As…**, con el nombre `checks.csv`) y escribimos en él nueve líneas, la de cabecera y ocho ajustes, exactamente así; después de las comas que separan los campos no hay espacios:
 
 ```
 check,parameter,value,unit,reason
@@ -279,16 +281,11 @@ checks_file = Path(project.homePath()).parent / "linereach" / "config" / "checks
 import csv
 ```
 
-```python
-f = open(checks_file, newline="", encoding="utf-8")
-```
+El archivo lo abrimos con `with`, que lo cierra solo cuando termina el bloque. De las líneas del archivo nos quedamos con las de la comprobación de distancias. Es una sola celda de la consola, de dos líneas; después de la última, pulsamos **Enter** otra vez, en la línea vacía:
 
 ```python
-rows = [row for row in csv.DictReader(f) if row["check"] == "distances"]
-```
-
-```python
-f.close()
+with open(checks_file, newline="", encoding="utf-8") as f:
+    rows = [row for row in csv.DictReader(f) if row["check"] == "distances"]
 ```
 
 ```python
@@ -301,7 +298,15 @@ f.close()
 
 Tres ajustes de la comprobación de distancias: 20 casas por intervalo, el umbral de 90 y la semilla.
 
-Ahora, la regla de cómo juzgar cada casa. En el archivo de reglas de comprobación `CHECKS.md` de la carpeta de la herramienta, en el apartado `## Changes to these rules`, en lugar de la línea `None yet.`, escribimos:
+Ahora, las reglas. Primero, la anotación de los tamaños de las muestras y los umbrales, la del 16 de diciembre. Abrimos el archivo de reglas de comprobación `CHECKS.md` de la carpeta de la herramienta y, en el apartado `## Changes to these rules`, en lugar de la línea `None yet.`, escribimos:
+
+```
+- **16 December 2026.** Sample sizes and failure thresholds are fixed, as section 9 of the registered analysis plan requires ("sample sizes are fixed in the tool's settings before the confirmatory runs"). The values are in `config/checks.csv`, each with its reason; they are our choice. Distances: 20 residential buildings per distance band, drawn at random with a recorded seed, 100 in all; failure if fewer than 90 of them lie in the computed band on the orthophoto. Dwellings: failure if the cadastre total of the municipality differs from the INE 2021 census count by more than 10 % and the difference is not explained. Travel time: 30 station-building pairs drawn at random; failure if any pair differs from openrouteservice by a factor of more than 10 (an order of magnitude). Robustness: failure if fewer than 10 of the 20 top-priority line sections stay among the top 20. The wording of the rules above does not change; these numbers make them measurable.
+```
+
+En la anotación están las cuatro comprobaciones con sus cifras. Distancias: 20 edificios residenciales de cada intervalo, 100 en total; la comprobación falla si menos de 90 de ellos están en el intervalo calculado. Viviendas: falla si el catastro difiere del censo del INE de 2021 en más de un 10 % y la diferencia no se explica. Tiempo de viaje: 30 pares «parque de bomberos-edificio»; falla si algún par difiere de openrouteservice en un factor de más de 10. Robustez: falla si de los 20 tramos de línea de máxima prioridad quedan menos de 10 entre los 20 primeros. Son las mismas cifras que en el archivo de comprobaciones. Las fechas de las anotaciones son las nuestras; quien repita el trabajo con sus datos pone el día en que escribe.
+
+Ahora, la regla de cómo juzgar cada casa. Al final del mismo apartado añadimos:
 
 ```
 - **22 December 2026.** Distances: how the sample is drawn and how each building is judged, fixed and published before the draw. The seed is recorded in `config/checks.csv` (20261222). For each distance band, the identifiers (`localId`) of its residential buildings are sorted, and 20 are drawn with `random.Random(seed).sample` in Python 3.12 (the Python of QGIS 4.4), band 1 first and band 5 last, from one generator. Each building is judged on the PNOA orthophoto without its computed distance or band in view. The distance from the building to the nearest overhead line seen on the orthophoto (pylons, poles or conductors) is measured and recorded in metres; where it is clear that no line runs within 100 m, 100 m is recorded; where a line cannot be seen clearly enough to measure, nothing is recorded and the reason is noted. A building is confirmed when its measured distance falls in its computed band; a building with no measurement is not confirmed. The failure threshold does not change: fewer than 90 of 100 confirmed. The first draw is made on Lena, the exploratory municipality, and its result is reported as exploratory.
@@ -321,7 +326,7 @@ Guardamos los tres archivos (**Cmd+S** en macOS, **Ctrl+S** en Windows y Linux).
 
 ```
 git add config/checks.csv CHECKS.md docs/DATA.md
-git commit -m "Distance check: the seed and how each building is judged, before the draw; data register: the PNOA orthophoto"
+git commit -m "Checks: sample sizes and thresholds; distance check: the seed and how each building is judged, before the draw; data register: the PNOA orthophoto"
 git push
 ```
 
@@ -331,7 +336,7 @@ La fecha del commit en GitHub es la prueba de que la semilla y la regla aparecie
 
 ## Pieza 4. La muestra
 
-Tomamos la capa de intervalos y repartimos las referencias catastrales de los edificios por intervalos. El diccionario `ids`: la clave es el número de intervalo, y el valor, la lista de referencias de los edificios. `setdefault(band, [])` responde con la lista de ese intervalo, y si todavía no existe, primero pone en el diccionario una lista vacía. Una sola celda de dos líneas; después, una línea vacía:
+Tomamos la capa de intervalos y repartimos las referencias catastrales de los edificios por intervalos. El diccionario `ids`: la clave es el número de intervalo, y el valor, la lista de referencias de los edificios. `setdefault(band, [])` responde con la lista de ese intervalo, y si todavía no existe, primero pone en el diccionario una lista vacía. El bucle es la tercera celda, de dos líneas; después de la última, pulsamos **Enter** otra vez, en la línea vacía:
 
 ```python
 buildings = project.mapLayersByName("buildings_bands")[0]
@@ -390,7 +395,7 @@ len(chosen), len(set(chosen))
 
 100 referencias, todas distintas. Las referencias mismas no las imprimimos: son las referencias catastrales de casas concretas.
 
-Ahora tomamos de la capa de intervalos estos 100 edificios. Seleccionar objetos según una condición ya sabemos: `native:extractbyexpression`. La condición, en el lenguaje de expresiones de QGIS: `"localId" IN ('…', '…', …)`, la referencia del edificio está en la lista. Montamos esa condición como cadena: las referencias entre comillas simples, separadas por comas.
+Ahora tomamos de la capa de intervalos estos 100 edificios. Extraer objetos por una condición ya sabemos hacerlo: `native:extractbyexpression`. La condición, en el lenguaje de expresiones de QGIS: `"localId" IN ('…', '…', …)`, la referencia del edificio está en la lista. Montamos esa condición como cadena: las referencias entre comillas simples, separadas por comas.
 
 ```python
 expression = '"localId" IN (' + ", ".join("'" + local_id + "'" for local_id in chosen) + ")"
@@ -404,7 +409,7 @@ len(expression)
 1813
 ```
 
-Una cadena de 1813 caracteres: cien referencias entre comillas. Seleccionamos:
+Una cadena de 1813 caracteres: cien referencias entre comillas. Extraemos:
 
 ```python
 sample = processing.run("native:extractbyexpression", {"INPUT": buildings, "EXPRESSION": expression, "OUTPUT": "memory:"})["OUTPUT"]
@@ -574,7 +579,6 @@ Líneas que en la consola no estaban:
 
 | Línea | Qué hace |
 |---|---|
-| `with open(...) as f:` | abre el archivo y lo cierra solo cuando termina el bloque de debajo de `with` |
 | `settings[row["parameter"]] = int(row["value"])` | reúne los ajustes de la comprobación de distancias en un diccionario; `int` hace del texto un número entero |
 | `if sample_file.exists():` | el archivo de la muestra ya existe: la muestra está hecha, y no se hace una segunda vez |
 | `ids[band].sort()` dentro del bucle de comprobación | ordenamos y comprobamos enseguida que el intervalo tiene casas suficientes |
@@ -582,6 +586,12 @@ Líneas que en la consola no estaban:
 | `QgsFillSymbol.createSimple({"style": "no", ...})` | un contorno rojo sin relleno: a través del edificio se ve la imagen |
 
 ## Lo ejecutamos
+
+Antes de ejecutarlo, guardamos con otro nombre la selección hecha en la consola. Un script ejecutado con **Run Script** deja sus nombres en la consola, y después de la ejecución `chosen` será ya la lista del script. `list(chosen)` hace una copia de la lista:
+
+```python
+chosen_console = list(chosen)
+```
 
 Guardamos el script de la muestra y pulsamos **Run Script**:
 
@@ -639,10 +649,10 @@ sorted(Counter(band_of[f["localId"]] for f in saved.getFeatures()).items())
 
 20 edificios de cada intervalo. Solo hemos visto el total por intervalos, no el intervalo de cada casa: la comprobación sigue siendo ciega.
 
-**La misma muestra, de nuevo.** En la consola elegimos con los mismos pasos y con la misma semilla. ¿Coinciden las casas de la capa guardada con las elegidas en la consola?
+**La misma muestra, de nuevo.** En la consola elegimos con los mismos pasos y con la misma semilla, y esa selección está en `chosen_console`. ¿Coinciden las casas de la capa guardada con las elegidas en la consola?
 
 ```python
-set(f["localId"] for f in saved.getFeatures()) == set(chosen)
+set(f["localId"] for f in saved.getFeatures()) == set(chosen_console)
 ```
 
 ```
@@ -757,6 +767,8 @@ selection.setSelectionRenderingMode(Qgis.SelectionRenderingMode.CustomSymbol)
 selection.setSelectionSymbol(QgsFillSymbol.createSimple({"style": "no", "outline_color": "#00ffff", "outline_width": "1.2"}))
 ```
 
+Comprobamos el color. Un símbolo está hecho de capas de símbolo; el nuestro tiene una sola, `symbolLayer(0)`, y el color de su contorno lo da `strokeColor()`:
+
 ```python
 selection.selectionSymbol().symbolLayer(0).strokeColor().name()
 ```
@@ -831,7 +843,21 @@ Cuando las 100 filas estén rellenas, otra vez **Save Edits** y desactivamos la 
 
 Dos cosas que no se pueden hacer. No se pueden activar las capas con intervalos y distancias mientras la comprobación no ha terminado: entonces la comprobación dejaría de ser ciega. Y no se puede cambiar una medición ya anotada después de ver la distancia calculada: si nos hemos equivocado, solo corregimos antes del recuento.
 
-**Qué cambiamos por el camino y dejamos escrito.** La regla de `CHECKS.md` habla de la línea más cercana de cualquier tipo. En la práctica, solo marcamos las líneas sobre apoyos metálicos: los postes de los pueblos no se reconocen en la imagen. Así que no hemos medido exactamente lo que prometimos. En el trabajo pasa, y la salida es una sola: dejar escrito lo que hicimos de verdad, con la fecha y el motivo. En `CHECKS.md` y en el diario de registro del estudio en OSF quedó una anotación sobre la desviación. Y con qué distancia calculada comparar nuestras mediciones lo anotaremos aparte, antes de unir lo medido con lo calculado.
+**Qué cambiamos por el camino y dejamos escrito.** La regla de `CHECKS.md` habla de la línea más cercana de cualquier tipo. En la práctica, solo marcamos las líneas sobre apoyos metálicos: los postes de los pueblos no se reconocen en la imagen. Así que no hemos medido exactamente lo que prometimos. En el trabajo pasa, y la salida es una sola: dejar escrito lo que hicimos de verdad, con la fecha y el motivo. Abrimos `CHECKS.md` de la carpeta de la herramienta y, al final del apartado `## Changes to these rules`, añadimos:
+
+```
+- **23 December 2026.** Distances: how the check was carried out (22 and 23 December 2026, after the draw). The outcome for each building was recorded as one of five values chosen from a list in the sample layer, fixed before the first building was measured: `measured` (a line is seen on the orthophoto and the distance is measured), `no_line_100m` (no line within 100 m; 100 m is recorded), `hidden_trees`, `image_quality` and `no_building` (no distance is recorded). The check was made blind: every other layer, the line maps included, was switched off, and each line was first recorded on the orthophoto and only afterwards compared with the maps. Only lines with several conductors on metal pylons were recorded. Lines on wooden poles inside villages and towns were not, because on the orthophoto such a pole cannot be told from a street lamp. This narrows the rule of the entry of 22 December 2026, which names the nearest overhead line of any kind. How the measured distances are compared with the computed bands is fixed in a separate dated entry before the two are joined.
+```
+
+La anotación dice tres cosas. Los cinco resultados de la lista, fijados antes de la primera medición. La comprobación a ciegas: todas las demás capas, también los mapas de líneas, estaban desactivadas, y cada línea la marcamos primero en la imagen y solo después la comparamos con los mapas. Y la desviación misma: solo se marcaron las líneas de varios conductores sobre apoyos metálicos, y eso es más restringido que lo que dice la regla del 22 de diciembre. La última frase es una promesa: con qué distancia calculada comparar nuestras mediciones lo anotaremos en una anotación aparte, con su fecha, antes de unir lo medido con lo calculado. Guardamos el archivo y anotamos el cambio en el historial:
+
+```
+git add CHECKS.md
+git commit -m "Distance check carried out: five fixed outcomes, blind, lines on metal pylons only"
+git push
+```
+
+Esta misma desviación la anotamos en el diario de registro del estudio, `docs/OSF-LOG.md`: lo llevamos nosotros para el LineReach study registrado, y está en el repositorio de LineReach [8]. Quien repita el trabajo con sus datos sin un estudio registrado no necesita llevarlo.
 
 ## Dato curioso
 
@@ -872,7 +898,7 @@ Para nosotros importa otra cosa. Este generador es bueno para simulaciones y mue
 | `selectionProperties()` | cómo dibuja la capa los objetos seleccionados; `CustomSymbol`, con un símbolo propio |
 | `coalesce(valor, sustituto)` | expresión de QGIS: si el valor está vacío, tomar el sustituto |
 | `Counter` | cuenta cuántas veces aparece cada valor |
-| `with open(...) as f:` | abrir un archivo y cerrarlo cuando termina el bloque |
+| capa de símbolo, `symbolLayer(0)` | un símbolo está hecho de capas de símbolo; `strokeColor()`, el color del contorno de una capa |
 
 ## Si algo falla
 
@@ -880,13 +906,13 @@ Para nosotros importa otra cosa. Este generador es bueno para simulaciones y mue
 
 **`ValueError: the PNOA orthophoto did not open: check the internet connection`**: no hay conexión con el servicio del IGN. La ortofoto no está descargada en el disco: llega del servicio. Comprobamos internet y ejecutamos otra vez; si el archivo de la muestra ya está escrito, el script se detendrá en la primera comprobación, y entonces añadimos la capa de la ortofoto en la consola, como en la primera pieza.
 
-**La imagen carga despacio: después de cada desplazamiento del mapa hay que esperar.** El servicio manda la imagen de nuevo con cada desplazamiento y cada zoom. Para 100 casas son horas de espera. La salida es guardar la imagen en el disco, pero no de todo el municipio (son decenas de gigabytes), sino solo cuadrados de 400 × 400 m alrededor de las casas de la muestra: 200 m hacia cada lado, con margen para nuestros 100 m. Lo hace el script auxiliar `06_06_pnoa_squares.py` de la carpeta de código del capítulo. Para cada casa toma el centro del edificio, construye a su alrededor un cuadrado cuyas esquinas caen en la cuadrícula de píxeles de 0,25 m y le pide al mismo servicio la imagen de ese cuadrado, de 1600 × 1600 píxeles (la petición `GetMap`). La imagen la guarda como GeoTIFF georreferenciado en EPSG:25830 y le añade copias reducidas para hacer zoom rápido. Al final, todos los cuadrados se reúnen en un ráster virtual, `pnoa_sample.vrt`: es un pequeño archivo de texto que muestra los 100 cuadrados como una sola capa. Fuera de los cuadrados, el mapa queda en negro, y así debe ser. En nuestro ordenador, los 100 cuadrados se descargaron en unos minutos y ocuparon 117 MB. El servicio rechaza las peticiones en las que el programa no se identifica, así que la petición lleva la cabecera `User-Agent`.
+**La imagen carga despacio: después de cada desplazamiento del mapa hay que esperar.** El servicio manda la imagen de nuevo con cada desplazamiento y cada zoom. No es un error: así funciona un servicio WMS. No estropea la comprobación, solo la alarga. Nosotros, para nuestras 100 casas, guardamos en el disco cuadrados de la imagen de 400 × 400 m alrededor de cada casa, de la misma capa del servicio y con la misma resolución de 0,25 m (está anotado en el registro de datos de la herramienta, D5 [9]), y los miramos en lugar del servicio. Para la comprobación no es obligatorio: la imagen del servicio y la de los cuadrados guardados es la misma.
 
 **`KeyError: 'seed'`**: en el archivo de comprobaciones no está la línea de la semilla, o tiene una errata. La línea tiene que empezar por `distances,seed,`.
 
 **La casa no está en la imagen.** La imagen es de 2023, y el catastro, de 2026. Una casa nueva puede no aparecer en la imagen. Elegimos el resultado `no_building` y dejamos vacío el campo de la distancia.
 
-## Tus datos
+## Sus datos
 
 El script de la muestra funciona para cualquier municipio de España: el servicio del PNOA cubre todo el país. Con sus datos, merece la pena mirar tres cosas.
 
@@ -964,8 +990,10 @@ sum(f["numberOfDwellings"] for f in buildings.getFeatures() if f["band"] == 5)
 
 1. IGN, servicio WMS «Ortofotos PNOA máxima actualidad» (`pnoa-ma`): descripción del servicio (`GetCapabilities`): mosaico de distintas fechas y resoluciones, capa `OI.MosaicElement` con la fecha del vuelo, licencia «CC BY 4.0 scne.es». <https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&REQUEST=GetCapabilities&VERSION=1.3.0> (consultado el 22.12.2026).
 2. LineReach, reglas de comprobación `CHECKS.md` (tamaños de las muestras y umbrales: anotación del 16 de diciembre de 2026) y QGIS User Guide 4.4, Processing algorithms, Vector table: Retain fields. <https://github.com/ElviraGD-lab/linereach/blob/main/CHECKS.md> ; <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectortable.html#retain-fields>
-3. QGIS Python API 4.4: `QgsRasterLayer` <https://qgis.org/pyqgis/4.4/core/QgsRasterLayer.html> ; `QgsRasterDataProvider.identify` <https://qgis.org/pyqgis/4.4/core/QgsRasterDataProvider.html> (consultado el 22.12.2026).
+3. QGIS Python API 4.4: `QgsRasterLayer` <https://qgis.org/pyqgis/4.4/core/QgsRasterLayer.html> ; `QgsRasterDataProvider.identify` <https://qgis.org/pyqgis/4.4/core/QgsRasterDataProvider.html> (consultado el 22.12.2026); `QgsRasterIdentifyResult.results` <https://qgis.org/pyqgis/4.4/core/QgsRasterIdentifyResult.html> (consultado el 27.12.2026).
 4. Python 3.12, módulo `random`: Mersenne Twister, periodo 2^19937 − 1, no sirve para criptografía; qué se garantiza para la repetibilidad entre versiones. <https://docs.python.org/3.12/library/random.html>
 5. M. Matsumoto, T. Nishimura, «Mersenne twister: a 623-dimensionally equidistributed uniform pseudo-random number generator», ACM Transactions on Modeling and Computer Simulation, 8 (1), 1998, págs. 3–30. <https://doi.org/10.1145/272991.272995>
-6. LineReach study, registro en OSF: plan de análisis, apartado 9 (comprobaciones), apartado 10 (Lena, municipio exploratorio). <https://doi.org/10.17605/OSF.IO/2CF6X>
-7. Las respuestas del código las obtuvimos el 22.12.2026 en QGIS 4.4.0 (macOS) con la capa de intervalos (catastro, edición del 21.08.2026; líneas BTN, edición del 26.06.2026; líneas de OpenStreetMap, datos hasta el 13.12.2026) y en el servicio del PNOA del IGN.
+6. LineReach study, registro en OSF (lleva fecha de 7 de diciembre de 2026): plan de análisis, apartado 9 (comprobaciones), apartado 10 (Lena, municipio exploratorio). <https://doi.org/10.17605/OSF.IO/2CF6X>
+7. Las respuestas del código las obtuvimos el 22.12.2026 en QGIS 4.4.0 (macOS) con la capa de intervalos (catastro, edición del 21.08.2026; líneas BTN, edición del 26.06.2026; líneas de OpenStreetMap, datos hasta el 13.12.2026) y en el servicio del PNOA del IGN. Las celdas añadidas después se ejecutaron allí mismo el 27.12.2026.
+8. LineReach, diario de registro del estudio `docs/OSF-LOG.md`: la desviación del 23 de diciembre de 2026 (apartado 9, comprobación de distancias). <https://github.com/ElviraGD-lab/linereach/blob/main/docs/OSF-LOG.md>
+9. LineReach, registro de datos `docs/DATA.md`, D5: la ortofoto del PNOA, guardada en el disco el 22 de diciembre de 2026 en cuadrados de 400 × 400 m alrededor de los edificios de la muestra. <https://github.com/ElviraGD-lab/linereach/blob/main/docs/DATA.md>

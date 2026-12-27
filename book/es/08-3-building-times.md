@@ -6,7 +6,7 @@ site:
 
 ## Dónde lo dejamos
 
-El grafo de carreteras está construido: 294 341 nodos alrededor de Lena, cada uno con el tiempo desde el parque de bomberos más cercano, de día y de noche. Para los nodos de Lena, el parque más cercano es Mieres; la mediana de los tiempos es de 17,2 minutos, y el nodo más lejano, de 42,9 minutos. Reconstruimos una ruta y la recalculamos a mano con la capa de carreteras: coincidió con tres segundos de diferencia.
+El grafo de carreteras está construido: 294 341 nodos alrededor de Lena, cada uno con el tiempo desde el parque de bomberos más cercano, de día y de noche. Para los nodos de Lena, el parque más cercano es Mieres; la mediana de los tiempos es de 17,2 minutos, y el nodo más lejano está a 42,9 minutos. Reconstruimos una ruta y la recalculamos a mano con la capa de carreteras: coincidió con tres segundos de diferencia.
 
 Pero LineReach no pregunta por los nodos de las carreteras, sino por las casas. Hoy cada edificio residencial recibe su tiempo, comprobamos si basta el margen de 20 km y cotejamos nuestro tiempo con un servicio de rutas independiente.
 
@@ -22,9 +22,11 @@ Los archivos de la lección. Hay cinco nombres nuevos:
 
 ## Dónde estamos en el proyecto
 
-LineReach responde a la pregunta de qué casas están cerca de las líneas eléctricas aéreas y cuánto tarda en llegarles la ayuda. Después de esta lección, el primer resultado de la herramienta está completo: cada edificio residencial de Lena tiene su distancia a la línea, su intervalo, su número de viviendas y su tiempo de llegada. Y queda superada la comprobación «Travel time» de las reglas de comprobación de la herramienta: nuestro tiempo se compara con un servicio de rutas independiente en 30 parejas aleatorias.
+LineReach responde a la pregunta de qué casas están cerca de las líneas eléctricas aéreas y cuánto tarda en llegarles la ayuda. Después de esta lección, el primer resultado de la herramienta está completo: cada edificio residencial de Lena tiene su distancia a la línea, su intervalo, su número de viviendas y su tiempo de llegada. Y la comprobación «Travel time» de las reglas de comprobación de la herramienta queda hecha y no falla: nuestro tiempo se compara con un servicio de rutas independiente en 30 parejas aleatorias.
 
 El código de la lección pertenece a la capa QGIS. La regla de la velocidad sigue llegando del núcleo, y el tamaño de la muestra, la semilla del azar y el umbral de la comprobación, del archivo de comprobaciones `config/checks.csv`.
+
+En la carpeta de la herramienta `linereach` cambian hoy cuatro archivos: el archivo de comprobaciones `config/checks.csv`, las reglas de comprobación `CHECKS.md`, el registro de datos `docs/DATA.md` y los supuestos `docs/ASSUMPTIONS.md`.
 
 ## Preparación
 
@@ -53,9 +55,31 @@ for name, file_name in [("boundary", "boundary.gpkg"), ("buildings_bands", "buil
 
 ```
 
-Después de la segunda línea del bucle pulsamos **Enter** otra vez, en la línea vacía.
+Después de la última línea del bucle pulsamos **Enter** otra vez, en la línea vacía.
 
-Para la comprobación del tiempo hace falta la clave del servicio de rutas: una cadena larga que el servicio da después de registrarse gratis en account.heigit.org. La clave está en el archivo `linereach_lena/data/ors_api_key.txt`. Nunca va al repositorio: es una contraseña personal del servicio.
+El script de la lección toma la regla de la velocidad del núcleo. Para que Python encuentre el núcleo, la carpeta de la herramienta tiene que estar en la lista de sitios donde busca los módulos. La añadimos igual que antes del script de carreteras; si en esta sesión de QGIS ya está añadida, repetirlo no estorba:
+
+```python
+tool_folder = Path(project.homePath()).parent / "linereach"
+```
+
+```python
+sys.path.append(str(tool_folder))
+```
+
+Para la comprobación del tiempo hace falta la clave del servicio de rutas: una cadena larga que el servicio da después de registrarse gratis; una cuenta y una clave gratuita por persona [9]. La clave es una contraseña personal del servicio. La guardamos en un archivo aparte, `linereach_lena/data/ors_api_key.txt`, en la carpeta de trabajo; nunca va al repositorio.
+
+Conseguimos la clave y creamos el archivo:
+
+| N.º | Dónde | Qué hacer | Qué debe pasar |
+|---|---|---|---|
+| 1 | navegador | abrir account.heigit.org y, en la página de acceso, pulsar **Go sign up now** | el formulario **Sign Up** |
+| 2 | formulario **Sign Up** | escribir el nombre, los apellidos, el correo y una contraseña, y elegir en la lista **Pick your use cases** para qué se quiere el servicio; leer las condiciones del servicio [3] y marcar que se aceptan; pasar la verificación **I’m not a robot** y pulsar **Register**. Si el servicio pide confirmar la dirección de correo, hacerlo con el mensaje que envía | la cuenta está creada |
+| 3 | página de la cuenta (Account Dashboard) | entrar en la cuenta, si el servicio no lo ha hecho solo. La clave aparece incompleta, con asteriscos en medio: copiarla con el botón de copiar que hay junto a ella, sin seleccionar la cadena con asteriscos [9] | la clave completa, en el portapapeles |
+| 4 | VS Code, menú **File** | **Open Folder…** → carpeta de trabajo `linereach_lena` → **Open**; en el Explorer, clic derecho en la carpeta `data` → **New File…**, escribir el nombre `ors_api_key.txt`, **Enter** | en la carpeta `data` ha aparecido el archivo `ors_api_key.txt`, y a la derecha se ha abierto su pestaña vacía |
+| 5 | pestaña `ors_api_key.txt` | pegar la clave (**Cmd+V** en macOS, **Ctrl+V** en Windows y Linux) y guardar (**Cmd+S** en macOS, **Ctrl+S** en Windows y Linux) | el archivo tiene una sola línea, sin espacios ni comillas; en la pestaña no queda el punto blanco de los cambios sin guardar |
+
+Comprobamos desde la consola de QGIS que el archivo está en su sitio:
 
 ```python
 (Path(project.homePath()) / "data" / "ors_api_key.txt").exists()
@@ -65,7 +89,7 @@ Para la comprobación del tiempo hace falta la clave del servicio de rutas: una 
 True
 ```
 
-Si sale `False`, nos registramos en account.heigit.org, copiamos la clave del apartado de claves y la guardamos en ese archivo en una sola línea, en VS Code, como creamos la tabla de parques.
+Si sale `False`, el archivo no está en la carpeta `data` de la carpeta de trabajo o tiene otro nombre. Lo buscamos en el Explorer, lo arrastramos a `data` y comprobamos el nombre.
 
 Lo último: en el archivo de comprobaciones de la herramienta, `linereach/config/checks.csv`, añadimos la línea de la **semilla** para la comprobación del tiempo. Abrimos el archivo en VS Code, añadimos la línea al final y guardamos:
 
@@ -75,7 +99,7 @@ travel_time,seed,20261226,number,our choice: the date on which the pairs are dra
 
 Para qué, lo veremos en la pieza de la comprobación.
 
-Las respuestas de esta lección son nuestras [9].
+Las respuestas de esta lección son nuestras [10].
 
 ## Qué queremos saber
 
@@ -118,7 +142,7 @@ La comprobación de la lección: los 4183 edificios tienen un tiempo o la anotac
 | Datos | De dónde | Qué tomamos |
 |---|---|---|
 | Edificios residenciales con intervalos | la capa `buildings_bands` de `output/buildings.gpkg`, del catastro [1] | 4183 edificios: `localId`, `numberOfDwellings`, `band` |
-| Carreteras | la descarga de OpenStreetMap para Asturias, Geofabrik, datos hasta el 13.12.2026 [2] | las líneas con la etiqueta `highway` |
+| Carreteras | el extracto de OpenStreetMap para Asturias, Geofabrik, datos hasta el 13.12.2026 [2] | las líneas con la etiqueta `highway` |
 | Parques | la tabla de parques `data/fire_stations.csv` | servicio, horario, punto |
 | Tiempo del servicio de rutas | openrouteservice, HeiGIT, perfil `driving-hgv`, solicitudes del 26.12.2026 [3, 4] | el tiempo por carretera de 30 parejas |
 
@@ -129,7 +153,7 @@ Los datos al empezar el cálculo:
 | `boundary` | `output/boundary.gpkg` | el límite de Lena, EPSG:25830 |
 | `buildings_bands` | `output/buildings.gpkg` | 4183 edificios residenciales con la distancia a la línea y el intervalo, EPSG:25830 |
 | `parishes` | `output/parishes.gpkg` | las 24 parroquias de Lena, con el campo del nombre `topo_ofi` |
-| `asturias-latest.osm.pbf` | `linereach_lena/data` | la descarga de OpenStreetMap |
+| `asturias-latest.osm.pbf` | `linereach_lena/data` | el extracto de OpenStreetMap |
 | `fire_stations.csv` | `linereach_lena/data` | 21 parques |
 | `road_speeds.csv`, `checks.csv` | `linereach/config` | las velocidades por clase de carretera; el tamaño de la muestra, la semilla y el umbral de las comprobaciones |
 
@@ -147,7 +171,7 @@ Se podría enganchar la casa no a un nodo, sino al punto más cercano de la carr
 
 ## Pieza 2. El script de tiempos de los edificios
 
-Hasta ahora teníamos dos scripts: el script de carreteras, las carreteras de la descarga, y el script de tiempos, el tiempo en cada nodo del grafo. Para comprobar el margen hay que repetir todo el cálculo con otra zona: 30 km en lugar de 20. Si la zona se fija en una línea y el script monta él solo las carreteras, los parques y el grafo a partir de los archivos, repetir el cálculo es cambiar un número. Así organizamos el script de tiempos de los edificios: todos los pasos que ya hemos hecho por separado, en un solo archivo, y el margen, en el ajuste `margin_m`.
+Hasta ahora teníamos dos scripts: el script de carreteras (las carreteras del extracto) y el script de tiempos (el tiempo en cada nodo del grafo). Para comprobar el margen hay que repetir todo el cálculo con otra zona: 30 km en lugar de 20. Si la zona se fija en una línea y el script monta él solo las carreteras, los parques y el grafo a partir de los archivos, repetir el cálculo es cambiar un número. Así organizamos el script de tiempos de los edificios: todos los pasos que ya hemos hecho por separado, en un solo archivo, y el margen, en el ajuste `margin_m`.
 
 Creamos en la carpeta `linereach_lena/scripts` el archivo `08_03_building_times.py` y escribimos:
 
@@ -358,7 +382,7 @@ Guardamos. El script es largo, pero casi todo nos resulta conocido: son pasos qu
 | Parte del script | De qué la conocemos |
 |---|---|
 | la zona: `native:buffer` del límite a `margin_m` | así construimos las zonas de 1 km y de 20 km alrededor de Lena |
-| las carreteras: selección por clases, paso a EPSG:25830, recorte por la zona, etiquetas `maxspeed` y `oneway`, velocidad según la regla del núcleo | el script de carreteras, ahora dentro de este script; la selección y las etiquetas, en un solo bucle por las dos etiquetas |
+| las carreteras: selección por clases, paso a EPSG:25830, recorte por la zona, etiquetas `maxspeed` y `oneway`, velocidad según la regla del núcleo | el script de carreteras, ahora dentro de este script; las dos etiquetas se sacan con un solo bucle |
 | los parques: el servicio y el margen | la tabla de parques y el script de tiempos |
 | el grafo, el enganche de los parques, `dijkstra` desde cada parque, `nearest_station` | el script de tiempos |
 | los campos nuevos, `changeAttributeValues`, `native:package` | el script de distancias a las líneas |
@@ -376,7 +400,7 @@ Lo nuevo es poco:
 | `road_point.x(), road_point.y()` | las coordenadas del nodo: el punto de la carretera donde el edificio se une a la red; harán falta para la comprobación |
 | `dict(zip(positions, results[...]))` | un diccionario «número de campo → valor»: `zip` reparte los siete valores del edificio entre los siete números de campo |
 | `nearest_station(node, night_names)` con la lista vacía | si de noche no hay en la zona parques de 24 horas, el tiempo de noche queda vacío |
-| `for f in not_reached:` … `print(f"  not reached: ...")` | las casas sin carretera no se tiran, sino que se imprimen una a una: parroquia, intervalo, viviendas, distancia al nodo |
+| `for f in not_reached:` … `print(f"  not reached: ...")` | las casas sin carretera no se descartan, sino que se imprimen una a una: parroquia, intervalo, viviendas, distancia al nodo |
 | `p.geometry().contains(f.geometry().pointOnSurface())` | la parroquia dentro de la cual está el punto del edificio |
 
 Lo que no hay en la salida: ni `localId` ni coordenadas de los edificios. Los números y los puntos se quedan en la capa, en nuestro ordenador; lo que se imprime y todo lo que se publica son solo resultados agregados.
@@ -450,7 +474,7 @@ Un conjunto de parejas de coordenadas de los nodos: los nueve edificios están e
 [('residential', 8.7)]
 ```
 
-Un trocito de calle residencial de 8,7 m, y los dos nodos son sus extremos. ¿Por qué no hay camino desde los parques hasta él? Miramos qué líneas de OpenStreetMap confluyen en sus extremos, de todas las clases, no solo de las que han entrado en el grafo. Para ello hacemos con los dos extremos una capa de puntos en memoria, como hicimos la capa de nodos:
+Un trocito de calle residencial de 8,7 m. El segundo nodo será, casi seguro, su otro extremo; lo comprobamos enseguida. ¿Por qué no hay camino desde los parques hasta él? Miramos qué líneas de OpenStreetMap pasan por nuestros dos nodos, de todas las clases, no solo de las que han entrado en el grafo. Para ello hacemos con los dos nodos una capa de puntos en memoria, como hicimos la capa de nodos:
 
 ```python
 ends = QgsVectorLayer(f"Point?crs={target_crs}", "ends", "memory")
@@ -474,7 +498,7 @@ ends.featureCount()
 2
 ```
 
-Alrededor de los extremos, un círculo de 1 m, y de la descarga `osm` (el script la ha dejado en la consola: todas las líneas de Asturias, de todas las clases) seleccionamos las líneas que tocan ese círculo. La selección por localización es `native:extractbylocation`, con `PREDICATE` 0, «interseca»; los sistemas de coordenadas de la capa en grados y de los círculos en metros los ajusta QGIS por sí solo:
+Alrededor de cada nodo, un círculo de 1 m, y del extracto `osm` (el script lo ha dejado en la consola: todas las líneas de Asturias, de todas las clases) seleccionamos las líneas que intersecan esos círculos. La selección por localización es `native:extractbylocation`, con `PREDICATE` 0, «interseca»; los sistemas de coordenadas de la capa en grados y de los círculos en metros los ajusta QGIS por sí solo:
 
 ```python
 around = processing.run("native:buffer", {"INPUT": ends, "DISTANCE": 1, "SEGMENTS": 5, "OUTPUT": "memory:"})["OUTPUT"]
@@ -484,7 +508,7 @@ around = processing.run("native:buffer", {"INPUT": ends, "DISTANCE": 1, "SEGMENT
 touching = processing.run("native:extractbylocation", {"INPUT": osm, "PREDICATE": [0], "INTERSECT": around, "OUTPUT": "memory:"})["OUTPUT"]
 ```
 
-La selección recorre toda la descarga: unos segundos.
+La selección recorre todo el extracto: unos segundos.
 
 ```python
 sorted((line["highway"], line["osm_id"]) for line in touching.getFeatures())
@@ -494,15 +518,15 @@ sorted((line["highway"], line["osm_id"]) for line in touching.getFeatures())
 [('pedestrian', '95851636'), ('pedestrian', '95851644'), ('residential', '436447816')]
 ```
 
-Tres líneas: el propio trocito de calle residencial y dos calles peatonales, `highway=pedestrian` [6]. El número `osm_id` es el número de la línea en OpenStreetMap; con él, cualquiera de ellas se puede abrir en openstreetmap.org. Y en nuestro archivo de velocidades no está la clase `pedestrian`, así que las calles peatonales no están en el grafo, y el trocito que queda entre ellas se ha quedado como una isla. Los nueve edificios están junto a esa zona peatonal, y el nodo más cercano a ellos está en la isla.
+Tres líneas: el propio trocito de calle residencial y dos calles peatonales, `highway=pedestrian` [6]. La calle residencial aparece una sola vez en la lista: así que el segundo nodo está en el mismo trocito que el primero. El número `osm_id` es el número de la línea en OpenStreetMap; con él, cualquiera de ellas se puede abrir en openstreetmap.org. Y en nuestro archivo de velocidades no está la clase `pedestrian`, así que las calles peatonales no están en el grafo, y el trocito que queda entre ellas se ha quedado como una isla. Los nueve edificios están junto a esa zona peatonal, y el nodo más cercano a ellos está en la isla.
 
-Qué significa esto. No es un error del código: el código ha hecho exactamente lo que manda el archivo de velocidades. Es una consecuencia de nuestra elección de clases de carretera. En la realidad, un camión de bomberos, en una emergencia, puede entrar en una calle peatonal si es lo bastante ancha, o puede que no. Decidir si se añaden las calles peatonales con su velocidad es cambiar los ajustes de la herramienta, y una decisión así se anota con fecha antes del cálculo de todos los municipios. De momento, el resultado es honesto: 9 edificios y 32 viviendas en la lista «la carretera no llega desde los parques», en lugar de tirados o con un tiempo inventado.
+Qué significa esto. No es un error del código: el código ha hecho exactamente lo que manda el archivo de velocidades. Es una consecuencia de nuestra elección de clases de carretera. En la realidad, un camión de bomberos, en una emergencia, puede entrar en una calle peatonal si es lo bastante ancha, o puede que no. Decidir si se añaden las calles peatonales con su velocidad es cambiar los ajustes de la herramienta, y una decisión así se anota con fecha antes del cálculo de todos los municipios. De momento, el resultado es honesto: 9 edificios y 32 viviendas en la lista «la carretera no llega desde los parques», en lugar de descartarlos o darles un tiempo inventado.
 
 **En pocas palabras:** las 9 casas sin carretera están junto a la zona peatonal de La Pola: el trozo de calle más cercano a ellas solo se une a la red por calles peatonales, que no están en el archivo de velocidades.
 
 ## Pieza 4. ¿Basta el margen?
 
-Los parques y las carreteras los tomamos a 20 km como mucho del límite. ¿Y si a alguna casa se llega antes desde un parque que está a más de 20 km, o por una carretera que sale de la zona? La regla de la herramienta: recalcular con un margen de 30 km; si cambia aunque sea un tiempo, el margen no bastaba [5].
+Los parques y las carreteras los tomamos a 20 km como mucho del límite. ¿Y si a alguna casa se llega antes desde un parque que está a más de 20 km, o por una carretera que sale de la zona? La regla de la herramienta, escrita en el supuesto A6: recalcular con un margen de 30 km; si cambia aunque sea un tiempo, el margen no bastaba [5].
 
 En el script de tiempos de los edificios, el margen es una línea. La cambiamos:
 
@@ -547,11 +571,11 @@ En ninguno de los 4183 edificios ha cambiado el tiempo. El margen de 20 km basta
 
 ## Pieza 5. La comprobación con el servicio de rutas
 
-**Qué comprobamos y para qué.** Nuestro tiempo es el resultado de nuestras reglas: la clase de carretera, la velocidad, el grafo. La regla de la comprobación «Travel time» de las reglas de comprobación de la herramienta: comparar nuestro tiempo con un servicio de rutas independiente, openrouteservice, en 30 parejas aleatorias «parque, edificio»; fallo si alguna pareja difiere más de 10 veces, en un orden de magnitud [5]. El servicio también trabaja con las carreteras de OpenStreetMap, así que comprueba nuestro grafo, nuestro algoritmo y nuestras velocidades, pero no las propias carreteras; así lo dicen las reglas, y así se dice en todos los sitios donde se muestra el resultado.
+**Qué comprobamos y para qué.** Nuestro tiempo es el resultado de nuestras reglas: la clase de carretera, la velocidad, el grafo. La regla de la comprobación «Travel time» de las reglas de comprobación de la herramienta: comparar nuestro tiempo con un servicio de rutas independiente, openrouteservice, en 30 parejas aleatorias «parque, edificio»; fallo si en alguna pareja un tiempo es más de 10 veces el otro, es decir, un orden de magnitud [5]. El servicio también trabaja con las carreteras de OpenStreetMap, así que comprueba nuestro grafo, nuestro algoritmo y nuestras velocidades, pero no las propias carreteras; así lo dicen las reglas, y así se dice en todos los sitios donde se muestra el resultado.
 
 **La regla, antes del sorteo.** ¿Qué 30 parejas tomar? Si las elegimos nosotros, podemos elegir sin querer las que nos convienen. Por eso las parejas las elige el azar: un **generador de números aleatorios** con una **semilla** dada. La semilla es el número con el que empieza el generador; con la misma semilla, da siempre la misma secuencia, y cualquiera puede repetir el sorteo. Por eso, cómo sacar exactamente las parejas, qué enviar al servicio y qué considerar fallo lo escribimos en las reglas de comprobación y lo publicamos antes del sorteo y antes de la primera solicitud al servicio. La semilla ya está en el archivo de comprobaciones: la línea `travel_time,seed,20261226` la añadimos en la preparación.
 
-**Qué enviamos.** Las condiciones del servicio prohíben transmitir datos personales [3]. Una casa es la vivienda de alguien, así que no enviamos ni el edificio, ni su número, ni sus coordenadas. Cada solicitud lleva dos puntos: el parque y el nodo de carretera al que está enganchado el edificio, justo el punto hasta el que calculamos el tiempo. La respuesta del servicio, según sus condiciones, tiene licencia CC BY-SA 4.0, con la atribución «© openrouteservice by HeiGIT | Data from OpenStreetMap» [3]. El perfil es `driving-hgv`, vehículo pesado: el vehículo principal de bomberos es, según las normas, un camión. El plan gratuito permite 2000 solicitudes de ruta al día y 40 por minuto [4]; nosotros enviamos una solicitud cada dos segundos.
+**Qué enviamos.** Las condiciones del servicio prohíben transmitir datos personales [3]. Una casa es la vivienda de alguien, así que no enviamos ni el edificio, ni su número, ni sus coordenadas. Cada solicitud lleva dos puntos: el parque y el nodo de carretera al que está enganchado el edificio, justo el punto hasta el que calculamos el tiempo. La respuesta del servicio, según sus condiciones, tiene licencia CC BY-SA 4.0, con la atribución «© openrouteservice by HeiGIT | Data from OpenStreetMap» [3]. El perfil es `driving-hgv`, vehículo pesado: el vehículo principal de los bomberos, una autobomba con cisterna, es un camión. Así está escrito en el supuesto A7 de la herramienta, y las velocidades del archivo de velocidades son los límites para camiones [5]. El plan gratuito permite 2000 solicitudes de ruta al día y 40 por minuto [4]; nosotros enviamos una solicitud cada dos segundos.
 
 **Escribimos la regla y la publicamos.** En el archivo de las reglas de comprobación `CHECKS.md` de la carpeta de la herramienta, al final del apartado `## Changes to these rules`, añadimos esta entrada:
 
@@ -561,11 +585,35 @@ En ninguno de los 4183 edificios ha cambiado el tiempo. El margen de 20 km basta
 
 Repasamos lo que hemos escrito. Sacamos las parejas de los edificios residenciales que tienen tiempo; los edificios sin carretera van en una lista aparte y no entran en el sorteo. Ordenamos los edificios por su referencia catastral y sacamos 30 con `random.Random(semilla).sample`, con la semilla 20261226. Para cada pareja, una solicitud al servicio de rutas, perfil `driving-hgv`, desde el punto del parque hasta el punto de la carretera donde se une el edificio; no enviamos ni coordenadas ni números de los edificios. Para cada pareja calculamos el cociente entre nuestro tiempo y el del servicio. Fallo: cualquier cociente mayor que 10 o menor que 1/10, como quedó escrito el 16 de diciembre. Los cocientes los mostramos como una distribución (el menor, la mediana y el mayor) y nombramos las parejas para las que el servicio no ha dado ruta. El primer sorteo se hace en Lena, el municipio exploratorio, y su resultado se llama así: exploratorio. Y el límite de la comprobación: el servicio también trabaja con las carreteras de OpenStreetMap, así que comprueba el grafo, el algoritmo y las velocidades, pero no las propias carreteras.
 
-Guardamos el archivo (**Cmd+S** en macOS, **Ctrl+S** en Windows y Linux) y publicamos los dos archivos antes del sorteo, con órdenes que ya conocemos:
+Las dos fechas de la entrada, el 16 y el 4 de diciembre, remiten a entradas anteriores de las reglas de comprobación de LineReach [5]. El 16 de diciembre se fijaron los tamaños de las muestras y los umbrales: en nuestro caso, las líneas `travel_time,pairs` y `travel_time,max_ratio` del archivo de comprobaciones. Y el 4 de diciembre la comprobación del tiempo con una fórmula se sustituyó por la comparación con un servicio de rutas, y entonces se nombró el límite de esta comprobación; en nuestro `CHECKS.md` está en una frase aparte, debajo de la tabla de reglas.
+
+**Anotamos el servicio en el registro de datos.** La entrada remite también a `data register, D8`. Prometimos anotar las condiciones del servicio en el registro de datos cuando llegáramos al tiempo de viaje, y hay que anotarlas antes de la primera solicitud. Abrimos `docs/DATA.md` y añadimos tres líneas. El servicio lleva el número D8, como en el registro de LineReach: allí D6 es, como en el nuestro, la tabla de parques, y D7 está ocupado por el censo del INE, al que todavía no hemos llegado.
+
+En la tabla «Sources», después de la fila D6:
 
 ```
-git add config/checks.csv CHECKS.md
-git commit -m "Travel time check: the seed and how the pairs are drawn and compared, before the draw"
+| D8 | openrouteservice, HeiGIT | travel times for the check "Travel time" | public API with a personal key | terms of use and request limits to be read and recorded before the first request |
+```
+
+En el apartado «Attribution»:
+
+```
+- D8: as the terms of service ask: `© openrouteservice by HeiGIT | Data from OpenStreetMap`, linked to [openstreetmap.org/copyright](https://openstreetmap.org/copyright); the travel times received are licensed under CC BY-SA 4.0
+```
+
+En el apartado «Conditions», las propias condiciones [3, 4]; en lugar de `2026-12-26` ponemos el día en que las hemos leído nosotros:
+
+```
+- **D8.** HeiGIT terms of service and plans, read on 2026-12-26 (account.heigit.org, "Terms of Service" and "Plans"). Free Standard plan: Directions V2 at most 2,000 requests a day and 40 a minute; requests are sent at most one every 2 seconds. The terms forbid transmitting personal data: no building, no building identifier and no building coordinate is sent. Each request carries two points only: the fire station and the point on the road where the building is joined to the road network, which is also the end point of the travel time computed by the tool. Results from openrouteservice are licensed under CC BY-SA 4.0; the travel times received are kept with that licence and attribution. HeiGIT advises against openrouteservice as the primary or sole source for emergency routing; it is used here only as an independent check of the tool, never as its input.
+```
+
+En la columna de la licencia de la primera línea no hay una licencia, sino un compromiso: leer y anotar las condiciones antes de la primera solicitud. La línea de «Conditions» lo cumple. Arriba del archivo subimos el número de versión y ponemos la fecha.
+
+Guardamos los tres archivos (**Cmd+S** en macOS, **Ctrl+S** en Windows y Linux) y los publicamos antes del sorteo, con órdenes que ya conocemos:
+
+```
+git add config/checks.csv CHECKS.md docs/DATA.md
+git commit -m "Travel time check: how the 30 pairs are drawn and compared, fixed before the draw; openrouteservice terms (D8)"
 git push
 ```
 
@@ -605,7 +653,7 @@ pairs, seed, max_ratio
 (30, 20261226, 10.0)
 ```
 
-30 parejas, semilla 20261226, umbral de 10 veces.
+30 parejas, semilla 20261226, umbral: un factor de 10.
 
 **El sorteo.**
 
@@ -665,9 +713,9 @@ La dirección del servicio de rutas para el perfil `driving-hgv`. La dirección 
 context = ssl.create_default_context(cafile=certifi.where())
 ```
 
-La conexión con el servicio es segura (`https`). Para que Python se fíe de que al otro lado está el servicio auténtico, necesita una lista de autoridades de certificación de confianza. Esa lista la da `certifi`, y `ssl.create_default_context` monta con ella los ajustes de la conexión segura. Sin esta línea, el Python de QGIS en macOS puede negarse a conectar.
+La conexión con el servicio es segura (`https`). Para que Python se fíe de que al otro lado está el servicio auténtico, necesita una lista de autoridades de certificación de confianza. Esa lista la da `certifi`: `certifi.where()` es la ruta del archivo que la contiene. `ssl.create_default_context` monta los ajustes de la conexión segura, y el parámetro `cafile=` le dice que tome la lista de ese archivo. Sin esta línea, el Python de QGIS en macOS puede negarse a conectar.
 
-Ahora, la función de una solicitud:
+Ahora, la función de una solicitud. La pegamos entera y, después de la última línea, pulsamos **Enter** otra vez, en la línea vacía:
 
 ```python
 def ors_minutes(start, end):
@@ -678,7 +726,11 @@ def ors_minutes(start, end):
         with urllib.request.urlopen(request, context=context, timeout=60) as response:
             answer = json.loads(response.read().decode("utf-8"))
     except urllib.error.HTTPError as error:
-        print(f"  openrouteservice: HTTP {error.code}, {json.loads(error.read().decode('utf-8'))['error']['message']}")
+        try:
+            message = json.loads(error.read().decode("utf-8"))["error"]["message"]
+        except (ValueError, KeyError, TypeError):
+            message = error.reason       # no message in the usual place: the short name of the error
+        print(f"  openrouteservice: HTTP {error.code}, {message}")
         return None
     return answer["routes"][0]["summary"]["duration"] / 60
 
@@ -693,9 +745,12 @@ def ors_minutes(start, end):
 | `urllib.request.urlopen(request, context=context, timeout=60)` | enviar y recibir la respuesta; esperar como mucho 60 segundos |
 | `json.loads(response.read().decode("utf-8"))` | los bytes de la respuesta → texto → diccionario de Python |
 | `try:` … `except urllib.error.HTTPError as error:` | si el servicio ha respondido con un error (por ejemplo, «no hay ruta»), no detenerse, sino imprimir su mensaje y devolver `None` |
+| `json.loads(error.read().decode("utf-8"))["error"]["message"]` | la respuesta de error también es JSON: el texto del mensaje está en las claves `error` y `message` |
+| `except (ValueError, KeyError, TypeError):` … `message = error.reason` | si la respuesta tiene otra forma (no es JSON, o el mensaje no está ahí), tomamos el nombre corto del error que manda el servidor, por ejemplo `Forbidden` |
+| `error.code` | el número del error, por ejemplo 404 |
 | `answer["routes"][0]["summary"]["duration"]` | en la respuesta: la primera ruta, su resumen, la duración en segundos |
 
-`try` / `except` es «inténtalo; y si ocurre tal error, haz esto otro». Sin él, la primera pareja sin ruta detendría toda la comprobación, y las demás parejas se quedarían sin respuesta.
+`try` / `except` es «inténtalo; y si ocurre tal error, haz esto otro». Sin él, la primera pareja sin ruta detendría toda la comprobación, y las demás parejas se quedarían sin respuesta. Dentro del bloque que atiende el error hay otro `try`, más pequeño. Entre los paréntesis de su `except` se nombran tres clases de error a la vez, y cualquiera de ellas significa lo mismo: el mensaje no está en el sitio de siempre.
 
 **Treinta solicitudes.**
 
@@ -772,7 +827,7 @@ Ninguna pareja fuera del intervalo de 1/10 a 10. Según la regla, la comprobaci�
 [(1, 8.22, 11.99), (2, 12.27, 15.62), (3, 13.82, 18.05), (4, 17.16, 23.99), (5, 17.93, 26.45), (6, 9.78, 15.29), (7, 5.75, 10.9), (8, 12.15, 15.2), (9, 25.25, 31.97), (10, 7.63, 10.16), (11, 25.93, 37.89), (12, 17.61, 23.73), (13, 23.09, 33.29), (14, 8.23, 11.97), (15, 17.65, 22.12), (16, 12.27, 15.62), (17, 9.74, 15.16), (18, 21.29, 27.2), (19, 12.14, 15.19), (20, 6.91, 11.37), (21, 16.49, None), (22, 12.75, 17.2), (23, 6.43, 9.75), (24, 10.7, 18.37), (25, 8.25, 11.46), (26, 8.38, 11.84), (27, 15.0, 19.44), (28, 11.54, 11.42), (29, 8.21, 11.91), (30, 8.32, 12.03)]
 ```
 
-Nuestro tiempo es más corto en 28 de las 29 parejas, y solo en la pareja 28 es más largo, en 0,12 minutos. Así debe ser: calculamos con los límites de velocidad para camiones, sin semáforos, giros ni aceleraciones, y eso es un límite inferior, como está escrito en los supuestos [5]. El servicio tiene en cuenta más cosas, y su tiempo se acerca más a un viaje normal. Una diferencia de varias veces, no; una diferencia del 20 al 50 %, sí, y hay que decirla siempre que mostremos el tiempo.
+Nuestro tiempo es más corto en 28 de las 29 parejas, y solo en la pareja 28 es más largo, en 0,12 minutos. Así debe ser: calculamos con los límites de velocidad para camiones, sin semáforos, giros ni aceleraciones, y eso es un límite inferior, como está escrito en los supuestos [5]. El servicio tiene en cuenta más cosas, y su tiempo se acerca más a un viaje normal. Que un tiempo sea varias veces el otro, no; una diferencia del 20 al 50 %, sí, y hay que decirla siempre que mostremos el tiempo.
 
 Guardamos la tabla de comprobación:
 
@@ -792,6 +847,10 @@ writer = csv.DictWriter(writer_file, fieldnames=list(rows[0]))
 writer.writeheader()
 ```
 
+```
+45
+```
+
 ```python
 writer.writerows(rows)
 ```
@@ -800,7 +859,7 @@ writer.writerows(rows)
 writer_file.close()
 ```
 
-`csv.DictWriter` es la pareja del conocido `csv.DictReader`: escribe en un CSV filas que son diccionarios. `fieldnames` es el orden de las columnas, las claves de la primera fila; `writeheader()`, la línea de cabecera; `writerows(rows)`, todas las filas; `close()` cierra el archivo, y todo lo escrito queda en el disco. En la tabla está `localId`, así que se queda en nuestro ordenador, en la carpeta `output`, y no se publica; solo se publican los resultados agregados.
+`csv.DictWriter` es la pareja del conocido `csv.DictReader`: escribe en un CSV filas que son diccionarios. `fieldnames` es el orden de las columnas, las claves de la primera fila; `writeheader()` escribe la línea de cabecera y responde con el número de caracteres escritos: 45, que son los 43 caracteres de la cabecera y dos caracteres invisibles de fin de línea; `writerows(rows)` escribe todas las filas; `close()` cierra el archivo, y todo lo escrito queda en el disco. En la tabla está `localId`, así que se queda en nuestro ordenador, en la carpeta `output`, y no se publica; solo se publican los resultados agregados.
 
 **Anotamos el resultado.** Releemos la entrada de la regla: dice que el edificio se une «a la carretera más cercana». Más exactamente, al nodo más cercano del grafo: el nodo está en la carretera, y es lo que hemos enviado al servicio. La entrada anterior al sorteo no la corregimos, porque su sentido está en haberse publicado antes; la precisión la escribimos en una entrada aparte, junto con el resultado. Al final del mismo apartado de `CHECKS.md` añadimos:
 
@@ -808,11 +867,19 @@ writer_file.close()
 - **26 December 2026.** Travel time: clarification of the entry above, written after the draw and the requests. The tool joins each building to the nearest node of the road graph (a road end or bend), which lies on a road, rather than to the nearest point of the nearest road; the node is the "point on the road where the building is joined" sent to openrouteservice. In Lena the median distance from a building to its node is 11.0 m. Result of the first draw (Lena, exploratory): openrouteservice returned a route for 29 of the 30 pairs; for pair 21 it found no routable point for the profile `driving-hgv` within 350 m of the point on the road. The ratios of the tool's time to the time of openrouteservice run from 0.528 to 1.011, median 0.715; none is above 10 or below 1/10, so the check is not failed. The tool's times are shorter than those of openrouteservice for 28 of the 29 pairs, as expected of a lower bound at legal speed limits (assumptions A6 and A7).
 ```
 
-Y en los supuestos de la herramienta, `docs/ASSUMPTIONS.md`, en el apartado A6, sustituimos las palabras `the building joined to the nearest road in a straight line` por `the building joined in a straight line to the nearest node of the road graph (a road end or bend; in Lena the median distance is 11.0 m)`. Guardamos los dos archivos y publicamos:
+Y en los supuestos de la herramienta, `docs/ASSUMPTIONS.md`, en el apartado A6, sustituimos las palabras `the building joined to the nearest road in a straight line` por `the building joined in a straight line to the nearest node of the road graph (a road end or bend; in Lena the median distance is 11.0 m)`, y al final de ese mismo párrafo añadimos la frase sobre las casas sin carretera: `Buildings that no road reaches are listed one by one, not dropped.` Arriba del archivo subimos el número de versión y ponemos la fecha.
+
+Queda la última línea del registro de datos. En `docs/DATA.md`, en la tabla «Downloads», añadimos la fila D8: qué pedimos al servicio, cuándo, y dónde queda la respuesta. Las fechas y las cifras son las de nuestra ejecución; otra ejecución tendrá las suyas:
 
 ```
-git add CHECKS.md docs/ASSUMPTIONS.md
-git commit -m "Travel time check: clarification and result of the first draw (Lena)"
+| D8 | openrouteservice Directions V2, profile `driving-hgv`, 30 requests for the check "Travel time" (`CHECKS.md`, 26 December 2026) | the state of the service on the day of the requests | 2026-12-26 | terms read on 2026-12-26 (Conditions, D8); address `https://api.heigit.org/openrouteservice/v2/directions/driving-hgv`; 29 routes, one pair without a route; the times received (CC BY-SA 4.0) are kept in `output/travel_time_check.csv` of the workspace, with the building identifiers, and are not published in this folder |
+```
+
+Guardamos los tres archivos y publicamos:
+
+```
+git add CHECKS.md docs/ASSUMPTIONS.md docs/DATA.md
+git commit -m "Travel time check on Lena: result; buildings joined to the nearest node of the road graph"
 git push
 ```
 
@@ -827,13 +894,13 @@ Toda la lección es una comprobación. Resumimos qué hemos comprobado y con qu�
 | no se ha perdido ningún edificio | el recuento: 4174 con tiempo + 9 sin carretera = 4183 | cuadra |
 | el script ha montado las mismas carreteras y el mismo grafo | 22 197 tramos y 294 341 nodos, como en el script de carreteras y el script de tiempos | cuadra |
 | el enganche al nodo, no al punto de la carretera | la distancia del edificio al nodo, `access_m` | mediana de 11 m, alrededor de un segundo de trayecto |
-| por qué 9 edificios no tienen carretera | las líneas de OpenStreetMap en los extremos de su tramo | solo calles peatonales, una clase que no está en el archivo de velocidades |
+| por qué 9 edificios no tienen carretera | las líneas de OpenStreetMap en los dos nodos de su tramo | solo calles peatonales, una clase que no está en el archivo de velocidades |
 | el margen de 20 km | el recálculo con 30 km | no ha cambiado ningún tiempo |
 | el tiempo según el grafo | el servicio de rutas, 30 parejas aleatorias | 29 parejas, cocientes de 0,528 a 1,011; sin fallo |
 
 ## Dato curioso
 
-El servicio de rutas con el que hemos comprobado el tiempo tiene casi dos décadas: openrouteservice funciona desde abril de 2008, y lo desarrolla el instituto HeiGIT de Heidelberg [8]. Su motor de rutas está construido sobre una bifurcación de GraphHopper, otro motor de rutas abierto que trabaja con los datos de OpenStreetMap [8]. Nuestra comprobación y el propio servicio se apoyan en las mismas carreteras de OpenStreetMap, pero las calculan de forma distinta: por eso la comparación comprueba nuestra forma de calcular, y no las propias carreteras.
+El servicio de rutas con el que hemos comprobado el tiempo tiene casi dos décadas: openrouteservice funciona desde abril de 2008, y lo desarrolla el instituto HeiGIT de Heidelberg [8]. Su motor de rutas está construido sobre una bifurcación de GraphHopper, otro motor de rutas abierto que trabaja con los datos de OpenStreetMap [8]. Nuestro cálculo y el servicio se apoyan en las mismas carreteras de OpenStreetMap, pero calculan sobre ellas de forma distinta: por eso la comparación comprueba nuestra forma de calcular, y no las propias carreteras.
 
 ## Secretos del programador
 
@@ -845,7 +912,7 @@ El servicio de rutas con el que hemos comprobado el tiempo tiene casi dos décad
 
 **A un servicio ajeno, solo lo imprescindible.** Ni casas, ni sus números, ni coordenadas: solo el parque y el punto de la carretera. La clave, en un archivo aparte, fuera del repositorio, y sin imprimirla.
 
-**Un error del servicio también es un resultado.** Una pareja sin ruta no detiene la comprobación ni se tira en silencio: se nombra y se cuenta aparte.
+**Un error del servicio también es un resultado.** Una pareja sin ruta no detiene la comprobación ni se descarta en silencio: se nombra y se cuenta aparte.
 
 ## Términos nuevos
 
@@ -858,7 +925,7 @@ El servicio de rutas con el que hemos comprobado el tiempo tiene casi dos décad
 | perfil `driving-hgv` | la ruta para un vehículo pesado |
 | generador de números aleatorios, semilla | `random.Random(semilla)`: con la misma semilla, la misma secuencia |
 | `.sample(lista, n)` | n elementos distintos de la lista, elegidos al azar |
-| solicitud POST, cuerpo, encabezado | una solicitud a un servicio, con los datos en el cuerpo y las líneas de servicio en los encabezados |
+| solicitud POST, cuerpo, encabezado | una solicitud a un servicio, con los datos en el cuerpo y los datos auxiliares en los encabezados |
 | JSON, `json.dumps`, `json.loads` | una forma de escribir en texto diccionarios y listas; diccionario → texto y texto → diccionario |
 | `urllib.request.Request`, `urlopen` | montar una solicitud y enviarla |
 | `ssl`, `certifi` | la conexión segura y la lista de autoridades de certificación de confianza |
@@ -868,21 +935,23 @@ El servicio de rutas con el que hemos comprobado el tiempo tiene casi dos décad
 
 ## Si algo falla
 
-**`KeyError: ('travel_time', 'seed')`**: en el archivo de comprobaciones falta la línea de la semilla. Añádala, como en la preparación, y guarde el archivo.
+**`KeyError: ('travel_time', 'seed')`**: en el archivo de comprobaciones falta la línea de la semilla. La añadimos, como en la preparación, y guardamos el archivo.
 
-**`HTTP Error 401` o `403`**: la clave es incorrecta o no se ha guardado entera. Abra `ors_api_key.txt`: debe contener una sola línea con la clave, sin espacios ni comillas.
+**`ModuleNotFoundError: No module named 'linereach_core'`** al ejecutar el script: QGIS se ha reiniciado, y la carpeta de la herramienta no está en la lista de sitios donde Python busca los módulos. Ejecutamos las dos celdas de la preparación: `tool_folder = …` y `sys.path.append(…)`.
 
-**`HTTP Error 410`**: la solicitud ha ido a la dirección antigua, api.openrouteservice.org. Hace falta `https://api.heigit.org/openrouteservice/v2/directions/driving-hgv`.
+**`openrouteservice: HTTP 401, Unauthorized`** u **`openrouteservice: HTTP 403, Forbidden`** en cada una de las 30 líneas: el servicio no ha aceptado la clave, porque el archivo de la clave está vacío, la clave no se ha copiado entera o se ha agotado el límite diario de solicitudes [9]. Abrimos `ors_api_key.txt`: debe contener una sola línea con la clave, sin espacios ni comillas, copiada con el botón de la página de la cuenta.
 
-**`HTTP Error 429`**: demasiadas solicitudes por minuto. No quite `time.sleep(2)`.
+**`openrouteservice: HTTP 410, Gone`**: la solicitud ha ido a la dirección antigua, api.openrouteservice.org. Hace falta `https://api.heigit.org/openrouteservice/v2/directions/driving-hgv`.
 
-**`ssl.SSLCertVerificationError`**: Python no ha podido comprobar la autenticidad del servicio. Compruebe que la solicitud va con `context=context`, y que `context` está montado con `certifi`.
+**`openrouteservice: HTTP 429, …`**: demasiadas solicitudes por minuto [9]. No quitamos `time.sleep(2)`.
 
-**`ValueError: the project has no layer parishes`**: añada la capa de parroquias desde `output/parishes.gpkg`, como en la preparación.
+**`urllib.error.URLError` con las palabras `CERTIFICATE_VERIFY_FAILED`**: Python no ha podido comprobar la autenticidad del servicio. Comprobamos que la solicitud va con `context=context`, y que `context` está montado con `certifi`.
 
-**El tiempo de alguna pareja le difiere en fracciones de minuto**: el servicio puede haber actualizado sus carreteras de OpenStreetMap. La regla de la comprobación no cambia por ello: se compara el orden de magnitud.
+**`ValueError: the project has no layer parishes`**: añadimos la capa de parroquias desde `output/parishes.gpkg`, como en la preparación.
 
-## Tus datos
+**El tiempo del servicio para alguna pareja no es el de la lección: difiere en fracciones de minuto**: el servicio puede haber actualizado sus carreteras de OpenStreetMap. La regla de la comprobación no cambia por ello: se compara el orden de magnitud.
+
+## Sus datos
 
 **Su municipio.** Ejecute el script de tiempos de los edificios y mire las casas sin carretera: dónde están, a qué carreteras están enganchadas y qué clases de carretera faltan en el archivo de velocidades.
 
@@ -922,6 +991,37 @@ En la consola: `sum(1 for f in reached.values() if f["minutes_day"] <= 15)` → 
 
 :::{dropdown} Respuesta
 B: directo, 5, o por C, 5 + 2 = 7; así que 5, directo. D: por B, 5 + 4 = 9; por C, 5 + 7 = 12; así que 9, por el camino A–B–D.
+
+Ahora, con el ordenador. Construimos el mismo grafo pequeño, pero con un coste de 5 en la carretera A–C, y pedimos el tiempo desde A hasta cada nodo. `[1]` toma de la respuesta de `dijkstra` la segunda tabla, los tiempos; los nodos van en el orden A, B, C, D, así que el tiempo hasta D es el último número:
+
+```python
+from qgis.analysis import QgsGraph, QgsGraphAnalyzer
+```
+
+```python
+toy2 = QgsGraph()
+```
+
+```python
+for x, y in [(0, 0), (2, 0), (1, 1), (3, 1)]:
+    vertex = toy2.addVertex(QgsPointXY(x, y))
+
+```
+
+```python
+for start, end, minutes in [(0, 1, 5), (0, 2, 5), (2, 1, 2), (1, 3, 4), (2, 3, 7)]:
+    edge = toy2.addEdge(start, end, [minutes])
+    edge = toy2.addEdge(end, start, [minutes])
+
+```
+
+```python
+QgsGraphAnalyzer.dijkstra(toy2, 0, 0)[1]
+```
+
+```
+[0.0, 5.0, 5.0, 9.0]
+```
 :::
 
 3. ¿Qué velocidad dará la regla `road_speed` para una calle `residential` con una señal `maxspeed` de 30?
@@ -933,11 +1033,12 @@ El límite de la clase es 50 km/h, y la señal es más estricta: 30 km/h. En la 
 ## Notas y fuentes
 
 1. Dirección General del Catastro, INSPIRE Buildings, Lena, edición del 21.08.2026 (Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21).
-2. OpenStreetMap, descarga de Geofabrik para Asturias, datos hasta el 13.12.2026 (© OpenStreetMap contributors, ODbL). <https://download.geofabrik.de/europe/spain/asturias.html>
+2. OpenStreetMap, extracto de Geofabrik para Asturias, datos hasta el 13.12.2026 (© OpenStreetMap contributors, ODbL). <https://download.geofabrik.de/europe/spain/asturias.html>
 3. HeiGIT, Terms of Service: prohibición de transmitir datos personales; atribución «© openrouteservice by HeiGIT | Data from OpenStreetMap»; resultados con licencia CC BY-SA 4.0; no usarlo como fuente principal para la navegación de emergencia; consultado el 26.12.2026. <https://account.heigit.org/info/tos>
 4. HeiGIT, Plans: plan gratuito Standard, Directions V2, 2000 solicitudes al día y 40 por minuto; consultado el 26.12.2026. <https://account.heigit.org/info/plans>
 5. LineReach: reglas de comprobación `CHECKS.md` (comprobación «Travel time», entradas del 4, el 16 y el 26 de diciembre de 2026), `config/checks.csv`; supuestos `docs/ASSUMPTIONS.md`, A6 y A7; registro de datos `docs/DATA.md`, D8. <https://github.com/ElviraGD-lab/linereach>
 6. OpenStreetMap Wiki, Tag:highway=pedestrian: calle peatonal. <https://wiki.openstreetmap.org/wiki/Tag:highway%3Dpedestrian>
 7. Foro de openrouteservice, «Deprecating api.openrouteservice.org in favour of api.heigit.org»: la nueva dirección api.heigit.org/openrouteservice/v2/directions. <https://ask.openrouteservice.org/t/deprecating-api-openrouteservice-org-in-favour-of-api-heigit-org/7912>
 8. OpenStreetMap Wiki, OpenRouteService: en la red desde abril de 2008, desarrollado por HeiGIT; usa una bifurcación de GraphHopper. <https://wiki.openstreetmap.org/wiki/OpenRouteService>
-9. Las respuestas las obtuvimos el 26.12.2026: la consola y el script, en QGIS 4.4.0 (macOS); las solicitudes a openrouteservice, el 26.12.2026.
+9. HeiGIT Account: la página de registro Sign Up (una cuenta y una clave gratuita por persona) y la página FAQ and Contact (la clave se copia con el botón de la página de la cuenta, Account Dashboard; el error 403 significa que se ha agotado el límite diario o que la clave se ha enviado mal, y el 429, demasiadas solicitudes); consultado el 27.12.2026. <https://account.heigit.org/signup> ; <https://account.heigit.org/info/faq-and-contact>
+10. Las respuestas las obtuvimos el 26.12.2026: la consola y el script, en QGIS 4.4.0 (macOS); las solicitudes a openrouteservice, el 26.12.2026. Las líneas de los errores 401, 403 y 410 del apartado «Si algo falla», con solicitudes sin clave, con una clave incorrecta y a la dirección antigua, el 27.12.2026.

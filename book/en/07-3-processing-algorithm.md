@@ -6,7 +6,7 @@ title: "A Processing algorithm: the calculation with one button"
 
 The tool has two modules in the tool folder `linereach`. The core holds the rules without a map: distance bands, voltage class, the suppression of small cells, the time on a stretch of road; the core has ten tests. The QGIS layer module holds the functions that need a map: finding a feature by its code, `find_by_code`, and the nearest line, `nearest_line`.
 
-But the calculation still has to be done with scripts: open the distance script in the console editor, press **Run Script**, then the bands script. The layer names and the coordinate system are written inside the scripts. Someone who does not write code, an engineer at a network operator or a 112 dispatcher, cannot work like that.
+But the calculation still has to be done with scripts: open the distance script in the console editor, press **Run Script**, then run the table script in the same way. The layer names and the coordinate system are written inside the scripts. Someone who does not write code, an engineer at a network operator or a 112 dispatcher, cannot work like that.
 
 Today the calculation of distances and bands becomes a **Processing algorithm**: a window with fields where the layers and the coordinate system are chosen, a **Run** button, a progress bar and a cancel button. Just like any algorithm in the Processing Toolbox panel.
 
@@ -24,9 +24,9 @@ Files of the lesson. There is one new name:
 
 LineReach answers the question: which residential buildings stand close to overhead power lines, and how far away help is. Version 0.1 is ready and is calculated with scripts. Version 0.2 turns the scripts into a tool: the same calculation as one Processing algorithm, with settings in files and a run report, in QGIS 3.44 and 4.x [1].
 
-Today the first result of the tool, the buildings with the distance to the nearest line and the band, gets its own algorithm. In the tool description this is result 1, for now without travel time [1]. The algorithm calculates nothing itself: it takes the functions of the core and of the QGIS layer module. Its job is to ask a person for the input data, run the calculation over all the buildings, show the progress and hand over the layer.
+Today the first result of the tool, the buildings with the distance to the nearest line and the band, gets its own algorithm. In the specification this is result 1, for now without travel time [1]. The algorithm calculates nothing itself: it takes the functions of the core and of the QGIS layer module. Its job is to ask a person for the input data, run the calculation over all the buildings, show the progress and hand over the layer.
 
-One thing in the tool description became especially important after the check on the orthophoto: the open line maps are incomplete, and the user must be able to supply their own line data, for example from a network operator [1]. So the lines layers in our algorithm are not two layers named in advance, but any list of lines layers, however many there are.
+One thing in the specification became especially important after the check on the orthophoto: the open line maps are incomplete, and the user must be able to supply their own line data, for example from a network operator [1]. So the lines layers in our algorithm are not two layers named in advance, but any list of lines layers, however many there are.
 
 For the LineReach study the algorithm matters too: a calculation with its parameters in a window can be repeated on another municipality without changing anything in the code. That is the condition of the registration: the tool is developed on Lena and then run without changes on Cabrales [6].
 
@@ -97,11 +97,11 @@ There are no new data. We work with the layers of the QGIS project in EPSG:25830
 | `residential_buildings` | cadastre, release of 21.08.2026 | Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21 |
 | `lines_btn` | BTN, release of 26.06.2026 | Obra derivada de BTN 2026 CC-BY 4.0 ign.es |
 | `lines_osm` | OpenStreetMap, data up to 13.12.2026 | © OpenStreetMap contributors |
-| `buildings_distance`, `buildings_bands` | the layers that the distance script and the bands script calculated from the same data | needed for the second check |
+| `buildings_distance`, `buildings_bands` | the layers that the distance script and the table script calculated from the same data | needed for the second check |
 
 ## Building block 1. What a Processing algorithm is
 
-Every tool in the Processing Toolbox panel, Buffer, Clip, Join attributes by location, is a **Processing algorithm**: an object that can do three things. Say who it is. Describe what input data it needs and what it will hand back. Do the work. From these descriptions QGIS itself draws a window with fields, a **Run** button, a progress bar and a cancel button. The same algorithm can be run from the console with the command `processing.run` and put into a Model Builder model.
+Every tool in the Processing Toolbox panel, Buffer, Clip, Join attributes by location, is a **Processing algorithm**: an object that can do three things. Say who it is. Describe what input data it needs and what it will hand back. Do the work. From these descriptions QGIS itself draws a window with fields, a **Run** button, a progress bar and a cancel button. The same algorithm can be run from the console with the command `processing.run` and put into a model, a chain of algorithms assembled in the window **Processing → Model Designer** [10].
 
 Our own algorithm is written as a **class**. A class is a description of a kind of object: what functions such objects have. Functions inside a class are called methods [5]. The core already holds one class, `DistanceBand`: the description of a band, with the method `contains`. A Processing algorithm is a class too, but not from scratch: we build it on the ready-made QGIS class `QgsProcessingAlgorithm` (Qgs + Processing + Algorithm). It is written like this:
 
@@ -163,7 +163,7 @@ buffer.displayName(), buffer.provider().name()
 ['INPUT', 'DISTANCE', 'SEGMENTS', 'END_CAP_STYLE', 'JOIN_STYLE', 'MITER_LIMIT', 'DISSOLVE', 'SEPARATE_DISJOINT', 'OUTPUT']
 ```
 
-There it is, the form of the buffer: nine parameters, among them the ones we filled in the dictionary. The buffer lives in the group "QGIS (native c++)": the algorithms that QGIS wrote in the C++ language. Our algorithm will be built in exactly the same way: a name, a group, parameters. There is only one difference: we write it.
+There it is, the form of the buffer: nine parameters, among them the ones we filled in the dictionary. The buffer lives in the group "QGIS (native c++)": the QGIS algorithms written in the C++ language. Our algorithm will be built in exactly the same way: a name, a group, parameters. There is only one difference: we write it.
 
 **The QGIS template.** QGIS has a ready-made sample algorithm, a template that is convenient to start our own from. We open it [8]:
 
@@ -213,7 +213,7 @@ The skeleton matches almost line for line. So most of the file we do not invent:
 
 Its input layer is the same feature source as in the template, and the coordinate system is `QgsProcessingParameterCrs`. This is how any field is found: we look in the panel for an algorithm whose window has a similar field, and ask the registry what class that field has.
 
-**The calculation is ours.** Inside the loop there will be nothing new: the nearest line is the QGIS layer module function `nearest_line`, the band is the core function `band_for_distance`, the count by band is `count_by_band`. It is the same calculation as in the distance script and the bands script.
+**The calculation is ours.** Inside the loop there will be nothing new: the nearest line is the QGIS layer module function `nearest_line`, the band is the core function `band_for_distance`, the count by band is `count_by_band`. It is the same calculation as in the distance script and the table script.
 
 Hence the universality. The skeleton and the way of finding a field suit any calculation: change the form fields and the inside of the loop, and we get another algorithm.
 
@@ -226,7 +226,7 @@ We create the algorithm module in VS Code:
 | No. | Where | What to do | What should happen |
 |---|---|---|---|
 | 1 | VS Code, the list of files on the left | right-click on the empty space below the files → **New File…** | a box for the file name has appeared |
-| 2 | the name box | type `linereach_algorithm.py` and press Enter | the file has opened, empty, on the right; in the list it stands next to `linereach_core.py` and `linereach_qgis.py` |
+| 2 | the name box | type `linereach_algorithm.py` and press **Enter** | the file has opened, empty, on the right; in the list it stands next to `linereach_core.py` and `linereach_qgis.py` |
 | 3 | the file `linereach_algorithm.py` | type the whole text below | the text is in the file |
 | 4 | VS Code | **Cmd+S** on macOS, **Ctrl+S** on Windows and Linux | the dot by the file name on the tab has disappeared: the file is saved |
 
@@ -389,7 +389,7 @@ The method is divided by the same comments as all our scripts.
 
 **Checking the input.** Two checks:
 - there are no lines layers at all: there is nothing to calculate from;
-- the coordinate system is in degrees (`crs.isGeographic()` gives `True`), for example EPSG:4326: a distance in degrees makes no sense for metres.
+- the coordinate system is in degrees (`crs.isGeographic()` gives `True`), for example EPSG:4326: a distance in degrees cannot be compared with bands in metres.
 
 The stop is made with `raise QgsProcessingException(...)`, a special Processing error. QGIS itself shows its text wherever the algorithm was run: in the algorithm window, in a model or in the console [2].
 
@@ -413,7 +413,7 @@ Then the loop over the buildings. `enumerate(...)` gives, together with each bui
 
 `return {"OUTPUT": dest_id}`: what the algorithm hands back: the address of the output layer under the name of the parameter `OUTPUT`.
 
-The calculation is the same as in the distance script and the bands script. The only new thing is that the layer names and the coordinate system are no longer written in the code: the person chooses them.
+The distance and the band are calculated in the same way as in the distance script and the table script. There are three differences. The layer names and the coordinate system are no longer written in the code: the person chooses them. The field `line_source` holds not `BTN` or `OSM` but the name of the layer in which the nearest line was found: any layer can be given now, and its name is the only one it has. And the field `voltage_class`, which the distance script wrote, is not in the result of the algorithm. Each lines layer records the voltage in its own way: BTN as a class code, OpenStreetMap as a tag, and in a network operator's data the field may have any name or not exist at all. To write the class the algorithm would have to know the voltage field of every layer, and it has no such parameter. The voltage class of the nearest line still comes from the distance script.
 
 **`LineReachProvider`** is the LineReach group in the Processing Toolbox panel. It is a class based on `QgsProcessingProvider` (Qgs + Processing + Provider, a supplier of algorithms) [3]. It has three methods: `id`, the short name of the group for code; `name`, the title in the panel; `loadAlgorithms`, which algorithms are in the group: `self.addAlgorithm(DistanceToLines())`. The full address of the algorithm for code is made of the group name and the algorithm name: `linereach:distances`.
 
@@ -600,7 +600,7 @@ The log line is the very one that `feedback.pushInfo` writes. QGIS also adds its
 
 ## Checking the result a second way
 
-The distance script and the bands script have already calculated the same thing and written it to the layers `buildings_distance` and `buildings_bands`. We compare the result of the algorithm with them, building by building. To find a building by its cadastral reference, we build a dictionary: reference → output feature.
+The distance script and the table script have already calculated the same thing and written it to the layers `buildings_distance` and `buildings_bands`. We compare the result of the algorithm with them, building by building. To find a building by its cadastral reference, we build a dictionary: reference → output feature.
 
 ```python
 by_id = {f["localId"]: f for f in output.getFeatures()}
@@ -632,13 +632,19 @@ sum(1 for f in bands_layer.getFeatures() if by_id[f["localId"]]["band"] != f["ba
 
 The distances differ by no more than half a centimetre: the script's field stores the distance to the centimetre, and rounding to the centimetre shifts a number by at most 0.005 m. The bands do not differ for a single building. The algorithm calculates the same as the scripts, and the numbers in the log, 53, 175, 395, 950 and 2610 buildings by band, are the same as those the table of bands gave. These are exploratory numbers for Lena.
 
-We add the algorithm module to the description of the tool folder. In `README.md`, in the table of files, after the line `linereach_qgis.py`, we add:
+We add the algorithm module to the tool description. In `README.md`, in the table of files, after the row `linereach_qgis.py`, we add:
 
 ```
 | `linereach_algorithm.py` | the Processing algorithm "Distance to power lines" and the LineReach group of the Processing Toolbox |
 ```
 
-We save.
+We save and record what we have done in the history: the git working cycle in the VS Code terminal (**View → Terminal**). First `git status` and `git diff`, then:
+
+```
+git add linereach_algorithm.py README.md
+git commit -m "Processing algorithm Distance to power lines and the LineReach group"
+git push
+```
 
 ## Did you know
 
@@ -684,11 +690,11 @@ An algorithm run from the Processing Toolbox panel is by default executed by QGI
 
 ## Your data
 
-**A network operator's data.** If there is a lines layer from a network operator, we add it to the **Power line layers** field together with the open maps or instead of them. The field `line_source` will show for which buildings the nearest line was found only in those data.
+**A network operator's data.** If you have a lines layer from a network operator, add it to the **Power line layers** field together with the open maps or instead of them. The field `line_source` will show for which buildings the nearest line was found only in those data.
 
-**Another coordinate system.** Outside Asturias we choose, in the **Projected CRS of the run** field, the metric system in which the region publishes its official data: the algorithm itself transforms the buildings and lines into it.
+**Your own coordinate system.** Outside Asturias, choose in the **Projected CRS of the run** field the metric system in which your region publishes its official data: the algorithm itself transforms the buildings and lines into it.
 
-**Other bands.** The algorithm reads the bands file from the tool folder. We change the limits in `config/distance_bands.csv` and run the algorithm again: not a line of code needs changing.
+**Your own bands.** The algorithm reads the bands file from the tool folder. Change the limits in `config/distance_bands.csv` and run the algorithm again: not a line of code needs changing.
 
 ## Three questions to think about
 
@@ -762,12 +768,13 @@ lines[0].featureCount(), lines[1].featureCount()
 
 ## Notes and sources
 
-1. LineReach, tool description `docs/SPEC.md`, version 0.8: section 3 (input data: lines layers, including a network operator's data), section 5 (result 1), section 8 (two layers of code); version plan `docs/ROADMAP.md`, version 0.2. <https://github.com/ElviraGD-lab/linereach>
+1. LineReach, specification `docs/SPEC.md`, version 0.8: section 3 (input data: lines layers, including a network operator's data), section 5 (result 1), section 8 (two layers of code); version plan `docs/ROADMAP.md`, version 0.2. <https://github.com/ElviraGD-lab/linereach>
 2. QGIS User Guide, Writing new Processing algorithms as Python scripts: required methods, `feedback` (cancelling, progress, log), `QgsProcessingException`, execution in a separate thread. <https://docs.qgis.org/4.4/en/docs/user_manual/processing/scripts.html> (accessed 24.12.2026).
 3. QGIS Python API 4.4: `QgsProcessingAlgorithm` <https://qgis.org/pyqgis/4.4/core/QgsProcessingAlgorithm.html> ; `QgsProcessingProvider` <https://qgis.org/pyqgis/4.4/core/QgsProcessingProvider.html> ; `QgsProcessingParameterFeatureSink` <https://qgis.org/pyqgis/4.4/core/QgsProcessingParameterFeatureSink.html> ; `QgsProcessingParameterMultipleLayers` <https://qgis.org/pyqgis/4.4/core/QgsProcessingParameterMultipleLayers.html> ; `QgsProcessingParameterCrs` <https://qgis.org/pyqgis/4.4/core/QgsProcessingParameterCrs.html>
 4. QGIS Python API 4.4: `QgsFeatureRequest.setDestinationCrs` <https://qgis.org/pyqgis/4.4/core/QgsFeatureRequest.html>
 5. Python 3.12: classes <https://docs.python.org/3.12/tutorial/classes.html> ; `enumerate` <https://docs.python.org/3.12/library/functions.html#enumerate>
-6. LineReach study, registration on OSF: sections 12.1–12.2 (development on Lena, run without changes on Cabrales). <https://doi.org/10.17605/OSF.IO/2CF6X>
+6. LineReach study, registration on OSF (the record is dated 7 December 2026): sections 12.1–12.2 (development on Lena, run without changes on Cabrales). <https://doi.org/10.17605/OSF.IO/2CF6X>
 7. The answers were obtained by us on 24.12.2026 in QGIS 4.4.0 (macOS) on the project layers (cadastre, release of 21.08.2026; BTN lines, release of 26.06.2026; OpenStreetMap lines, data up to 13.12.2026).
 8. QGIS 4.4.0: the algorithm template `python/plugins/processing/script/ScriptTemplate.py` and the menu item Create New Script from Template… (`AddScriptFromTemplateAction.py`) in the installed program; the same code in the QGIS repository <https://github.com/qgis/QGIS/tree/master/python/plugins/processing/script> (accessed 25.12.2026).
 9. QGIS 4.4, PyQGIS Developer Cookbook, Writing a Processing plugin: the provider is kept in a variable (`self.provider = Provider()`) and passed to `addProvider`. <https://docs.qgis.org/4.4/en/docs/pyqgis_developer_cookbook/processing.html> (accessed 25.12.2026).
+10. QGIS User Guide 4.4, The model designer: a model is a chain of algorithms that runs as a single algorithm; the window is opened from the menu Processing → Model Designer. <https://docs.qgis.org/4.4/en/docs/user_manual/processing/modeler.html> (accessed 27.12.2026).

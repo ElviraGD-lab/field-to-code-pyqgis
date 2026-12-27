@@ -37,7 +37,7 @@ So we install a code editor. This is a program that writes exactly the character
 
 We install it from the page <https://code.visualstudio.com/download>.
 
-**macOS:** we download the `.dmg` image, open it and drag `Visual Studio Code.app` into the Applications folder, then open VS Code with a double click. There are builds for Macs with an Intel processor and with Apple silicon, and the universal build includes both [2]. Ours is version 1.139.
+**macOS:** we download the `.dmg` image, open it and drag `Visual Studio Code.app` into the **Applications** folder, then open VS Code with a double click. There are builds for Macs with an Intel processor and with Apple silicon, and the universal build includes both [2]. Ours is version 1.139.
 
 **Windows:** for most people the User setup installer, `VSCodeUserSetup-{version}.exe`, is the right one: it does not need administrator rights [3]. (from the documentation, not tested on our computer)
 
@@ -51,9 +51,11 @@ Now we create the tool folder. It goes next to `linereach_lena`, in the same hom
 
 **Linux:** `/home/<name>/linereach` (from the documentation, not tested on our computer)
 
-We open VS Code and in it the tool folder: **File → Open Folder…** and choose `linereach`. On the left the **Explorer** panel appears with the tree of this folder, empty for now. VS Code now works inside `linereach`, and everything we create will go there.
+We open VS Code and in it the tool folder: **File → Open Folder…** and choose `linereach`. VS Code opens a new folder cautiously, in **Restricted Mode**: a bar with that name appears at the top of the window, because the editor does not yet know whether the files in the folder can be trusted. This does not stop us writing text, but some features, the terminal for example, are switched off in this mode. The folder is ours, so we press **Manage** in the bar and, on the tab that opens, **Trust** [5]. If instead of the bar VS Code asks straight away whether we trust the authors of the files in this folder, we answer that we do. (from the documentation, not tested on our computer)
 
-We create a folder for the documents. In the **Explorer** panel we move the mouse over the name of the folder: small buttons appear next to it. We press **New Folder** and name the folder `docs`. Then we select `docs`, press **New File** and name the file `SPEC.md`. It opens on the right, empty.
+On the left the **Explorer** panel appears with the tree of this folder, empty for now. VS Code now works inside `linereach`, and everything we create will go there.
+
+We create a folder for the documents. In the **Explorer** panel we move the mouse over the name of the folder: small buttons appear next to it. We press **New Folder…** and name the folder `docs`. Then we select `docs`, press **New File…** and name the file `SPEC.md`. It opens on the right, empty.
 
 ## Markdown: text that reads well even without formatting
 
@@ -82,10 +84,10 @@ A paragraph is plain text. An empty line starts a new paragraph.
 - An empty line separates one paragraph from another.
 - A line that starts with a hyphen and a space is a list item.
 - Two asterisks on both sides make text bold.
-- Backticks mark code and the names of files and fields. On the keyboard this is the `` ` `` key, usually to the left of the 1 or next to Enter.
+- Backticks mark code and the names of files and fields. On the keyboard this is the `` ` `` key, usually to the left of the 1 or next to Enter. A Spanish keyboard has no separate key for it: it is the grave accent key to the right of P. That is a dead key, which waits for the next letter in order to put the accent on it, so after it we press the space bar and the sign itself appears.
 - A table is drawn with vertical bars `|`. The first line is the column headings, the second a separator of hyphens, and then come the rows of the table. Every row has as many cells as there are columns.
 
-VS Code itself shows what the formatted page will look like. The preview is opened with **Cmd+Shift+V** on macOS and **Ctrl+Shift+V** on Windows and Linux. And the preview beside the text is opened with **Cmd+K**, then **V** on macOS and **Ctrl+K**, then **V** on Windows and Linux [5]. The second way is the most convenient: we write on the left and see the result on the right straight away.
+VS Code itself shows what the formatted page will look like. The preview is opened with **Cmd+Shift+V** on macOS and **Ctrl+Shift+V** on Windows and Linux. And the preview beside the text is opened with **Cmd+K**, then **V** on macOS and **Ctrl+K**, then **V** on Windows and Linux [6]. The second way is the most convenient: we write on the left and see the result on the right straight away.
 
 ## Writing the specification
 
@@ -99,7 +101,7 @@ We go section by section. Each section is one decision, or a group of decisions,
 
 **2. Users and what each one needs.** Three users, and for each one the decision they make and the level of result they need for it: line sections, buildings or sub-areas.
 
-**3. Inputs.** Everything that depends on the place comes from outside. A table: what the tool receives, in what form and where it usually comes from in Spain. Here too are the three settings files. None of them exists yet: two we will write soon, and the urgency matrix when we have travel times. Under the table is the margin around the municipality: a kilometre for lines, 20 kilometres for roads and fire stations.
+**3. Inputs.** Everything that depends on the place comes from outside. A table: what the tool receives, in what form and where it usually comes from in Spain. The fire stations row records a decision we have already made: only stations of the service responsible for the municipality are used, even if a station of a neighbouring region is nearer by road. Here too are the three settings files. None of them exists yet: two we will write soon, and the urgency matrix when we have travel times. Under the table is the margin around the municipality: a kilometre for lines, 20 kilometres for roads and fire stations.
 
 **4. Calculation.** The six steps of the calculation, in order: the distance from the wall to the nearest line in metres, the band by the rule "the lower boundary belongs", the dwellings, the travel time by day and by night as a lower bound, the urgency class, the line sections.
 
@@ -144,7 +146,7 @@ Everything that depends on the place is an input. Nothing in the code is true on
 | Power lines | one or more line layers, with an optional voltage field | OpenStreetMap and BTN (IGN) |
 | Residential buildings | polygon layer with a dwellings field | Cadastre INSPIRE Buildings |
 | Roads | line layer with a road class field | OpenStreetMap regional extract |
-| Fire stations | point layer or CSV with operating hours | the user's table |
+| Fire stations | point layer or CSV with operating hours and the responsible service | the user's table; only stations of the service responsible for the municipality are used, even if a station of a neighbouring region is nearer by road |
 | Sub-areas (optional) | any polygon layer: parishes, census sections, districts | the user's layer |
 | Road speeds | `config/road_speeds.csv` | settings file, each value with its source |
 | Distance bands | `config/distance_bands.csv` | settings file |
@@ -201,7 +203,7 @@ We save: **Cmd+S** on macOS, **Ctrl+S** on Windows and Linux. Until the file is 
 
 The tool will not appear all at once. It will grow in versions, and after each there should be something left that can be shown and checked. Without such a plan, the work easily turns into an endless "just a little more to finish".
 
-We create a second file in `docs`, `ROADMAP.md`. It holds a table: the version number, what the tool can do by then, and which outputs of the specification are already ready. The output numbers are the same as in section 5 of the specification. There are no dates in the plan, and this is deliberate: a version comes out when its checks are passed, not when a day arrives. In the last row of the table, for version 1.0, stands a DOI – a permanent identifier by which the release of the plugin can be cited in an article. And under the table is what comes after the first complete version: a calculation for all 78 municipalities of Asturias, next to the 112 calls about trees on lines. This is what the tool was conceived as one for all municipalities for.
+We create a second file in `docs`, `ROADMAP.md`. It holds a table: the version number, what the tool can do by then, and which outputs of the specification are already ready. The output numbers are the same as in section 5 of the specification. There are no dates in the plan, and this is deliberate: a version comes out when its checks are passed, not when a day arrives. In the last row of the table, for version 1.0, stands a DOI – a permanent identifier by which the release of the plugin can be cited in an article. And under the table is what will be done together with version 1.0: a calculation for all 78 municipalities of Asturias, to test the hypothesis written in the plan of the LineReach study against the 112 calls about trees on lines. That is why the tool was conceived as a single one for all municipalities.
 
 ```markdown
 # Roadmap
@@ -212,12 +214,12 @@ The tool grows in versions. Each version leaves a result that can be shown and c
 |---|---|---|
 | 0.1 | Distance from every residential building to the nearest line of two sources, distance bands, table by sub-area, completeness map of the line data | 1 (without travel time), 3, 5 |
 | 0.2 | Core in plain Python with tests; the same calculation as one Processing algorithm, with settings in files and a run report; runs in QGIS 3.44 and 4.x | + 6 |
-| 0.3 | Grid of zones with no individual buildings | + 4 (by distance) |
-| 0.4 | Travel time from fire stations, urgency class, line sections | 1 and 2 complete, 4 final |
+| 0.3 | Travel time from fire stations, urgency class, line sections | 1 and 2 complete |
+| 0.4 | Grid of zones with no individual buildings | + 4 |
 | 0.9 | Every check in `CHECKS.md` run and reported, the run on Cabrales without any change to the code among them; tests run automatically on every commit | |
 | 1.0 | Plugin in the QGIS plugin repository, DOI | all six |
 
-After 1.0: a run on all 78 municipalities of Asturias, read next to the 112 calls about trees on lines.
+With 1.0: a run on all 78 municipalities of Asturias, for the test of the preregistered hypothesis against the 112 calls about trees on lines.
 ```
 
 ## Checking the result
@@ -244,19 +246,19 @@ We also look at both folders in the home folder. The tool folder so far holds on
     └── scripts/
 ```
 
-And one last check, this time of the meaning. We take each of the six outputs in the specification and find in section 2 the user who needs it. Then we take each input in section 3 and find the step of the calculation in section 4 that uses it. If something has no partner, it is either superfluous or forgotten, and we correct the specification now, while that is cheap.
+And one last check, this time of the meaning. We take each of the six outputs in the specification and look at the column "For whom": each must name whoever needs it. For the first three these are the users of section 2; the grid, the completeness map and the report have a wider addressee – everyone who looks at the result, and whoever repeats the run. Then we take each input in section 3 and find where it is used. The lines and the buildings are used in step 1 of section 4, the roads and the fire stations in step 4, the bands file in step 2, the urgency matrix in step 5. The road speeds are needed by step 4: without them the time cannot be calculated, although the file is not named there. The municipality boundary is used in the paragraph under the table of inputs, which says what is taken inside it and what with a margin, and the sub-areas in output 3 of section 5. If something has no partner, it is either superfluous or forgotten, and we correct the specification now, while that is cheap.
 
-Our specification and version plan are also in the LineReach repository, and our own files can be compared with them [8]. The files there are newer than the samples of the lesson: since 16.12.2026 travel time (version 0.3) comes before the grid of zones (0.4), and the specification names the stations of the responsible service and the thresholds of the checks.
+Our specification and version plan are also in the LineReach repository, and our own files can be compared with them [7]. There they are newer than in this lesson: new decisions are added to the specification as the book goes on, and the repository already holds its latest version, while the version plan also records which versions are done. So it is best to compare section by section, without expecting a word-for-word match.
 
 ## Did you know
 
-Markdown was invented by John Gruber, the author of the Daring Fireball website. He set one goal: the markup should be as readable as possible, so that a document could be published as plain text without looking marked up with tags [6]. The first Markdown had no tables at all. GitHub added them in its own variant of the language, GitHub Flavored Markdown: in its specification tables stand in the section "Tables (extension)", and a table consists of a header row, a separator row and the data rows [7]. It is this variant that GitHub and VS Code understand, and that is why our tables look the same in both.
+Markdown was invented by John Gruber, the author of the Daring Fireball website. He set one goal: the markup should be as readable as possible, so that a document could be published as plain text without looking marked up with tags [8]. The first Markdown had no tables at all. GitHub added them in its own variant of the language, GitHub Flavored Markdown: in its specification tables stand in the section "Tables (extension)", and a table consists of a header row, a separator row and the data rows [9]. It is this variant that GitHub and VS Code understand, and that is why our tables look the same in both.
 
 ## Programmer's secrets
 
-**Preview alongside.** We write on the left and look on the right: Cmd+K, then V on macOS; Ctrl+K, then V on Windows and Linux. This way an error in a table shows up at once, not after publication.
+**Preview alongside.** We write on the left and look on the right: **Cmd+K**, then **V** on macOS; **Ctrl+K**, then **V** on Windows and Linux. This way an error in a table shows up at once, not after publication.
 
-**One sentence, one idea.** A specification has no room for words like "where possible", "approximately" and "preferably". If a decision has not been made yet, we write exactly that: "defined when travel times exist". This is more honest than a vague phrase that everyone will read in their own way.
+**No vague words.** A specification has no room for words like "where possible", "approximately" and "preferably". If a decision has not been made yet, we write exactly that: "defined when travel times exist". This is more honest than a vague phrase that everyone will read in their own way.
 
 **Document file names in capitals.** `SPEC.md`, `ROADMAP.md`, `CHECKS.md`, `README.md` – this is the usual way to name the main documents of a project, and they stand out at once among the code in the list of files.
 
@@ -287,17 +289,17 @@ Markdown was invented by John Gruber, the author of the Daring Fireball website.
 
 **A heading did not become a heading.** There is no space after the hash: `##Inputs` instead of `## Inputs`. A space is needed.
 
-**The file got the name `SPEC.md.txt`.** This happens if the file was created not in VS Code but in a simple Windows editor, which added `.txt` by itself. And Windows File Explorer hides extensions by default, so the error cannot be seen. We create files in VS Code, through **New File**, and check the name in **Explorer**. (from the documentation, not tested on our computer)
+**The file got the name `SPEC.md.txt`.** This happens if the file was created not in VS Code but in a simple Windows editor, which added `.txt` by itself. And Windows File Explorer hides extensions by default, so the error cannot be seen. We create files in VS Code, through **New File…**, and check the name in **Explorer**. (from the documentation, not tested on our computer)
 
 **The documents ended up in the workspace.** If the folder open in VS Code is `linereach_lena` and not `linereach`, the folder `docs` will appear in the workspace. We look at the heading of the **Explorer** panel: it shows the name of the open folder. If the wrong one is open, we open `linereach` through **File → Open Folder…** and move `docs` there with the mouse, in Finder, File Explorer or a file manager.
 
-**A file ended up in the wrong folder inside the tool folder.** If the folder `docs` is not selected before **New File**, the file appears at the top level of `linereach`. It can be dragged into `docs` with the mouse right in the **Explorer** panel.
+**A file ended up in the wrong folder inside the tool folder.** If the folder `docs` is not selected before **New File…**, the file appears at the top level of `linereach`. It can be dragged into `docs` with the mouse right in the **Explorer** panel.
 
 **The quotation marks became "smart".** If the text was copied from Word or from TextEdit with formatting, straight quotation marks may turn into typographic ones. In a document this is not obvious at once, but in code and settings files it is an error. That is why we write in a code editor.
 
 ## Your data
 
-The specification is written the same way for any municipality, but the lines that depend on the place are worth rereading for our own. In section 3, the inputs, we check the sources. If the municipality is in País Vasco or Navarra, the buildings will come not from the Catastro but from the cadastral service of that territory, and this is worth writing down. If the region has no parishes, the sub-areas row will have districts or census sections. And in section 9, acceptance, we write our own second municipality for the portability check instead of Cabrales. We name the workspace for our own municipality after it: `linereach_<municipality>`.
+The specification is written the same way for any municipality, but reread the lines that depend on the place with your own in mind. In section 3, the inputs, check the sources. If the municipality is in País Vasco or Navarra, the buildings will come not from the Catastro but from the cadastral service of that territory, and this is worth writing down. If the region has no parishes, the sub-areas row will have districts or census sections. And in section 9, acceptance, write your own second municipality for the portability check instead of Cabrales. Name the workspace for your municipality after it: `linereach_<municipality>`.
 
 ## Three questions to think about
 
@@ -351,19 +353,20 @@ QgsProject.instance().crs().authid()
 This is ETRS89 / UTM zone 30N. Lena lies entirely within this projection, and a distance on the map in it is metres on the ground. In a system in degrees, the "distance" would come out in fractions of a degree, and a degree of longitude there is not the same number of metres as a degree of latitude.
 :::
 
-3. Which of the simplifications we agreed on understate the number of buildings by the lines or their closeness, and which one overstates it?
+3. Which of the simplifications we agreed on understate the number of buildings by the lines or their closeness, and which overstate it?
 
 :::{dropdown} Answer
-Two understate. We measure the distance to the stroke on the map, not to the outermost conductor, so in reality the buildings are closer. And a line missed by both maps gives no buildings at all. One overstates: an underground cable drawn as an overhead line adds buildings that the line does not threaten. So our numbers as a whole are a lower bound, "at least this many".
+Two understate. We measure the distance to the stroke on the map, not to the outermost conductor, so in reality the buildings are closer. And a line missed by both maps gives no buildings at all. Two overstate as well: an underground cable drawn as an overhead line, and a line that remains on one of the maps although it no longer exists on the ground. Both add buildings that the line does not threaten. And the positional error of a line moves a building closer or further. So "at least this many" is an honest reading for most of our numbers, but not for all.
 :::
 
 ## Notes and sources
 
-1. Visual Studio Magazine, "Stack Overflow 2026 Survey: VS Code Leads, Visual Studio Takes Third", 06.10.2026. <https://visualstudiomagazine.com/articles/2026/10/06/stack-overflow-2026-survey-vs-code-leads-visual-studio-takes-third.aspx>
-2. Visual Studio Code, "Visual Studio Code on macOS". <https://code.visualstudio.com/docs/setup/mac>
-3. Visual Studio Code, "Visual Studio Code on Windows". <https://code.visualstudio.com/docs/setup/windows>
-4. Visual Studio Code, "Visual Studio Code on Linux". <https://code.visualstudio.com/docs/setup/linux>
-5. Visual Studio Code, "Markdown and Visual Studio Code". <https://code.visualstudio.com/docs/languages/markdown>
-6. J. Gruber, "Markdown", Daring Fireball. <https://daringfireball.net/projects/markdown/>
-7. GitHub, "GitHub Flavored Markdown Spec", 4.10 Tables (extension). <https://github.github.com/gfm/>
-8. LineReach, specification (`docs/SPEC.md`) and version plan (`docs/ROADMAP.md`), for comparison. <https://github.com/ElviraGD-lab/linereach/tree/main/docs>
+1. Visual Studio Magazine, "Stack Overflow 2026 Survey: VS Code Leads, Visual Studio Takes Third", 06.10.2026. <https://visualstudiomagazine.com/articles/2026/10/06/stack-overflow-2026-survey-vs-code-leads-visual-studio-takes-third.aspx> (accessed 27.12.2026).
+2. Visual Studio Code, "Visual Studio Code on macOS". <https://code.visualstudio.com/docs/setup/mac> (accessed 27.12.2026).
+3. Visual Studio Code, "Visual Studio Code on Windows". <https://code.visualstudio.com/docs/setup/windows> (accessed 27.12.2026).
+4. Visual Studio Code, "Visual Studio Code on Linux". <https://code.visualstudio.com/docs/setup/linux> (accessed 27.12.2026).
+5. Visual Studio Code, "Workspace Trust": a new folder opens in Restricted Mode; the bar with the Manage link and the Trust button. <https://code.visualstudio.com/docs/editing/workspaces/workspace-trust> (accessed 27.12.2026).
+6. Visual Studio Code, "Markdown and Visual Studio Code". <https://code.visualstudio.com/docs/languages/markdown> (accessed 27.12.2026).
+7. LineReach, specification (`docs/SPEC.md`) and version plan (`docs/ROADMAP.md`), for comparison. <https://github.com/ElviraGD-lab/linereach/tree/main/docs>
+8. J. Gruber, "Markdown", Daring Fireball. <https://daringfireball.net/projects/markdown/> (accessed 27.12.2026).
+9. GitHub, "GitHub Flavored Markdown Spec", 4.10 Tables (extension). <https://github.github.com/gfm/> (accessed 27.12.2026).

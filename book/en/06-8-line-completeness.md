@@ -4,11 +4,11 @@ title: "The line completeness map and version 0.1"
 
 ## Where we left off
 
-The check on the orthophoto showed the main thing: the tool calculates the distance correctly, but the line maps are incomplete. For 47 buildings out of 100 the line on metal towers that can be seen on the photo is missing from at least one of the three maps, BTN, OpenStreetMap or IDEAS. For three it is on none of them. The result of the check is recorded in the OSF registration log, and the tool description now says that the user can supply their own line data, for example from a network operator.
+The check on the orthophoto showed the main thing: the tool calculates the distance correctly, but the line maps are incomplete. For 47 buildings out of 100 the line on metal towers that can be seen on the photo is missing from at least one of the three maps, BTN, OpenStreetMap or IDEAS. For three it is on none of them. The result of the check is recorded in the registration log of the study, `docs/OSF-LOG.md`: we keep it for the registered LineReach study, it lives in the LineReach repository [6], and anyone who repeats the work on their own data without a registered study does not need to keep one. The result also calls for an addition to the specification: the user can supply their own line data, for example from a network operator. We write it down today, when we close the version.
 
 Today we make the last result of version 0.1, the **line completeness map**. It will show, across the whole territory of the municipality, where the three maps agree and where a line is on only one of them.
 
-Files and layers of the lesson. There are three new names:
+Files and layers of the lesson. There are four new names:
 
 | File or layer | What we call it | What it is |
 |---|---|---|
@@ -18,16 +18,18 @@ Files and layers of the lesson. There are three new names:
 | `scripts/06_08_line_completeness.py` | **completeness script** | new: cuts the lines into pieces and counts on how many maps each piece is |
 | layer `line_completeness` in `output/completeness.gpkg` | **completeness layer** | new: 10 m pieces of line with the number of maps they are on |
 | the map of the completeness layer | **line completeness map** | new: result 5 of the tool, in three colours |
+| `linereach/docs/SPEC.md` | **specification** | what the tool does; today we add the user's own line data to it |
+| `linereach/CHANGELOG.md` | **changelog** | new: the entries for the versions of the tool, each with its date and what the version can do |
 
 ## Where we are in the project
 
-LineReach answers the question: which residential buildings stand close to overhead power lines, and how far away help is. Version 0.1 answers the first half. According to the tool description it includes three results: buildings with distance and band (result 1 without travel time), the table by parish (result 3) and the line completeness map (result 5). The first two are ready. Today the third, and after it version 0.1 is finished [4].
+LineReach answers the question: which residential buildings stand close to overhead power lines, and how far away help is. Version 0.1 answers the first half. According to the specification it includes three results: buildings with distance and band (result 1 without travel time), the table by parish (result 3) and the line completeness map (result 5). The first two are ready. Today the third, and after it version 0.1 is finished [4].
 
 The completeness map is needed by everyone who will use the tool. It shows where its distances can be trusted more and where less. Where all three maps agree, the line almost certainly stands where it is drawn. Where a line is on only one map, either the other two missed it or it is no longer there. The open data cannot tell these apart; only the network operator's data or a check on the ground can answer.
 
 ## Preparation
 
-We open the project `linereach_lena.qgz` and the Python console (**Plugins → Python Console**) (the answers in this lesson are ours [5]). We take the three lines layers into a dictionary by short names and look at how many lines and kilometres each has:
+We open the project `linereach_lena.qgz` and the Python console (**Plugins → Python Console**). The answers in this lesson are ours [5]. We take the three lines layers into a dictionary by short names and look at how many lines and kilometres each has:
 
 ```python
 project = QgsProject.instance()
@@ -154,7 +156,7 @@ flags = QgsSpatialIndex.Flag.FlagStoreFeatureGeometries
 index = {name: QgsSpatialIndex(layer.getFeatures(), flags=flags) for name, layer in maps.items()}
 ```
 
-The function `nearest_distance` is the distance from a point to the nearest line of one map. One console entry of three lines, followed by an empty line:
+The function `nearest_distance` is the distance from a point to the nearest line of one map. One console entry of three lines; after the last one we press **Enter** once more, on the empty line:
 
 ```python
 def nearest_distance(name, geometry):
@@ -162,7 +164,7 @@ def nearest_distance(name, geometry):
     return min(index[name].geometry(line_id).distance(geometry) for line_id in ids)
 ```
 
-The function `on_maps(name, point)` gives on how many maps the piece of the map `name` with the middle `point` is. One is the map `name` itself. To it we add each other map that has a line closer than 10 m. `other != name` skips the map itself. One console entry of two lines, followed by an empty line:
+The function `on_maps(name, point)` gives on how many maps the piece of the map `name` with the middle `point` is. One is the map `name` itself. To it we add each other map that has a line closer than 10 m. `other != name` skips the map itself. One console entry of two lines; after the last one we press **Enter** once more, on the empty line:
 
 ```python
 def on_maps(name, point):
@@ -179,7 +181,7 @@ on_maps("btn", middle)
 
 The first piece of BTN is on two maps: on BTN itself and on one more.
 
-Now all the pieces of BTN. We count only the pieces whose middle is inside the municipality: `boundary.contains(mid)`. At the edge of the zone the lines of the other maps are cut off, and a piece there could lose its match only because of the cut. The dictionary `kilometres`: the key is the number of maps, the value is kilometres. One console entry of six lines, followed by an empty line:
+Now all the pieces of BTN. We count only the pieces whose middle is inside the municipality: `boundary.contains(mid)`. At the edge of the zone the lines of the other maps are cut off, and a piece there could lose its match only because of the cut. The dictionary `kilometres`: the key is the number of maps, the value is kilometres. First we create the empty dictionary, then comes the loop, one console entry of six lines; after its last line we press **Enter** once more, on the empty line:
 
 ```python
 kilometres = {}
@@ -228,7 +230,7 @@ round(sum(f.geometry().length() for f in clipped.getFeatures()) / 1000, 1)
 
 202.4 km against 202.5 km. The difference of 100 m is the edges: where a line crosses the boundary, we take a piece or leave it out whole, by its middle, while clipping cuts exactly at the boundary. Each crossing gives up to 5 m of difference one way or the other.
 
-**In short:** at the middle of a piece we ask the two other maps whether there is a line closer than 10 m; `on_maps` gives 3, 2 or 1.
+**In short:** for the middle of a piece we ask the two other maps whether they have a line closer than 10 m; `on_maps` gives 3, 2 or 1.
 
 ## Building block 3. Kilometres and the map
 
@@ -373,6 +375,7 @@ Lines that were not in the console:
 | Line | What it does |
 |---|---|
 | `for field_name, field_type, length in [("source", 2, 20), ("on_maps", 1, 1)]` | two empty fields in one loop: name, type (2 is text, 1 a whole number), length |
+| `if not boundary.contains(middle):` with `continue` under it | the middle of the piece is outside the municipality: `continue` goes straight on to the next piece, and the rest of the loop is not run for this one |
 | `changes[piece.id()] = {source_index: …, count_index: …}` | what to write into the two fields of this piece |
 | `pieces.dataProvider().changeAttributeValues(changes)` | write all the values at once |
 | `native:mergevectorlayers` | merge the three layers of pieces into one |
@@ -454,7 +457,43 @@ All three results of version 0.1 are ready:
 | 3 | the table by parish with a threshold of 5 buildings | `output/table_by_parish.csv` |
 | 5 | the line completeness map | `output/completeness.gpkg` |
 
-And the distance check is done: the rule was written down in advance, and the result is recorded in the registration log, together with the conclusion about the data. A version is an entry in `CHANGELOG.md` with the date and its contents: what the tool can do and what is known about it. A release on GitHub with a number and a DOI will come with version 1.0.
+And the distance check is done: the rule was written down in advance, and the result is recorded in the registration log, together with the conclusion about the data. What is left is to write the version down in the tool folder `linereach`: the conclusion of the check in the specification, and the version itself in the changelog.
+
+**The specification.** The check showed that the open line maps are incomplete, so the tool has to accept the network operator's own data as well. We open the tool folder in VS Code (**File → Open Folder…** → `linereach`), the file `docs/SPEC.md`, section `3. Inputs`. In the table we replace the row `Power lines` with this one:
+
+```markdown
+| Power lines | one or more line layers, with an optional voltage field; the open maps are incomplete (distance check of <date>, `CHECKS.md`), so the user can give the network operator's own line data instead of them or with them | OpenStreetMap and BTN (IGN) |
+```
+
+Instead of `<date>` we write the day the distance check was made; ours is `23 December 2026`. At the top of the file we raise the version number and put the date. We save the file: **Cmd+S** on macOS, **Ctrl+S** on Windows and Linux.
+
+**The changelog.** A version is an entry in the file `CHANGELOG.md` with the date and its contents: what the tool can do and what is known about it. The tool folder does not have this file yet. We create it: in VS Code, right-click on the empty space below the list of files on the left → **New File…** → `CHANGELOG.md`. The file has to end up in the tool folder itself, next to `README.md`, not inside `docs`. We type the heading and the entry for version 0.1:
+
+```markdown
+# Changelog
+
+## 0.1, <date>
+
+The first version. It is not a release: the first release, with a DOI, is planned for 1.0. For one municipality (Lena, the exploratory municipality of the study) it gives the distance from every residential building to the nearest line of BTN and OpenStreetMap, the distance band, the table by sub-area with small cells hidden, and the completeness map of the line data: outputs 1 (without travel time), 3 and 5 of the specification. The code is the scripts of chapters 5 and 6 of the book `field-to-code-pyqgis`, published with its lessons. The distance check reproduced the calculation and failed by the preregistered threshold because the open line maps are incomplete (`docs/OSF-LOG.md`, <date>).
+```
+
+Instead of `<date>` we write the date: in the heading, the day the version was finished; in the brackets at the end, the day of the entry in the registration log of the study. Both of ours are `23 December 2026`. Without a registered study, the last sentence ends with the word `incomplete` and a full stop, without the brackets. We save the file: **Cmd+S** on macOS, **Ctrl+S** on Windows and Linux.
+
+We add the new file to the tool description. In `README.md`, in the table of files, we add the row:
+
+```
+| `CHANGELOG.md` | what changed and when |
+```
+
+We save and record everything in the history: the git working cycle in the VS Code terminal (**View → Terminal**). First `git status` and `git diff`, then:
+
+```
+git add CHANGELOG.md README.md docs/SPEC.md
+git commit -m "Version 0.1: changelog"
+git push
+```
+
+Version 0.1 is recorded. A release on GitHub with a number and a DOI will come with version 1.0.
 
 ## Did you know
 
@@ -478,6 +517,9 @@ How often are the line maps updated? BTN has releases from the CNIG download cen
 | completeness layer | `line_completeness`: 10 m pieces of line with the number of maps they are on |
 | line completeness map | the completeness layer in three colours, result 5 of the tool |
 | completeness script | `scripts/06_08_line_completeness.py` |
+| `continue` | in a loop: go straight on to the next pass without running the rest of this one |
+| changelog, `CHANGELOG.md` | a file in the tool folder: one entry per version, with the date and what the tool can do |
+| `read_text(encoding="utf-8")`, `splitlines()` | the whole text of a file as one string; the same text cut into the lines of the file |
 
 ## If something goes wrong
 
@@ -489,11 +531,11 @@ How often are the line maps updated? BTN has releases from the CNIG download cen
 
 ## Your data
 
-**How many line maps there are.** With two maps, `on_maps` is 1 or 2, and the check "only 1, 2 and 3" in the script stops it: we replace it with a check based on the number of maps.
+**How many line maps you have.** With two maps, `on_maps` is 1 or 2, and the check "only 1, 2 and 3" in the script stops it: replace it with a check based on the number of your maps.
 
-**The tolerance.** 10 m suits maps that agree as closely as ours do. First we look at the tolerance within which the maps agree, and take that.
+**The tolerance.** 10 m suits maps that agree as closely as ours do. First look at the tolerance within which your maps agree, and take that.
 
-**Red at the edge.** If the boundary runs along a river or a ridge that lines follow, we check the red pieces at the edge: their matches may lie just beyond the boundary.
+**Red at the edge.** If your boundary runs along a river or a ridge that lines follow, check the red pieces at the edge: their matches may lie just beyond the boundary.
 
 ## Three questions to think about
 
@@ -531,7 +573,7 @@ round(100 * sum(f.geometry().length() for f in layer.getFeatures() if f["source"
 8.8%, as in the output of the script.
 :::
 
-2. Read the second line of the check result table of the distance check: the main comparison.
+2. Read the second line of the check result table of the distance check: the main comparison. A hint: a `Path` has the method `read_text(encoding="utf-8")`, which gives the whole text of the file as one string, and a string has the method `splitlines()`, which cuts it into the lines of the file and returns them as a list.
 
 :::{dropdown} Answer
 ```python
@@ -542,7 +584,7 @@ round(100 * sum(f.geometry().length() for f in layer.getFeatures() if f["source"
 'main: BTN,70,100,0.604,0.781'
 ```
 
-70 confirmed out of 100, Wilson interval from 0.604 to 0.781.
+The method `read_text` read the whole file, `splitlines` cut it into lines, and `[1]` took the second one: the first, number 0, is the header of the table. The line holds 70 confirmed out of 100 and the Wilson interval from 0.604 to 0.781.
 :::
 
 3. How many residential buildings are in the first band, closer than 10 m to a line? Use the bands layer.
@@ -564,5 +606,6 @@ sum(1 for b in project.mapLayersByName("buildings_bands")[0].getFeatures() if b[
 1. QGIS User Guide 4.4, Processing algorithms, Vector geometry: Split lines by maximum length; Vector general: Merge vector layers. <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectorgeometry.html> ; <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectorgeneral.html>
 2. QGIS Python API 4.4: `QgsGeometry.interpolate`. <https://qgis.org/pyqgis/4.4/core/QgsGeometry.html>
 3. LineReach, assumptions `docs/ASSUMPTIONS.md`, A3: agreement of the BTN and OpenStreetMap lines in Lena (83.0% and 86.9% of the BTN length within 5 and 10 m of OpenStreetMap); data register `docs/DATA.md`, D3b: the IDEAS layer has no update date, the attribution names the survey year. <https://github.com/ElviraGD-lab/linereach/blob/main/docs/ASSUMPTIONS.md>
-4. LineReach, tool description `docs/SPEC.md`, version 0.8 (sections 3 and 5), and the version plan `docs/ROADMAP.md`. <https://github.com/ElviraGD-lab/linereach>
+4. LineReach, specification `docs/SPEC.md`, version 0.8 (sections 3 and 5), the version plan `docs/ROADMAP.md` and the changelog `CHANGELOG.md` (the entry for version 0.1), for comparison. <https://github.com/ElviraGD-lab/linereach>
 5. The code answers were obtained by us on 23.12.2026 in QGIS 4.4.0 (macOS) on the BTN lines (release of 26.06.2026), OpenStreetMap (data up to 13.12.2026), IDEAS 1:5000 (flight of 2003) and the municipal boundary of Lena.
+6. LineReach study, registration log `docs/OSF-LOG.md` in the LineReach repository: the entries of 23 December 2026 on the result of the distance check. <https://github.com/ElviraGD-lab/linereach/blob/main/docs/OSF-LOG.md>

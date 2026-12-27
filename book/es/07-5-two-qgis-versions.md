@@ -17,11 +17,12 @@ Los archivos de la lección. Solo tienen nombre nuevo los archivos que aparecen 
 | `linereach/linereach_algorithm.py` | **módulo del algoritmo** | módulo: el algoritmo de Processing y el grupo LineReach |
 | `output/run_report_qgis44.txt`, `output/run_report_qgis344.txt` | **informes de ejecución** | los informes de dos ejecuciones: en QGIS 4.4 y en QGIS 3.44 |
 | `output/distances_qgis344.gpkg` | **capa de edificios de QGIS 3.44** | el resultado de la ejecución en QGIS 3.44, guardado en un archivo para compararlo en QGIS 4.4 |
+| `linereach/CHANGELOG.md` | **registro de cambios** | las anotaciones de las versiones de la herramienta; hoy recibe la anotación de la versión 0.2 |
 | `linereach_lena.qgz` | **proyecto QGIS** | archivo del proyecto en la carpeta de trabajo `linereach_lena` |
 
 ## Dónde estamos en el proyecto
 
-LineReach responde a la pregunta de qué casas están cerca de las líneas eléctricas aéreas y cuánto tarda en llegarles la ayuda. En la descripción de la herramienta, la plataforma está escrita así: QGIS 3.44 y 4.x; el desarrollo y la comprobación, en 4.4, y la comprobación también en 3.44, porque es la que usa la mayoría de las organizaciones mientras la serie 4 no entre en el canal de versiones de largo plazo [1].
+LineReach responde a la pregunta de qué casas están cerca de las líneas eléctricas aéreas y cuánto tarda en llegarles la ayuda. En el pliego de condiciones, la plataforma está escrita así: QGIS 3.44 y 4.x; el desarrollo y la comprobación, en 4.4, y la comprobación también en 3.44, porque es la que usa la mayoría de las organizaciones mientras la serie 4 no entre en el canal de versiones de largo plazo [1].
 
 Según el plan de versiones, la versión 0.2 es el núcleo con pruebas, el mismo cálculo con un solo algoritmo de Processing, los ajustes en archivos, el informe de ejecución y el funcionamiento en QGIS 3.44 y 4.x [1]. Todo, salvo lo último, ya está. Lo último lo comprobamos hoy.
 
@@ -32,10 +33,21 @@ Para LineReach study también importa: el registro exige ejecutar la herramienta
 | N.º | Dónde | Qué hacer | Qué debe pasar |
 |---|---|---|---|
 | 1 | QGIS 4.4 | cerrar QGIS del todo: **QGIS → Quit QGIS** en macOS, **Project → Exit QGIS** en Windows y Linux | la ventana de QGIS se ha cerrado |
-| 2 | Finder (el Explorador en Windows) | abrir la carpeta de trabajo `linereach_lena` y abrir `linereach_lena.qgz` con doble clic | se ha abierto el proyecto en QGIS 4.4 |
-| 3 | QGIS 4.4 | **Plugins → Python Console** | abajo se ha abierto la consola de Python |
+| 2 | Finder en macOS, el menú **Start** en Windows, el menú de aplicaciones en Linux | iniciar QGIS 4.4 como programa, no con doble clic en el archivo del proyecto: cuando en el ordenador hay dos versiones de QGIS, el doble clic puede abrir el proyecto en la otra | se ha abierto QGIS 4.4 con un proyecto vacío |
+| 3 | QGIS 4.4 | **Project → Open…** → carpeta de trabajo `linereach_lena` → `linereach_lena.qgz` → **Open** | se ha abierto el proyecto con sus capas |
+| 4 | QGIS 4.4 | **Plugins → Python Console** | abajo se ha abierto la consola de Python |
 
-Nosotros ya tenemos QGIS 3.44 instalado junto a 4.4: las dos versiones pueden convivir en un mismo ordenador, porque tienen carpetas de perfil distintas, `QGIS3` y `QGIS4` [5]. Si no tiene 3.44, se instala desde la página de descargas de QGIS, versión Long Term Release.
+En qué versión estamos lo dice siempre el propio programa: la celda `Qgis.version()` en la consola. Con ella empezamos tanto en QGIS 4.4 como en QGIS 3.44.
+
+**La segunda versión de QGIS.** Nosotros ya tenemos QGIS 3.44 instalado junto a 4.4: las dos versiones pueden convivir en un mismo ordenador, porque tienen carpetas de perfil distintas, `QGIS3` y `QGIS4` [5]. Si no tiene 3.44, se instala desde la página de descargas de QGIS, apartado Long Term Release [8]:
+
+| Sistema | Qué instalar | Cómo iniciar QGIS 3.44 | Comprobado |
+|---|---|---|---|
+| macOS | el archivo `qgis_ltr_final-3_44_16.dmg`: abrirlo y arrastrar QGIS a la carpeta **Applications** | Finder → **Applications** → doble clic en la aplicación de la versión 3.44 | nosotros tenemos 3.44 y 4.4 instalados uno junto al otro; no hemos comprobado con qué nombre deja la aplicación el instalador actual: en nuestro ordenador la versión 3.44 se llama **QGIS**, y la versión 4.4, **QGIS-final-4_4_0** |
+| Windows | el instalador en red `osgeo4w-setup.exe`, pensado para tener varias versiones a la vez: en él, la versión de largo plazo es el paquete `qgis-ltr`, y la última, el paquete `qgis` [8, 9]. También existe el instalador independiente `QGIS-OSGeo4W-3.44.16-1.msi`; la página de descargas no dice si se instala junto a 4.4 | desde el menú **Start** | según la documentación; no comprobado en nuestro ordenador |
+| Linux | el paquete `qgis` del repositorio de la versión de largo plazo del proyecto QGIS: `https://qgis.org/debian-ltr` para Debian, `https://qgis.org/ubuntu-ltr` para Ubuntu [9]. El paquete de la última versión se llama igual, y la guía de instalación no dice si pueden estar los dos a la vez | desde el menú de aplicaciones | según la documentación; no comprobado en nuestro ordenador |
+
+El número `16` de los nombres de archivo corresponde a la versión de corrección vigente el día en que consultamos la página; con el tiempo aumenta [8]. Si las dos versiones no pueden convivir en un mismo ordenador, la ejecución en 3.44 se puede hacer en otro, llevando allí las dos carpetas, `linereach_lena` y `linereach`: todo lo que hace falta para la comparación lo guarda la ejecución en 3.44 en archivos de la carpeta `output`, y solo queda traerlos de vuelta.
 
 Las respuestas de esta lección son nuestras [7].
 
@@ -94,6 +106,8 @@ Qgis.version()
 '4.4.0-Auckland'
 ```
 
+La respuesta empieza por `4.4`: estamos en la versión que queríamos. Ahora, Qt:
+
 ```python
 from qgis.PyQt import QtCore
 ```
@@ -135,7 +149,7 @@ from qgis.PyQt.QtCore import QMetaType
 
 Es el único sitio donde el módulo recurre a Qt, y lo hace a través del adaptador. `QMetaType` hace falta para los tipos de los campos nuevos: `QMetaType.Type.Double`, `QMetaType.Type.QString`, `QMetaType.Type.Int`. En el núcleo no hay Qt en absoluto: el núcleo es Python puro.
 
-Lo segundo que se mira en un cambio de versión es cómo están escritas las enumeraciones, es decir, los conjuntos de valores con nombre, como el tipo de capa o el indicador de un índice. Desde el principio las escribimos con su **nombre completo**, con el nombre del conjunto en medio:
+Lo segundo que se mira en un cambio de versión es cómo están escritas las **enumeraciones**, es decir, los conjuntos de valores con nombre, como el tipo de capa o el indicador de un índice. Desde el principio las escribimos con su **nombre completo**, con el nombre del conjunto en medio:
 
 | En el módulo | Conjunto | Valor |
 |---|---|---|
@@ -144,7 +158,7 @@ Lo segundo que se mira en un cambio de versión es cómo están escritas las enu
 | `QgsFeatureSink.Flag.FastInsert` | `Flag`, indicador del destino | inserción rápida |
 | `QMetaType.Type.Double` | `Type`, tipo de campo | número decimal |
 
-En QGIS 4.4 también nos funcionan los nombres cortos, por ejemplo `QgsSpatialIndex.FlagStoreFeatureGeometries`. Pero el nombre completo funciona en las dos versiones y no depende de que QGIS mantenga o no el corto en el futuro.
+También existe la escritura corta, sin el nombre del conjunto: `QgsSpatialIndex.FlagStoreFeatureGeometries`. No la usamos: el nombre completo funciona en las dos versiones y no depende de que QGIS mantenga o no el corto en el futuro.
 
 Así que, por el código, el módulo debería funcionar en QGIS 3.44 sin cambios. Lo comprobamos ejecutándolo.
 
@@ -190,7 +204,7 @@ registry.addProvider(provider)
 True
 ```
 
-El grupo lo mantiene la variable `provider`, para que Python no lo tire [4].
+El grupo lo mantiene la variable `provider`, para que Python no lo descarte [4].
 
 ```python
 buildings = project.mapLayersByName("residential_buildings")[0]
@@ -218,7 +232,7 @@ Ahora, QGIS 3.44.
 
 | N.º | Dónde | Qué hacer | Qué debe pasar |
 |---|---|---|---|
-| 1 | Finder | **Applications** (Aplicaciones) → doble clic en **QGIS**, que es como se llama la versión 3.44; la versión 4.4 se llama **QGIS-final-4_4_0** | se ha abierto QGIS 3.44 con un proyecto vacío |
+| 1 | Finder en macOS, el menú **Start** en Windows, el menú de aplicaciones en Linux | iniciar QGIS 3.44; en nuestro macOS es un doble clic en **QGIS**, en la carpeta **Applications** (Aplicaciones): así se llama en nuestro ordenador la versión 3.44, y la versión 4.4, **QGIS-final-4_4_0**; en su ordenador los nombres pueden ser otros | se ha abierto QGIS con un proyecto vacío; que es la versión 3.44 lo comprobamos con la primera celda de la consola |
 | 2 | QGIS 3.44 | **Project → Open…** → carpeta de trabajo `linereach_lena` → `linereach_lena.qgz` → **Open** | se ha abierto el mismo proyecto; QGIS 3.44 avisa de que el proyecto se guardó con una versión más nueva y de que quizá no se abran todas las capas; es lo esperado: nuestras capas de edificios y de líneas se abren |
 | 3 | QGIS 3.44 | **Plugins → Python Console** | abajo se ha abierto la consola de Python de QGIS 3.44 |
 
@@ -233,6 +247,8 @@ Qgis.version()
 ```
 '3.44.16-Solothurn'
 ```
+
+La respuesta empieza por `3.44`: se ha abierto el programa que queríamos. Si empezara por `4.4`, sería una segunda copia de QGIS 4.4: se cierra y se inicia la otra aplicación.
 
 ```python
 from qgis.PyQt import QtCore
@@ -355,7 +371,7 @@ La línea `QGIS` dice `3.44.16-Solothurn`, y lo demás nos resulta conocido: las
 
 | N.º | Dónde | Qué hacer | Qué debe pasar |
 |---|---|---|---|
-| 1 | QGIS 3.44 | cerrar QGIS 3.44: **QGIS → Quit QGIS**; si QGIS pregunta si guardar el proyecto, no guardarlo | QGIS 3.44 se ha cerrado y el proyecto no se ha guardado |
+| 1 | QGIS 3.44 | cerrar QGIS 3.44: **QGIS → Quit QGIS** en macOS, **Project → Exit QGIS** en Windows y Linux; si QGIS pregunta si guardar el proyecto, no guardarlo | QGIS 3.44 se ha cerrado y el proyecto no se ha guardado |
 
 **En pocas palabras:** el módulo del algoritmo, sin cambios, se ha cargado y ha calculado en QGIS 3.44; la capa de resultado ha ido a `distances_qgis344.gpkg`, y el informe, a `run_report_qgis344.txt`.
 
@@ -397,11 +413,23 @@ layer_344.featureCount()
 4183
 ```
 
-Construimos un diccionario: referencia catastral del edificio → su objeto en la capa de 3.44. La referencia `localId` es distinta en cada edificio, y con ella encontramos su pareja:
+Construimos un diccionario: referencia catastral del edificio → su objeto en la capa de 3.44. Con la referencia `localId` buscaremos la pareja de cada edificio:
 
 ```python
 by_id = {f["localId"]: f for f in layer_344.getFeatures()}
 ```
+
+La referencia tiene que ser distinta en cada edificio: si dos edificios tuvieran la misma, el diccionario se quedaría solo con el segundo sin avisar, y la comparación quedaría incompleta. Comprobamos que en el diccionario hay tantos edificios como en la capa:
+
+```python
+len(by_id)
+```
+
+```
+4183
+```
+
+4183, como en la capa: las referencias no se repiten.
 
 La mayor diferencia de distancias en todos los edificios:
 
@@ -433,21 +461,41 @@ sum(1 for f in output_44.getFeatures() if f["line_source"] != by_id[f["localId"]
 
 Ninguno. En los 4183 edificios, QGIS 3.44 y 4.4 han dado la misma distancia, el mismo intervalo y la misma capa de la línea más cercana.
 
-**La versión 0.2.** Todo lo que el plan de versiones promete para la 0.2 ya está [1]. Lo anotamos en el módulo:
+**La versión 0.2.** Todo lo que el plan de versiones promete para la 0.2 ya está, y comprobado [1]. Lo anotamos en tres sitios: en el módulo del algoritmo, en el registro de cambios y en el historial de git.
+
+Primero, el módulo:
 
 | N.º | Dónde | Qué hacer | Qué debe pasar |
 |---|---|---|---|
 | 1 | VS Code, archivo `linereach_algorithm.py` | en la línea `TOOL_VERSION = "0.2.dev0"`, cambiar `"0.2.dev0"` por `"0.2"` | la línea: `TOOL_VERSION = "0.2"` |
-| 2 | VS Code, la misma línea, arriba | en el comentario de encima, sustituir el texto por `# Version of LineReach as PEP 440 writes it.` | el comentario ya no habla del trabajo hacia la 0.2 |
+| 2 | VS Code, la línea de comentario que está encima de `TOOL_VERSION` | sustituir el texto del comentario por `# Version of LineReach as PEP 440 writes it.` | el comentario ya no habla del trabajo hacia la 0.2 |
 | 3 | VS Code | **Cmd+S** en macOS, **Ctrl+S** en Windows y Linux | el archivo está guardado |
 
-Desde la siguiente ejecución, el informe pondrá `tool: LineReach 0.2`.
+En el QGIS 4.4 abierto, este cambio todavía no se nota: el módulo del algoritmo ya está cargado, y Python recuerda el módulo cargado antes. El informe pondrá `tool: LineReach 0.2` solo después de reiniciar QGIS, cuando el módulo se cargue de nuevo. Ahora no reiniciamos QGIS: las variables de la consola todavía hacen falta para los ejercicios.
 
-**En pocas palabras:** en los dos informes solo difieren la hora y la versión de QGIS; en cada uno de los 4183 edificios, la distancia, el intervalo y la fuente de la línea son iguales en las dos versiones: la herramienta tiene la versión 0.2.
+Ahora, el registro de cambios. El archivo `CHANGELOG.md` de la carpeta de la herramienta ya existe, con la anotación de la versión 0.1. Lo abrimos en VS Code y, entre la línea `# Changelog` y la anotación `## 0.1, …`, escribimos la anotación de la versión 0.2: en el registro, lo nuevo va arriba:
+
+```markdown
+## 0.2, <date>
+
+The second version. It is not a release: the first release, with a DOI, is planned for 1.0. The core in plain Python with tests; the calculation of distance and band as one Processing algorithm, "Distance to power lines", with any number of line layers (the open maps, the network operator's data or both), settings in files and a run report (output 6). The same module runs unchanged in QGIS 3.44.16 and 4.4.0; checked on Lena: on all 4183 residential buildings the distance, the band and the line source are identical in both, and the two run reports differ only in the time of the run and the version of QGIS.
+```
+
+En lugar de `<date>` escribimos, en inglés, el día en que se hizo la comparación de las dos versiones; el nuestro es `25 December 2026`. La anotación dice que la versión 0.2 todavía no es una publicación; qué incluye: el núcleo en Python puro con pruebas, el cálculo de la distancia y del intervalo con un solo algoritmo de Processing y cualquier número de capas de líneas, los ajustes en archivos y el informe de ejecución; y qué se ha comprobado hoy: un mismo módulo, sin cambios, funciona en QGIS 3.44.16 y 4.4.0, en los 4183 edificios residenciales de Lena coinciden la distancia, el intervalo y la fuente de la línea, y los informes solo difieren en la hora y en la versión de QGIS. Si sus versiones de QGIS o su número de edificios son otros, se escriben los suyos.
+
+Guardamos el archivo y anotamos la versión en el historial. En el terminal de VS Code, en la carpeta de la herramienta, primero `git status` y `git diff`, y después:
+
+```
+git add linereach_algorithm.py CHANGELOG.md
+git commit -m "Version 0.2: the same module runs in QGIS 3.44 and 4.4"
+git push
+```
+
+**En pocas palabras:** en los dos informes solo difieren la hora y la versión de QGIS; en cada uno de los 4183 edificios, la distancia, el intervalo y la fuente de la línea son iguales en las dos versiones: la herramienta tiene la versión 0.2, anotada en el módulo, en el registro de cambios y en el historial de git.
 
 ## Comprobamos el resultado por una segunda vía
 
-Ya lo hemos comprobado por dos vías independientes. Los informes de ejecución comparan lo que el propio algoritmo ha anotado sobre las entradas y el resultado: los mismos archivos, las mismas sumas, el mismo recuento por intervalos. La comparación por `localId` va por fuera de los informes, directamente sobre las capas, edificio por edificio. Las dos vías han dado lo mismo: la diferencia está solo en la hora y en la versión de QGIS. Para una mirada más, el número de edificios del primer intervalo en la capa de 3.44, el primer ejercicio de la lección: 53, como en los dos informes.
+Ya lo hemos comprobado por dos vías independientes. Los informes de ejecución comparan lo que el propio algoritmo ha anotado sobre las entradas y el resultado: los mismos archivos, las mismas sumas, el mismo recuento por intervalos. La comparación por `localId` va por fuera de los informes, directamente sobre las capas, edificio por edificio. Las dos vías han dado lo mismo: la diferencia está solo en la hora y en la versión de QGIS. Como comprobación adicional, el número de edificios del primer intervalo en la capa de 3.44, el primer ejercicio de la lección: 53, como en los dos informes.
 
 ## Dato curioso
 
@@ -468,6 +516,7 @@ QGIS 4.4 pasará a ser la versión de largo plazo el 26 de marzo de 2027, ya com
 | Qt | la biblioteca con la que están dibujadas las ventanas de QGIS; en QGIS 3.44, Qt 5; en QGIS 4.4, Qt 6 |
 | PyQt | el paquete a través del cual Python trabaja con Qt: `PyQt5` para Qt 5, `PyQt6` para Qt 6 |
 | `qgis.PyQt` | el adaptador de QGIS: en cada versión lleva a su PyQt; el código de la herramienta toma Qt solo a través de él |
+| enumeración | conjunto de valores con nombre, como el tipo de fuente o el indicador de un índice; la escribimos con su nombre completo, con el nombre del conjunto: `QgsFeatureSink.Flag.FastInsert` |
 
 ## Si algo falla
 
@@ -479,7 +528,7 @@ QGIS 4.4 pasará a ser la versión de largo plazo el 26 de marzo de 2027, ya com
 
 **`KeyError` en la comparación de los edificios**: en la capa de 3.44 no hay ningún edificio con ese `localId`: es decir, las ejecuciones se hicieron con capas de edificios distintas. Miramos la línea `buildings` en los dos informes: las sumas de los archivos tienen que coincidir.
 
-## Tus datos
+## Sus datos
 
 **Su versión de QGIS.** Si tiene instalada otra versión de largo plazo de la serie 3, ejecute el algoritmo en ella y compare el informe y los edificios de la misma manera. Si algo no se carga, el mensaje de error indicará qué línea no toma Qt a través de `qgis.PyQt`.
 
@@ -551,10 +600,12 @@ sum(1 for f in layer_344.getFeatures() if f["line_source"] == "lines_btn")
 
 ## Notas y fuentes
 
-1. LineReach, descripción de la herramienta `docs/SPEC.md`, versión 0.8: apartado 8 (plataforma: QGIS 3.44 y 4.x); plan de versiones `docs/ROADMAP.md`, versión 0.2. <https://github.com/ElviraGD-lab/linereach>
+1. LineReach, pliego de condiciones `docs/SPEC.md`, versión 0.8: apartado 8 (plataforma: QGIS 3.44 y 4.x); plan de versiones `docs/ROADMAP.md`, versión 0.2. <https://github.com/ElviraGD-lab/linereach>
 2. QGIS Roadmap: QGIS 4.4, primera versión de largo plazo de la serie 4, entrada en el canal de versiones de largo plazo el 26.03.2027 (4.4.4); hasta entonces, la 3.44. <https://qgis.org/resources/roadmap/>
 3. QGIS 4.4.0 y QGIS 3.44.16: el archivo del adaptador `qgis/PyQt/QtCore.py` en los programas instalados (`from PyQt6.QtCore import *` y `from PyQt5.QtCore import *`); el mismo código en el repositorio de QGIS <https://github.com/qgis/QGIS/tree/master/python/PyQt> (consultado el 25.12.2026).
 4. QGIS 4.4, PyQGIS Developer Cookbook, Writing a Processing plugin: el proveedor se guarda en una variable y se pasa a `addProvider`. <https://docs.qgis.org/4.4/en/docs/pyqgis_developer_cookbook/processing.html>
 5. QGIS Python API, clase `QgsUserProfileManager` (perfiles de usuario). <https://qgis.org/pyqgis/4.4/core/QgsUserProfileManager.html> ; las carpetas `QGIS3` y `QGIS4` en `~/Library/Application Support/QGIS/`, en nuestro macOS.
-6. LineReach study, registro en OSF: apartados 12.1–12.2 (desarrollo en Lena, ejecución sin cambios en Cabrales). <https://doi.org/10.17605/OSF.IO/2CF6X>
-7. Las respuestas las obtuvimos el 25.12.2026 en QGIS 4.4.0 y QGIS 3.44.16 (macOS) con las capas del proyecto (catastro, edición del 21.08.2026; líneas BTN, edición del 26.06.2026; líneas de OpenStreetMap, datos hasta el 13.12.2026).
+6. LineReach study, registro en OSF (lleva fecha de 7 de diciembre de 2026): apartados 12.1–12.2 (desarrollo en Lena, ejecución sin cambios en Cabrales). <https://doi.org/10.17605/OSF.IO/2CF6X>
+7. Las respuestas las obtuvimos el 25.12.2026 en QGIS 4.4.0 y QGIS 3.44.16 (macOS) con las capas del proyecto (catastro, edición del 21.08.2026; líneas BTN, edición del 26.06.2026; líneas de OpenStreetMap, datos hasta el 13.12.2026). Las celdas añadidas después se ejecutaron allí mismo el 27.12.2026.
+8. QGIS, página de descargas: Long Term Release 3.44.16, archivos `qgis_ltr_final-3_44_16.dmg` (macOS) y `QGIS-OSGeo4W-3.44.16-1.msi` (Windows); el instalador en red de OSGeo4W, `osgeo4w-setup.exe`, permite tener varias versiones en el ordenador. <https://qgis.org/download/> (consultado el 27.12.2026).
+9. QGIS, guía de instalación: OSGeo4W, paquetes `qgis` y `qgis-ltr`, varias versiones en paralelo; Debian y Ubuntu, repositorios `https://qgis.org/debian-ltr` y `https://qgis.org/ubuntu-ltr`, paquete `qgis`. <https://qgis.org/resources/installation-guide/> (consultado el 27.12.2026).

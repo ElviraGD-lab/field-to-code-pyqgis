@@ -4,7 +4,7 @@ title: "De qué están hechos los objetos de QGIS"
 
 ## Dónde lo dejamos
 
-El núcleo lee el archivo de intervalos y lo comprueba según la regla de los intervalos: línea a línea, con la dirección exacta del error. Cada intervalo se guarda ahora como un diccionario:
+El núcleo lee el archivo de intervalos y lo comprueba según la regla de los intervalos: línea a línea, indicando el lugar exacto del error. Cada intervalo se guarda ahora como un diccionario:
 
 ```python
 {"band": 1, "from_m": 0.0, "to_m": 10.0, "label": "under or beside the conductors"}
@@ -26,7 +26,7 @@ Toda la lección es una reforma del núcleo, y la comprobaremos viendo que las r
 
 Abrimos en QGIS el proyecto `linereach_lena.qgz` y la consola de Python (**Plugins → Python Console**). Pulsamos **Show Editor**, abrimos el script de comprobación `scripts/check_core.py` y pulsamos **Run Script**. Abajo tienen que aparecer 27 líneas. La primera, `bands file: distance_bands.csv, 5 bands`; la última, `tertiary road, 2.4 km at 80 km/h -> 1.8 min`; y en algún punto del medio, `bands as worked out by hand: True`. Estas líneas las recordamos o las copiamos en un archivo de texto: al final de la lección las compararemos.
 
-**Si el script se ha detenido con un error o salen menos líneas**, no arreglamos nada por partes. Más abajo, en el apartado «Al archivo», el núcleo y el script de comprobación están completos. Sustituimos con ellos los dos archivos y volvemos a este paso. Si el error dice que no existe el archivo `distance_bands.csv`, lo creamos en la carpeta de la herramienta `linereach/config/`. Tiene seis líneas, sin espacios después de las comas:
+**Si el script se ha detenido con un error o salen menos líneas**, no arreglamos nada por partes. En el repositorio del libro, en la carpeta `code/ch03`, están los dos archivos tal como hacen falta al empezar este trabajo: el núcleo, `03_08_linereach_core.py`, y el script de comprobación, `03_08_check_core.py` [8]. Copiamos su texto en nuestros `linereach_core.py` y `check_core.py`, guardamos y volvemos a este paso. Los textos del apartado «Al archivo», más abajo, no sirven para esto: en ellos el trabajo de esta lección ya está hecho. Si el error dice que no existe el archivo `distance_bands.csv`, lo creamos en la carpeta de la herramienta `linereach/config/`. Tiene seis líneas, sin espacios después de las comas:
 
 ```
 band,from_m,to_m,label
@@ -45,7 +45,7 @@ El primero: los nombres de las columnas están escritos como cadenas. Si en un s
 
 El segundo: la regla del intervalo vive separada del propio intervalo. Qué es un intervalo lo sabemos por el diccionario. Pero cómo decidir si una distancia cae en él lo sabe la función `band_for_distance`, en otro sitio del núcleo. Los datos y la regla sobre ellos están separados.
 
-Hoy haremos nuestra propia **clase**, `DistanceBand`. Es el modelo con el que Python fabricará los intervalos: con las casillas declaradas de antemano y con la regla «¿cae la distancia en este intervalo?» dentro. Y de paso entenderemos por qué en QGIS todo tiene el aspecto de `layer.name()` y `QgsProject.instance()`: cada capa y cada proyecto de QGIS también están hechos según una clase.
+Hoy haremos nuestra propia **clase**, `DistanceBand`. Es el modelo con el que Python fabricará los intervalos: con las casillas declaradas de antemano y con la regla «¿cae la distancia en este intervalo?» dentro. Y de paso entenderemos por qué en QGIS todo se escribe con puntos y paréntesis, como `QgsProject.instance().homePath()`: tanto el proyecto como cada capa de QGIS también están hechos según una clase.
 
 La comprobación de la lección:
 - el script de comprobación imprime las mismas 27 líneas que antes de la reforma;
@@ -59,7 +59,7 @@ Una clase es el estadillo. Un objeto, o **instancia**, es una hoja rellenada. La
 
 Un diccionario es una hoja en blanco en la que cada vez escribimos a mano los nombres de las casillas. Si nos equivocamos en el nombre de una casilla, lo notaremos solo al ponernos a calcular. En el estadillo, las casillas vienen impresas de antemano, y es difícil escribir algo en la casilla que no es.
 
-Aquí hay una palabra fácil de confundir. En QGIS también se llaman «atributos» los valores de la tabla de atributos de una capa: los campos de los objetos del mapa. Eso es otra cosa. Hoy, un atributo es una casilla de nuestro estadillo: `first.from_m`.
+Aquí hay una palabra fácil de confundir. En QGIS también se llaman «atributos» los valores de la tabla de atributos de una capa: los campos de las entidades del mapa (features). Eso es otra cosa. Hoy, un atributo es una casilla de nuestro estadillo: `first.from_m`.
 
 Seguimos por piezas: primero el estadillo a mano (`class` y `__init__`), después la regla en el estadillo (un método), después lo mismo más corto (`@dataclass`) y, al final, los mismos estadillos dentro de QGIS.
 
@@ -76,7 +76,7 @@ class DistanceBand:
         self.label = label
 ```
 
-La consola no responde nada: solo hemos impreso el estadillo. Lo desmontamos línea a línea.
+La consola no responde nada: solo hemos impreso el estadillo. Lo repasamos línea a línea.
 
 | Línea | Qué significa |
 |---|---|
@@ -171,7 +171,7 @@ Python se ha detenido en el mismo momento de rellenar y ha dicho qué casilla fa
 
 Un método es una función escrita dentro de una clase. Como primer parámetro recibe `self`, es decir, su propia hoja, y por eso ve sus casillas. Añadimos al estadillo la regla del intervalo: el límite inferior entra, el superior no, y el último intervalo no tiene límite superior en absoluto.
 
-En la consola una clase no se puede completar a trozos, así que la imprimimos entera de nuevo, con el método, y volvemos a rellenar las dos hojas:
+En la consola una clase no se puede completar a trozos, así que la imprimimos entera de nuevo, con el método, y volvemos a rellenar las dos hojas. En la consola no ponemos ninguna línea en blanco entre `__init__` y `contains`: en una línea en blanco la consola entiende que el bloque ha terminado, y el método quedaría fuera de la clase. En el archivo de un script una línea en blanco entre los métodos es habitual y no estorba.
 
 ```python
 class DistanceBand:
@@ -180,7 +180,6 @@ class DistanceBand:
         self.from_m = from_m
         self.to_m = to_m
         self.label = label
-
     def contains(self, distance_m):
         return self.from_m <= distance_m and (self.to_m is None or distance_m < self.to_m)
 ```
@@ -267,6 +266,8 @@ Las clases que sobre todo guardan cifras son muchísimas. Por eso Python tiene e
 from dataclasses import dataclass
 ```
 
+E imprimimos el estadillo de nuevo. El bloque, como antes, lo pegamos entero y sin líneas en blanco dentro.
+
 ```python
 @dataclass
 class DistanceBand:
@@ -274,7 +275,6 @@ class DistanceBand:
     from_m: float
     to_m: float | None
     label: str
-
     def contains(self, distance_m: float) -> bool:
         return self.from_m <= distance_m and (self.to_m is None or distance_m < self.to_m)
 ```
@@ -408,7 +408,7 @@ layer.featureCount()
 0
 ```
 
-La capa ha salido bien, tiene nuestro nombre y nuestro sistema de referencia de coordenadas, y de momento no tiene ningún objeto. Fijémonos en los paréntesis. En nuestro intervalo, `first.label` es una casilla, sin paréntesis. En la capa, `layer.name()` es un método, con paréntesis [6]. En PyQGIS, casi todo lo que le preguntamos a un objeto son métodos. Si olvidamos los paréntesis, no obtenemos el nombre, sino el propio método:
+La capa ha salido bien, tiene nuestro nombre y nuestro sistema de referencia de coordenadas, y de momento no tiene ninguna entidad (feature). Fijémonos en los paréntesis. En nuestro intervalo, `first.label` es una casilla, sin paréntesis. En la capa, `layer.name()` es un método, con paréntesis [6]. En PyQGIS, casi todo lo que le preguntamos a un objeto son métodos. Si olvidamos los paréntesis, no obtenemos el nombre, sino el propio método:
 
 ```python
 layer.name
@@ -703,7 +703,9 @@ print(f"{near_count} of {len(building_bands)} buildings are closer than 25 m")
 print(band_counts)
 for band_number in band_labels:
     print(f"band {band_number} ({band_labels[band_number]}): {band_counts.get(band_number, 0)}")
-print(f"{sum(band_counts.values())} buildings in all bands, {len(distances_m)} distances")
+in_bands_count = sum([band_counts.get(band_number, 0) for band_number in band_labels])
+no_band_count = band_counts.get(None, 0)
+print(f"{in_bands_count} buildings in all bands, {no_band_count} without a band, {len(distances_m)} distances")
 
 if segment_min is None:
     print(f"road class {road_class} has no speed in the settings")
@@ -741,11 +743,11 @@ band 2 (very close): 2
 band 3 (close): 1
 band 4 (near): 1
 band 5 (beyond 100 m): 2
-7 buildings in all bands, 7 distances
+7 buildings in all bands, 0 without a band, 7 distances
 tertiary road, 2.4 km at 80 km/h -> 1.8 min
 ```
 
-Ahora que el núcleo está en memoria, miramos en la consola los intervalos del archivo de intervalos. La línea de `bands` es larga, pero cabe entera en una sola celda:
+Ahora que el núcleo está en memoria, miramos en la consola los intervalos del archivo de intervalos. Si QGIS se ha reiniciado entretanto y la consola no conoce `core`, primero ejecutamos el script de comprobación (**Run Script**): importará el núcleo. La línea de `bands` es larga, pero cabe entera en una sola celda:
 
 ```python
 bands = core.read_bands(Path(QgsProject.instance().homePath()).parent / "linereach" / "config" / "distance_bands.csv")
@@ -785,13 +787,11 @@ bands[1].contains(24.9), bands[1].contains(25.0)
 (True, False)
 ```
 
-Si QGIS se ha reiniciado entretanto y la consola no conoce `core`, primero ejecutamos el script de comprobación (**Run Script**): importará el núcleo.
-
 ## Comprobamos el resultado por una segunda vía
 
 **Las mismas respuestas.** La reforma no debía cambiar ni una cifra, solo la estructura del núcleo. Comparamos las 27 líneas de la salida con las que anotamos en la «Preparación». Coinciden línea a línea. Por tanto, `contains` calcula con la misma regla que las condiciones anteriores de `band_for_distance`, y la aceptación lee el mismo archivo de intervalos.
 
-**La aceptación sigue en su sitio.** Estropeamos el archivo de intervalos como hicimos con la aceptación: en la segunda línea ponemos el límite inferior `12` en lugar de `10` y guardamos. **Run Script** se detendrá:
+**La aceptación sigue en su sitio.** Estropeamos el archivo de intervalos como hicimos con la aceptación: en el segundo intervalo (la tercera línea del archivo) ponemos el límite inferior `12` en lugar de `10` y guardamos. **Run Script** se detendrá:
 
 ```
 ValueError: distance_bands.csv, band 2: starts at 12.0 m, but the band before ends at 10.0 m
@@ -809,7 +809,7 @@ En Python todo es un objeto, no solo nuestras hojas. El número `4.2` es un obje
 
 **Primero, `@dataclass`.** Para una clase que sobre todo guarda casillas, `@dataclass` es más corto y más honrado que un `__init__` a mano: las casillas se ven en un solo sitio, la hoja se muestra a sí misma y la comparación es por las cifras [3].
 
-**Una reforma se comprueba con la respuesta de antes.** Hemos cambiado la estructura del núcleo, no sus respuestas. La mejor comprobación de una reforma así son las mismas cifras de prueba y la misma salida, línea por línea. Por eso conviene guardar la salida del script de comprobación antes de corregir.
+**Una reforma se comprueba con la respuesta de antes.** Hemos cambiado la estructura del núcleo, no sus respuestas. La mejor comprobación de una reforma así son las mismas cifras de prueba y la misma salida, línea por línea. Por eso conviene guardar la salida del script de comprobación antes de modificar nada.
 
 **Los paréntesis en PyQGIS.** Si en la respuesta se ve `<built-in method ...>`, hemos olvidado los paréntesis después del método.
 
@@ -830,6 +830,8 @@ En Python todo es un objeto, no solo nuestras hojas. El número `4.2` es un obje
 
 ## Si algo falla
 
+Todos los mensajes son de Python 3.12 dentro de QGIS 4.4 [1].
+
 **`TypeError: DistanceBand.__init__() takes 4 positional arguments but 5 were given`**: en `def __init__` se ha olvidado `self`. Python pone de todos modos el objeto en primer lugar, y resulta un parámetro más de los que hay escritos.
 
 **`TypeError: DistanceBand.contains() takes 1 positional argument but 2 were given`**: en `def contains` se ha olvidado el parámetro `self`. La causa es la misma: Python pone el objeto en primer lugar, y llega un valor más que los parámetros escritos.
@@ -844,13 +846,13 @@ En Python todo es un objeto, no solo nuestras hojas. El número `4.2` es un obje
 
 **`NameError: name 'dataclass' is not defined`**: en la consola o en el núcleo falta la línea `from dataclasses import dataclass`.
 
-## Tus datos
+## Sus datos
 
-La clase `DistanceBand` no depende del municipio: guarda lo que está escrito en el archivo de intervalos. Si en nuestro territorio los límites son otros (en una ciudad, digamos, `0, 5, 15, 30, 60`), los cambiamos en el archivo de intervalos, no en el código. Ejecutamos el script de comprobación: las líneas `band ...: from ... m to ... m` mostrarán los nuevos límites. La línea `bands as worked out by hand` pasará a `False`, porque las respuestas esperadas `expected_bands` se calcularon a mano para nuestros límites. Para los nuevos límites hay que volver a calcularlas a mano con la misma regla.
+La clase `DistanceBand` no depende del municipio: guarda lo que está escrito en el archivo de intervalos. Si en su territorio los límites son otros (en una ciudad, digamos, `0, 5, 15, 30, 60`), cámbielos en el archivo de intervalos, no en el código. Ejecute el script de comprobación: las líneas `band ...: from ... m to ... m` mostrarán los nuevos límites. La línea `bands as worked out by hand` pasará a `False`, porque las respuestas esperadas `expected_bands` se calcularon a mano para nuestros límites. Para los nuevos límites hay que volver a calcularlas a mano con la misma regla.
 
 ## Tres preguntas para pensar
 
-1. ¿En qué se diferencia una clase de un objeto? Responder con el ejemplo de la libreta de campo.
+1. ¿En qué se diferencia una clase de un objeto? Responda con el ejemplo de la libreta de campo.
 
 :::{dropdown} Respuesta
 La clase es el estadillo: qué casillas y qué reglas tendrá cada hoja. El objeto es una hoja rellenada con sus propias cifras. `DistanceBand` es una sola, y los intervalos hechos con ella son cinco, cada uno con sus propios límites.
@@ -870,7 +872,7 @@ Para que la regla viva junto a los datos a los que se refiere y esté escrita en
 
 ## Tres ejercicios
 
-1. Añadir a la clase `DistanceBand` un método `width` que devuelva la anchura del intervalo en metros y, para el último intervalo, que no tiene límite superior, `None`. Guardar el núcleo, ejecutar el script de comprobación (importará el núcleo nuevo) y obtener en la consola las anchuras de todos los intervalos con una sola línea.
+1. Añada a la clase `DistanceBand` un método `width` que devuelva la anchura del intervalo en metros y, para el último intervalo, que no tiene límite superior, `None`. Guarde el núcleo, ejecute el script de comprobación (importará el núcleo nuevo) y obtenga en la consola las anchuras de todos los intervalos con una sola línea.
 
 :::{dropdown} Respuesta
 En la clase, después de `contains`:
@@ -900,10 +902,10 @@ bands = core.read_bands(Path(QgsProject.instance().homePath()).parent / "linerea
 Las anchuras crecen de un intervalo a otro: 10, 15, 25 y 50 metros.
 :::
 
-2. Con la tabla del 112: ¿cuántos registros de incidencias hay en Lena cada año? Ejecutar el script del prólogo `scripts/03_09_prologue_numbers.py` (**Run Script**): después, en la consola está la lista de filas de la tabla, `rows`. Contar los registros por años con un diccionario y comprobar la suma por una segunda vía.
+2. Con la tabla del 112: ¿cuántos registros de incidencias hay en Lena cada año? Ejecute el script del prólogo `scripts/03_09_prologue_numbers.py` (**Run Script**): después, en la consola está la lista de filas de la tabla, `rows`. Cuente los registros por años con un diccionario y compruebe la suma por una segunda vía.
 
 :::{dropdown} Respuesta
-De una en una:
+De una en una. Los dos bucles son bloques: después de la última línea de cada uno pulsamos **Enter** otra vez, en una línea vacía.
 
 ```python
 by_year = {}
@@ -950,7 +952,7 @@ sum(by_year.values())
 La suma por años es igual al total de Lena del script del prólogo, 617 registros. Las filas de Lena son menos, 584: una fila puede contener varios registros. Cada registro cuenta exactamente en un año. Destaca 2018, con 98 registros. Veinte de ellos son de un solo día, el 28 de octubre de 2018, el día de la nevada temprana del prólogo. 2012 y 2013 no se pueden comparar con los demás: parece que en los primeros años se registraba de otra manera, y 2012 y 2026 además están incompletos: la tabla empieza el 15 de junio de 2012 y termina el 19 de noviembre de 2026. Y son registros de llamadas, no daños comprobados. Fuente: Servicio de Emergencias del Principado de Asturias (SEPA) – 112 Asturias. Extracción de 19/11/2026.
 :::
 
-3. ¿Cuántos minutos se tarda en recorrer 1,5 km por una calle de clase `residential`? Calcularlo con la función del núcleo `segment_minutes` y la velocidad del diccionario de velocidades, redondeando a las décimas. ¿Qué responderá la función para la clase `footway`, y por qué?
+3. ¿Cuántos minutos se tarda en recorrer 1,5 km por una calle de clase `residential`? Calcúlelo con la función del núcleo `segment_minutes` y la velocidad del diccionario de velocidades, redondeando a las décimas. ¿Qué responderá la función para la clase `footway`, y por qué?
 
 :::{dropdown} Respuesta
 ```python
@@ -976,10 +978,11 @@ La clase `footway` (senda peatonal) no está en el diccionario de velocidades, `
 
 ## Notas y fuentes
 
-1. Las respuestas del código y los mensajes de error los obtuvimos el 10.12.2026 en QGIS 4.4.0 (Python 3.12.11, macOS). Las direcciones de los objetos (`0x...`) y las rutas son distintas en cada caso.
+1. Las respuestas del código y los mensajes de error los obtuvimos el 10.12.2026 en QGIS 4.4.0 (Python 3.12.11, macOS). Las direcciones de los objetos (`0x...`) y las rutas son distintas en cada caso. Las celdas añadidas después se ejecutaron el 27.12.2026 en Python 3.13: son Python puro y sus respuestas no dependen de la versión.
 2. Python Software Foundation, «The Python Tutorial», 9. Classes, 9.3 A First Look at Classes: la sintaxis de una clase, `__init__`, los atributos, los métodos, `self` como convención. <https://docs.python.org/3/tutorial/classes.html>
 3. Python Software Foundation, «dataclasses — Data Classes»: el decorador `@dataclass`, los métodos que crea, `__init__`, la representación y la comparación; las anotaciones de tipo no se comprueban. <https://docs.python.org/3/library/dataclasses.html>
 4. Python Software Foundation, «code — Interpreter base classes»: `InteractiveInterpreter`, el espacio de nombres con `__name__ = '__console__'`. <https://docs.python.org/3/library/code.html>
 5. QGIS Python API 4.4, clase `QgsProject`, método `instance()`. <https://qgis.org/pyqgis/4.4/core/QgsProject.html>
 6. QGIS Python API 4.4, clase `QgsVectorLayer`: `isValid()`, `name()`, `crs()`, `featureCount()`. <https://qgis.org/pyqgis/4.4/core/QgsVectorLayer.html>
 7. PyQGIS Developer Cookbook, Using Vector Layers, Memory provider. <https://docs.qgis.org/4.4/en/docs/pyqgis_developer_cookbook/vector.html>
+8. Repositorio del libro, archivos de referencia de las lecciones: `code/ch03/03_08_linereach_core.py` y `code/ch03/03_08_check_core.py`. <https://github.com/ElviraGD-lab/field-to-code-pyqgis/tree/main/code/ch03>

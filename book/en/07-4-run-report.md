@@ -24,7 +24,7 @@ Files of the lesson. There is one new name:
 
 LineReach answers the question: which residential buildings stand close to overhead power lines, and how far away help is. Version 0.2 turns the scripts into a tool: the same calculation as one Processing algorithm, with settings in files and a **run report**, in QGIS 3.44 and 4.x [1].
 
-In the tool description the run report is result 6: the input data, their dates and versions, the tool version, the parameters; the format is text; it is needed by whoever repeats the calculation [1]. It is the only new result of version 0.2 [1].
+In the specification the run report is result 6: the input data, their dates and versions, the tool version, the parameters; the format is text; it is needed by whoever repeats the calculation [1]. It is the only new result of version 0.2 [1].
 
 For the LineReach study the report is evidence. Under the registration the tool is developed on Lena and then run without changes on Cabrales [6]. "Without changes" has to be shown: the same tool version, the same bands file, the same coordinate system. Two run reports laid side by side show it line for line.
 
@@ -35,7 +35,7 @@ The algorithm module will change, and Python remembers a module loaded earlier. 
 | No. | Where | What to do | What should happen |
 |---|---|---|---|
 | 1 | QGIS | close QGIS completely: **QGIS → Quit QGIS** on macOS, **Project → Exit QGIS** on Windows and Linux | the QGIS window has closed |
-| 2 | Finder (File Explorer on Windows) | open the workspace `linereach_lena` and double-click `linereach_lena.qgz` | the QGIS project has opened with the project layers |
+| 2 | Finder on macOS, File Explorer on Windows, the file manager on Linux | open the workspace `linereach_lena` and double-click `linereach_lena.qgz` | the QGIS project has opened with the project layers |
 | 3 | QGIS | **Plugins → Python Console** | the Python console has opened at the bottom |
 | 4 | VS Code | **File → Open Folder…** → the tool folder `linereach` → **Open** | the list of files of the tool folder on the left |
 
@@ -163,6 +163,8 @@ hashlib.sha256((output_folder / "buildings.gpkg").read_bytes()).hexdigest()
 
 `read_bytes()` reads all the bytes of a file. This is the fingerprint of our buildings file: any other file in which even one building has changed will have a different sum.
 
+On another computer the sum will be different, and that is not a mistake. There the file `buildings.gpkg` was written by that computer's own runs of the scripts, and a GeoPackage stores inside it the time it was last written [10]. The buildings are the same, but the bytes of the file differ from one computer to the next, and so does the sum.
+
 One peculiarity. One GeoPackage file can hold several layers: `lines.gpkg` holds both the BTN lines and the OpenStreetMap lines. The sum is calculated over the whole file, so both lines layers will have the same one. And if either of these layers changes, the sum changes for both.
 
 **In short:** the SHA-256 checksum is a 64-character fingerprint of a file; equal sums mean equal files, and one changed byte gives a different sum.
@@ -227,7 +229,7 @@ The third line is needed because the feature source, which the algorithm already
 
 ## Building block 4. The algorithm writes the report
 
-How does a layer know its file? Every QGIS layer has the method `source()`, the address of its source [3]. For a layer from a GeoPackage the address has two parts separated by a bar `|`: the path to the file and the name of the layer inside the file. We look at the second part and at the file name from the first:
+How does a layer know its file? Every QGIS layer has the method `source()`, the address of its source [3]. For a layer from a GeoPackage the address has two parts separated by a vertical bar `|`: the path to the file and the name of the layer inside the file. We look at the second part and at the file name from the first:
 
 ```python
 buildings = project.mapLayersByName("residential_buildings")[0]
@@ -249,7 +251,7 @@ Path(buildings.source().split("|")[0]).name
 'buildings.gpkg'
 ```
 
-`split("|")` cuts the address at the bar, `[0]` is the path to the file, and `Path(...).name` is only the file name, without folders. The report gets the file name, not the full path: the path contains the name of the computer's user and is different for everyone, while the name and the checksum are enough to identify the file.
+`split("|")` cuts the address at the vertical bar, `[0]` is the path to the file, and `Path(...).name` is only the file name, without folders. The report gets the file name, not the full path: the path contains the name of the computer's user and is different for everyone, while the name and the checksum are enough to identify the file.
 
 Now the new text of the algorithm module. The changes are in six places:
 
@@ -566,7 +568,7 @@ result: 4183 buildings of 4183; buildings by band: {1: 53, 2: 175, 3: 395, 4: 95
 
 Everything is there. Our tool, version `0.2.dev0`, and the full address of the algorithm. The time of the run will be different on another computer. QGIS 4.4.0 and Python 3.12.11. The note on the territory and dates. The coordinate system EPSG:25830. 4183 buildings from the file `buildings.gpkg`, 57 BTN lines and 132 OpenStreetMap lines, both layers from `lines.gpkg`, so they have one sum. The bands file with its sum. And the result: the same 53, 175, 395, 950 and 2610 buildings by band as in the log.
 
-If the project files have not changed, the checksums on another computer should match ours to the last character: the same bytes, the same sum.
+On another computer the checksums will be different and will not match ours. That is not a mistake. There the files `buildings.gpkg` and `lines.gpkg` were written by that computer's own runs of the scripts, and a GeoPackage stores inside it the time it was last written [10]: the buildings and lines are the same, but the bytes differ from one computer to the next. The bands file is text, and there even what cannot be seen changes the sum: a space at the end of a line, or a different end-of-line character. What has to match is something else, and we check it below: the sums in the report against the sums that another program calculates from the same files, and two runs on the same computer against each other.
 
 **Running it from the window.**
 
@@ -577,8 +579,8 @@ If the project files have not changed, the checksums on another computer should 
 | 3 | the field **Residential buildings** | choose `residential_buildings` | the layer is chosen |
 | 4 | the field **Power line layers** | the **…** button to the right of the field → tick `lines_btn` and `lines_osm` → **OK** | the field says `2 input(s) selected` |
 | 5 | the field **Area and data dates, for the run report [optional]** | type `Lena (INE 33033); cadastre 2026-08-21; BTN 2026-06-26; OpenStreetMap to 2026-12-13` | the note is in the field |
-| 6 | the fields **Buildings with distance and band** and **Run report** | change nothing | QGIS itself puts the layer and the report in a temporary folder |
-| 7 | the algorithm window | **Run** | the window switches to the **Log** tab; the log has the line `4183 buildings of 4183; buildings by band: {1: 53, 2: 175, 3: 395, 4: 950, 5: 2610}`, and in the **Results** section, `REPORT:` and the path to the file `REPORT.txt` in the QGIS temporary folder; the path is a link, and a click on it opens the folder with this file in Finder |
+| 6 | the fields **Buildings with distance and band** and **Run report** | change nothing | the layer field says `[Create temporary layer]`: the layer will be a temporary one, in memory; the report QGIS itself puts in a file in a temporary folder |
+| 7 | the algorithm window | **Run** | the window switches to the **Log** tab; the log has the line `4183 buildings of 4183; buildings by band: {1: 53, 2: 175, 3: 395, 4: 950, 5: 2610}`, and in the **Results** section, `REPORT:` and the path to the file `REPORT.txt` in the QGIS temporary folder; the path is a link, and a click on it opens the folder with this file (on our macOS computer, in Finder) |
 
 ```{figure} ../images/ch07-04-report-fields.png
 :alt: The Distance to Power Lines algorithm window, the Parameters tab, after step 5: the field Area and data dates, for the run report with the note typed in, and below it the Outputs section with the fields Buildings with distance and band and Run report
@@ -598,12 +600,12 @@ The algorithm window after step 7, the Log tab: the run parameters with the note
 
 ## Checking the result a second way
 
-**The sums with another program.** The checksums in the report were calculated by Python. We calculate them with a program of the operating system, `shasum` on macOS, and compare.
+**The sums with another program.** The checksums in the report were calculated by Python. We calculate them with a program of the operating system and compare. On our macOS computer it is `shasum`; the commands for Linux and Windows are in the table after the answer.
 
 | No. | Where | What to do | What should happen |
 |---|---|---|---|
 | 1 | VS Code | **Terminal → New Terminal** | a terminal has opened at the bottom, in the tool folder `linereach` |
-| 2 | the terminal | type the command below and press Enter | three lines: a sum and a file name |
+| 2 | the terminal | type the command for the system in use and press **Enter**; ours, on macOS, is the one below | three lines: a sum and a file name |
 
 ```bash
 shasum -a 256 ../linereach_lena/output/buildings.gpkg ../linereach_lena/output/lines.gpkg config/distance_bands.csv
@@ -622,7 +624,17 @@ dea403dbaf6d178f29b95fc71aebc0c6f84ffcc4d91f45f9932f6b8fa8b61c97  config/distanc
 The VS Code terminal in the folder `linereach`: the command `shasum -a 256` and the three checksums, the same as in the report.
 ```
 
-`-a 256` is the SHA-256 method; `../` goes one folder up, to where the workspace `linereach_lena` lies next to the tool folder. All three sums match the report character for character. On Linux the same check is the command `sha256sum` with the same files. In Windows PowerShell it is `Get-FileHash ..\linereach_lena\output\buildings.gpkg`: by default it calculates SHA-256 [8]. These two commands follow the documentation and have not been checked on our computer.
+`-a 256` is the SHA-256 method; `../` goes one folder up, to where the workspace `linereach_lena` lies next to the tool folder. All three sums match the report character for character. On another computer the sums are different, but they are compared in the same way: with the lines `buildings`, `lines` and `settings` of the report written there.
+
+The same check on the three systems:
+
+| System | Command in the VS Code terminal, in the tool folder `linereach` | Checked |
+|---|---|---|
+| macOS | `shasum -a 256 ../linereach_lena/output/buildings.gpkg ../linereach_lena/output/lines.gpkg config/distance_bands.csv` | by us |
+| Linux | `sha256sum ../linereach_lena/output/buildings.gpkg ../linereach_lena/output/lines.gpkg config/distance_bands.csv` [11] | from the documentation; not checked on our computer |
+| Windows, PowerShell | `Get-FileHash ..\linereach_lena\output\buildings.gpkg, ..\linereach_lena\output\lines.gpkg, config\distance_bands.csv` [8] | from the documentation; not checked on our computer |
+
+`Get-FileHash` calculates SHA-256 by default and prints the sum in capital letters, `A` to `F` instead of `a`–`f` [8]: the characters are the same, and upper or lower case does not matter in the comparison.
 
 **A second run, the same report.** We run the algorithm again on the same files, with the report in another file, and compare the two reports line by line:
 
@@ -652,7 +664,13 @@ second = second_file.read_text(encoding="utf-8").splitlines()
 
 `splitlines()` cuts a text into a list of lines. `zip(first, second)` goes through two lists in pairs: first line with first, second with second. We pick the pairs where the lines differ and print the label of the line, what comes before the colon. Only the line `run` differs: the time of the run. The versions, files, sums, settings and result are the same. That is what "the run was repeated without changes" means.
 
-We save.
+The algorithm module has changed, so we record it in the history. In the VS Code terminal, in the tool folder, first `git status` and `git diff`, then the commands we already know:
+
+```
+git add linereach_algorithm.py
+git commit -m "Run report: versions, note on area and data dates, input files with SHA-256, settings and result"
+git push
+```
 
 ## Did you know
 
@@ -673,6 +691,8 @@ An algorithm with a form can be run not only on its own. With **Processing → M
 | Term | What it means |
 |---|---|
 | run report | a text file that the algorithm writes on every run: versions, the note, the coordinate system, the input files with checksums, the settings, the result; result 6 of the tool |
+| checksum, SHA-256 | a short string calculated from all the bytes of a file; with SHA-256 it has 64 characters; one changed byte gives a different sum |
+| bytes, `b"…"` | the raw contents of a file or a text, as they lie on disk; the letter `b` before the quotes |
 | text field, `QgsProcessingParameterString` | a form field for a string that the person types |
 | output file field, `QgsProcessingParameterFileDestination` | a form field: where the algorithm will write a file |
 | tool version, `TOOL_VERSION` | the version number of LineReach by the PEP 440 rules; `0.2.dev0` means work towards version 0.2 |
@@ -732,7 +752,7 @@ linereach_algorithm.sha256_of(linereach_algorithm.BANDS_FILE)
 'dea403dbaf6d178f29b95fc71aebc0c6f84ffcc4d91f45f9932f6b8fa8b61c97'
 ```
 
-The same sum as in the `settings` line.
+The same sum as in the `settings` line. Yours may differ from ours: what matters is that the answer matches the `settings` line of your report.
 :::
 
 2. For how many buildings was the nearest line found in the OpenStreetMap lines layer? Use the output layer of the last run.
@@ -773,12 +793,14 @@ core.band_for_distance(100.0, core.read_bands(linereach_algorithm.BANDS_FILE))
 
 ## Notes and sources
 
-1. LineReach, tool description `docs/SPEC.md`, version 0.8: section 5 (result 6, the run report); version plan `docs/ROADMAP.md`, version 0.2 (+ result 6). <https://github.com/ElviraGD-lab/linereach>
+1. LineReach, specification `docs/SPEC.md`, version 0.8: section 5 (result 6, the run report); version plan `docs/ROADMAP.md`, version 0.2 (+ result 6). <https://github.com/ElviraGD-lab/linereach>
 2. QGIS User Guide: Writing new Processing algorithms as Python scripts <https://docs.qgis.org/4.4/en/docs/user_manual/processing/scripts.html> ; The graphical modeler (Model Designer, which algorithms can go into a model) <https://docs.qgis.org/4.4/en/docs/user_manual/processing/modeler.html> (accessed 25.12.2026).
 3. QGIS Python API 4.4: `QgsProcessingParameterString` <https://qgis.org/pyqgis/4.4/core/QgsProcessingParameterString.html> ; `QgsProcessingParameterFileDestination` <https://qgis.org/pyqgis/4.4/core/QgsProcessingParameterFileDestination.html> ; `QgsProcessingAlgorithm` (`parameterAsString`, `parameterAsFileOutput`, `parameterAsVectorLayer`, `id`) <https://qgis.org/pyqgis/4.4/core/QgsProcessingAlgorithm.html> ; `QgsMapLayer.source` <https://qgis.org/pyqgis/4.4/core/QgsMapLayer.html> ; `Qgis.version` <https://qgis.org/pyqgis/4.4/core/Qgis.html>
 4. Python 3.12: `hashlib` <https://docs.python.org/3.12/library/hashlib.html> ; `pathlib.Path.write_text` <https://docs.python.org/3.12/library/pathlib.html#pathlib.Path.write_text> ; `datetime.astimezone`, `isoformat` <https://docs.python.org/3.12/library/datetime.html> ; `platform.python_version` <https://docs.python.org/3.12/library/platform.html#platform.python_version>
 5. PEP 440 — Version Identification and Dependency Specification: developmental releases (`X.Y.devN`, which come before version `X.Y`). <https://peps.python.org/pep-0440/>
-6. LineReach study, registration on OSF: sections 12.1–12.2 (development on Lena, run without changes on Cabrales). <https://doi.org/10.17605/OSF.IO/2CF6X>
+6. LineReach study, registration on OSF (the record is dated 7 December 2026): sections 12.1–12.2 (development on Lena, run without changes on Cabrales). <https://doi.org/10.17605/OSF.IO/2CF6X>
 7. The answers were obtained by us on 25.12.2026 in QGIS 4.4.0 (macOS) on the project layers (cadastre, release of 21.08.2026; BTN lines, release of 26.06.2026; OpenStreetMap lines, data up to 13.12.2026).
-8. Microsoft, PowerShell: `Get-FileHash` (default algorithm SHA256). <https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash>
+8. Microsoft, PowerShell: `Get-FileHash` (default algorithm SHA256; the parameter `-Path` takes several files; the sum is printed in capital letters). <https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash>
 9. QGIS 4.4, PyQGIS Developer Cookbook, Writing a Processing plugin: the provider is kept in a variable (`self.provider = Provider()`) and passed to `addProvider`. <https://docs.qgis.org/4.4/en/docs/pyqgis_developer_cookbook/processing.html> (accessed 25.12.2026).
+10. OGC GeoPackage Encoding Standard, version 1.4: table `gpkg_contents`, column `last_change`, the time of the last change to the content. <https://www.geopackage.org/spec/> (accessed 27.12.2026).
+11. GNU Coreutils, manual: sha2 utilities (`sha256sum`). <https://www.gnu.org/software/coreutils/manual/html_node/sha2-utilities.html> (accessed 27.12.2026).

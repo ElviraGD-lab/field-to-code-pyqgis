@@ -55,7 +55,7 @@ En los datos abiertos de España vamos a encontrar tres tipos de condiciones. Lo
 
 **En pocas palabras:** podemos hacer cualquier cosa, pero con una atribución que siga exactamente la fórmula del dueño.
 
-CC BY 4.0 es la licencia Creative Commons «de reconocimiento». Así distribuyen sus datos el IGN y el CNIG: la base BTN, la ortofoto del PNOA, los límites. La base jurídica es la Orden FOM/2807/2015. Su artículo 4 dice que los productos geográficos digitales del IGN se pueden usar de forma libre y gratuita, siempre que se mencionen el origen y la propiedad de los datos como exige la licencia [4][5].
+CC BY 4.0 es la licencia Creative Commons «de reconocimiento». Así distribuyen sus datos el IGN y el CNIG (el Centro Nacional de Información Geográfica, que difunde los datos del IGN): la base BTN, la ortofoto del PNOA, los límites. La base jurídica es la Orden FOM/2807/2015. Su artículo 4 dice que los productos geográficos digitales del IGN se pueden usar de forma libre y gratuita, siempre que se mencionen el origen y la propiedad de los datos como exige la licencia [4][5].
 
 La atribución del IGN no se escribe con palabras propias. La licencia da una fórmula: el identificador del producto, la fecha, `CC-BY 4.0` y el productor. Un ejemplo de la propia licencia:
 
@@ -75,7 +75,7 @@ Y si hemos hecho algo a partir de los datos, en lugar de mostrarlos tal cual, de
 Obra derivada de BTN <date> CC-BY 4.0 ign.es
 ```
 
-Con los servicios hay un detalle propio. La ortofoto del PNOA no la vamos a descargar, sino a ver a través de un servicio de mapas del IGN. Para un servicio, la licencia indica tomar la fórmula de su propia descripción [4]. En la del servicio de la ortofoto del PNOA figura `CC BY 4.0 scne.es` [8].
+Los servicios tienen una particularidad. La ortofoto del PNOA no la vamos a descargar, sino a ver a través de un servicio de mapas del IGN. Un servicio así envía, a petición, la imagen ya hecha del mapa de la zona pedida; el estándar con el que trabaja se llama WMS (Web Map Service). Para un servicio, la licencia indica tomar la fórmula de su propia descripción [4]. En la del servicio de la ortofoto del PNOA figura `CC BY 4.0 scne.es` [8].
 
 La misma licencia, CC BY 4.0, la usa también IDEAS, la infraestructura de datos del Principado de Asturias. De ahí tomaremos el límite del municipio y las parroquias. Las condiciones de IDEAS piden citar como fuente de los datos a la Administración del Principado de Asturias con estas palabras: «Origen de los datos: Administración del Principado de Asturias», con un enlace a su página web oficial, y mencionar la fecha de la última actualización de los datos [6]. No hay allí una fórmula hecha con el nombre del producto, como la del IGN. Por eso las palabras de IDEAS las escribimos exactas, y la licencia, el nombre del servicio y el año los añadimos nosotros:
 
@@ -123,7 +123,7 @@ Aquí surge enseguida una pregunta: ¿cómo repetirá otra persona el cálculo s
 
 ## Datos propios y datos recibidos
 
-Quedan los datos que no están en acceso abierto. La tabla de parques de bomberos con su horario la prepararemos nosotros. Son datos nuestros, y su licencia la elegiremos cuando los publiquemos. También hay datos que un servicio envía a petición. Entonces las condiciones están escritas en su respuesta, y se pasan al registro palabra por palabra. Esos archivos no se meten nunca en la carpeta de la herramienta.
+Quedan los datos que no están en acceso abierto. La tabla de parques de bomberos con su horario la prepararemos nosotros. Son datos nuestros, y su licencia la elegiremos cuando los publiquemos. También hay datos que un organismo envía a petición. Entonces las condiciones están escritas en su respuesta, y se pasan al registro palabra por palabra. Esos archivos no se meten nunca en la carpeta de la herramienta.
 
 ## Las dos mitades del registro
 
@@ -150,6 +150,8 @@ Nos hará falta una convención nueva de Markdown, el enlace. El texto del enlac
 
 En la vista previa quedará la palabra OpenStreetMap, y con ella se podrá ir a la página de condiciones [9].
 
+En la tabla de fuentes aparecen dos nombres que todavía no habían salido. Geofabrik es una empresa alemana que cada día empaqueta los datos de OpenStreetMap en archivos por regiones; un archivo así se llama extracto (extract). CNIG Download Centre es el Centro de Descargas, el sitio web del CNIG desde el que se descargan los archivos del IGN.
+
 Ahora, el propio registro:
 
 ```markdown
@@ -164,7 +166,7 @@ Version 0.1, <date>. Every source the tool reads: what it is, where it is offere
 | D1 | IDEAS, Principado de Asturias: Unidades Administrativas | municipality boundary; parishes as sub-areas | IDEAS map services | CC BY 4.0 |
 | D2 | OpenStreetMap | overhead power lines (`power=line`, `power=minor_line`); roads (`highway=*`) | regional extract, Geofabrik | ODbL 1.0 |
 | D3 | BTN, IGN | power lines, entity 0710L | CNIG Download Centre | CC BY 4.0 |
-| D4 | Dirección General del Catastro, INSPIRE Buildings | buildings: current use, number of dwellings | INSPIRE download service, by province | Cadastre INSPIRE licence 1.0, July 2016 |
+| D4 | Dirección General del Catastro, INSPIRE Buildings | buildings: current use, number of dwellings | INSPIRE download service, by territorial office of the cadastre | Cadastre INSPIRE licence 1.0, July 2016 |
 | D5 | PNOA orthophoto, IGN | background for the distance check | IGN map service (WMS) | CC BY 4.0 |
 | D6 | Fire stations | stations and their operating hours | our own table | ours |
 
@@ -172,7 +174,7 @@ Version 0.1, <date>. Every source the tool reads: what it is, where it is offere
 
 Copied exactly; `<date>` and `<year>` are filled in from the downloaded data.
 
-- D1: `Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, <year>)`, linked to [asturias.es](https://www.asturias.es/); for the municipal boundaries we add `límites municipales: Instituto Geográfico Nacional (IGN)`, the holder named in the description of that layer
+- D1: `Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, <year>)`, linked to [asturias.es](https://www.asturias.es/); the service states no date of last update, so `<year>` is the year in which the data were taken; for the municipal boundaries we add `límites municipales: Instituto Geográfico Nacional (IGN)`, the holder named in the description of that layer
 - D2: `© OpenStreetMap contributors`, linked to [openstreetmap.org/copyright](https://www.openstreetmap.org/copyright)
 - D3: the data as it is: `BTN <date> CC-BY 4.0 ign.es`; our results: `Obra derivada de BTN <date> CC-BY 4.0 ign.es`
 - D4: not required by the licence; we write `Derived from Dirección General del Catastro, INSPIRE Buildings, <date>`
@@ -197,7 +199,7 @@ Copied exactly; `<date>` and `<year>` are filled in from the downloaded data.
 | D6 | not yet | | | |
 ```
 
-En lugar de `<date>`, en la línea de versión escribimos la fecha de hoy, por ejemplo `2026-12-06`. Los demás `<date>` y `<year>` los dejamos tal cual: los sustituirá la fecha de los datos cuando la sepamos.
+En lugar de `<date>`, en la línea de versión escribimos la fecha de hoy, por ejemplo `2026-12-06`. Los demás `<date>` y `<year>` los dejamos tal cual. `<date>` lo sustituirá la fecha de los datos cuando la sepamos, y el `<year>` de la fuente D1, el año en que tomemos los datos: ese servicio no da fecha de actualización.
 
 ## Comprobamos el resultado
 
@@ -274,9 +276,9 @@ Los datos del IGN no siempre fueron abiertos. El régimen actual lo fijó la Ord
 
 **La atribución de OpenStreetMap olvidada en una captura de pantalla.** Si en una figura se ve un fondo o una capa de OSM, también ahí hace falta la atribución. También es una obra producida.
 
-## Tus datos
+## Sus datos
 
-Recorremos el registro pensando en nuestro territorio. El límite y las partes del municipio, en otra región, llegarán de su propia infraestructura de datos. Cada uno de esos servicios tiene su página de condiciones, y su fórmula de atribución es propia. La buscamos y la copiamos en D1. Si el municipio está en el País Vasco o en Navarra, los edificios no llegarán del catastro general, sino del servicio de catastro de ese territorio. Entonces D4 lo escribimos de nuevo, según su licencia. Y una observación honesta: somos ingenieros, no juristas. Para el libro y para un informe abierto, el registro basta. Si la herramienta va a trabajar para una empresa, conviene enseñar las condiciones una vez a un jurista.
+Recorra el registro pensando en su territorio. El límite y las partes del municipio, en otra región, llegarán de su propia infraestructura de datos. Cada uno de esos servicios tiene su página de condiciones, y su fórmula de atribución es propia. Búsquela y cópiela en D1. Si el municipio está en el País Vasco o en Navarra, los edificios no llegarán del catastro general, sino del servicio de catastro de ese territorio. Entonces escriba D4 de nuevo, según su licencia. Y una observación honesta: somos ingenieros, no juristas. Para el libro y para un informe abierto, el registro basta. Si la herramienta va a trabajar para una empresa, conviene enseñar las condiciones una vez a un jurista.
 
 ## Tres preguntas para pensar
 
@@ -300,7 +302,7 @@ La fecha de los datos dice qué estado del mundo muestra el archivo. Entra en la
 
 ## Tres ejercicios
 
-1. Preparamos una figura para un informe del 112. En ella están las líneas de OpenStreetMap y de la BTN sobre la ortofoto del PNOA del servicio del IGN, y las parroquias de Lena coloreadas según el número de viviendas en el primer intervalo. ¿Qué atribuciones tienen que ir bajo la figura? Escribirlas según el registro.
+1. Preparamos una figura para un informe del 112. En ella están las líneas de OpenStreetMap y de la BTN sobre la ortofoto del PNOA del servicio del IGN, y las parroquias de Lena coloreadas según el número de viviendas en el primer intervalo. ¿Qué atribuciones tienen que ir bajo la figura? Escríbalas según el registro.
 
 :::{dropdown} Respuesta
 Todas las fuentes que se ven en la figura o que han entrado en el cálculo:
@@ -316,13 +318,25 @@ Derived from Dirección General del Catastro, INSPIRE Buildings, <date>
 El catastro no se ve en la figura, pero el número de viviendas sale de él, así que nombramos la fuente. Y la figura no la llamamos en ningún sitio «información catastral».
 :::
 
-2. En el mapa BTN, un edificio está a 4 metros de la línea, y la línea puede apartarse 5 metros de su posición real. ¿En qué intervalos puede estar el edificio en realidad?
+2. Supongamos que el archivo de la BTN lo descargamos el 10 de enero de 2027 y que la página de descarga dice que es la versión del 26 de junio de 2026. Rellene para este caso la fila D3 de la tabla «Downloads» y escriba la atribución que iría bajo un mapa con nuestros resultados. Su archivo `DATA.md` no lo cambie todavía: la fila de verdad la rellenaremos el día de la descarga.
 
 :::{dropdown} Respuesta
-La distancia real está entre 4 − 5 y 4 + 5 metros. No hay distancias negativas: eso significa que el edificio puede estar justo bajo la línea, en el cero. Por tanto, la distancia va de 0 a 9 metros, y el edificio está en cualquier caso en el primer intervalo, de 0 a 10 metros. Precisamente por eso el primer intervalo es el doble de ancho que el error máximo de la BTN.
+La fecha de los datos es el 26 de junio de 2026; la fecha de descarga, el 10 de enero de 2027:
+
+```markdown
+| D3 | BTN file from the CNIG Download Centre | release of 26 June 2026 | 2027-01-10 | |
+```
+
+En la atribución del IGN entra la fecha de los datos, no la de descarga. En el ejemplo de la licencia la fecha está escrita como año, así que también nosotros escribimos el año de los datos. Los resultados son una obra derivada, de modo que delante va «Obra derivada de»:
+
+```
+Obra derivada de BTN 2026 CC-BY 4.0 ign.es
+```
+
+El archivo se descargó ya en 2027, pero en la atribución figura 2026: la atribución habla de los datos, no del día en que los tomamos.
 :::
 
-3. En este trozo del registro hay dos errores de marcado. Encontrarlos y corregirlos.
+3. En este trozo del registro hay dos errores de marcado. Encuéntrelos y corríjalos.
 
 ```markdown
 ##Conditions

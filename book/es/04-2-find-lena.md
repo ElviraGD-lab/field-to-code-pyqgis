@@ -17,7 +17,7 @@ Los archivos y las capas de la lección. Uno de ellos es nuevo, y así lo llamar
 
 ## Preparación: ¿está la capa de municipios en el proyecto?
 
-Abrimos el proyecto `linereach_lena.qgz` y la consola de Python (**Plugins → Python Console**). En la línea inferior de la consola, `>>>`:
+Abrimos el proyecto `linereach_lena.qgz` y la consola de Python (**Plugins → Python Console**). En la línea inferior de la consola, `>>>` (las respuestas del código de esta lección son las nuestras [1]):
 
 ```python
 layer = QgsProject.instance().mapLayersByName("municipalities")[0]
@@ -143,7 +143,7 @@ El reparto sigue desde donde se quedó.
 
 ## Pieza 2. El recorrido: buscamos por el nombre
 
-Recorremos con un bucle todos los objetos e imprimimos aquel cuyo nombre es «Lena»:
+Recorremos con un bucle todos los objetos e imprimimos aquel cuyo nombre es «Lena». Un bucle en la consola es un bloque: después de su última línea pulsamos **Enter** una vez más, en una línea vacía.
 
 ```python
 for feature in layer.getFeatures():
@@ -153,7 +153,7 @@ for feature in layer.getFeatures():
 
 La consola no ha impreso nada. Lena está ahí, pero en esta capa su nombre está escrito en mayúsculas, `LENA`, y Python compara los textos letra por letra: `"Lena"` y `"LENA"` son para él cadenas distintas. No hay error, pero tampoco respuesta: el caso más peligroso.
 
-Preguntamos en mayúsculas, y por dos municipios a la vez, el nuestro y el de comprobación. Reunimos la respuesta en una lista con una sola línea, con una lista por comprensión:
+Preguntamos en mayúsculas, y por dos municipios a la vez, el nuestro y el de comprobación. La palabra `in` la conocemos de los diccionarios: allí preguntaba si existía una clave. Aquí lleva a su derecha, entre paréntesis, una enumeración de valores, y la pregunta es: «¿está el valor de la izquierda entre los enumerados?». Reunimos la respuesta en una lista con una sola línea, con una lista por comprensión:
 
 ```python
 [(feature["CODIGO_INE"], feature["CONCEJO"], feature["CONCEYU"]) for feature in layer.getFeatures() if feature["CONCEJO"] in ("LENA", "CABRALES")]
@@ -163,10 +163,10 @@ Preguntamos en mayúsculas, y por dos municipios a la vez, el nuestro y el de co
 [(33008, 'CABRALES', 'CABRALES'), (33033, 'LENA', 'LLENA')]
 ```
 
-Una lista por comprensión se lee en tres partes:
+Una lista por comprensión se lee en tres partes: qué va a la lista (what goes into the list), el nombre y de dónde se toman los valores (for name in where from) y la condición (if condition):
 
 ```
-[ qué meter en la lista      for nombre in de dónde              if condición ]
+[ what goes into the list     for name in where from              if condition ]
 [ (feature["CODIGO_INE"], …)  for feature in layer.getFeatures()  if feature["CONCEJO"] in (…) ]
 ```
 
@@ -196,7 +196,7 @@ De aquí sale una solución sencilla: buscamos por el código, e imprimimos el n
 
 ## Pieza 3. La consulta: el fichero busca solo
 
-No hace falta recorrer los 78 objetos para encontrar uno. A la capa se le puede pasar una condición, y ella misma entregará solo los objetos que la cumplen. La condición se escribe en el lenguaje de expresiones de QGIS, el mismo de la ventana **Select by Expression** y de la calculadora de campos [3]:
+No hace falta recorrer los 78 objetos para encontrar uno. A la capa se le puede pasar una condición, y ella misma entregará solo los objetos que la cumplen. La condición se escribe en el lenguaje de expresiones de QGIS, el mismo de las ventanas **Select by Expression** y **Field Calculator** [3]:
 
 ```python
 expression = '"CODIGO_INE" = 33033'
@@ -254,7 +254,7 @@ found[0]["CONCEJO"], found[0]["CONCEYU"], found[0].id()
 
 Exactamente un objeto, y es Lena. Si escribimos `found["CONCEJO"]`, sin `[0]`, Python se detendrá: una lista no tiene campos, solo números de elementos.
 
-Aquí el número del objeto de Lena es 34, y el del primer objeto de antes era 1. El número de un objeto en una capa de un servicio es el orden en que QGIS recibió los objetos del servicio, no un DNI permanente. Cuando ejecutamos el script de búsqueda justo después de abrir el proyecto, esa misma Lena tenía el número 1. Por eso el número sirve para seleccionar un objeto dentro de una sesión, pero lo que recordaremos y anotaremos en el informe será el código INE.
+Aquí el número del objeto de Lena es 34, y el del primer objeto de antes era 1. El número de un objeto en una capa de un servicio es el orden en que QGIS recibió los objetos del servicio, no un DNI permanente: en otra sesión, después de volver a abrir el proyecto, esa misma Lena puede tener otro. Por eso el número sirve para seleccionar un objeto dentro de una sesión, pero lo que recordaremos y anotaremos en el informe será el código INE.
 
 **Qué errores atrapa QGIS por sí solo y cuáles no.** Estropeamos la expresión a propósito, de dos maneras distintas, y vemos qué responde QGIS.
 
@@ -408,6 +408,7 @@ print(f"selected in the layer: {municipalities.selectedFeatureCount()}")
 | Línea | Qué hace |
 |---|---|
 | `-> QgsFeature` | anotación de tipo: la función entrega un objeto de la capa |
+| `code_field not in layer.fields().names()` | `not in` es la pregunta contraria a `in`: «¿falta el nombre del campo entre los nombres de los campos de la capa?» |
 | `f'"{code_field}" = {code}'` | la expresión se monta con los parámetros: una f-string entre comillas simples, con el nombre del campo dentro entre comillas dobles |
 | `if len(found) != 1:` | cero y dos son igual de malos: en los dos casos no sabemos qué municipio calcular |
 | `return found[0]` | de una lista con un solo objeto, entregamos el propio objeto |
@@ -459,6 +460,8 @@ Las dos veces el cálculo se ha detenido, y por el mensaje se entiende enseguida
 codes = [feature["CODIGO_INE"] for feature in municipalities.getFeatures()]
 ```
 
+La función `set` convierte una lista en un **conjunto** (set): una colección en la que cada valor está una sola vez y las repeticiones desaparecen. Si en la lista de códigos hubiera valores iguales, el conjunto sería más corto que la lista.
+
 ```python
 len(codes), len(set(codes)), min(codes), max(codes)
 ```
@@ -477,7 +480,7 @@ Las atribuciones de los mapas y las tablas de esta lección remiten al titular d
 
 ## Dato curioso
 
-Los códigos INE los usan casi todos los datos abiertos españoles sobre municipios: el censo, el catastro, la estadística tributaria. Pero no todos. En la tabla del 112 no hay código, solo el nombre. Por eso, cuando juntemos las llamadas al 112 con los límites, hará falta una tabla de correspondencia aparte, «nombre en el 112 → código INE». En el tercer ejercicio se ve cuántos nombres habrá que comprobar en ella a mano.
+El código INE es la clave común de los datos oficiales sobre municipios: el propio INE lleva con él la relación de municipios, dentro de su apartado de población [4, 5], y ese mismo código figura en la capa de límites de IDEAS. Pero no está en todos los datos abiertos. En la tabla del 112 no hay código, solo el nombre. Por eso, cuando juntemos las llamadas al 112 con los límites, hará falta una tabla de correspondencia aparte, «nombre en el 112 → código INE». En el tercer ejercicio se ve cuántos nombres habrá que comprobar en ella a mano.
 
 ## Secretos del programador
 
@@ -504,13 +507,14 @@ Los códigos INE los usan casi todos los datos abiertos españoles sobre municip
 | syntax error (error de escritura) | la expresión no está escrita según las reglas del lenguaje; QGIS lo atrapa por sí solo |
 | `QgsFeatureRequest` | el estadillo de una consulta a la capa: qué objetos entregar |
 | selection (selección) | los objetos marcados en una capa; en el mapa salen en amarillo |
+| set (conjunto) | una colección de valores sin repeticiones; `set(...)` la crea a partir de una lista |
 | código INE del municipio | código oficial de cinco cifras: dos de la provincia y tres del número del municipio |
 
 ## Si algo falla
 
 **El bucle no ha impreso nada, y el municipio seguro que existe**: el nombre está escrito de otra forma en la capa (en mayúsculas, con artículo, en otra lengua). Buscamos por el código.
 
-**`IndexError: list index out of range` en la primera línea del script o en la consola**: en el proyecto no está la capa de municipios. Ejecutamos el script de municipios y guardamos el proyecto.
+**`IndexError: list index out of range` en la consola, en la línea con `[0]`**: en el proyecto no está la capa de municipios. El script de búsqueda del municipio, en ese mismo caso, se detiene por sí solo y da la causa en el mensaje: `ValueError: the project has no layer municipalities…`. En los dos casos ejecutamos el script de municipios y guardamos el proyecto.
 
 **`TypeError: list indices must be integers or slices, not str`**: se ha escrito `found["CONCEJO"]` sin `[0]`: primero tomamos el objeto de la lista, y después su campo.
 
@@ -520,13 +524,11 @@ Los códigos INE los usan casi todos los datos abiertos españoles sobre municip
 
 **`SyntaxError` en la línea de la expresión**: las comillas están cambiadas. Fuera, simples; el nombre del campo, dentro, entre dobles.
 
-**El código está escrito entre comillas: `'"CODIGO_INE" = \'33033\''`**: para un campo numérico, el texto `'33033'` ya no es un número. En nuestra capa, el código es un número entero, y se escribe sin comillas.
+## Sus datos
 
-## Tus datos
+Busque su municipio: en el script de búsqueda del municipio cambie una línea, `municipality_code`, por su código INE. Si la capa de municipios se ha tomado de otro servicio, el campo del código puede llamarse de otra forma: mire el nombre del campo en `fields().names()` y cambie `code_field`.
 
-Encontramos nuestro municipio: en el script de búsqueda del municipio cambiamos una línea, `municipality_code`, por su código INE. Si la capa de municipios se ha tomado de otro servicio, el campo del código puede llamarse de otra forma: el nombre del campo lo miramos en `fields().names()` y cambiamos `code_field`.
-
-Y miramos sin falta de qué tipo es ahí el código. En las nueve primeras provincias, el código empieza por cero: por ejemplo, `01001`. Si el campo es numérico, ese cero desaparece, y el código pasa a ser `1001`. Entonces, en la expresión, escribimos el código sin el cero y sin comillas. Si el campo es de texto, el código se escribe entero, con el cero, entre comillas simples: `'"CODIGO_INE" = \'01001\''`.
+Y mire sin falta de qué tipo es ahí el código. En las nueve primeras provincias, el código empieza por cero: por ejemplo, `01001`. Si el campo es numérico, ese cero desaparece, y el código pasa a ser `1001`. Entonces, en la expresión, escriba el código sin el cero y sin comillas. Si el campo es de texto, escriba el código entero, con el cero, entre comillas simples: `'"CODIGO_INE" = \'01001\''`. La barra invertida delante de la comilla, `\'`, le dice a Python que es una comilla de dentro de la cadena, no su final.
 
 ## Tres preguntas para pensar
 
@@ -545,12 +547,12 @@ Dos objetos con un mismo código significan que los datos no son como creemos. T
 3. ¿Por qué al informe va el código INE y no el número del objeto `id()`?
 
 :::{dropdown} Respuesta
-El número, en una capa de un servicio, es el orden en que QGIS recibió los objetos. En otra sesión, esa misma Lena tenía otro: 34 y 1. El código INE es permanente e igual en todas las fuentes.
+El número, en una capa de un servicio, es el orden en que QGIS recibió los objetos. En otra sesión, después de volver a abrir el proyecto, esa misma Lena puede tener otro. El código INE es permanente e igual en todas las fuentes.
 :::
 
 ## Tres ejercicios
 
-1. Encontrar el municipio de comprobación, Cabrales, con la función `find_by_code`. El código INE de Cabrales es 33008. El script de búsqueda del municipio tiene que estar ya ejecutado: así la consola conoce la función y la capa.
+1. Busque el municipio de comprobación, Cabrales, con la función `find_by_code`. El código INE de Cabrales es 33008. El script de búsqueda del municipio tiene que estar ya ejecutado: así la consola conoce la función y la capa.
 
 :::{dropdown} Respuesta
 ```python
@@ -568,7 +570,7 @@ cabrales["CONCEJO"], cabrales["CONCEYU"]
 La misma función, otro código, y ningún cambio en el código de la función. Así tiene que funcionar la herramienta: el municipio es un dato de entrada.
 :::
 
-2. Hacer un estadillo de clase, `Municipality`, con `@dataclass`, con las casillas `code` (entero), `name` y `name_ast` (texto), y rellenarlo para Lena a partir del objeto encontrado, `municipality`. ¿Cómo se obtiene el nombre de Lena no en mayúsculas, sino como en un texto normal?
+2. Haga un estadillo de clase, `Municipality`, con `@dataclass`, con las casillas `code` (entero), `name` y `name_ast` (texto), y rellénelo para Lena a partir del objeto encontrado, `municipality`. ¿Cómo se obtiene el nombre de Lena no en mayúsculas, sino como en un texto normal?
 
 :::{dropdown} Respuesta
 ```python
@@ -603,13 +605,13 @@ lena.name.title()
 'Lena'
 ```
 
-El método de cadena `title()` pone en mayúscula la primera letra de cada palabra, y las demás en minúscula. Para imprimir es cómodo, pero para buscar no sirve: con «Cangas de Onís» dará «Cangas De Onís».
+El bloque que va de `@dataclass` a la última casilla lo pegamos entero en la consola y después pulsamos **Enter** una vez más, en una línea vacía. El método de cadena `title()` pone en mayúscula la primera letra de cada palabra, y las demás en minúscula. Para imprimir es cómodo, pero para buscar no sirve: con «Cangas de Onís» dará «Cangas De Onís».
 :::
 
-3. ¿Cuántos nombres de municipios de la tabla del 112 no coinciden con los nombres de IDEAS, aunque lo comparemos todo en mayúsculas? Reunimos en un diccionario los nombres de IDEAS por código, en un conjunto los nombres de la tabla del 112, y los comparamos.
+3. ¿Cuántos nombres de municipios de la tabla del 112 no coinciden con los nombres de IDEAS, aunque lo comparemos todo en mayúsculas? Reúna en un diccionario los nombres de IDEAS por código y en un conjunto los nombres de la tabla del 112, y compárelos.
 
 :::{dropdown} Respuesta
-Los nombres de IDEAS:
+Los nombres de IDEAS (después de la línea del bucle pulsamos **Enter** una vez más, en una línea vacía):
 
 ```python
 names_ideas = {}
@@ -620,7 +622,7 @@ for feature in municipalities.getFeatures():
     names_ideas[feature["CODIGO_INE"]] = feature["CONCEJO"]
 ```
 
-Los nombres de la tabla del 112 (la tabla está en `data` de la carpeta de trabajo):
+Los nombres de la tabla del 112 (la tabla está en `data` de la carpeta de trabajo). La escritura entre llaves `{… for … in …}` funciona como una lista por comprensión, solo que no reúne una lista, sino un conjunto: cada nombre entra en él una sola vez, por muchas filas de la tabla que lo repitan. El bloque `with` lo pegamos entero en la consola y después pulsamos también **Enter** en una línea vacía:
 
 ```python
 import csv
@@ -643,7 +645,7 @@ len(names_112)
 78
 ```
 
-Comparamos en mayúsculas:
+Comparamos en mayúsculas. El método de texto `upper()` devuelve una copia del texto con todas las letras en mayúscula:
 
 ```python
 upper_ideas = {name.upper() for name in names_ideas.values()}
@@ -657,7 +659,7 @@ sorted(name for name in names_112 if name.upper() not in upper_ideas)
 ['Franco (El)', 'Regueras (Las)']
 ```
 
-Dos de 78. En la tabla del 112, el artículo va entre paréntesis detrás del nombre, y en IDEAS, delante: «EL FRANCO», «LAS REGUERAS». Incluso igualando las letras, dos nombres no cuadran. El tercer nombre que en la tabla del 112 está escrito de otra forma que en otros datos abiertos, San Martín del Rey Aurelio, coincide con el nombre castellano de IDEAS y solo difiere del asturiano: «SAMARTÍN DEL REY AURELIO». Por tanto, la tabla del 112 solo se puede enlazar con los límites a través de una tabla de correspondencia comprobada a mano. Fuente: Servicio de Emergencias del Principado de Asturias (SEPA) – 112 Asturias. Extracción de 19/11/2026.
+Dos de 78. En la tabla del 112, el artículo va entre paréntesis detrás del nombre, y en IDEAS, delante: «EL FRANCO», «LAS REGUERAS». Incluso igualando las letras, dos nombres no cuadran. Por tanto, la tabla del 112 solo se puede enlazar con los límites a través de una tabla de correspondencia comprobada a mano. Fuente: Servicio de Emergencias del Principado de Asturias (SEPA) – 112 Asturias. Extracción de 19/11/2026.
 :::
 
 ## Notas y fuentes

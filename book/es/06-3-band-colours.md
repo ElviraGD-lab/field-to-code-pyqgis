@@ -61,7 +61,7 @@ buildings.featureCount(), buildings.crs().authid(), QgsWkbTypes.displayString(bu
 
 4183 edificios en EPSG:25830; la geometría son polígonos multiparte, los contornos de los edificios. `QgsWkbTypes.displayString` convierte el código del tipo de geometría en un nombre.
 
-Conectamos el núcleo y leemos los intervalos del archivo de intervalos:
+Importamos el núcleo y leemos los intervalos del archivo de intervalos:
 
 ```python
 sys.path.append(QgsProject.instance().homePath() + "/scripts")
@@ -112,7 +112,7 @@ La comprobación de la lección: el número de puntos de cada color, contado con
 
 ## Datos de partida
 
-No hay datos nuevos: trabajamos con la capa de intervalos (catastro, edición del 21.08.2026; líneas BTN, edición del 26.06.2026; líneas de OpenStreetMap, datos hasta el 13.12.2026) y con la capa del límite municipal (servicio IDEAS, Unidades Administrativas) en EPSG:25830. Las atribuciones:
+No hay datos nuevos: trabajamos con la capa de intervalos (catastro, edición del 21.08.2026; líneas BTN, edición del 26.06.2026; líneas de OpenStreetMap, datos hasta el 13.12.2026) y con la capa del límite municipal (servicio de IDEAS, Unidades Administrativas) en EPSG:25830. Las atribuciones:
 
 ```
 Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21
@@ -139,7 +139,7 @@ round(boundary.extent().width()), round(boundary.extent().height())
 (22321, 26841)
 ```
 
-Lena mide 22 kilómetros de oeste a este y casi 27 de norte a sur. Una hoja A4 mide 297 milímetros de largo. Para que 26 841 metros quepan en ella, hay que meterlos en unos 270 milímetros: un milímetro del mapa son unos cien metros sobre el terreno, una escala de aproximadamente 1:100 000. Una casa de 10 por 10 metros, a esa escala, es una décima de milímetro: no se ve, sea del color que sea. En cambio, un punto cuyo tamaño se define en milímetros del mapa se ve a cualquier escala. Por eso, en el mapa general, cada edificio lo mostramos como un punto.
+Lena mide 22 kilómetros de oeste a este y casi 27 de norte a sur. Una hoja A4 mide 297 milímetros de largo. Para que 26 841 metros quepan en ella, hay que meterlos en unos 270 milímetros: un milímetro del mapa son unos cien metros sobre el terreno, una escala de aproximadamente 1:100 000. A lo ancho sale todavía más pequeña: la hoja mide 210 milímetros de ancho, al mapa le quedan unos 190, y 22 321 metros caben en ellos a una escala de aproximadamente 1:120 000. Una casa de 10 por 10 metros, a esa escala, es más o menos una décima de milímetro: no se ve, sea del color que sea. En cambio, un punto cuyo tamaño se define en milímetros del mapa se ve a cualquier escala. Por eso, en el mapa general, cada edificio lo mostramos como un punto.
 
 Lo primero que se nos ocurre es el centro del edificio. En Processing está para eso `native:centroids`, en el panel **Processing Toolbox**, **Centroids** [2]. Hace una capa de puntos: por cada objeto, un punto en el centroide de su geometría, con los mismos campos.
 
@@ -202,7 +202,7 @@ A 55 metros. Pasa con los contornos multiparte y con los contornos en forma de U
 
 El esquema muestra un edificio en forma de U: dos alas y una pieza que las une por abajo. El centroide de toda la figura, la cruz, cae en el patio vacío entre las alas. Un punto allí querría decir «la casa está en el patio», y eso es falso.
 
-En el mapa general, 55 metros son medio milímetro, y a simple vista no se nota. Pero un punto que no está sobre su casa es un error que saldrá a la luz en cuanto se amplíe el mapa. Para eso hay otra herramienta: `native:pointonsurface`, **Point on surface** [2]. Pone un punto en la superficie, que está garantizado sobre la propia geometría.
+En el mapa general, 55 metros son medio milímetro, y a simple vista no se nota. Pero un punto que no está sobre su casa es un error que saldrá a la luz en cuanto se amplíe el mapa. Para eso hay otra herramienta: `native:pointonsurface`, **Point on surface** [2]. Pone un punto que siempre queda sobre la propia geometría.
 
 ```python
 points = processing.run("native:pointonsurface", {"INPUT": buildings, "ALL_PARTS": False, "OUTPUT": "memory:"})["OUTPUT"]
@@ -293,7 +293,7 @@ Ahora, las cinco categorías en un bucle. Primero, una lista vacía:
 categories = []
 ```
 
-Y el bucle por los intervalos del archivo de intervalos, una sola celda de tres líneas; después, una línea vacía:
+Y el bucle por los intervalos del archivo de intervalos, una sola celda de tres líneas; después de la última, pulsamos **Enter** otra vez, en la línea vacía:
 
 ```python
 for band in bands:
@@ -349,7 +349,7 @@ renderer.classAttribute(), len(renderer.categories())
 ('band', 5)
 ```
 
-El renderizador mira el campo `band`, y hay cinco categorías. ¿Cómo encuentra la categoría de un objeto? El método `categoryIndexForValue` responde con el número de la categoría en la lista para un valor dado:
+El renderizador mira el campo `band`, y hay cinco categorías: `classAttribute()` responde con el nombre del campo por el que el renderizador separa los objetos, y `categories()`, con la lista de sus categorías. ¿Cómo encuentra la categoría de un objeto? El método `categoryIndexForValue` responde con el número de la categoría en la lista para un valor dado:
 
 ```python
 renderer.categoryIndexForValue(2), renderer.categoryIndexForValue(7)
@@ -359,7 +359,7 @@ renderer.categoryIndexForValue(2), renderer.categoryIndexForValue(7)
 (1, -1)
 ```
 
-Para el valor 2, la categoría número 1: en la lista se cuenta desde cero, la primera categoría es la número 0, y la segunda, la número 1. Para el valor 7 no hay categoría, y la respuesta es -1: un objeto con ese valor el renderizador no lo dibuja en absoluto. Por eso tiene que haber exactamente tantas categorías como valores hay en el campo, y el script lo comprobará.
+Para el valor 2, la categoría número 1: en la lista se cuenta desde cero, la primera categoría es la número 0, y la segunda, la número 1. Para el valor 7 no hay categoría, y la respuesta es -1: un objeto con ese valor el renderizador no lo dibuja en absoluto. Por eso cada valor del campo tiene que tener su categoría. Las categorías las montamos a partir de los intervalos del archivo de intervalos, y el script comprobará que hay un color para cada uno de ellos.
 
 El renderizador se le asigna a la capa con el método `setRenderer`. Lo hará el script: guardará la capa de puntos en el archivo de edificios y coloreará la capa guardada.
 
@@ -371,7 +371,7 @@ Lo reunimos todo en el script de colores. Qué tiene de nuevo respecto a la cons
 
 - **Los colores y el tamaño del punto, en el apartado de los datos**, junto a la fuente de los colores, en el comentario de arriba.
 - **La comprobación de la entrada:** hay colores exactamente para los intervalos que hay en el archivo de intervalos. Si en el archivo aparece un sexto intervalo, el script se detendrá y lo dirá, en lugar de dibujar invisibles una parte de las casas.
-- **Las etiquetas completas de las categorías**, con los límites de los intervalos: `1: 0-10 m, under or beside the conductors`; el último intervalo no tiene límite superior, y su etiqueta es otra: `5: 100 m and more, beyond 100 m`.
+- **Las etiquetas completas de las categorías**, con los límites de los intervalos: `1: 0-10 m, under or beside the conductors`; el último intervalo no tiene límite superior, y su etiqueta es otra: `5: 100 m and more, beyond 100 m`. La etiqueta se compone de dos partes: los límites, que el script toma de los números del archivo de intervalos, y el texto de la columna `label` del mismo archivo. En el último intervalo, las dos partes dicen lo mismo; lo dejamos así para que las cinco etiquetas tengan la misma forma.
 - **La comprobación del resultado:** hay tantos puntos como edificios, y cada punto está sobre su edificio.
 - **La capa de puntos va al archivo de edificios** (`"OVERWRITE": False` añade la capa sin tocar las demás), se añade al proyecto, y el renderizador se le pone a la capa ya guardada. `renderer.clone()` es una copia del renderizador para esa capa. `triggerRepaint()` le pide a QGIS que vuelva a dibujar la capa.
 - **Una segunda ejecución** no añade otra capa, sino que vuelve a poner los colores: es útil si se han cambiado los colores al principio del script.
@@ -502,7 +502,7 @@ saved: buildings.gpkg, layer buildings_points
 added to the project: buildings_points, 4183 features, EPSG:25830
 ```
 
-En cada intervalo hay tantos puntos como edificios. Guardamos el proyecto (**Project → Save**): el renderizador se guarda en el archivo del proyecto, y la próxima vez que se abra, la capa tendrá los mismos colores. En la segunda ejecución del script, la penúltima línea será `the project already has the layer buildings_points: colours set again`.
+En cada intervalo hay tantos puntos como edificios. Guardamos el proyecto (**Project → Save**): el renderizador se guarda en el archivo del proyecto, y la próxima vez que se abra, la capa tendrá los mismos colores. En la segunda ejecución del script, la última línea será `the project already has the layer buildings_points: colours set again`.
 
 Para que los puntos no queden escondidos bajo otras capas, arrastramos la capa `buildings_points` en el panel **Layers** hasta arriba de la lista: QGIS dibuja las capas de abajo arriba, y la de arriba queda encima de las demás. Para ver todo el municipio, clic derecho en la capa `boundary` y **Zoom to Layer(s)**.
 
@@ -576,7 +576,7 @@ len([p for p in saved.getFeatures() if p["band"] != band_of[p["localId"]]])
 
 Ninguno: el punto ha recibido los campos de su edificio sin cambios.
 
-**A simple vista.** En el mapa, los puntos de los edificios se han coloreado según los intervalos: rojo oscuro y rojo, junto a las mismas líneas; naranja y amarillo, más lejos; gris, a partir de 100 metros. Merece la pena mirar dónde se agrupan los puntos oscuros: a lo largo de los valles por los que van las líneas, o por todo el municipio.
+**A simple vista.** En el mapa, los puntos de los edificios se han coloreado según los intervalos: rojo oscuro y rojo, pegados a las líneas; naranja y amarillo, más lejos; gris, a partir de 100 metros. Merece la pena mirar dónde se agrupan los puntos oscuros: a lo largo de los valles por los que van las líneas, o por todo el municipio.
 
 ```{figure} ../images/ch06-03-band-colours.png
 :alt: El municipio de Lena en el proyecto de QGIS, a una escala de aproximadamente 1:70 000: los edificios residenciales son puntos con los colores de los intervalos de distancia a la línea (rojo oscuro, a menos de 10 m; gris, a 100 m o más), con las tres capas de líneas, las parroquias y el límite del municipio. Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21; Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Líneas eléctricas, Mapa Topográfico de Asturias 1:5.000, vuelo 2003); Obra derivada de BTN 2026 CC-BY 4.0 ign.es; © OpenStreetMap contributors; Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN)
@@ -587,7 +587,7 @@ El municipio de Lena en el proyecto de QGIS, a una escala de aproximadamente 1:7
 
 ## Dato curioso
 
-Los esquemas de color de ColorBrewer los creó la cartógrafa Cynthia Brewer, de Penn State. En 2003, ella y Mark Harrower los describieron en una revista de cartografía: los esquemas están elegidos para que los colores vecinos del mapa se distingan a simple vista y para que el orden de los colores se lea como un orden de magnitudes [5]. Hay tres tipos de esquemas: secuenciales, para magnitudes de menor a mayor, como nuestros intervalos; divergentes, cuando importan el centro y las desviaciones hacia los dos lados; y cualitativos, para categorías sin orden, por ejemplo los mapas de líneas BTN, OpenStreetMap e IDEAS. En la web, cada esquema indica si sirve para imprimir y para personas con alteraciones de la visión de los colores [4]. Estos esquemas están también en el propio QGIS, entre las rampas de color: la clase `QgsColorBrewerColorRamp` [3]. Le pedimos el esquema YlOrRd de cinco colores:
+Los esquemas de color de ColorBrewer los creó la cartógrafa Cynthia Brewer, de Penn State (EE. UU.). En 2003, ella y Mark Harrower los describieron en una revista de cartografía: los esquemas están elegidos para que los colores vecinos del mapa se distingan a simple vista y para que el orden de los colores se lea como un orden de magnitudes [5]. Hay tres tipos de esquemas: secuenciales, para magnitudes de menor a mayor, como nuestros intervalos; divergentes, cuando importan el centro y las desviaciones hacia los dos lados; y cualitativos, para categorías sin orden, por ejemplo los mapas de líneas BTN, OpenStreetMap e IDEAS. En la web, cada esquema indica si sirve para imprimir y para personas con alteraciones de la visión de los colores [4]. Estos esquemas están también en el propio QGIS, entre las rampas de color: la clase `QgsColorBrewerColorRamp` [3]. Le pedimos el esquema YlOrRd de cinco colores:
 
 ```python
 ramp = QgsColorBrewerColorRamp("YlOrRd", 5)
@@ -641,7 +641,7 @@ saved.renderer().categories()[saved.renderer().categoryIndexForValue(3)].symbol(
 '#000000'
 ```
 
-La copia de la lista ha desaparecido antes de que preguntáramos el color. Guardamos la lista en una variable y tomamos de ella:
+La copia de la lista ha desaparecido antes de que preguntáramos el color. No hace falta repetir esta línea: el símbolo era de una copia que ya no existe, y la respuesta en ese caso no está definida; a nosotros nos ha salido el color negro, pero QGIS también puede cerrarse con un error. Guardamos la lista en una variable y tomamos de ella:
 
 ```python
 saved_categories = saved.renderer().categories()
@@ -659,7 +659,7 @@ El color del tercer intervalo es naranja, tal como lo indicamos.
 
 **Una parte de los objetos no se dibuja.** El renderizador por categorías no dibuja un objeto cuyo valor no tiene categoría: `categoryIndexForValue` responde -1 para él. Por eso, el script de colores coteja los colores con los intervalos del archivo de intervalos antes de montar el renderizador.
 
-## Tus datos
+## Sus datos
 
 El script de colores funciona para cualquier municipio que tenga la capa de intervalos. Con sus datos, merece la pena mirar tres cosas.
 
@@ -674,7 +674,7 @@ El script de colores funciona para cualquier municipio que tenga la capa de inte
 1. ¿Por qué en el mapa general del municipio los edificios se muestran como puntos y no como contornos?
 
 :::{dropdown} Respuesta
-A la escala en la que se ve todo el municipio, aproximadamente 1:100 000, una casa de 10 por 10 metros es una décima de milímetro: no se ve con ningún color. El tamaño del punto se define en milímetros del mapa, y se ve a cualquier escala.
+A la escala en la que se ve todo el municipio, aproximadamente entre 1:100 000 y 1:120 000, una casa de 10 por 10 metros es más o menos una décima de milímetro: no se ve con ningún color. El tamaño del punto se define en milímetros del mapa, y se ve a cualquier escala.
 :::
 
 2. ¿En qué es mejor `native:pointonsurface` que `native:centroids` para nuestros puntos?
@@ -709,7 +709,7 @@ saved_categories[saved.renderer().categoryIndexForValue(3)].symbol().color().nam
 Naranja. La lista de categorías la guardamos antes en una variable: de una copia tomada en una sola línea, el símbolo desaparece.
 :::
 
-2. El núcleo está conectado, y los intervalos están leídos en `bands`. ¿En qué intervalos caerán las casas a 25 metros justos y a 100 metros justos de la línea?
+2. El núcleo está importado, y los intervalos están leídos en `bands`. ¿En qué intervalos caerán las casas a 25 metros justos y a 100 metros justos de la línea?
 
 :::{dropdown} Respuesta
 ```python

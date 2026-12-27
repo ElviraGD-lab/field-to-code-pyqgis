@@ -79,10 +79,13 @@ QgsProject.instance().homePath()
 
 The path will be different on another computer. On Windows it will start with a drive letter, on Linux with `/home/…` (from the documentation, not tested on our computer).
 
-Now two lines that we will need more than once:
+Now two lines that we will need more than once. We type them one at a time: the console takes one command at a time, so each line has a cell of its own.
 
 ```python
 scripts_folder = QgsProject.instance().homePath() + '/scripts'
+```
+
+```python
 sys.path.append(scripts_folder)
 ```
 
@@ -312,7 +315,9 @@ print(f"{near_count} of {len(bands)} buildings are closer than 25 m")
 print(band_counts)
 for band_number in range(1, 6):
     print(f"band {band_number} ({core.band_labels[band_number]}): {band_counts.get(band_number, 0)}")
-print(f"{sum(band_counts.values())} buildings in all bands, {len(distances_m)} distances")
+in_bands_count = sum([band_counts.get(band_number, 0) for band_number in range(1, 6)])
+no_band_count = band_counts.get(None, 0)
+print(f"{in_bands_count} buildings in all bands, {no_band_count} without a band, {len(distances_m)} distances")
 
 if segment_min is None:
     print(f"road class {road_class} has no speed in the settings")
@@ -324,12 +329,15 @@ Why did the test numbers go into the check script, while the band boundaries sta
 
 ## Building block 3. Three ways to say `import`
 
-Now the core is cut and saved. But QGIS still has the old, uncut core in memory: we imported it in the first building block. To start honestly, **we close QGIS and open the project `linereach_lena.qgz` again.**
+Now the core is cut and saved. But QGIS still has the old, uncut core in memory: we imported it in the first building block. To start from a clean slate, **we close QGIS and open the project `linereach_lena.qgz` again.**
 
 A new session means the list of cabinets is clean again. The first thing we do in the console is repeat the two lines from the first building block:
 
 ```python
 scripts_folder = QgsProject.instance().homePath() + '/scripts'
+```
+
+```python
 sys.path.append(scripts_folder)
 ```
 
@@ -359,6 +367,9 @@ The third way is handy in the console when one or two functions are needed:
 
 ```python
 from linereach_core import band_for_distance, strip_width
+```
+
+```python
 band_for_distance(24.9)
 ```
 
@@ -390,6 +401,9 @@ The string in triple quotation marks at the start of the core is the description
 
 ```python
 import linereach_core as core
+```
+
+```python
 help(core)
 ```
 
@@ -423,13 +437,13 @@ We run the script with the **Run Script** button in the console editor. What hap
 
 **The first consequence.** The check script and the core lie in the same folder, `scripts`, so when the check script runs, the core is found by itself. The two lines with `scripts_folder` are not needed in the check script: they are needed only in the console.
 
-**The second consequence, less obvious.** If the script has unsaved changes, QGIS runs not our file but a temporary copy of it in the system's temporary folder [7]. From that folder the core cannot be seen. If the core has not yet been imported in this QGIS session, we get:
+**The second consequence, less obvious.** If the script has unsaved changes, QGIS runs not our file but a temporary copy of it in the system's temporary folder [7]. From that folder the core cannot be seen. If in this QGIS session the core has not yet been imported and the two lines with `scripts_folder` have not been run, for example right after QGIS starts, we get:
 
 ```
 ModuleNotFoundError: No module named 'linereach_core'
 ```
 
-So the order is always the same: **save** (**Cmd+S** on macOS, **Ctrl+S** on Windows and Linux), then **Run Script**.
+In a session where the two lines with `scripts_folder` have already been run, the folder `scripts` is in `sys.path`, and an unsaved script does find the core. We cannot rely on that: in the next session those lines will not be there. So the order is always the same: **save** (**Cmd+S** on macOS, **Ctrl+S** on Windows and Linux), then **Run Script**.
 
 **The third, the most treacherous: an edit of the core.** Picture this: the check script has already been run, and the core is in memory. We changed the boundary `band2_to_m = 25.0` in the core to `25.1` and saved the core. If the script had no `reload` line, it would print:
 
@@ -445,7 +459,7 @@ That is why the check script has this line under `import`:
 importlib.reload(core)   # while we are still editing the core: always use the saved version
 ```
 
-`importlib.reload` runs the module file again and updates it in memory [1][3]. With this line the same experiment gives the honest:
+`importlib.reload` runs the module file again and updates it in memory [1][3]. With this line the same experiment gives the true answer:
 
 ```
 bands as worked out by hand: False
@@ -487,7 +501,7 @@ band 2 (very close): 2
 band 3 (close): 1
 band 4 (near): 1
 band 5 (beyond 100 m): 2
-7 buildings in all bands, 7 distances
+7 buildings in all bands, 0 without a band, 7 distances
 tertiary road, 2.4 km at 80 km/h -> 1.8 min
 ```
 
@@ -499,6 +513,9 @@ tertiary road, 2.4 km at 80 km/h -> 1.8 min
 
 ```python
 import linereach_core as core
+```
+
+```python
 core.band_for_distance(24.9)
 ```
 
@@ -547,7 +564,7 @@ So the code under `if __name__ == "__main__":` simply does not run at **Run Scri
 
 **A new session, two lines.** When working with the core from the console: first `scripts_folder` and `sys.path.append`. For **Run Script** they are not needed.
 
-**A module name is a valid Python name.** Small letters, digits and underscores, with no digit as the first character [4]. So `check_core.py`, not `03-07 check core.py`: such a file cannot be imported with `import`.
+**A module name is a valid Python name.** The name written after `import` follows the language's rule for names: letters, digits and underscores, with no digit as the first character and no spaces or hyphens [9]. On top of that, by convention module names are short and all lower case, with underscores where they make the name easier to read [4]. So `check_core.py`, not `03-07 check core.py`: such a file cannot be imported with `import`.
 
 **Save, then run.** QGIS runs an unsaved script from a temporary folder, and the core is not found.
 
@@ -623,7 +640,7 @@ The function is no longer in the check script; it is in the core. We write `core
 
 ## Your data
 
-We add our own distances and the bands worked out by hand to `check_core.py`, as before. The core is not touched: our computation sheet changes, while the rule stays the same for everyone. If we want to see how the answer depends on the band boundaries, we change a boundary in the core, save it and run the script. One run shows which buildings the boundary matters for.
+Add your own distances and the bands worked out by hand to `check_core.py`, as before. Do not touch the core: your computation sheet changes, while the rule stays the same for everyone. If you want to see how the answer depends on the band boundaries, change a boundary in the core, save it and run the script. One run shows which buildings the boundary matters for.
 
 ## Three questions to think about
 
@@ -662,7 +679,13 @@ If QGIS has been restarted, we first show the console the folder and import the 
 
 ```python
 scripts_folder = QgsProject.instance().homePath() + '/scripts'
+```
+
+```python
 sys.path.append(scripts_folder)
+```
+
+```python
 import linereach_core as core
 ```
 
@@ -680,12 +703,21 @@ We take the fresh version and check:
 
 ```python
 import importlib
+```
+
+```python
 importlib.reload(core)
-core.is_near(2), core.is_near(3), core.is_near(None)
 ```
 
 ```
 <module 'linereach_core' from '.../scripts/linereach_core.py'>
+```
+
+```python
+core.is_near(2), core.is_near(3), core.is_near(None)
+```
+
+```
 (True, False, False)
 ```
 
@@ -738,3 +770,4 @@ core.parse_voltage('400000;220000')
 6. QGIS, source code of the Python console, branch `release-4_4`, `python/console/console_sci.py`, method `runFile`: the script's folder is added to `sys.path` for the duration of the run. <https://github.com/qgis/QGIS/blob/release-4_4/python/console/console_sci.py>
 7. QGIS, `python/console/console_editor.py`, branch `release-4_4`, methods `runScriptCode` and `createTempFile`: an unsaved script is run from a temporary file. <https://github.com/qgis/QGIS/blob/release-4_4/python/console/console_editor.py>
 8. G. van Rossum, D. Goodger, "PEP 257 — Docstring Conventions": the module docstring. <https://peps.python.org/pep-0257/>
+9. Python Software Foundation, "The Python Language Reference", Names (identifiers and keywords): which characters a name is made of; The import statement: `import` is followed by a name. <https://docs.python.org/3/reference/lexical_analysis.html#identifiers> ; <https://docs.python.org/3/reference/simple_stmts.html#the-import-statement>

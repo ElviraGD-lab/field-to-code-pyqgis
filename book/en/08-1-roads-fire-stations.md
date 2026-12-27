@@ -51,7 +51,7 @@ for name in ["boundary", "zone_20km"]:
 
 ```
 
-After the second line of the loop we press **Enter** once more in the console, on an empty line. If there is no file `boundary.gpkg`, we first run the zones script `04_04_zones.py`.
+After the last line of the loop we press **Enter** once more in the console, on an empty line. If there is no file `boundary.gpkg`, we first run the zones script `04_04_zones.py`.
 
 The script will take the roads straight from the extract file; no OpenStreetMap layer is needed in the project for that. Only the file itself is needed:
 
@@ -108,7 +108,7 @@ The check of the lesson: 21 stations in the layer, three SEPA stations within 20
 | SEPA fire stations: location and hours | the pages of the 19 stations on the 112 Asturias site, accessed 13.12.2026 [1] | name, "where" and duty hours |
 | Addresses of the stations in western Asturias | a call for tenders for cleaning the stations, TED, 2021 [2] | the street or village where the station stands |
 | Station points, village points, roads | the OpenStreetMap extract for Asturias, Geofabrik, data up to 13.12.2026 [3] | station buildings, villages, lines with the tag `highway` |
-| Speeds by road class | the speeds file `config/road_speeds.csv`, limits for lorries under the Reglamento General de Circulación [4] | 16 road classes |
+| Speeds by road class | the speeds file `config/road_speeds.csv`, limits for lorries under the Reglamento General de Circulación [4, 16] | 16 road classes |
 
 Data at the start of the calculation:
 
@@ -126,7 +126,7 @@ Data at the start of the calculation:
 
 **Where the data come from.** In Asturias one service, SEPA, Servicio de Emergencias del Principado de Asturias, has nineteen fire stations. Each has its own page on the 112 Asturias site, with words saying where it stands and its duty hours [1]. Fifteen are staffed round the clock, four by day and evening: Caso, Grandas de Salime, Ibias and Somiedo. These pages have no coordinates. So we took the point of each station from OpenStreetMap: a building with the fire station tag, labelled with the name of the station or standing where the page describes it [3]. Fifteen SEPA stations were found in OpenStreetMap. How to find a station on openstreetmap.org ourselves, we show below.
 
-Four stations are not in OpenStreetMap: Cangas del Narcea, Somiedo, Tineo and Valdés. Their addresses are in a call for tenders for cleaning the stations of western Asturias [2]: the Cangas del Narcea station stands in the village of Tebongo, Somiedo on the Plaza del Mercado in Pola de Somiedo, Tineo on calle El Pascón in Tineo, Valdés on Avenida Argentina in Luarca. For these we took the point of the village itself from OpenStreetMap and recorded in the table that it is the point of the village, not of the building: their position error is hundreds of metres. For a calculation of time by road this is not much, but we keep it in mind.
+Four stations are not in OpenStreetMap: Cangas del Narcea, Somiedo, Tineo and Valdés. Their addresses are in a call for tenders for cleaning the stations of western Asturias [2]: the Cangas del Narcea station stands in the village of Tebongo, Somiedo on the Plaza del Mercado in Pola de Somiedo, Tineo on calle El Pascón in Tineo, Valdés on Avenida Argentina in Luarca. For these we took the point of the village itself from OpenStreetMap and recorded in the table that it is the point of the village, not of the building. How far the point of the village is from the station itself we have not measured: it may be hundreds of metres. For a calculation of time by road this is not much, but we keep it in mind.
 
 Oviedo and Gijón have their own municipal fire services, which are not part of SEPA. Both stations are in OpenStreetMap [3]. The Gijón city site says "Abierto 24 horas", gives the address Ctra. Carbonera (As-246), 96, and the coordinates 43.515687, -5.679437 [13]. The Oviedo city site has an address, Edificio de Seguridad Ciudadana, C/ Camino de Rubín, 39, but no duty hours [14]. So for Gijón we write `24 h`, and for Oviedo `unknown`: that the service of a large city is staffed round the clock is very likely, but we have no source. Lena does not need these two stations, but for the calculation over all the municipalities of Asturias the gap for Oviedo will have to be closed.
 
@@ -152,7 +152,7 @@ A number of the form `way/266118324` is the address of an object in OpenStreetMa
 | 2 | the browser address bar | read the end of the address | `#map=19/43.237773/-5.778956`: the map zoom, then the latitude and longitude of the centre of the object found |
 | 3 | the list of results | click the line `Fire Station …` | on the left the heading `Way: Parque de Bomberos de Mieres (266118324)`: the object type and its number |
 
-The latitude and longitude in the address bar are the centre of the object found. For Mieres they are 43.237773 and -5.778956; our point, 43.237776 and -5.778977, the centre of the building outline calculated from the extract, differs by less than two metres. For time by road such a difference means nothing. In the table the longitude comes first (column `lon`) and the latitude second (`lat`), while in the browser address it is the other way round: latitude first. This is a common mistake, so when writing a row we check that the longitude in Asturias is negative, about -5…-7, and the latitude about 43.
+The latitude and longitude in the address bar are the centre of the object found: for Mieres, 43.237773 and -5.778956. These are the values that can go into a table of our own. In our table Mieres has 43.237776 and -5.778977: the centre of the outline of the same building according to the data of the extract [3]. The difference is 0.000003° in latitude and 0.000021° in longitude. A degree of latitude is about 111 km, and a degree of longitude at the latitude of Asturias about 81 km, so the points are about 0.3 m and 1.7 m apart: less than two metres. For time by road such a difference means nothing. In the table the longitude comes first (column `lon`) and the latitude second (`lat`), while in the browser address it is the other way round: latitude first. This is a common mistake, so when writing a row we check that the longitude in Asturias is negative, about -5…-7, and the latitude about 43.
 
 ```{figure} ../images/ch08-01-osm-search.png
 :alt: The openstreetmap.org site after clicking the search result `Parque de Bomberos de Mieres`: on the left the heading `Way: Parque de Bomberos de Mieres (266118324)` and the tags of the object (`amenity`, `fire_station`), on the right the station building highlighted on the map
@@ -171,16 +171,16 @@ We create the file in VS Code:
 
 | No. | Where | What to do | What should happen |
 |---|---|---|---|
-| 1 | VS Code, the **File** menu | **Open Folder…** → the project folder `linereach_lena` → **Open** | on the left, in Explorer, the folder `linereach_lena` with the folders `data`, `output`, `scripts` |
+| 1 | VS Code, the **File** menu | **Open Folder…** → the workspace `linereach_lena` → **Open** | on the left, in Explorer, the folder `linereach_lena` with the folders `data`, `output`, `scripts` |
 | 2 | Explorer | right-click the folder `data` → **New File…**, type the name `fire_stations.csv`, **Enter** | the file `fire_stations.csv` has appeared in the folder `data`, and its empty tab has opened on the right |
-| 3 | the tab `fire_stations.csv` | paste the text of the table below (**Cmd+V**) or write our own rows | 22 lines: the header and 21 stations |
+| 3 | the tab `fire_stations.csv` | paste the text of the table below (**Cmd+V** on macOS, **Ctrl+V** on Windows and Linux) or write our own rows | 22 lines: the header and 21 stations |
 | 4 | VS Code | save: **Cmd+S** on macOS, **Ctrl+S** on Windows and Linux | the tab has no white dot for unsaved changes |
 
 ```{figure} ../images/ch08-01-stations-csv.png
-:alt: VS Code: on the left, Explorer with the project folder `linereach_lena`; on the right, the tab `fire_stations.csv` with the path `data > fire_stations.csv` and the first lines of the table
+:alt: VS Code: on the left, Explorer with the workspace `linereach_lena`; on the right, the tab `fire_stations.csv` with the path `data > fire_stations.csv` and the first lines of the table
 :width: 80%
 
-VS Code: on the left, Explorer with the project folder `linereach_lena`; on the right, the tab `fire_stations.csv` with the path `data > fire_stations.csv` and the first lines of the table.
+VS Code: on the left, Explorer with the workspace `linereach_lena`; on the right, the tab `fire_stations.csv` with the path `data > fire_stations.csv` and the first lines of the table.
 ```
 
 The text of the table:
@@ -363,7 +363,7 @@ A QGIS map with the layer `fire_stations` over the boundary `boundary` and the z
 
 ## Building block 2. Which stations count for Lena
 
-**The service rule.** A fire in Lena is fought by the service responsible for Lena. SEPA covers 76 of the 78 municipalities of Asturias, all except Oviedo and Gijón, which have their own services [7, 8]. So for Lena only SEPA stations count, even if a station of another service stands closer. The same rule is written in the LineReach assumptions: stations are taken only from the service responsible for the municipality [4]. The code has no words "Lena" or "SEPA": the service is a value in the table, and which service is responsible for the municipality is the user's decision.
+**The service rule.** A fire in Lena is fought by the service responsible for Lena. SEPA covers 76 of the 78 municipalities of Asturias, all except Oviedo and Gijón, which have their own services [7, 8]. So for Lena only SEPA stations count, even if a station of another service stands closer. The same rule belongs in the LineReach assumptions, in A6: stations are taken only from the service responsible for the municipality [4]. Our assumptions file does not have these words yet: we add them at the end of the lesson. The tool's code has no words "Lena" or "SEPA": the service is a value in the table, and which service is responsible for the municipality is the user's decision; in the calculation that decision will be one settings line.
 
 **The margin rule.** The nearest station may stand outside the boundary of the municipality, and the fastest road may also run outside. So stations and roads are taken with a margin around the municipality, 20 km by default [4]. The zone `zone_20km` is the boundary of Lena pushed out by 20 km. A station that stands no more than 20 km from the boundary of Lena falls inside this zone.
 
@@ -406,10 +406,14 @@ Which stations, of any service, stand no more than 20 km from Lena:
 {'Mieres': 5.0, 'Proaza': 13.3, 'San Martín del Rey Aurelio': 16.2, 'Oviedo': 18.7}
 ```
 
-Four stations. The Oviedo station is also within 20 km, but it is not SEPA. Now with the service rule:
+Four stations. The Oviedo station is also within 20 km, but it is not SEPA. Now with the service rule. We put the responsible service into a variable: this is the line the user changes for another municipality.
 
 ```python
-[station["name"] for station in stations.getFeatures() if station["service"] == "SEPA" and km[station["name"]] <= 20]
+service = "SEPA"
+```
+
+```python
+[station["name"] for station in stations.getFeatures() if station["service"] == service and km[station["name"]] <= 20]
 ```
 
 ```
@@ -421,7 +425,7 @@ For Lena three SEPA stations count: Mieres, Proaza and San Martín del Rey Aurel
 The distance here is in a straight line. By road it is always longer, so a station 22 km away in a straight line may turn out to be closer by road than one 18 km away in a straight line, if a fast road leads to it. The margin is there for exactly such a case. Which SEPA stations lie between 20 and 30 km:
 
 ```python
-[station["name"] for station in stations.getFeatures() if station["service"] == "SEPA" and 20 < km[station["name"]] <= 30]
+[station["name"] for station in stations.getFeatures() if station["service"] == service and 20 < km[station["name"]] <= 30]
 ```
 
 ```
@@ -458,7 +462,7 @@ living_street,20,urban street with pedestrian priority,none: our choice
 service,20,access road,none: our choice
 ```
 
-Sixteen classes. `road_class` is the value of the `highway` tag in OpenStreetMap; `speed_kmh` is the speed; `legal_type` is the type of road it corresponds to under the traffic rules; `source` is the article of the rules, or "our choice". The speeds are limits for lorries: the main fire engine, a tanker with a pump, is a lorry under the rules [4].
+Sixteen classes. `road_class` is the value of the `highway` tag in OpenStreetMap; `speed_kmh` is the speed; `legal_type` is the type of road it corresponds to under the traffic rules; `source` is the article of the rules, or "our choice". The speeds are the limits for lorries in the Reglamento General de Circulación, articles 48 and 50 [16]: the main fire engine, a tanker with a pump, is a lorry under the rules [4].
 
 **The function `read_speeds`.** It is built like `read_bands`: it reads the file line by line, checks each line and stops with a clear message if a line breaks the rules. It returns a dictionary: road class → speed.
 
@@ -537,7 +541,7 @@ We save the file.
 | `enumerate(reader, start=2)` | the line number in the file: the first line is the header, the data start on the second |
 | `to_number(row["speed_kmh"], where)` | a core function: text → number, `None` for empty, a clear error for "not a number" |
 | `road_class in speeds` | the class has already appeared: two lines with one class are an error, since otherwise it is unclear which speed is right |
-| `speed is None or speed <= 0` | the speed is required and must be above zero: time cannot be divided by zero |
+| `speed is None or speed <= 0` | the speed is required and must be above zero: a length cannot be divided by a speed of zero |
 | `row["source"].strip() == ""` | every speed must have a source |
 
 The last check is our rule of scientific work, written into code: a line without a source will not get into the calculation, and the file will not be read at all.
@@ -565,7 +569,7 @@ The expected answers come from the rule, by hand. The speeds file has 16 data li
 
 In the second test the speeds dictionary is small and written right in the test. This way the test checks only the rule `road_speed`, not the contents of the file: if a speed in the file changes tomorrow, this test should not fail.
 
-We save and run the tests in the VS Code terminal, from the folder `linereach`:
+We save and run the tests in the VS Code terminal, from the folder `linereach`, with the same command as before. The Python is the one inside QGIS; on our macOS computer it is `/Applications/QGIS-final-4_4_0.app/Contents/MacOS/python`, and with another QGIS the path will be different:
 
 ```bash
 "/Applications/QGIS-final-4_4_0.app/Contents/MacOS/python" -m unittest discover -s tests -v
@@ -844,10 +848,12 @@ We save. We go through what was not in the lines script:
 | `", ".join(f"'{road_class}'" for road_class in speeds)` | glues texts into one: `", ".join(…)` puts a comma and a space between them; `for road_class in speeds` goes through the keys of the speeds dictionary, and `f"'{road_class}'"` puts each in single quotes; the result is `'motorway', 'motorway_link', …` |
 | `f'"highway" IN ({classes})'` | a QGIS expression: the value of the field `highway` is one of those listed; this selects only the roads that have a speed |
 | `hstore_to_map("other_tags")['oneway']` | the one-way tag from the field `other_tags`, in the same way as the `voltage` tag of the lines |
+| `for name, field_type, length, precision in new_fields:` with `"FORMULA": "NULL"` | two empty fields, `speed_kmh` and `minutes`, in one loop, as in the distance script: `NULL` means "empty", and the values are written below in a single call to `changeAttributeValues`; `"FIELD_PRECISION"` is the number of decimal places |
+| `for name, _, _, _ in new_fields` | of each group of four only the field name is needed; `_` is a name for a value we do not need |
 | `core.road_speed(feature["highway"], feature["maxspeed"], speeds)` | the speed of the segment by the core rule: the class or the sign, whichever is stricter |
 | `core.segment_minutes(length_km, speed)` | the minutes on the segment: length / speed × 60 |
 | `f["speed_kmh"] < speeds[f["highway"]]` | the segments where a sign lowered the speed below the limit of the class |
-| `f["oneway"] in ("yes", "-1")` | one-way segments: `yes` in the direction of the line, `-1` against it [11] |
+| `f["oneway"] in ("yes", "-1")` | segments with an explicit one-way tag: `yes` in the direction of the line, `-1` against it [11] |
 | `sum(f["minutes"] …) / 60` | the time it would take to drive each segment once, in hours: a rough measure of the size of the network |
 
 The classes in the selection come from the speeds file. If a class is added to the file, the script starts taking it by itself; if a class is removed, its roads drop out. There is no separate list of classes in the code: once again the rule is in one place.
@@ -869,7 +875,9 @@ saved: roads.gpkg, layer roads
 added to the project: roads, 22197 features, EPSG:25830
 ```
 
-In the whole of Asturias there are 99,040 road lines of those 16 classes. In the 20 km zone around Lena there are 22,197 segments with a total length of 5574.3 km. For 1592 segments the `maxspeed` sign is stricter than the limit of the class, and the speed is taken from the sign. One-way traffic: 4615 segments, 535.7 km. Driving each segment once would take 138.9 hours.
+In the whole of Asturias there are 99,040 road lines of those 16 classes. In the 20 km zone around Lena there are 22,197 segments with a total length of 5574.3 km. For 1592 segments the `maxspeed` sign is stricter than the limit of the class, and the speed is taken from the sign. With an explicit one-way tag: 4615 segments, 535.7 km. Driving each segment once would take 138.9 hours.
+
+The word "explicit" matters. According to the OpenStreetMap wiki, a motorway (`highway=motorway`) and a roundabout (`junction=roundabout`) are one-way by definition, and for them the `oneway` tag is optional [11]. If such a segment has no tag, it is not among the 4615, and when a path is built along the roads it will count as two-way. We do not change the code for this; we record it as it is: one more permitted direction can only shorten a path, so the time can only come out shorter than the real one, and the lower bound of the time holds.
 
 ```{figure} ../images/ch08-01-roads-map.png
 :alt: A QGIS map: the layer `roads` over `boundary` and `zone_20km`, at the scale of the whole zone; on the left, in Layers, `roads`, `fire_stations`, `zone_20km`, `boundary` can be seen
@@ -904,7 +912,7 @@ for road in roads.getFeatures():
 
 ```
 
-After the second line of the loop we need to press **Enter** once more in the console, on an empty line: that is how the console understands that the loop has ended.
+After the last line of the loop we press **Enter** once more in the console, on an empty line: that is how the console understands that the loop has ended.
 
 ```python
 sorted(((round(length, 1), road_class) for road_class, length in by_class.items()), reverse=True)[:5]
@@ -934,7 +942,7 @@ sorted({road["maxspeed"] for road in roads.getFeatures() if road["maxspeed"]})
 ['10', '100', '120', '15', '20', '25', '30', '40', '5', '50', '60', '70', '80', '90']
 ```
 
-Curly brackets without a colon make a **set**: like a list, but each value appears in it once. This way we see which values of the tag occur at all, instead of repeating each one thousands of times. `sorted` turns the set into an ordered list. In the zone around Lena all the signs are numbers. There are no text signs such as `ES:urban` here, but elsewhere there may be, and the rule `road_speed` is ready for them. The sorting here is by text, so `'100'` comes before `'15'`: text is compared by its first digit.
+Curly brackets without a colon make a set, which we already know: like a list, but each value appears in it once. This way we see which values of the tag occur at all, instead of repeating each one thousands of times. `sorted` turns the set into an ordered list. In the zone around Lena all the signs are numbers. There are no text signs such as `ES:urban` here, but elsewhere there may be, and the rule `road_speed` is ready for them. The sorting here is by text, so `'100'` comes before `'15'`: text is compared character by character, from left to right. The first character is the same in both, `1`; the second decides, and `0` comes before `5`.
 
 ```python
 sorted({road["oneway"] for road in roads.getFeatures() if road["oneway"]})
@@ -982,6 +990,50 @@ round(segment.geometry().length() / 1000 / segment["speed_kmh"] * 60, 2)
 
 It matches. We save the project: **Cmd+S** on macOS, **Ctrl+S** on Windows and Linux. The fire stations layer is saved in the project as a link to the fire stations table.
 
+## Recording the fire stations table in the data register
+
+The fire stations table is our own data and, like the downloaded data, it needs its entry in the register: what it is, where it comes from and on what conditions. We promised to choose its licence when the table existed. The source of the points has decided it: the points come from OpenStreetMap, and the condition is already written in the register, under D2: a database built from these data and given to others is licensed under the ODbL.
+
+We open the tool folder `linereach` in VS Code, the file `docs/DATA.md`. In the first table, "Sources", we replace the D6 row:
+
+```markdown
+| D6 | Fire stations | stations, operating hours and responsible service | our own table, compiled from the list of stations published by SEPA (Servicio de Emergencias del Principado de Asturias) and from the municipal fire services of Oviedo and Gijón; the source and the date it was read are written in each row; the points are taken from OpenStreetMap | ours; as the points come from OpenStreetMap, the table is offered under ODbL 1.0 |
+```
+
+In the "Conditions" section, after the D2 line, we add:
+
+```markdown
+- **D6.** Our table; its points come from OpenStreetMap, so the table is given under the ODbL 1.0 with the attribution of D2. A row whose hours are `unknown` is not counted as a station staffed 24 h.
+```
+
+And in the "Downloads" table we replace the line `| D6 | not yet | | | |`:
+
+```markdown
+| D6 | `data/fire_stations.csv` in the workspace, 21 rows: the 19 stations of SEPA and the stations of the municipal services of Oviedo and Gijón | operating hours of SEPA read on 2026-12-13 from 112asturias.es (one page per station); Gijón read on 2026-12-26 from gijon.es ("Abierto 24 horas"); Oviedo: oviedo.es gives the address and no hours, written `unknown` | <date> | points from the Geofabrik extract of D2 (data up to 2026-12-13): the building of the station where OpenStreetMap has it (centre of its outline), otherwise the place node of the village whose address is given in TED notice 585083-2021 (Cangas del Narcea, Somiedo, Tineo, Valdés; column `location` = `village`); every point checked against the OpenStreetMap object named in its row; the point of Gijón lies 40 m from the coordinates on gijon.es |
+```
+
+Instead of `<date>` we write the day the table was put together. With a table for another territory, the services, dates and sources are that table's own. At the top of the file we raise the version number and put the date.
+
+## Updating assumption A6
+
+The two rules of the second building block are assumptions of the calculation, and their place is the assumptions file. We open `docs/ASSUMPTIONS.md`, section A6. At the end of the first paragraph, after the sentence `In a storm the real time is longer and some roads are closed.`, we add two sentences:
+
+```markdown
+Only fire stations of the service responsible for the municipality are used; in Asturias these are the stations of SEPA and the municipal services of Oviedo and Gijón. Roads and stations are taken within 20 km; the result is recalculated with 30 km, and if any time changes the margin is widened.
+```
+
+The first sentence is the service rule: only the stations of the service responsible for the municipality are used; in Asturias these are the stations of SEPA and of the municipal services of Oviedo and Gijón. The second is the margin rule: roads and stations are taken within 20 km, the result is recalculated with 30 km, and if any time changes the margin is widened. For another region we write its own services instead of those of Asturias. The words `no one-way rules yet` in that paragraph stay for now: we have only recorded the `oneway` tag, and no path along the roads has been built yet. At the top of the file we raise the version number and put the date.
+
+We save both documents and record the work of the lesson in the history. In the VS Code terminal, in the tool folder `linereach`, first `git status` and `git diff`, then:
+
+```
+git add linereach_core.py tests/test_core.py docs/ASSUMPTIONS.md docs/DATA.md
+git commit -m "Road speeds read from the settings file; road_speed rule and two tests"
+git push
+```
+
+The fire stations table and the roads script lie in the workspace `linereach_lena`, not in the tool folder, so they are not part of this commit.
+
 ## Did you know
 
 Asturias has not always had fifteen round-the-clock stations. On 1 March 2013 seven stations moved to round-the-clock duty: Pravia, Barres (Castropol), Tineo, Grado, Proaza, Villaviciosa and Piloña; after that, 15 of the 19 stations were staffed round the clock [12]. Among those seven is Proaza, one of the three stations that count for Lena today. Our table, gathered from the stations' pages in December 2026, gives the same 15 and 4 [1]. For travel time this means that at night, around the four day-duty stations, the nearest station is a different one, and the time to the houses there is longer.
@@ -994,7 +1046,7 @@ Asturias has not always had fifteen round-the-clock stations. On 1 March 2013 se
 
 **An honest "we don't know".** `unknown` in the hours of Oviedo is better than the guess `24 h`. A guess would hide in the calculation, while the code will see `unknown` and cannot quietly count it.
 
-**The place for a decision is the data, not the code.** Which service is responsible for the municipality is recorded as a value in the table, not as the word "SEPA" in the code. For another region the table changes, and the code stays the same.
+**The place for a decision is the data and the settings, not the code of the calculation.** The table holds the service of each station, and which service is responsible for the municipality is one settings line, `service = "SEPA"`. For another region the table and that line change, and the calculation stays the same.
 
 **Test a rule on its own small dictionary.** In `test_road_speed` the speeds are written in the test itself. This way the test checks the rule, not the settings file, and will not fail if someone changes a speed in the file.
 
@@ -1006,17 +1058,15 @@ Asturias has not always had fifteen round-the-clock stations. On 1 March 2013 se
 | file URL, `Path.as_uri()` | the address of a file in the form `file:///…`, like an address in a browser |
 | `QgsGeometry.fromPointXY(point)` | a geometry made from a point: a geometry has `distance` and other measurements |
 | `QgsPointXY(x, y)` | a point made of two numbers: X, then Y; for degrees, longitude, then latitude |
-| set, `{… for …}` | a collection of values in which each occurs once |
-| `", ".join(texts)` | glue texts into one, putting `", "` between them |
 | responsible service | the service responsible for the municipality; only its stations go into the calculation |
 | 20 km margin | stations and roads are taken with this margin around the municipality |
 | `read_speeds` | a core function: reads and checks the speeds file, class → km/h |
 | `road_speed` | a core function: the speed of a segment is the smaller of the speed of the class and the numeric `maxspeed` sign |
 | tag `maxspeed` | a speed limit sign on a road in OpenStreetMap, in km/h or a text value |
-| tag `oneway` | one-way traffic in OpenStreetMap: `yes`, `-1`, `no`, `reversible` |
+| tag `oneway` | one-way traffic in OpenStreetMap: `yes`, `-1`, `no`, `reversible`; on motorways and roundabouts it is implied even without the tag |
 | `text.isdigit()` | `True` if all the characters of the text are digits |
 | `hasattr(object, "name")` | whether an object has such a name |
-| `max(…, key=…)`, `lambda` | the largest element by the value that a small function without a name calculates |
+| `max(…, key=…)` | the largest element by the value that the function in `key` calculates |
 
 ## If something goes wrong
 
@@ -1036,7 +1086,7 @@ Asturias has not always had fifteen round-the-clock stations. On 1 March 2013 se
 
 **Another region.** We gather a fire stations table for that territory with the same columns, in VS Code, in the same way: the list of stations and the hours from the service's site, the point by a search on openstreetmap.org, a source in each row. If a station is not in OpenStreetMap, we take the point of the village and write `village`. We compare at least one point with an independent source, as we did for Gijón.
 
-**Another service.** If the municipality is covered by another service, we select the stations by its value in the column `service`. We count which stations lie within 20 km, and which between 20 and 30 km.
+**Another service.** If the municipality is covered by another service, we put its name into the variable `service`: the stations are then selected by that value in the column `service`. We count which stations lie within 20 km, and which between 20 and 30 km.
 
 **Other speeds.** If the traffic rules are different, we change the speeds and sources in the speeds file and run the tests: `test_speeds_file` checks the number of lines and the speed of `residential`, so we adjust it to the new file.
 
@@ -1065,19 +1115,67 @@ Two places for one rule will one day diverge: someone fixes the file, forgets th
 1. How many road segments of class `track` are in the roads layer, and how many minutes do they have together?
 
 :::{dropdown} Answer
-In the console: `len([road for road in roads.getFeatures() if road["highway"] == "track"])` and `round(sum(road["minutes"] for road in roads.getFeatures() if road["highway"] == "track"), 1)`. The answers: 4170 segments and 4384.8 minutes. We check by hand: the length of the class is 2189.0 km, which at 30 km/h is 2189.0 / 30 × 60 = 4378 minutes. The layer has 6.8 minutes more: on some unpaved roads the `maxspeed` sign is stricter than 30, and the speed there is lower. The sum cannot be less than 4378: the rule `road_speed` only ever lowers the speed.
+```python
+len([road for road in roads.getFeatures() if road["highway"] == "track"])
+```
+
+```
+4170
+```
+
+```python
+round(sum(road["minutes"] for road in roads.getFeatures() if road["highway"] == "track"), 1)
+```
+
+```
+4384.8
+```
+
+4170 segments and 4384.8 minutes. We check by hand: the length of the class is 2189.0 km, which at 30 km/h is 2189.0 / 30 × 60 = 4378 minutes. The layer has 6.8 minutes more: on some unpaved roads the `maxspeed` sign is stricter than 30, and the speed there is lower. The sum cannot be less than 4378: the rule `road_speed` only ever lowers the speed.
 :::
 
-2. Which distance band will a building exactly 50.0 m from a line fall into? Answer by the rule and check with the core function.
+2. An unpaved `track` road 3 km long has a sign of `20`. What speed will `road_speed` take, and how many minutes will the segment take? Answer by the rule and check with the core functions.
 
 :::{dropdown} Answer
-The lower limit belongs to the band: 50.0 m is the start of the fourth band. In the console: `core.band_for_distance(50.0, core.read_bands(tool_folder / "config" / "distance_bands.csv"))` → `4`.
+The limit for the class `track` is 30 km/h, and the sign of 20 is stricter: we take 20 km/h. The time: 3 km / 20 km/h × 60 = 9 minutes. Without the sign it would be 3 / 30 × 60 = 6 minutes.
+
+```python
+core.road_speed("track", "20", speeds)
+```
+
+```
+20.0
+```
+
+```python
+core.segment_minutes(3.0, core.road_speed("track", "20", speeds))
+```
+
+```
+9.0
+```
+
+If the console answers `NameError`, it does not remember `core` or `speeds`: repeat the console entries of the third building block, from `tool_folder = …` to `speeds = …`.
 :::
 
-3. What voltage class does the OpenStreetMap tag `"20000;45000"` have? First by the rule, then with the core function.
+3. At night only a station staffed round the clock goes out. How many SEPA stations can go out at night? First work it out from the answers of the lesson, then check with code on the fire stations layer.
 
 :::{dropdown} Answer
-Two circuits, 20 and 45 kV; we take the larger, 45 kV, which is below 100 kV: class `"01"`. In the console: `core.class_of_tag("20000;45000")` → `'01'`.
+SEPA has 19 stations, and four of them are staffed only by day and evening: Caso, Grandas de Salime, Ibias and Somiedo. That leaves 19 − 4 = 15.
+
+```python
+stations = project.mapLayersByName("fire_stations")[0]
+```
+
+```python
+sum(1 for station in stations.getFeatures() if station["service"] == "SEPA" and station["hours"] == "24 h")
+```
+
+```
+15
+```
+
+The same 15. The Oviedo station, with its `unknown`, would not get into this count even without the service condition: `unknown` is not `24 h`.
 :::
 
 ## Notes and sources
@@ -1085,15 +1183,16 @@ Two circuits, 20 and 45 kV; we take the larger, 45 kV, which is below 100 kV: cl
 1. 112 Asturias, SEPA fire stations: the list and the pages of the 19 stations, duty hours ("Su horario de atención es…"); accessed 13.12.2026. <https://www.112asturias.es/parques-bomberos>
 2. TED, notice 585083-2021: Servicio de limpieza de las instalaciones de la Zona Occidente: the addresses of the stations of Valdés, Castropol, Grandas de Salime, Cangas del Narcea, Tineo, Somiedo, Ibias and others. <https://ted.europa.eu/en/notice/585083-2021/pdf>
 3. OpenStreetMap, Geofabrik extract for Asturias `asturias-latest.osm.pbf`, data up to 13.12.2026 (© OpenStreetMap contributors, ODbL). <https://download.geofabrik.de/europe/spain/asturias.html>
-4. LineReach, tool description `docs/SPEC.md`, section 3 (input data, 20 km margin), and assumptions `docs/ASSUMPTIONS.md`, A6 (responsible service, recalculation with 30 km) and A7 (speeds are limits for lorries, RGC, articles 48 and 50). <https://github.com/ElviraGD-lab/linereach>
+4. LineReach, specification `docs/SPEC.md`, version 0.8, section 3 (input data, 20 km margin), and assumptions `docs/ASSUMPTIONS.md`, version 0.8, A6 (responsible service, recalculation with 30 km) and A7 (speeds are limits for lorries, RGC, articles 48 and 50). <https://github.com/ElviraGD-lab/linereach>
 5. PyQGIS Developer Cookbook, Loading Layers: a layer from a text table, the provider `delimitedtext`, the address `file://…` with the settings `delimiter`, `xField`, `yField`; we checked the setting `crs` by running it. <https://docs.qgis.org/latest/en/docs/pyqgis_developer_cookbook/loadlayer.html>
 6. Python 3.12, module `pathlib`: `Path.as_uri()`. <https://docs.python.org/3.12/library/pathlib.html>
 7. Área de Bomberos del SEPA, "La organización en la lucha contra los incendios forestales en Asturias", Revista Foresta, 2018, no. 71, p. 32: the consortium of the Principado and 76 municipalities, all except Oviedo and Gijón, which have their own services. <https://www.forestales.net/revistas/articulos/287/completo/la_organizacion_en_la_lucha_contra_los_incendios_f.pdf>
 8. elDiario.es, 13.04.2023, "Los Bomberos de Asturias retoman sus protestas…": Bomberos de Asturias cover 76 municipalities; Oviedo and Gijón have their own services. <https://www.eldiario.es/1_9a5cf4>
 9. OpenStreetMap Wiki, Key:maxspeed: the value in km/h by default, text values such as `ES:urban` and `none`. <https://wiki.openstreetmap.org/wiki/Key:maxspeed>
 10. Python 3.12, type `str`: `str.isdigit()`, `str.strip()`. <https://docs.python.org/3.12/library/stdtypes.html#str.isdigit>
-11. OpenStreetMap Wiki, Key:oneway: the values `yes`, `no`, `-1` (against the direction of the line), `reversible`. <https://wiki.openstreetmap.org/wiki/Key:oneway>
+11. OpenStreetMap Wiki, Key:oneway: the values `yes`, `no`, `-1` (against the direction of the line), `reversible`; for `highway=motorway` and `junction=roundabout` one-way traffic is implied by definition, and the tag is optional. <https://wiki.openstreetmap.org/wiki/Key:oneway>
 12. Asturias Mundial, 28.02.2013, "Quince parques de bomberos de Asturias amplían la guardia a 24 horas": from Friday 1 March seven stations move to round-the-clock duty, making 15 of the 19 round-the-clock. <https://www.asturiasmundial.com/noticia/39387/quince-parques-bomberos-asturias-amplian-guardia-24-horas/>
 13. Ayuntamiento de Gijón, Directorio, "Bomberos": "Abierto 24 horas", Ctra. Carbonera (As-246), 96, coordinates 43.515687, -5.679437; accessed 26.12.2026. <https://www.gijon.es/es/directorio/parque-de-bomberos>
 14. Ayuntamiento de Oviedo, "Bomberos": Edificio de Seguridad Ciudadana, C/ Camino de Rubín, 39; no duty hours on the page; accessed 26.12.2026. <https://www.oviedo.es/vive/seguridad-ciudadana/bomberos>
-15. The answers were obtained by us on 26.12.2026: the console and the scripts in QGIS 4.4.0 (macOS); the tests with Python 3.12.11 from QGIS 4.4.0 in the VS Code terminal; the search on openstreetmap.org on 26.12.2026.
+15. The answers were obtained by us on 26.12.2026: the console and the scripts in QGIS 4.4.0 (macOS); the tests with Python 3.12.11 from QGIS 4.4.0 in the VS Code terminal; the search on openstreetmap.org on 26.12.2026. The cells added later were run in the same place on 27.12.2026.
+16. Real Decreto 1428/2003, Reglamento General de Circulación, consolidated text: articles 48 (speed limits outside built-up areas, 48.1.a and 48.1.f) and 50 (urban streets and travesías). BOE-A-2003-23514. <https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514> (accessed 06.12.2026).

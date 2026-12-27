@@ -55,7 +55,7 @@ In Spain's open data we will meet three kinds of conditions. We take them one by
 
 **In short:** we can do anything, but with attribution exactly by the owner's formula.
 
-CC BY 4.0 is the Creative Commons "attribution" licence. This is how IGN and CNIG hand out their data: the BTN database, the PNOA orthophoto, boundaries. The basis is Orden FOM/2807/2015. Its article 4 says that the digital geographic products of the IGN may be used freely and at no cost, provided that the origin and the owner of the data are stated as the licence requires [4][5].
+CC BY 4.0 is the Creative Commons "attribution" licence. This is how IGN and CNIG (the Centro Nacional de Información Geográfica, the centre that distributes the data of the IGN) hand out their data: the BTN database, the PNOA orthophoto, boundaries. The basis is Orden FOM/2807/2015. Its article 4 says that the digital geographic products of the IGN may be used freely and at no cost, provided that the origin and the owner of the data are stated as the licence requires [4][5].
 
 The IGN attribution is not written in our own words. The licence gives a formula: the product identifier, the date, `CC-BY 4.0` and the producer. An example from the licence itself:
 
@@ -75,7 +75,7 @@ And if we have made something from the data rather than showing it as it is, "Ob
 Obra derivada de BTN <date> CC-BY 4.0 ign.es
 ```
 
-A service has its own detail. The PNOA orthophoto we will not download but view through an IGN map service. For a service the licence says to take the formula from the service's own description [4]. For the PNOA orthophoto service it reads `CC BY 4.0 scne.es` [8].
+Services have a detail of their own. The PNOA orthophoto we will not download but view through an IGN map service. Such a service sends, on request, a ready-made picture of the map of the place asked for; the standard it works by is called WMS (Web Map Service). For a service the licence says to take the formula from the service's own description [4]. For the PNOA orthophoto service it reads `CC BY 4.0 scne.es` [8].
 
 The same licence, CC BY 4.0, is used by IDEAS, the spatial data infrastructure of the Principado de Asturias. From there we will take the municipality boundary and the parishes. The IDEAS terms ask us to cite the Administración del Principado de Asturias as the source of the data in these words: "Origen de los datos: Administración del Principado de Asturias", with a link to its official website, and to state the date of the last update of the data [6]. There is no ready formula with the product name there, as the IGN has. So we write the words of IDEAS exactly, and add the licence, the name of the service and the year ourselves:
 
@@ -123,7 +123,7 @@ A question arises at once: how will another person repeat the calculation if the
 
 ## Our own data and data sent to us
 
-That leaves data that are not openly available. We will put together the table of fire stations with their working hours ourselves. These are our own data, and we will choose a licence for them when we publish them. There are also data that a service sends on request. Their conditions are then written in the service's reply, and they are carried over into the register word for word. Such files themselves never go into the tool folder.
+That leaves data that are not openly available. We will put together the table of fire stations with their working hours ourselves. These are our own data, and we will choose a licence for them when we publish them. There are also data that an agency sends on request. Their conditions are then written in the agency's reply, and they are carried over into the register word for word. Such files themselves never go into the tool folder.
 
 ## The two halves of the register
 
@@ -150,6 +150,8 @@ We will need one new Markdown convention, the link. The text of the link is writ
 
 In the preview the word OpenStreetMap remains, and it can be followed to the page of conditions [9].
 
+The table of sources has two names we have not met yet. Geofabrik is a German company that every day packs the OpenStreetMap data into ready-made files by region; such a file is called an extract. The CNIG Download Centre is the Centro de Descargas, the CNIG website from which the IGN files are downloaded.
+
 Now the register itself:
 
 ```markdown
@@ -164,7 +166,7 @@ Version 0.1, <date>. Every source the tool reads: what it is, where it is offere
 | D1 | IDEAS, Principado de Asturias: Unidades Administrativas | municipality boundary; parishes as sub-areas | IDEAS map services | CC BY 4.0 |
 | D2 | OpenStreetMap | overhead power lines (`power=line`, `power=minor_line`); roads (`highway=*`) | regional extract, Geofabrik | ODbL 1.0 |
 | D3 | BTN, IGN | power lines, entity 0710L | CNIG Download Centre | CC BY 4.0 |
-| D4 | Dirección General del Catastro, INSPIRE Buildings | buildings: current use, number of dwellings | INSPIRE download service, by province | Cadastre INSPIRE licence 1.0, July 2016 |
+| D4 | Dirección General del Catastro, INSPIRE Buildings | buildings: current use, number of dwellings | INSPIRE download service, by territorial office of the cadastre | Cadastre INSPIRE licence 1.0, July 2016 |
 | D5 | PNOA orthophoto, IGN | background for the distance check | IGN map service (WMS) | CC BY 4.0 |
 | D6 | Fire stations | stations and their operating hours | our own table | ours |
 
@@ -172,7 +174,7 @@ Version 0.1, <date>. Every source the tool reads: what it is, where it is offere
 
 Copied exactly; `<date>` and `<year>` are filled in from the downloaded data.
 
-- D1: `Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, <year>)`, linked to [asturias.es](https://www.asturias.es/); for the municipal boundaries we add `límites municipales: Instituto Geográfico Nacional (IGN)`, the holder named in the description of that layer
+- D1: `Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, <year>)`, linked to [asturias.es](https://www.asturias.es/); the service states no date of last update, so `<year>` is the year in which the data were taken; for the municipal boundaries we add `límites municipales: Instituto Geográfico Nacional (IGN)`, the holder named in the description of that layer
 - D2: `© OpenStreetMap contributors`, linked to [openstreetmap.org/copyright](https://www.openstreetmap.org/copyright)
 - D3: the data as it is: `BTN <date> CC-BY 4.0 ign.es`; our results: `Obra derivada de BTN <date> CC-BY 4.0 ign.es`
 - D4: not required by the licence; we write `Derived from Dirección General del Catastro, INSPIRE Buildings, <date>`
@@ -197,7 +199,7 @@ Copied exactly; `<date>` and `<year>` are filled in from the downloaded data.
 | D6 | not yet | | | |
 ```
 
-In place of `<date>` in the version line we write today's date, for example `2026-12-06`. The other `<date>` and `<year>` we leave as they are: the date of the data will replace them when we learn it.
+In place of `<date>` in the version line we write today's date, for example `2026-12-06`. The other `<date>` and `<year>` we leave as they are. The date of the data will replace `<date>` when we learn it, and the year in which we take the data will replace the `<year>` of source D1: that service gives no date of update.
 
 ## Checking the result
 
@@ -276,7 +278,7 @@ IGN data have not always been open. The present arrangement was set by Orden FOM
 
 ## Your data
 
-We go through the register with our own territory in mind. In another region, the boundary and the parts of the municipality will come from that region's spatial data infrastructure. Each such service has its own page of conditions and its own attribution formula. We find it and copy it into D1. If the municipality is in País Vasco or Navarra, the buildings will come not from the general cadastre but from the cadastral service of that territory. Then we write D4 again, under its licence. And one honest remark: we are engineers, not lawyers. For the book and an open report the register is enough. If the tool is going to work for a company, the conditions are worth showing to a lawyer once.
+Go through the register with your own territory in mind. In another region, the boundary and the parts of the municipality will come from that region's spatial data infrastructure. Each such service has its own page of conditions and its own attribution formula. Find it and copy it into D1. If the municipality is in País Vasco or Navarra, the buildings will come not from the general cadastre but from the cadastral service of that territory. Then write D4 again, under its licence. And one honest remark: we are engineers, not lawyers. For the book and an open report the register is enough. If the tool is going to work for a company, the conditions are worth showing to a lawyer once.
 
 ## Three questions to think about
 
@@ -316,10 +318,22 @@ Derived from Dirección General del Catastro, INSPIRE Buildings, <date>
 The cadastre is not visible in the figure, but the number of dwellings was taken from it, so we name the source. At the same time we never call the figure "información catastral".
 :::
 
-2. A building on the BTN map stands 4 metres from a line, and the line may be up to 5 metres off its real place. Which bands can the building really be in?
+2. Suppose we downloaded the BTN file on 10 January 2027, and the download page says it is the release of 26 June 2026. Fill in the D3 row of the "Downloads" table for this case and write the attribution that would go under a map with our results. Do not change your own `DATA.md` yet: we will fill in the real row on the day of download.
 
 :::{dropdown} Answer
-The real distance lies between 4 − 5 and 4 + 5 metres. There is no negative distance: it means the building may stand right under the line, at zero. So the distance is from 0 to 9 metres, and the building is in the first band, from 0 to 10 metres, in any case. That is what the first band was made twice as wide as the maximum BTN error for.
+The date of the data is 26 June 2026; the date of download is 10 January 2027:
+
+```markdown
+| D3 | BTN file from the CNIG Download Centre | release of 26 June 2026 | 2027-01-10 | |
+```
+
+The IGN attribution takes the date of the data, not the date of download. In the licence's example the date is written as a year, so we too write the year of the data. The results are derived work, so "Obra derivada de" goes in front:
+
+```
+Obra derivada de BTN 2026 CC-BY 4.0 ign.es
+```
+
+The file was downloaded in 2027, but the attribution says 2026: the attribution speaks about the data, not about the day we took them.
 :::
 
 3. This piece of the register has two markup errors. Find and fix them.

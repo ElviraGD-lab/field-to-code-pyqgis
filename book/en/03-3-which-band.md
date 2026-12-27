@@ -10,7 +10,7 @@ The `scripts` folder of the workspace `linereach_lena` holds `linereach_core.py`
 
 The file is divided into the steps "Take the data", "Calculate", "Check the result".
 
-The main question of the tool has not been touched yet: how far a building is from the line. We sort buildings not by the safety strip from the regulation but into distance bands. The band boundaries are in the bands file: the LineReach bands file `config/distance_bands.csv` in the tool folder `linereach`. The rule is: the lower boundary belongs to the band, the upper one does not.
+The main question of the tool has not been touched yet: how far a building is from the line. We sort buildings not by the safety strip from the regulation but into distance bands. The band boundaries are in the bands file, `config/distance_bands.csv` in the tool folder `linereach`. The rule is: the lower boundary belongs to the band, the upper one does not.
 
 ## What we want to know
 
@@ -326,7 +326,7 @@ The main rule of the if statement: **Python goes from top to bottom, carries out
 
 This short if statement, by the way, also works. It relies on the order of the questions: only buildings that are already not less than 10 reach `elif distance_m < 25.0`. But in the tool we write each band with its full rule, the lower and the upper boundary, as in the bands file. Then every line of code can be checked against a line of the file, and the rule does not depend on the order in which the questions stand.
 
-About the console: typing an if statement in the console is awkward. After a line with a colon the console waits for the continuation (`...` appears at the start of the line), and to finish, we have to press Enter on an empty line. So we write if statements in a file, in the editor.
+About the console: typing an if statement in the console is awkward. After a line with a colon the console waits for the continuation (`...` appears at the start of the line), and to finish, we have to press **Enter** on an empty line. So we write if statements in a file, in the editor.
 
 ## Into the file
 
@@ -387,7 +387,7 @@ We go through the lines that do not read at once.
 - The fifth band has no upper boundary, so there is one question: "not less than 100?"
 - With our boundaries, `else` will never fire: any non-negative distance falls into some band. It is there in case someone leaves a gap between the boundaries in the bands file. Then the code will not stay silent but will say so.
 
-A fair question may arise here: why ask the fifth band "not less than 100?" at all, if only buildings further than 100 metres reach this line? Why not write it shorter, `else: band = 5`?
+A fair question may arise here: why ask the fifth band "not less than 100?" at all, if only buildings at 100 metres or further reach this line? Why not write it shorter, `else: band = 5`?
 
 **In short:** with correct settings the answers would be the same, and the question is there in case of a typo in the settings.
 
@@ -501,7 +501,7 @@ print(f"voltage tag {voltage_tag} -> {voltage_kv} kV")
 print(f"distance {distance_m} m -> band {band}")
 ```
 
-We save it (**Cmd+S** on macOS, **Ctrl+S** on Windows and Linux; on those systems from the documentation, we have not tested it) and run it with the **Run Script** button:
+We save it (**Cmd+S** on macOS, **Ctrl+S** on Windows and Linux; for those two systems this is from the documentation: we have not tested it) and run it with the **Run Script** button:
 
 ```
 5.0
@@ -516,7 +516,7 @@ distance 25.0 m -> band 3
 
 ## Checking the result a second way
 
-One correct answer proves nothing yet. Errors in code like this live at the boundaries: a `<` mixed up with `<=` shows only for a building exactly on a mark. So we check the trickiest distances: either side of each mark, the mark itself, a building far away and a negative number. First we find the answer by hand by the rule "the lower boundary belongs, the upper one does not", then we change the value of `distance_m` in the file, run it and compare the last line:
+One correct answer proves nothing yet. Errors in code like this live at the boundaries: a `<` mixed up with `<=` shows only for a building exactly on a mark. So we check the trickiest distances: the marks at 10, 25 and 100 metres themselves, values just below the marks at 25 and 100 and, with them, a building inside the first band, a building far away and a negative number. First we find the answer by hand by the rule "the lower boundary belongs, the upper one does not", then we change the value of `distance_m` in the file, run it and compare the last line:
 
 | `distance_m` | By hand | The code prints |
 |---|---|---|
@@ -649,7 +649,7 @@ That is: the name `band` is not defined. So the answer "not yet" is written befo
 
 ## Your data
 
-We take a building in our own municipality and measure in QGIS the distance from its wall to the nearest conductor of the line. The **Measure Line** tool does this; the easiest way to find it is through the search bar at the bottom left, by typing its name. We put the measured distance into `distance_m` and run the file. The bands are the same for any place: they are written in the tool's settings, not tied to Lena. We try to find a building that stands close to the 10 or 25 metre mark and think about how sure we can be of its band, given that the map is accurate to a few metres.
+Take a building in your municipality with a power line passing close to it and estimate the distance from its wall to the line. Our QGIS project has no layers yet, so for now a map in the browser is enough: open <https://www.openstreetmap.org>, find the building and the line, and judge the distance against the scale bar in the bottom left corner of the map. Exact measurement in QGIS will come later, when the project has layers. Put the distance into `distance_m` and run the file. The bands are the same for any place: they are written in the tool's settings, not tied to Lena. Try to find a building that stands close to the 10 or 25 metre mark and think about how sure you can be of its band when the distance is known only to within a few metres.
 
 ## Three questions to think about
 
@@ -659,7 +659,7 @@ We take a building in our own municipality and measure in QGIS the distance from
 By the half-open interval rule, the lower boundary belongs to the band and the upper one does not. 25 metres is the upper boundary of the second band (10–25), so it does not belong to the second. And it is the lower boundary of the third (25–50), so it belongs to the third. In code: `10.0 <= 25.0 < 25.0` gives `False`, `25.0 <= 25.0 < 50.0` gives `True`. This way every building falls into exactly one band.
 :::
 
-2. Only buildings further than 100 metres reach the question of the fifth band. Why, then, does the code have `elif band5_from_m <= distance_m:` and not simply `else: band = 5`?
+2. Only buildings at 100 metres or further reach the question of the fifth band. Why, then, does the code have `elif band5_from_m <= distance_m:` and not simply `else: band = 5`?
 
 :::{dropdown} Answer
 In case of a typo in the settings. If there is a gap between the boundaries, for example the fourth band ends at 90 metres by mistake, a building at 95 metres fits none of the questions and falls into `else`, which prints "check the band boundaries". With `else: band = 5` this building would silently have got the fifth band, "beyond 100 m", and nobody would have noticed the error.
@@ -678,6 +678,9 @@ In case of a typo in the settings. If there is a gap between the boundaries, for
 :::{dropdown} Answer
 ```python
 band = 2
+```
+
+```python
 band is not None and band <= 2
 ```
 
@@ -687,6 +690,9 @@ True
 
 ```python
 band = 3
+```
+
+```python
 band is not None and band <= 2
 ```
 
@@ -696,6 +702,9 @@ False
 
 ```python
 band = None
+```
+
+```python
 band is not None and band <= 2
 ```
 
@@ -711,8 +720,17 @@ In the file it is one line, `near_line = band is not None and band <= 2`. The ch
 :::{dropdown} Answer
 ```python
 voltage_tag = "220000"
+```
+
+```python
 voltage_parts = voltage_tag.split(";")
+```
+
+```python
 voltage_kv = int(voltage_parts[0]) / 1000
+```
+
+```python
 print(f"voltage tag {voltage_tag} -> {voltage_kv} kV")
 ```
 
@@ -728,9 +746,21 @@ There is no semicolon, so the list has one piece, and `[0]` takes it. The tag is
 :::{dropdown} Answer
 ```python
 d_add = 3.3
+```
+
+```python
 strip_min = 5.0
+```
+
+```python
 d_el_132kv = 1.20  # 132 kV line: Us = 145 kV
+```
+
+```python
 strip_132kv = max(d_add + d_el_132kv, strip_min)
+```
+
+```python
 print(strip_132kv)
 ```
 

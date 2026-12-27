@@ -9,13 +9,13 @@ En la carpeta `scripts` de la carpeta de trabajo `linereach_lena` está `linerea
 - convierte la etiqueta `voltage` de OpenStreetMap, el texto `"30000;12000"`, en 30,0 kV;
 - coloca un edificio en su intervalo de distancia.
 
-Los intervalos son cinco: 0–10, 10–25, 25–50, 50–100 metros y más de 100 [1]. El límite inferior entra en el intervalo y el superior no [2]. Para eso, el archivo tiene una bifurcación `if` / `elif` / `else`, y para `distance_m = 25.0` imprime `distance 25.0 m -> band 3`.
+Los intervalos son cinco: 0–10, 10–25, 25–50, 50–100 metros y de 100 metros en adelante [1]. El límite inferior entra en el intervalo y el superior no [2]. Para eso, el archivo tiene una bifurcación `if` / `elif` / `else`, y para `distance_m = 25.0` imprime `distance 25.0 m -> band 3`.
 
-Pero en el archivo hay una sola distancia. Para comprobar ocho edificios en los límites de los intervalos tuvimos que cambiar el número ocho veces y ejecutar el archivo de nuevo cada vez.
+Pero en el archivo hay una sola distancia. Para comprobar ocho distancias, siete normales y una negativa, −3,0, tuvimos que cambiar el número ocho veces y ejecutar el archivo de nuevo cada vez.
 
 ## Qué queremos saber
 
-En el cálculo de verdad los edificios no serán siete, sino tantos como edificios residenciales haya en el municipio, y la herramienta tiene que repartir cada uno en su intervalo. Por tanto, hace falta saber hacer dos cosas. La primera, guardar todas las distancias juntas, con un solo nombre. La segunda, decirle a Python una sola vez: «haz con cada una lo mismo que con una». Y al final, sacar un total: cuántos edificios han quedado a menos de 25 metros, es decir, en el primer y el segundo intervalo.
+En el cálculo de verdad los edificios no serán siete, como las distancias de prueba de la lista de hoy, sino tantos como edificios residenciales haya en el municipio, y la herramienta tiene que repartir cada uno en su intervalo. Por tanto, hace falta saber hacer dos cosas. La primera, guardar todas las distancias juntas, con un solo nombre. La segunda, decirle a Python una sola vez: «haz con cada una lo mismo que con una». Y al final, sacar un total: cuántos edificios han quedado a menos de 25 metros, es decir, en el primer y el segundo intervalo.
 
 El código nuevo vuelve a pertenecer al núcleo: entra una lista de números y sale una lista de intervalos y un número, el total. No hace falta mapa. Los pasos:
 
@@ -153,18 +153,28 @@ for distance_m in distances_m:
     print(distance_m)
 ```
 
-En la consola, el bucle se teclea en dos líneas. Después de la primera, la de los dos puntos, la consola muestra `...` y espera la continuación. La segunda línea la tecleamos con una sangría de cuatro espacios, y después pulsamos Enter una vez más en una línea vacía: así la consola entiende que el bucle ha terminado y lo ejecuta.
+En la consola, el bucle se teclea en dos líneas. Después de la primera, la de los dos puntos, la consola muestra `...` y espera la continuación. La segunda línea la tecleamos con una sangría de cuatro espacios, y después pulsamos **Enter** una vez más, en una línea vacía: así la consola entiende que el bucle ha terminado y lo ejecuta:
+
+```
+4.2
+10.0
+24.9
+25.0
+99.99
+100.0
+250.0
+```
 
 Se lee como en inglés: «para cada `distance_m` en `distances_m`». Lo vemos palabra por palabra:
 
 - **`for`** abre el bucle.
-- **`distance_m`** es el nombre con el que Python irá guardando el valor de turno. Es un nombre corriente; lo inventamos nosotros. A un nombre así se le llama variable del bucle. El singular indica que con él hay una sola distancia cada vez.
+- **`distance_m`** es el nombre con el que Python irá guardando el valor de turno. Es un nombre corriente; lo inventamos nosotros. A un nombre así se le llama variable del bucle. El singular indica que guarda una sola distancia cada vez.
 - **`in distances_m`**: lo que recorremos, nuestra lista.
 - **los dos puntos y el bloque con sangría**: qué hacer con cada valor. La sangría y los dos puntos funcionan igual que en la bifurcación: el bloque son las líneas con una sangría de cuatro espacios bajo la línea con dos puntos.
 
 Esto es lo que hace Python, paso a paso:
 
-| Pasada | Qué hace Python | Qué hay con el nombre `distance_m` | Qué se imprime |
+| Pasada | Qué hace Python | Qué queda guardado en `distance_m` | Qué se imprime |
 |---|---|---|---|
 | 1 | toma el elemento `[0]` | `4.2` | `4.2` |
 | 2 | toma el elemento `[1]` | `10.0` | `10.0` |
@@ -173,7 +183,7 @@ Esto es lo que hace Python, paso a paso:
 | 7 | toma el elemento `[6]` | `250.0` | `250.0` |
 | — | no hay más elementos, el bucle ha terminado | queda `250.0` | pasa a las líneas que siguen al bucle |
 
-En cada pasada, Python vuelve a guardar con `distance_m` el valor siguiente y ejecuta el bloque entero. El bloque está escrito una vez, pero se ejecuta siete, una por elemento. Después del bucle, con `distance_m` queda el último valor. Conviene recordarlo: de ahí sale un error silencioso, que se analiza en el apartado «Si algo falla».
+En cada pasada, Python vuelve a guardar en `distance_m` el valor siguiente y ejecuta el bloque entero. El bloque está escrito una vez, pero se ejecuta siete, una por elemento. Después del bucle, en `distance_m` queda el último valor. Conviene recordarlo: de ahí sale un error silencioso, que se analiza en el apartado «Si algo falla».
 
 Cuántas veces se repite el bucle no lo hemos escrito en ningún sitio: tantas como elementos tenga la lista. Que en la lista haya siete distancias o siete mil, el código es el mismo.
 
@@ -199,7 +209,7 @@ near_count
 1
 ```
 
-La línea `near_count = near_count + 1` sería un disparate en matemáticas, pero en Python es natural. Recordemos la regla: Python primero reduce la parte derecha a un solo valor (toma lo que hay con `near_count` y le suma 1) y después guarda el resultado con el nombre de la izquierda. El valor antiguo se sustituye por el nuevo, uno mayor. Esta línea tiene una forma corta que se encuentra en cualquier código:
+La línea `near_count = near_count + 1` sería un disparate en matemáticas, pero en Python es natural. Recordemos la regla: Python primero reduce la parte derecha a un solo valor (toma el valor guardado en `near_count` y le suma 1) y después guarda el resultado con el nombre de la izquierda. El valor antiguo se sustituye por el nuevo, uno mayor. Esta línea tiene una forma corta que se encuentra en cualquier código:
 
 ```python
 near_count += 1
@@ -213,7 +223,7 @@ near_count
 2
 ```
 
-`+=` significa «suma a lo que hay con este nombre». Hace lo mismo; en el archivo dejaremos la forma completa, que se entiende mejor.
+`+=` significa «suma al valor guardado con este nombre». Hace lo mismo; en el archivo dejaremos la forma completa, que se entiende mejor.
 
 **El colector: una lista que crece.** Necesitamos el intervalo de cada edificio, en el mismo orden que las distancias. Creamos antes del bucle una lista vacía y, dentro, añadimos al final la respuesta de turno. Lo hace el método `append` («añadir al final»):
 
@@ -261,11 +271,11 @@ bands
 [1, 2, 3]
 ```
 
-El tres se ha añadido a la lista `bands`, y con `result` ha quedado «nada». Por eso `append` se escribe en una línea aparte, no después del signo `=`. Una lista se puede cambiar en su sitio y un texto no, y eso es una diferencia entre tipos, no una casualidad [3].
+El tres se ha añadido a la lista `bands`, y en `result` ha quedado «nada». Por eso `append` se escribe en una línea aparte, no después del signo `=`. Una lista se puede cambiar en su sitio y un texto no, y eso es una diferencia entre tipos, no una casualidad [3].
 
 ## Pieza 4. Una bifurcación dentro de un bucle
 
-Ahora juntamos todo. La bifurcación que coloca una distancia en su intervalo ya la tenemos. Para que funcione con cada distancia, la ponemos **dentro** del bucle: la desplazamos cuatro espacios a la derecha, al bloque de `for`. Dentro de la bifurcación están sus propios bloques, con cuatro espacios más. Quedan dos niveles:
+Ahora juntamos todo. La bifurcación que coloca una distancia en su intervalo ya la tenemos. Para que funcione con cada distancia, la ponemos **dentro** del bucle: la desplazamos cuatro espacios a la derecha, al bloque de `for`. Dentro de la bifurcación están sus propios bloques, con cuatro espacios más. Quedan dos niveles. En la consola, este bloque se teclea entero, como un solo bucle, y después de la última línea pulsamos **Enter** una vez más, en una línea vacía:
 
 ```python
 for d in [4.2, 25.0]:
@@ -319,9 +329,9 @@ sorted([25.0, 4.2, 250.0, 10.0], reverse=True)
 [250.0, 25.0, 10.0, 4.2]
 ```
 
-`min` es la distancia más cercana, y `max`, la más lejana. `sorted` devuelve una lista nueva en orden ascendente y no toca la original [5]. La escritura `reverse=True` dentro de los paréntesis es un argumento con nombre. Le dice a la función «al revés, en orden descendente». Los argumentos con nombre se escriben cuando la función tiene ajustes opcionales.
+`min` es la distancia más cercana, y `max`, la más lejana. `sorted` devuelve una lista nueva en orden ascendente y no toca la original [5]. La expresión `reverse=True` dentro de los paréntesis es un argumento con nombre. Le dice a la función «al revés, en orden descendente». Los argumentos con nombre se escriben cuando la función tiene ajustes opcionales.
 
-Ahora la forma corta del bucle: la **lista por comprensión** [3]. Es un bucle que reúne una lista nueva, escrito en una sola línea entre corchetes:
+Ahora la forma corta del bucle: la **lista por comprensión** [3]. Es un bucle escrito en una sola línea, entre corchetes, que reúne una lista nueva:
 
 ```python
 [d for d in distances_m if d < 50.0]
@@ -374,7 +384,7 @@ print(f"{len(distances_m)} distances, from {min(distances_m)} m to {max(distance
 
 Una distancia negativa la sigue atrapando también la propia bifurcación, para cada edificio por separado.
 
-**Calculamos.** Antes del bucle creamos el colector y el acumulador. Dentro del bucle está la misma bifurcación que colocaba una distancia, solo que desplazada un nivel a la derecha. Debajo, tres líneas nuevas: imprimir la respuesta de ese edificio, añadir el intervalo al colector y sumar uno al contador si el edificio está cerca.
+**Calculamos.** Antes del bucle creamos el colector y el acumulador. Dentro del bucle está la misma bifurcación que colocaba una distancia, solo que desplazada un nivel a la derecha. Debajo, tres acciones: imprimir la respuesta de ese edificio (esa línea ya existía; ahora está dentro del bucle), añadir el intervalo al colector y sumar uno al contador si el edificio está cerca.
 
 ```python
 bands = []                        # one band per building, in the same order
@@ -431,7 +441,7 @@ A la lista iría `[1, 1]`, y el edificio con la distancia errónea recibiría si
 | 2 | sí | 10–25 m, muy cerca |
 | 3 | no | 25–50 m |
 | 4 | no | 50–100 m |
-| 5 | no | más de 100 m |
+| 5 | no | 100 m o más |
 
 `<=` significa «menor o igual», así que el intervalo 2 también entra. La comprobación `band is not None` va primero por el edificio sin intervalo: Python no puede comparar la «nada» con un número, y la evaluación en cortocircuito no deja llegar a esa comparación.
 
@@ -447,7 +457,7 @@ A la lista iría `[1, 1]`, y el edificio con la distancia errónea recibiría si
 | 5 | `False` |
 | 5 | `False` |
 
-Después, `sum` suma la columna de respuestas: `True` cuenta como 1 y `False` como 0; en total, 3. Es el mismo número que cuenta el contador del bucle, solo que por otro camino, y por eso sirve para comprobar. Dentro de los corchetes, `band` es un nombre propio de la lista por comprensión: va tomando uno a uno los valores de `bands` y fuera de los corchetes no se ve.
+Después, `sum` suma la columna de respuestas: `True` cuenta como 1 y `False` como 0; en total, 3. Es el mismo número que cuenta el contador del bucle, solo que por otro camino, y por eso sirve para comprobar. Dentro de los corchetes, `band` es un nombre interno de la lista por comprensión: va tomando uno a uno los valores de `bands` y fuera de los corchetes no se ve.
 
 Llevamos ahora dos edificios por todo el bucle, línea a línea. Tomamos el tercero y el cuarto, a 24,9 y 25,0 metros. Antes de ellos, en `bands` ya hay `[1, 2]`, y en `near_count`, 2:
 
@@ -554,7 +564,7 @@ print(f"{near_count} of {len(bands)} buildings are closer than 25 m")
 print(f"the same count in one line: {near_count_short}")
 ```
 
-Guardamos (**Cmd+S** en macOS, **Ctrl+S** en Windows y Linux; en estos sistemas, según la documentación, no lo hemos comprobado) y ejecutamos con el botón **Run Script**:
+Guardamos (**Cmd+S** en macOS, **Ctrl+S** en Windows y Linux; para estos dos sistemas, según la documentación: no lo hemos comprobado) y ejecutamos con el botón **Run Script**:
 
 ```
 7 distances, from 4.2 m to 250.0 m
@@ -591,7 +601,7 @@ Hay tres comprobaciones, y cada una atrapa su propio error.
 
 ## Dato curioso
 
-En muchos lenguajes de programación antiguos, el bucle funciona como un contador. El programador crea él mismo un número, fija el paso y la condición de parada y, con ese número, saca cada elemento. La documentación de Python dice claramente que su `for` funciona de otra manera: recorre los propios elementos de una secuencia, una lista o un texto, en el orden en que están [4]. Por eso en nuestro bucle no hay ni un solo índice, y no hay dónde equivocarse en uno, tomando un elemento de más o perdiendo el último. Para procesar datos es muy cómodo: pensamos «para cada edificio», y el código dice lo mismo.
+En muchos lenguajes de programación antiguos, el bucle funciona como un contador. El programador crea él mismo un número, fija el paso y la condición de parada y, con ese número, saca cada elemento. La documentación de Python dice claramente que su `for` funciona de otra manera: recorre los propios elementos de una secuencia, una lista o un texto, en el orden en que están [4]. Por eso en nuestro bucle no hay ni un solo índice, y no hay dónde cometer un error por uno, tomando un elemento de más o perdiendo el último. Para procesar datos es muy cómodo: pensamos «para cada edificio», y el código dice lo mismo.
 
 ## Secretos del programador
 
@@ -607,7 +617,7 @@ En muchos lenguajes de programación antiguos, el bucle funciona como un contado
 
 | Término | Qué es, en palabras sencillas |
 |---|---|
-| list literal (lista escrita) | valores separados por comas entre corchetes: `[4.2, 10.0]`; `[]` es una lista vacía |
+| list literal (literal de lista) | valores separados por comas entre corchetes: `[4.2, 10.0]`; `[]` es una lista vacía |
 | `len` | función integrada: cuántos elementos tiene una lista (o caracteres un texto) |
 | negative index (índice negativo) | `[-1]` es el último elemento, y `[-2]`, el penúltimo |
 | slice (rebanada) | trozo de una lista `[start:stop]`; el principio entra, el final no |
@@ -638,7 +648,7 @@ SyntaxError: expected ':'
 IndentationError: expected an indented block after 'for' statement on line 1
 ```
 
-**`append` después del signo `=`.** La línea `bands = bands.append(band)` no da error en el momento, pero con `bands` queda guardado `None`, porque `append` no devuelve nada. En la pasada siguiente:
+**`append` después del signo `=`.** La línea `bands = bands.append(band)` no da error en el momento, pero en `bands` queda guardado `None`, porque `append` no devuelve nada. En la pasada siguiente:
 
 ```
 AttributeError: 'NoneType' object has no attribute 'append'
@@ -684,9 +694,9 @@ Los tres errores siguientes son silenciosos: no hay mensaje, pero la respuesta e
 
 **`append` sin sangría, después del bucle.** Lo mismo: en `bands` habrá un elemento en lugar de siete. Este error lo atrapa enseguida la comprobación de longitudes.
 
-## Tus datos
+## Sus datos
 
-Medimos en QGIS las distancias de cinco a diez edificios de nuestro municipio a la línea más cercana. La herramienta **Measure Line** se encuentra fácilmente con la barra de búsqueda de abajo a la izquierda. Escribimos las distancias como lista en `distances_m` y ejecutamos el archivo. La línea de comprobación de la entrada mostrará cuántos números han llegado y entre qué valores están. La cotejamos con nuestra anotación. Miramos cuántos edificios han quedado a menos de 25 metros y buscamos el más cercano con `min`.
+Estime las distancias de cinco a diez edificios de su municipio a la línea eléctrica más cercana. En el proyecto de QGIS todavía no tenemos capas, así que basta con un mapa en el navegador: en <https://www.openstreetmap.org>, la distancia se calcula a ojo con la barra de escala de la esquina inferior izquierda del mapa. Escriba las distancias como lista en `distances_m` y ejecute el archivo. La línea de comprobación de la entrada mostrará cuántos números han llegado y entre qué valores están. Cotéjela con su anotación. Mire cuántos edificios han quedado a menos de 25 metros y busque el más cercano con `min`.
 
 ## Tres preguntas para pensar
 
@@ -699,7 +709,7 @@ Medimos en QGIS las distancias de cinco a diez edificios de nuestro municipio a 
 2. ¿En qué se diferencia `append` de `split` y de la rebanada?
 
 :::{dropdown} Respuesta
-`split` y la rebanada no cambian el valor original, sino que devuelven uno nuevo, que hay que guardar con un nombre. `append` cambia la propia lista en su sitio y devuelve `None`. Por eso `append` se escribe en una línea aparte, y la escritura `bands = bands.append(band)` convierte la lista en `None`.
+`split` y la rebanada no cambian el valor original, sino que devuelven uno nuevo, que hay que guardar con un nombre. `append` cambia la propia lista en su sitio y devuelve `None`. Por eso `append` se escribe en una línea aparte, y la línea `bands = bands.append(band)` convierte la lista en `None`.
 :::
 
 3. ¿Por qué la suma de la lista `[True, True, True, False, False, False, False]` es 3?
@@ -710,11 +720,14 @@ En Python, `bool` es una variante del número entero: `True` se comporta como 1,
 
 ## Tres ejercicios
 
-1. Obtener con una sola lista por comprensión la lista de distancias de menos de 50 metros, es decir, de los edificios de los tres primeros intervalos, y averiguar cuántas son.
+1. Obtenga con una sola lista por comprensión la lista de distancias de menos de 50 metros, es decir, de los edificios de los tres primeros intervalos, y averigüe cuántas son.
 
 :::{dropdown} Respuesta
 ```python
 distances_m = [4.2, 10.0, 24.9, 25.0, 99.99, 100.0, 250.0]
+```
+
+```python
 [d for d in distances_m if d < 50.0]
 ```
 
@@ -733,17 +746,50 @@ len([d for d in distances_m if d < 50.0])
 La parte `if d < 50.0` selecciona las distancias, y `len` cuenta las seleccionadas. El edificio a 25,0 metros ha entrado: está en el tercer intervalo, y eso sigue siendo menos de 50.
 :::
 
-2. ¿En qué intervalo pondrá nuestro código un edificio situado justo a 50 metros de la línea, y por qué? Responder primero sin ejecutar y después comprobarlo añadiendo `50.0` a la lista.
+2. ¿En qué intervalo pondrá nuestro código un edificio situado justo a 50 metros de la línea, y por qué? Responda primero sin ejecutar y después compruébelo añadiendo `50.0` a la lista.
 
 :::{dropdown} Respuesta
-En el cuarto. 50 metros es el límite superior del tercer intervalo (25–50) y el límite inferior del cuarto (50–100). El límite superior no entra en el intervalo; el inferior, sí. En la bifurcación, `25.0 <= 50.0 < 50.0` da `False`, y `50.0 <= 50.0 < 100.0` da `True`. La ejecución imprimirá `distance 50.0 m -> band 4`.
+En el cuarto. 50 metros es el límite superior del tercer intervalo (25–50) y el límite inferior del cuarto (50–100). El límite superior no entra en el intervalo; el inferior, sí. En la bifurcación, `25.0 <= 50.0 < 50.0` da `False`, y `50.0 <= 50.0 < 100.0` da `True`. Lo comprobamos: en el archivo añadimos `50.0` a la lista,
+
+```python
+distances_m = [4.2, 10.0, 24.9, 25.0, 50.0, 99.99, 100.0, 250.0]  # test distances at the band boundaries
+```
+
+guardamos y ejecutamos con el botón **Run Script**:
+
+```
+8 distances, from 4.2 m to 250.0 m
+distance 4.2 m -> band 1
+distance 10.0 m -> band 2
+distance 24.9 m -> band 2
+distance 25.0 m -> band 3
+distance 50.0 m -> band 4
+distance 99.99 m -> band 4
+distance 100.0 m -> band 5
+distance 250.0 m -> band 5
+5.0
+5.0
+6.1
+1.0999999999999996
+1.1
+['30000', '12000']
+voltage tag 30000;12000 -> 30.0 kV
+[1, 2, 2, 3, 4, 4, 5, 5]
+3 of 8 buildings are closer than 25 m
+the same count in one line: 3
+```
+
+La quinta línea del bucle es `distance 50.0 m -> band 4`. Las distancias son ahora ocho, y a menos de 25 metros siguen estando tres edificios. Después de la comprobación dejamos la lista como estaba.
 :::
 
-3. Etiqueta de la línea: `voltage = 400000;220000`. Obtener la tensión mayor en kilovoltios.
+3. Etiqueta de la línea: `voltage = 400000;220000`. Obtenga la tensión mayor en kilovoltios.
 
 :::{dropdown} Respuesta
 ```python
 voltage_tag = "400000;220000"
+```
+
+```python
 int(voltage_tag.split(";")[0]) / 1000
 ```
 

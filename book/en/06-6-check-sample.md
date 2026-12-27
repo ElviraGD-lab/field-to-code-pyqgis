@@ -27,7 +27,7 @@ LineReach answers the question: which residential buildings stand close to overh
 
 How exactly to check them we decided in advance, before the first calculation, and wrote it in the tool's check rules file `CHECKS.md`, and then in the registration of the LineReach study on OSF. The rule is this: a random sample of houses near the lines and far from them is checked by eye on the PNOA orthophoto; the check fails if the image clearly shows a house in a different band from the one the tool calculated. On 16 December the rule became measurable: 20 houses from each band, 100 in all, chosen at random with a recorded seed; the check fails if fewer than 90 of the 100 turn out to be in their band.
 
-The check goes in three steps. Today, the orthophoto, the selection rule and the sample itself: 100 houses. Then the manual work: finding each of the 100 houses on the orthophoto and measuring the distance to the line. After that, the count: how many houses were confirmed, how precisely we know it, and the result of the check. After that version 0.1 will be ready.
+The check goes in three steps. Today, the orthophoto, the selection rule and the sample itself: 100 houses. Then the manual work: finding each of the 100 houses on the orthophoto and measuring the distance to the line. After that, the count: how many houses were confirmed, how precisely we know it, and the result of the check. After that, one last step remains for version 0.1: a map of where the three line maps disagree.
 
 Why so strict, with a seed recorded in advance and a "blind" check? Because a check that is fitted to the result proves nothing. If we choose the houses ourselves, we will without meaning to take the ones where everything is clearly visible. If we know which band the tool calculated, we will without meaning to measure so that it matches. A random selection with a seed published before the draw, and a measurement with no hint, close both holes. For the LineReach study this is the first of the registered checks, and its result is a result of the study, whatever it turns out to be. Lena is the exploratory municipality, so the result of the check on Lena is exploratory too [6].
 
@@ -160,6 +160,8 @@ The provider's method `identify` answers with what the service knows about this 
 answer = dates.dataProvider().identify(centre, Qgis.RasterIdentifyFormat.Text)
 ```
 
+`answer.results()` is the dictionary of the answer: it has one entry for each layer of the service we asked about [3]. We asked about one, and its key is `0`. `print` shows the text under that key as it is, with its line breaks:
+
 ```python
 print(answer.results()[0])
 ```
@@ -253,7 +255,7 @@ The seed we take is `20261222`, the date on which the sample is drawn. This is n
 
 The seed, and how we will judge each house, must be written down and published **before** the houses are chosen. Otherwise nobody can be sure that we did not try several seeds and keep the one that gave convenient houses.
 
-The sample sizes and the failure threshold were already written in the tool's check specification on 16 December, before a single building was processed [2]. We carry them over into the tool folder and add the seed. We open the tool folder `linereach` in VS Code, create the file `checks.csv` in the folder `config` (**File → New File**, then **File → Save As…**, name `checks.csv`) and type eight lines into it, exactly like this, with no spaces after the commas inside fields:
+The sample sizes and the failure thresholds have been written in the tool's check rules `CHECKS.md` since 16 December 2026, before a single building was processed for the study [2]. The numbers themselves the rules keep in a settings file. We create it in our tool folder and add the seed to it. We open the tool folder `linereach` in VS Code, create the file `checks.csv` in the folder `config` (**File → New File**, then **File → Save As…**, name `checks.csv`) and type nine lines into it, the header line and eight settings, exactly like this; there are no spaces after the commas that separate the fields:
 
 ```
 check,parameter,value,unit,reason
@@ -279,16 +281,11 @@ checks_file = Path(project.homePath()).parent / "linereach" / "config" / "checks
 import csv
 ```
 
-```python
-f = open(checks_file, newline="", encoding="utf-8")
-```
+We open the file with `with`, which closes it itself when the block ends. From the lines of the file we keep those of the distance check. This is one console entry of two lines; after the last line we press **Enter** once more, on the empty line:
 
 ```python
-rows = [row for row in csv.DictReader(f) if row["check"] == "distances"]
-```
-
-```python
-f.close()
+with open(checks_file, newline="", encoding="utf-8") as f:
+    rows = [row for row in csv.DictReader(f) if row["check"] == "distances"]
 ```
 
 ```python
@@ -301,7 +298,15 @@ f.close()
 
 The three settings of the distance check: 20 houses per band, a threshold of 90, the seed.
 
-Now the rule for judging each house. In the check rules file `CHECKS.md` of the tool folder, in the section `## Changes to these rules`, in place of the line `None yet.` we write:
+Now the rules. First the entry on sample sizes and thresholds, the one of 16 December. We open the check rules file `CHECKS.md` of the tool folder and, in the section `## Changes to these rules`, in place of the line `None yet.` we write:
+
+```
+- **16 December 2026.** Sample sizes and failure thresholds are fixed, as section 9 of the registered analysis plan requires ("sample sizes are fixed in the tool's settings before the confirmatory runs"). The values are in `config/checks.csv`, each with its reason; they are our choice. Distances: 20 residential buildings per distance band, drawn at random with a recorded seed, 100 in all; failure if fewer than 90 of them lie in the computed band on the orthophoto. Dwellings: failure if the cadastre total of the municipality differs from the INE 2021 census count by more than 10 % and the difference is not explained. Travel time: 30 station-building pairs drawn at random; failure if any pair differs from openrouteservice by a factor of more than 10 (an order of magnitude). Robustness: failure if fewer than 10 of the 20 top-priority line sections stay among the top 20. The wording of the rules above does not change; these numbers make them measurable.
+```
+
+The entry holds all four checks with their numbers. Distances: 20 residential buildings from each band, 100 in all; the check fails if fewer than 90 of them are in the calculated band. Dwellings: it fails if the cadastre differs from the INE census of 2021 by more than 10% and the difference is not explained. Travel time: 30 station–building pairs; it fails if any pair differs from openrouteservice by a factor of more than 10. Robustness: it fails if fewer than 10 of the 20 top-priority line sections stay among the top 20. These are the same numbers as in the checks file. The dates in the entries are ours; anyone repeating the work on their own data puts the day of writing.
+
+Now the rule for judging each house. At the end of the same section we add:
 
 ```
 - **22 December 2026.** Distances: how the sample is drawn and how each building is judged, fixed and published before the draw. The seed is recorded in `config/checks.csv` (20261222). For each distance band, the identifiers (`localId`) of its residential buildings are sorted, and 20 are drawn with `random.Random(seed).sample` in Python 3.12 (the Python of QGIS 4.4), band 1 first and band 5 last, from one generator. Each building is judged on the PNOA orthophoto without its computed distance or band in view. The distance from the building to the nearest overhead line seen on the orthophoto (pylons, poles or conductors) is measured and recorded in metres; where it is clear that no line runs within 100 m, 100 m is recorded; where a line cannot be seen clearly enough to measure, nothing is recorded and the reason is noted. A building is confirmed when its measured distance falls in its computed band; a building with no measurement is not confirmed. The failure threshold does not change: fewer than 90 of 100 confirmed. The first draw is made on Lena, the exploratory municipality, and its result is reported as exploratory.
@@ -321,7 +326,7 @@ We save all three files (**Cmd+S** on macOS, **Ctrl+S** on Windows and Linux). N
 
 ```
 git add config/checks.csv CHECKS.md docs/DATA.md
-git commit -m "Distance check: the seed and how each building is judged, before the draw; data register: the PNOA orthophoto"
+git commit -m "Checks: sample sizes and thresholds; distance check: the seed and how each building is judged, before the draw; data register: the PNOA orthophoto"
 git push
 ```
 
@@ -331,7 +336,7 @@ The date of the commit on GitHub is the evidence that the seed and the rule exis
 
 ## Building block 4. The sample
 
-We take the bands layer and sort the cadastral references of the buildings by band. The dictionary `ids`: the key is the band number, the value is the list of building references. `setdefault(band, [])` answers with the list of that band, and if there is none yet, first puts an empty list into the dictionary. One console entry of two lines, followed by an empty line:
+We take the bands layer and group the cadastral references of the buildings by band. The dictionary `ids`: the key is the band number, the value is the list of building references. `setdefault(band, [])` answers with the list of that band, and if there is none yet, first puts an empty list into the dictionary. The loop is the third console entry, of two lines; after the last line we press **Enter** once more, on the empty line:
 
 ```python
 buildings = project.mapLayersByName("buildings_bands")[0]
@@ -574,7 +579,6 @@ Lines that were not in the console:
 
 | Line | What it does |
 |---|---|
-| `with open(...) as f:` | opens the file and closes it itself when the block under `with` ends |
 | `settings[row["parameter"]] = int(row["value"])` | gathers the settings of the distance check into a dictionary; `int` makes a whole number from the text |
 | `if sample_file.exists():` | the sample file already exists, so the sample has been drawn, and we do not draw it again |
 | `ids[band].sort()` inside the checking loop | we sort and at once check that the band has enough houses |
@@ -582,6 +586,12 @@ Lines that were not in the console:
 | `QgsFillSymbol.createSimple({"style": "no", ...})` | a red outline with no fill: the image shows through the building |
 
 ## Running it
+
+Before running it, we keep the choice made in the console under a name of its own. A script run with **Run Script** leaves its names in the console, and after the run `chosen` will be the script's list. `list(chosen)` makes a copy of the list:
+
+```python
+chosen_console = list(chosen)
+```
 
 We save the sample script and press **Run Script**:
 
@@ -639,10 +649,10 @@ sorted(Counter(band_of[f["localId"]] for f in saved.getFeatures()).items())
 
 20 buildings from each band. We saw only the totals by band, not the band of each house: the check stays blind.
 
-**The same sample again.** In the console we chose with the same steps and the same seed. Do the houses in the saved layer match those chosen in the console?
+**The same sample again.** In the console we chose with the same steps and the same seed, and that choice is in `chosen_console`. Do the houses in the saved layer match those chosen in the console?
 
 ```python
-set(f["localId"] for f in saved.getFeatures()) == set(chosen)
+set(f["localId"] for f in saved.getFeatures()) == set(chosen_console)
 ```
 
 ```
@@ -757,6 +767,8 @@ selection.setSelectionRenderingMode(Qgis.SelectionRenderingMode.CustomSymbol)
 selection.setSelectionSymbol(QgsFillSymbol.createSimple({"style": "no", "outline_color": "#00ffff", "outline_width": "1.2"}))
 ```
 
+We check the colour. A symbol is made of symbol layers; ours has one, `symbolLayer(0)`, and `strokeColor()` gives the colour of its outline:
+
 ```python
 selection.selectionSymbol().symbolLayer(0).strokeColor().name()
 ```
@@ -795,7 +807,7 @@ This is work by hand, on the orthophoto, house by house. The first houses go slo
 
 **Which lines we look for.** On an image with a 25 cm pixel the conductors are almost invisible. A line is recognised by its supports.
 
-- **Metal towers** are lattice structures. From above, they are a light square or rectangle a few metres across, with a lacy shadow beside it. The shadow is long, and the tower is easier to see by its shadow than by itself. Pylons stand in a straight line at equal intervals, and in a forest an even clearing runs under the line.
+- **Metal towers** are lattice structures. From above, they are a light square or rectangle a few metres across, with a lacy shadow beside it. The shadow is long, and the tower is easier to see by its shadow than by itself. The towers stand in a straight line at equal intervals, and in a forest an even clearing runs under the line.
 - **The shadow of a tower or pole** starts at its base and falls to one side, the same side as the shadows of the houses. At the end of the shadow a crossarm can often be seen, a letter "T": the conductors hang from it. The tower itself stands where the shadow **starts**.
 - **Wooden and concrete poles inside villages** cannot be told apart from a lamp post on the image. So we do not mark such lines: what we cannot recognise with confidence, we do not record.
 
@@ -831,7 +843,21 @@ When all 100 rows are filled in, we press **Save Edits** once more and switch ed
 
 Two things must not be done. The layers with bands and distances must not be switched on until the check is finished: then the check would stop being blind. And a measurement already recorded must not be changed after seeing the calculated distance: if we made a mistake, we correct it only before the count.
 
-**What we changed on the way, and wrote down.** The rule in `CHECKS.md` speaks of the nearest line of any type. In practice we marked only lines on metal towers: poles in villages cannot be recognised on the image. So we measured not quite what we promised. This happens in real work, and there is only one way out: write down what was actually done, with the date and the reason. An entry on the deviation went into `CHECKS.md` and into the study's registration log on OSF. And which calculated distance our measurements are to be compared with, we will write down separately, before we join what was measured to what was calculated.
+**What we changed on the way, and wrote down.** The rule in `CHECKS.md` speaks of the nearest line of any type. In practice we marked only lines on metal towers: poles in villages cannot be recognised on the image. So we measured not quite what we promised. This happens in real work, and there is only one way out: write down what was actually done, with the date and the reason. We open `CHECKS.md` of the tool folder and, at the end of the section `## Changes to these rules`, we add:
+
+```
+- **23 December 2026.** Distances: how the check was carried out (22 and 23 December 2026, after the draw). The outcome for each building was recorded as one of five values chosen from a list in the sample layer, fixed before the first building was measured: `measured` (a line is seen on the orthophoto and the distance is measured), `no_line_100m` (no line within 100 m; 100 m is recorded), `hidden_trees`, `image_quality` and `no_building` (no distance is recorded). The check was made blind: every other layer, the line maps included, was switched off, and each line was first recorded on the orthophoto and only afterwards compared with the maps. Only lines with several conductors on metal pylons were recorded. Lines on wooden poles inside villages and towns were not, because on the orthophoto such a pole cannot be told from a street lamp. This narrows the rule of the entry of 22 December 2026, which names the nearest overhead line of any kind. How the measured distances are compared with the computed bands is fixed in a separate dated entry before the two are joined.
+```
+
+The entry says three things. The five outcomes of the list, fixed before the first measurement. The blind check: every other layer, the line maps included, was switched off, and we first marked each line on the image and only afterwards compared it with the maps. And the deviation itself: only lines of several conductors on metal towers were marked, which is narrower than the rule of 22 December. The last sentence is a promise: which calculated distance our measurements are to be compared with, we will write down in a separate dated entry, before we join what was measured to what was calculated. We save the file and record the change in the history:
+
+```
+git add CHECKS.md
+git commit -m "Distance check carried out: five fixed outcomes, blind, lines on metal pylons only"
+git push
+```
+
+We recorded the same deviation in the study's registration log, `docs/OSF-LOG.md`: we keep it for the registered LineReach study, and it is in the LineReach repository [8]. Anyone repeating the work on their own data without a registered study does not need to keep one.
 
 ## Did you know
 
@@ -872,7 +898,7 @@ For us something else matters more. This generator is good for simulation and sa
 | `selectionProperties()` | how a layer draws selected features; `CustomSymbol` means with its own symbol |
 | `coalesce(value, replacement)` | a QGIS expression: if the value is empty, take the replacement |
 | `Counter` | counts how many times each value occurs |
-| `with open(...) as f:` | open a file and close it when the block ends |
+| symbol layer, `symbolLayer(0)` | a symbol is made of symbol layers; `strokeColor()` is the colour of a layer's outline |
 
 ## If something goes wrong
 
@@ -880,7 +906,7 @@ For us something else matters more. This generator is good for simulation and sa
 
 **`ValueError: the PNOA orthophoto did not open: check the internet connection`**: there is no connection to the IGN service. The orthophoto is not downloaded to disk; it comes from the service. We check the internet and run the script again; if the sample file has already been written, the script stops at the first check, and then we add the orthophoto layer in the console, as in the first building block.
 
-**The image loads slowly: after every move of the map we have to wait.** The service sends the image again on every pan and zoom. For 100 houses that is hours of waiting. The way out is to save the image to disk, but not the whole municipality (that is tens of gigabytes): only squares of 400 × 400 m around the houses of the sample, 200 m in each direction, with room to spare for our 100 m. This is done by the helper script `06_06_pnoa_squares.py` from the chapter's code folder. For each house it takes the centre of the building, builds a square around it whose corners lie on the 0.25 m pixel grid, and asks the same service for an image of that square, 1600 × 1600 pixels in size (a `GetMap` request). It saves the image as a GeoTIFF georeferenced to EPSG:25830 and adds reduced copies for fast zooming. At the end all the squares are gathered into one virtual raster, `pnoa_sample.vrt`: a small text file that shows the 100 squares as one layer. Outside the squares the map is black, and that is how it should be. On our computer the 100 squares downloaded in a few minutes and took 117 MB. The service refuses requests in which the program has not named itself, so the request carries a `User-Agent` header.
+**The image loads slowly: after every move of the map we have to wait.** The service sends the image again on every pan and zoom. This is not an error: it is how a WMS service works. It does not spoil the check, it only makes it longer. For our own 100 houses we saved squares of the image, 400 × 400 m around each house, to disk, from the same layer of the service and at the same resolution of 0.25 m (this is recorded in the tool's data register, D5 [9]), and looked at them instead of the service. The check does not need this: the image in the service and in the saved squares is the same.
 
 **`KeyError: 'seed'`**: the checks file has no line with the seed, or the line has a typo. The line must start with `distances,seed,`.
 
@@ -964,8 +990,10 @@ sum(f["numberOfDwellings"] for f in buildings.getFeatures() if f["band"] == 5)
 
 1. IGN, WMS service "Ortofotos PNOA máxima actualidad" (`pnoa-ma`): service description (`GetCapabilities`): a mosaic of different dates and resolutions, the layer `OI.MosaicElement` with the date of the image, the licence "CC BY 4.0 scne.es". <https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&REQUEST=GetCapabilities&VERSION=1.3.0> (accessed 22.12.2026).
 2. LineReach, check rules `CHECKS.md` (sample sizes and thresholds: the entry of 16 December 2026) and QGIS User Guide 4.4, Processing algorithms, Vector table: Retain fields. <https://github.com/ElviraGD-lab/linereach/blob/main/CHECKS.md> ; <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectortable.html#retain-fields>
-3. QGIS Python API 4.4: `QgsRasterLayer` <https://qgis.org/pyqgis/4.4/core/QgsRasterLayer.html> ; `QgsRasterDataProvider.identify` <https://qgis.org/pyqgis/4.4/core/QgsRasterDataProvider.html> (accessed 22.12.2026).
+3. QGIS Python API 4.4: `QgsRasterLayer` <https://qgis.org/pyqgis/4.4/core/QgsRasterLayer.html> ; `QgsRasterDataProvider.identify` <https://qgis.org/pyqgis/4.4/core/QgsRasterDataProvider.html> (accessed 22.12.2026); `QgsRasterIdentifyResult.results` <https://qgis.org/pyqgis/4.4/core/QgsRasterIdentifyResult.html> (accessed 27.12.2026).
 4. Python 3.12, module `random`: Mersenne Twister, period 2^19937 − 1, not suitable for cryptography; what is promised for repeatability between versions. <https://docs.python.org/3.12/library/random.html>
 5. M. Matsumoto, T. Nishimura, "Mersenne twister: a 623-dimensionally equidistributed uniform pseudo-random number generator", ACM Transactions on Modeling and Computer Simulation, 8 (1), 1998, pp. 3–30. <https://doi.org/10.1145/272991.272995>
-6. LineReach study, registration on OSF: analysis plan, section 9 (checks), section 10 (Lena is the exploratory municipality). <https://doi.org/10.17605/OSF.IO/2CF6X>
-7. The code answers were obtained by us on 22.12.2026 in QGIS 4.4.0 (macOS) on the bands layer (cadastre, release of 21.08.2026; BTN lines, release of 26.06.2026; OpenStreetMap lines, data up to 13.12.2026) and in the IGN PNOA service.
+6. LineReach study, registration on OSF (the record is dated 7 December 2026): analysis plan, section 9 (checks), section 10 (Lena is the exploratory municipality). <https://doi.org/10.17605/OSF.IO/2CF6X>
+7. The code answers were obtained by us on 22.12.2026 in QGIS 4.4.0 (macOS) on the bands layer (cadastre, release of 21.08.2026; BTN lines, release of 26.06.2026; OpenStreetMap lines, data up to 13.12.2026) and in the IGN PNOA service. The cells added later were run in the same place on 27.12.2026.
+8. LineReach, the study's registration log `docs/OSF-LOG.md`: the deviation of 23 December 2026 (section 9, check of distances). <https://github.com/ElviraGD-lab/linereach/blob/main/docs/OSF-LOG.md>
+9. LineReach, data register `docs/DATA.md`, D5: the PNOA orthophoto, saved to disk on 22 December 2026 as squares of 400 × 400 m around the buildings of the sample. <https://github.com/ElviraGD-lab/linereach/blob/main/docs/DATA.md>

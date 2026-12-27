@@ -49,11 +49,11 @@ We go through them one by one. All of them grew out of decisions we have already
 
 **A2. Distance to the stroke on the map, not to the outermost conductor.** This is the example from the section above. Closeness is understated.
 
-**A3. A line on the map is drawn with an error of a few metres.** According to the BTN database specification, the root mean square positional error of clearly identifiable points is 3 metres and the maximum is 5 metres. For lines, above all in forest, the error is probably larger: towers under the canopy are harder to see, and where the route is lost, BTN ends the line at the last visible tower. How accurate OpenStreetMap is here we will find out when we compare it with BTN. The decisions that grew out of this: we take both maps, the first band is 10 metres wide, twice the maximum BTN error, and we show a completeness map. How it shifts the answer: a building right at a band boundary may in reality be in the neighbouring band. In which direction cannot be said in advance.
+**A3. A line on the map is drawn with an error of a few metres.** According to the BTN database specification, the root mean square positional error of clearly identifiable points is 3 metres and the maximum is 5 metres [7]. For lines, above all in forest, the error is probably larger: towers under the canopy are harder to see, and where the route is lost, BTN ends the line at the last visible tower [1]. How accurate OpenStreetMap is here we will find out when we compare it with BTN. The decisions that grew out of this: we take both maps, the first band is 10 metres wide, twice the maximum BTN error, and we show a completeness map. How it shifts the answer: a building right at a band boundary may in reality be in the neighbouring band. In which direction cannot be said in advance.
 
-**A4. Not every line on the map is overhead.** Here we rely on how the maps themselves describe lines. In the BTN specification a power line is a set of conductors on towers or poles for transmitting electricity, and if a line goes underground, the underground stretch is not mapped [1]. In OpenStreetMap overhead lines are marked with the tags `power=line` and `power=minor_line`, and insulated cables with the tag `power=cable`, which by default implies `location=underground` [2]. We do not take cables with `power=cable` or with `location=underground`. But a map can lag behind reality: a line has been put underground, but the map still shows it as overhead. Then extra buildings will appear next to it. Closeness is overstated, most often in village centres.
+**A4. Not every line on the map is overhead.** Here we rely on how the maps themselves describe lines. In the BTN specification a power line is a set of conductors on towers or poles for transmitting electricity, and if a line goes underground, the underground stretch is not mapped [1]. In OpenStreetMap every object on the map carries tags, which are "key = value" pairs. Overhead lines are marked with the tags `power=line` and `power=minor_line`, and insulated cables with the tag `power=cable`, which by default implies `location=underground` [2]. We do not take cables with `power=cable` or with `location=underground`. But a map can lag behind reality: a line has been put underground, but the map still shows it as overhead. Then extra buildings will appear next to it. Closeness is overstated, most often in village centres.
 
-**A5. Dwellings are not people.** The cadastre knows the number of dwellings, not of residents. An ordinary dwelling houses a family, so people usually outnumber dwellings: across Spain there are 1.8 inhabitants per dwelling [6]. Empty and summer houses pull the number of people down, and care homes and hotels push it up. Some buildings may have no number of dwellings recorded at all. How many, we will count when we download the cadastre. The dwellings check will catch this: a comparison with an independent official count.
+**A5. Dwellings are not people.** The cadastre knows the number of dwellings, not of residents. An ordinary dwelling houses a family, so people usually outnumber dwellings: by the 2021 census Spain has on average 1.8 inhabitants per dwelling, and that is counting empty and summer houses [6]. Empty and summer houses pull the number of people down, and care homes and hotels push it up. Some buildings may have no number of dwellings recorded at all. How many, we will count when we download the cadastre. The dwellings check will catch this: a comparison with an independent official count.
 
 **A6. Travel time is a lower bound.** The roads are free, each road class has one speed, and there is no time for taking the call and assembling the crew. There are no one-way rules yet. The building is joined to the nearest road in a straight line. In a storm the real time is longer, and some roads are closed. Time is understated.
 
@@ -106,7 +106,7 @@ BTN maps lines on towers or poles and does not capture underground stretches (sp
 
 ## A5. Dwellings are not people
 
-The cadastre gives dwellings per building. An occupied dwelling usually houses more than one person (Spain, 2021 census: 1.78 inhabitants per dwelling, INE); empty and second homes pull the number of people down, care homes and hotels push it up. Some buildings may have no dwellings recorded; how many is counted when the cadastre is downloaded.
+The cadastre gives dwellings per building. A dwelling usually houses more than one person (Spain, 2021 census: 1.78 inhabitants per dwelling, all dwellings counted, INE); empty and second homes pull the number of people down, care homes and hotels push it up. Some buildings may have no dwellings recorded; how many is counted when the cadastre is downloaded.
 
 **Effect.** Results are in dwellings and are not converted into people.
 
@@ -138,7 +138,7 @@ Suppose we have calculated, opened the map and seen that there are 412 buildings
 Science has known this trap for a long time. Brian Nosek and colleagues, in the article "The preregistration revolution", write that mixing up the testing of predictions with the explanation of what has already been seen is dangerous, and that this error is hard to avoid because of ordinary biases of thinking, such as hindsight bias. And they propose a way out: define the research questions and the analysis plan before the results are seen. This is called preregistration [3].
 
 For us this means three things:
-- we write the rules of checking now, before the data for the calculation are downloaded;
+- we write the rules of checking now, before the first calculation;
 - for each rule, what counts as a failure is written down in advance;
 - the file carries a date, and the rules can be changed only openly: a record of the change with the date and the reason, and the result under both versions.
 
@@ -191,9 +191,9 @@ Then the main check, of the meaning. We go through the assumptions and for each 
 
 Almost every simplification has a check that can catch it. Where there is none, this is said plainly: A1 is our decision, and nothing will catch the difference between people and dwellings, because we do not count people. So no place where an error could hide is left unmarked. We also check the other way round: every rule of checking catches at least one assumption or a straightforward calculation error. For example, the totals check catches an error in the code where a building is counted twice or lost.
 
-Later, on 7 December 2026, still before the layers for the calculation were downloaded, we preregistered our study, the LineReach study, in the open registry OSF: doi:10.17605/OSF.IO/2CF6X. It holds the questions of the LineReach study, the analysis plan and these rules of checking, and the link to the registration is in `CHECKS.md` of the LineReach repository [5].
+Now, how it went for us. We first wrote the LineReach rules of checking on 19 November 2026, when no calculation had yet been made for the tool. On 29 November the first changes came, one of them the switch from the regulation's safety strip to distance bands; in our file they are recorded in the section "Changes to these rules", with the date and the reason [5]. Whoever starts today has the bands from the first day, so in their file that section is still empty. And on 7 December 2026 we preregistered our study, the LineReach study, in the open registry OSF: doi:10.17605/OSF.IO/2CF6X. By that day there was no calculation from which conclusions are drawn, and the data of the second municipality, Cabrales, we had not opened at all. The registration holds the questions of the LineReach study, the analysis plan and these rules of checking, and the link to it is in `CHECKS.md` of the LineReach repository [5].
 
-The registration also says what came before it. On 29 November 2026 we made a trial run on Lena with an early draft of the tool: we summed the lengths of the lines on two maps, computed what share of the lines of one map lies near the lines of the other, and counted the buildings near the lines by each of them. The band boundaries were chosen after that run. The tolerances for comparing the maps, 5 and 10 metres, we took from the accuracy of BTN, but when they were registered the shares of agreement at them were already known. So the comparison of the maps in Lena is exploratory too. So in the LineReach study Lena is the case on which the tool is written and tuned, and the confirmation case is a second municipality, Cabrales: we do not open its lines, buildings or distances until a numbered version of the tool is ready. In the book the whole calculation is done anew, step by step.
+The registration also says what came before it. On 29 November 2026 we tried an early draft of the tool on Lena once: we summed the lengths of the lines on two maps, looked at how far the lines of one map agree with the lines of the other, and counted the buildings near the lines. The boundaries of the distance bands were chosen only after that trial. So in Lena we had seen something before we fixed the plan. That is why in the LineReach study the results for Lena are called exploratory: the tool is written and tuned on them, but they do not count as evidence. We will test the tool on a second municipality, Cabrales: we do not open its lines, buildings or distances until a numbered version of the tool is ready. In the book the whole calculation is done anew, step by step.
 
 And the tree of the tool folder:
 
@@ -232,6 +232,8 @@ Preregistration came into science from medicine and psychology, where the price 
 | failure criterion | a condition written down in advance under which a check counts as not passed |
 | pre-registration | questions and a plan of checking written down before the result is seen |
 | hindsight bias | once the answer is known it seems obvious, and the checking unwittingly adjusts to it |
+| exploratory | a result on which the tool is written and tuned; it does not count as evidence |
+| tag | a "key = value" pair on an object of the OpenStreetMap map |
 | `power=line`, `power=minor_line`, `power=cable` | OpenStreetMap tags: overhead line, minor overhead line, insulated cable |
 
 ## If something goes wrong
@@ -248,7 +250,7 @@ Preregistration came into science from medicine and psychology, where the price 
 
 ## Your data
 
-We reread the assumptions with our own territory in mind. If the municipality is urban, A4 becomes more important: in towns lines go underground more often. If it has many summer houses, A5 pulls dwellings and people further apart. If the roads are often closed in winter, A6 understates the time more than in Lena. None of the assumptions changes because of this, but in the report on our own municipality it is worth writing which of them are the strongest for us.
+Reread the assumptions with your own territory in mind. If the municipality is urban, A4 becomes more important: in towns lines go underground more often. If it has many summer houses, A5 pulls dwellings and people further apart. If the roads are often closed in winter, A6 understates the time more than in Lena. None of the assumptions changes because of this, but in the report on your own municipality write which of them are the strongest for you.
 
 ## Three questions to think about
 
@@ -272,10 +274,20 @@ Record it as a result of the project rather than hide it. Then find the cause: a
 
 ## Three exercises
 
-1. We decided to take, for each building, the nearest line of any voltage, from a village line to 400 kV. Write this down as assumption A8 in four parts: what we simplify, why, which way it shifts the answer, which check will catch it.
+1. We decided to take, for each building, the nearest line of any voltage, from a village line to 400 kV. Write this down as one more assumption in four parts: what we simplify, why, which way it shifts the answer, which check will catch it. There is no need to add it to the file `ASSUMPTIONS.md`: it is an exercise.
 
 :::{dropdown} Answer
-For example like this. **What:** closeness is measured to the nearest line of any voltage; the voltage does not affect the band. **Why:** the voltage is not recorded for all lines, and the difference between the margins in the regulation is smaller than the error of the map (A1, A3). **How it shifts the answer:** a building by a village line and a building by a 400 kV line at the same distance fall into the same band, although the consequences of a fault for them are different; this does not affect the number of buildings, but the meaning of a band mixes different lines. **Check:** no rule of checking catches this. So the results should keep the voltage of the nearest line where it is known, so that whoever reads the result can separate the buildings themselves. A good answer need not match word for word, but it has all four parts.
+For example like this. **What:** closeness is measured to the nearest line of any voltage; the voltage does not affect the band. **Why:** the voltage is not recorded for all lines, and the difference between the margins in the regulation is smaller than the error of the map (A1, A3). **How it shifts the answer:** a building by a village line and a building by a 400 kV line at the same distance fall into the same band, although the consequences of a fault for them are different; this does not affect the number of buildings, but the meaning of a band mixes different lines. **Check:** no rule of checking catches this. So the results should keep the voltage of the nearest line where it is known, so that whoever reads the result can separate the buildings themselves. A good answer need not match word for word, but it has all four parts. In English, the way we write in the file, this assumption would look like this:
+
+```markdown
+## The nearest line of any voltage counts
+
+For each building the nearest line is taken, whatever its voltage. The voltage is not recorded for every line, and the difference between the regulatory distances is smaller than the positional error of the line data (A1, A3).
+
+**Effect.** None on the number of buildings in each band. But a band mixes buildings near a village line with buildings near a 400 kV line, although the consequences of a failure are not the same.
+
+**Check.** None of the rules can reveal this. The voltage of the nearest line is kept in the results where it is known, so that the buildings can be separated later.
+```
 :::
 
 2. The table below has a markup error: in the preview it shows as lines with bars. Find and fix it.
@@ -311,3 +323,4 @@ The real distance lies between 22 − 5 = 17 and 22 + 5 = 27 metres. So the buil
 4. Real Decreto 223/2008, ITC-LAT 07: section 5.2, table 15, and section 5.12.2. BOE-A-2008-5269, consolidated text. <https://www.boe.es/eli/es/rd/2008/02/15/223/con>
 5. LineReach, assumptions (`docs/ASSUMPTIONS.md`) and rules of checking (`CHECKS.md`), for comparison. <https://github.com/ElviraGD-lab/linereach>
 6. INE, Population and Housing Census 2021, press release of 30.06.2023 (English version): 47,400,798 inhabitants and 26,623,708 dwellings on 1 January 2021, that is, 1.78 inhabitants per dwelling. <https://www.ine.es/en/prensa/censo_2021_jun_en.pdf>
+7. Instituto Geográfico Nacional, "Base Topográfica Nacional (BTN). Puntos de interés de la Base Topográfica Nacional (BTN-POI). Especificaciones", section 4.1 "Exactitud posicional": 4.1.1, root mean square error 3 m; 4.1.2, maximum error 5 m; both are measured on clearly identifiable points. <https://www.ign.es/resources/docs/IGNCnig/BTN/ESPBTN.pdf> (accessed 02.12.2026).

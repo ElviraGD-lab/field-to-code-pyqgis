@@ -6,7 +6,7 @@ title: "Calculamos el margen de la norma con nuestro propio código"
 
 Tenemos la carpeta de trabajo `linereach_lena` con el proyecto de QGIS `linereach_lena.qgz` en el sistema de referencia de coordenadas ETRS89 / UTM zone 30N (EPSG:25830). Las carpetas `data` y `output` siguen vacías. En la carpeta `scripts` hay un solo archivo, el script del proyecto `02_02_project.py`: le pregunta al proyecto abierto dónde está y en qué sistema de referencia de coordenadas trabaja. Nuestro QGIS es la versión 4.4, y el Python que lleva dentro, la 3.12. Todavía no tenemos ni un solo cálculo propio.
 
-Lo que sí hay ya en el pliego de condiciones de LineReach es una decisión sobre la que se apoya toda la herramienta. Repartimos los edificios en intervalos de distancia a la línea, y no según la franja que fija la norma española de líneas aéreas. Esta decisión se sostiene en una sola afirmación. La norma exige un margen de 5 metros desde el conductor extremo para todas las líneas de hasta 220 kV y de 6,1 metros para las de 400 kV. Por tanto, la línea más débil y la más potente se diferencian en solo 1,1 metros, y eso es menos que el error con el que las líneas están dibujadas en el mapa. Hasta ahora, estas cifras solo se habían calculado en papel.
+Lo que sí hay ya en el pliego de condiciones de LineReach es una decisión sobre la que se apoya toda la herramienta. Repartimos los edificios en intervalos de distancia a la línea, y no según la franja que fija la norma española de líneas aéreas. Esta decisión se sostiene en una sola afirmación, anotada en el supuesto A1. La norma exige un margen de 5 metros desde el conductor extremo para todas las líneas de hasta 220 kV y de 6,1 metros para las de 400 kV. Por tanto, la línea más débil y la más potente se diferencian en solo 1,1 metros, y eso es menos que el error con el que las líneas están dibujadas en el mapa. Hasta ahora, estas cifras solo se habían calculado en papel.
 
 ## Qué queremos saber
 
@@ -18,7 +18,7 @@ La solución tendrá tres pasos, y estos mismos nombres de pasos aparecerán en 
 2. **Calculamos**: escribimos en código la fórmula de la norma para tres líneas: 20, 220 y 400 kV.
 3. **Comprobamos el resultado**: cotejamos la respuesta con un cálculo a mano y con la tabla de la norma, y comparamos la diferencia de 1,1 metros con la precisión del mapa de líneas.
 
-Al terminar la lección tendremos el archivo `linereach_core.py`, que imprime `5.0`, `5.0` y `6.1`. Es el primer trozo de la propia herramienta. LineReach tendrá dos partes. Una trabaja con el mapa: capas, geometría, distancias. La otra, con reglas que no necesitan mapa: entran números y sale un número. La fórmula de la norma es justo de este tipo. A esta segunda parte la llamamos **núcleo** (en inglés, core), y de ahí el nombre del archivo.
+Al terminar la lección tendremos el archivo `linereach_core.py`, que imprime los tres márgenes, `5.0`, `5.0` y `6.1`, y la diferencia entre las líneas de 400 y 220 kV. Es el primer trozo de la propia herramienta. LineReach tendrá dos partes. Una trabaja con el mapa: capas, geometría, distancias. La otra, con reglas que no necesitan mapa: entran números y sale un número. La fórmula de la norma es justo de este tipo. A esta segunda parte la llamamos **núcleo** (en inglés, core), y de ahí el nombre del archivo.
 
 ## Datos de partida
 
@@ -28,7 +28,7 @@ Al terminar la lección tendremos el archivo `linereach_core.py`, que imprime `5
 | Distancia adicional de 3,3 m y mínimo de 5 m | ibídem, apdo. 5.12.2 | ibídem | no se aplica | ibídem |
 | Tensión más elevada de la red para cada tensión nominal | ibídem, apdo. 1.2, tabla 1 | ibídem | no se aplica | ibídem |
 
-Hoy no hace falta descargar nada. La norma está abierta en la web del BOE, el boletín oficial de España, y sus cinco cifras las copiaremos a mano.
+Hoy no hace falta descargar nada. La norma está abierta en la web del BOE, el boletín oficial de España [1], y sus cinco cifras las copiaremos a mano.
 
 Qué dice la norma. Los edificios no se construyen en la franja bajo los conductores, ampliada a cada lado en Dadd + Del = 3,3 + Del metros, y nunca en menos de 5 metros [1, apdo. 5.12.2]. En nuestro código será una sola línea:
 
@@ -333,11 +333,11 @@ El margen sale menor de cinco metros, y la norma prohíbe expresamente un margen
 Escribimos la fórmula con nombres y seguimos cómo la calcula Python. Supongamos que con `d_add` está 3,3 y con `d_el`, 2,80 (línea de 400 kV):
 
 ```python
-strip = max(d_add + d_el, 5.0)
+strip_m = max(d_add + d_el, 5.0)
 ```
 
 ```python
-strip
+strip_m
 ```
 
 ```
@@ -351,7 +351,7 @@ Python ha ejecutado la primera línea en cuatro movimientos, según nuestro esqu
 | 1 | `max(d_add + d_el, 5.0)` | ha sustituido los nombres por sus valores |
 | 2 | `max(3.3 + 2.80, 5.0)` | ha calculado la suma |
 | 3 | `max(6.1, 5.0)` | ha ejecutado la función, que ha devuelto el mayor |
-| 4 | `6.1` | lo ha guardado con el nombre `strip` |
+| 4 | `6.1` | lo ha guardado con el nombre `strip_m` |
 
 En ningún movimiento ha aparecido nada en pantalla: a la izquierda había un nombre. Por eso en la segunda línea hemos preguntado por el nombre, y la consola ha mostrado `6.1`.
 
@@ -388,7 +388,7 @@ Windows:  C:\Users\<user>\linereach_lena\scripts\linereach_core.py
 Linux:    /home/<user>/linereach_lena/scripts/linereach_core.py
 ```
 
-En Windows y Linux no hemos comprobado esta ruta nosotros mismos; es la que indica la documentación de esos sistemas. Nuestra carpeta de trabajo está dentro de la carpeta con los archivos de trabajo del libro, así que la ruta es más larga; en el cálculo no influye.
+En Windows y Linux no hemos comprobado esta ruta nosotros mismos; es la que indica la documentación de esos sistemas.
 
 Acordemos ya el nombre. El archivo `linereach_core.py` es un script, como el script del proyecto, pero su papel es otro. El script del proyecto era una pregunta puntual al proyecto de QGIS, y para esos scripts puntuales seguimos creando en `scripts` un archivo aparte con el número de la lección al principio del nombre. En cambio, `linereach_core.py` es el comienzo de la propia herramienta: a partir de ahora no crearemos archivos nuevos, sino que completaremos y reorganizaremos este. Por eso su nombre no lleva número de lección. A este archivo lo llamamos **núcleo** hasta el final del libro.
 
@@ -408,7 +408,7 @@ d_el_400kv = 2.80  # 400 kV line: Us = 420 kV
 
 Al mínimo también le hemos dado nombre, `strip_min`: así en la fórmula no quedan números «sueltos» cuyo significado haya que recordar.
 
-**Paso «Calculamos».** La misma fórmula que en la consola, tres veces: para cada línea con su Del. El resultado de cada una, con su propio nombre.
+**Paso «Calculamos».** La misma fórmula que en la consola, tres veces: para cada línea con su Del. El resultado de cada una, con su propio nombre: en lugar de un solo `strip_m`, ahora `strip_20kv`, `strip_220kv` y `strip_400kv`. Los metros ya no los repetimos en estos nombres: las unidades las escribiremos una sola vez, en la cabecera del archivo.
 
 ```python
 # Calculate
@@ -455,7 +455,6 @@ print(strip_20kv)
 print(strip_220kv)
 print(strip_400kv)
 print(strip_400kv - strip_220kv)
-print(round(strip_400kv - strip_220kv, 2))
 ```
 
 Guardamos el archivo: **Cmd+S** en macOS, **Ctrl+S** en Windows y Linux (en estos sistemas, según la documentación; no lo hemos comprobado). Lo ejecutamos con el botón **Run Script** del editor. En la consola:
@@ -465,16 +464,60 @@ Guardamos el archivo: **Cmd+S** en macOS, **Ctrl+S** en Windows y Linux (en esto
 5.0
 6.1
 1.0999999999999996
-1.1
 ```
 
 Antes de la respuesta, la consola muestra además otra línea larga de servicio que empieza por `exec(`: es la forma en que QGIS ejecuta nuestro archivo. En la respuesta no influye.
 
 ## Por qué la diferencia da 1.0999999999999996
 
-La última línea del archivo la añadimos al ver la cuarta. Los márgenes 5,0 y 6,1 son correctos, pero la diferencia, en lugar de 1,1, ha salido `1.0999999999999996`. La causa está en cómo guarda el ordenador los números decimales: en sistema binario, y la mayoría de las fracciones decimales no se pueden escribir en él de forma exacta (igual que 1/3 en notación decimal es 0,333… sin fin). En lugar de 6,1, en memoria hay la fracción binaria más cercana, y al restar esa diminuta discrepancia se ve en la decimosexta cifra [4]. Es una propiedad de los propios números `float`, no un error de la norma ni del código.
+Los márgenes 5,0 y 6,1 son correctos, pero la diferencia, en lugar de 1,1, ha salido `1.0999999999999996`. La causa está en cómo guarda el ordenador los números decimales: en sistema binario, y la mayoría de las fracciones decimales no se pueden escribir en él de forma exacta (igual que 1/3 en notación decimal es 0,333… sin fin). En lugar de 6,1, en memoria hay la fracción binaria más cercana, y al restar esa diminuta discrepancia se ve en la decimosexta cifra [4]. Es una propiedad de los propios números `float`, no un error de la norma ni del código.
 
-De aquí sale una regla para toda la herramienta: **redondeamos lo que mostramos, no lo que calculamos**. La función integrada `round`, con dos argumentos —el número y la cantidad de cifras tras el punto—, devuelve el valor redondeado [5]. Por eso en la última línea `round(…, 2)` ha dado `1.1`. Dentro del cálculo, el número se mantiene completo: si redondeáramos en cada paso, los errores de redondeo empezarían a acumularse.
+De aquí sale una regla para toda la herramienta: **redondeamos lo que mostramos, no lo que calculamos**. La función integrada `round`, con dos argumentos —el número y la cantidad de cifras tras el punto—, devuelve el valor redondeado [5]. Dentro del cálculo, el número se mantiene completo: si redondeáramos en cada paso, los errores de redondeo empezarían a acumularse. Por eso la línea de la diferencia no la tocamos, y al final del archivo, en el paso «Comprobamos el resultado», añadimos una línea más de impresión:
+
+```python
+print(round(strip_400kv - strip_220kv, 2))
+```
+
+Ahora el archivo completo queda así:
+
+```python
+# LineReach core: rules and calculations that need no map.
+# All distances are in metres.
+# Source: RD 223/2008, ITC-LAT 07 (BOE-A-2008-5269),
+# section 5.12.2 (d_add, strip_min) and section 5.2, table 15 (d_el).
+
+# Take the data
+d_add = 3.3        # addition for buildings, section 5.12.2
+strip_min = 5.0    # the strip is never narrower than this, section 5.12.2
+
+d_el_20kv = 0.22   # 20 kV line: highest voltage of the network Us = 24 kV
+d_el_220kv = 1.70  # 220 kV line: Us = 245 kV
+d_el_400kv = 2.80  # 400 kV line: Us = 420 kV
+
+# Calculate
+strip_20kv = max(d_add + d_el_20kv, strip_min)
+strip_220kv = max(d_add + d_el_220kv, strip_min)
+strip_400kv = max(d_add + d_el_400kv, strip_min)
+
+# Check the result
+print(strip_20kv)
+print(strip_220kv)
+print(strip_400kv)
+print(strip_400kv - strip_220kv)
+print(round(strip_400kv - strip_220kv, 2))
+```
+
+Guardamos el archivo y lo ejecutamos otra vez con el botón **Run Script**:
+
+```
+5.0
+5.0
+6.1
+1.0999999999999996
+1.1
+```
+
+La cuarta línea es la diferencia tal como la guarda Python. La quinta es la misma diferencia redondeada a dos cifras tras el punto: `round(…, 2)` ha dado `1.1`.
 
 ## Comprobamos el resultado por una segunda vía
 
@@ -484,9 +527,9 @@ Calculamos lo mismo a mano:
 - 220 kV: 3,3 + 1,70 = 5,00; exactamente 5 metros;
 - 400 kV: 3,3 + 2,80 = 6,10; mayor que 5, así que 6,1 metros.
 
-El cálculo a mano coincide con el código. Pero en el pliego de condiciones dice «5 metros para **todas** las líneas de hasta 220 kV», y nosotros hemos calculado tres. No hace falta comprobar cada fila; basta con ver cómo está construida la tabla 15: Del crece con la tensión, desde 0,08 m con Us = 3,6 kV hasta 1,70 m con Us = 245 kV [2, pág. 49]. Por tanto, en cualquier línea de hasta 220 kV, Del no supera 1,70, la suma 3,3 + Del no supera 5,0, y `max` siempre elegirá cinco. La línea de 220 kV es el caso más exigente, y si ella da exactamente 5,0, todas las líneas por debajo también dan 5,0.
+El cálculo a mano coincide con el código. Pero el supuesto A1 dice: 5 metros para **todas** las líneas de hasta 220 kV, y nosotros hemos calculado tres. No hace falta comprobar cada fila; basta con ver cómo está construida la tabla 15: Del crece con la tensión, desde 0,08 m con Us = 3,6 kV hasta 1,70 m con Us = 245 kV [2, pág. 49]. Por tanto, en cualquier línea de hasta 220 kV, Del no supera 1,70, la suma 3,3 + Del no supera 5,0, y `max` siempre elegirá cinco. La línea de 220 kV es el caso más exigente, y si ella da exactamente 5,0, todas las líneas por debajo también dan 5,0.
 
-Queda comparar la diferencia con la precisión del mapa. Según la especificación de la base BTN del IGN, el error medio cuadrático de la posición de los puntos claramente identificables es de 3 metros, y el máximo, de 5 metros [7]; en las líneas probablemente es mayor. La diferencia que marca la norma entre las líneas de 220 y 400 kV, 1,1 metros, es casi tres veces menor que el error medio incluso de los puntos claramente identificables, y en las líneas la diferencia es aún mayor. La afirmación del pliego de condiciones queda comprobada con nuestro código, y la decisión de repartir los edificios en intervalos se apoya en cifras.
+Queda comparar la diferencia con la precisión del mapa. Según la especificación de la base BTN del IGN, el error medio cuadrático de la posición de los puntos claramente identificables es de 3 metros, y el máximo, de 5 metros [7]; en las líneas probablemente es mayor. La diferencia que marca la norma entre las líneas de 220 y 400 kV, 1,1 metros, es casi tres veces menor que el error medio incluso de los puntos claramente identificables, y en las líneas el error probablemente es todavía mayor. La afirmación del supuesto A1 queda comprobada con nuestro código, y la decisión de repartir los edificios en intervalos se apoya en cifras.
 
 ## Dato curioso
 
@@ -587,11 +630,11 @@ TypeError: max expected at least 1 argument, got 0
 
 **Paréntesis olvidados.** Si en lugar de un número se ha impreso `<built-in function max>`, en algún sitio hay un nombre de función sin paréntesis: la función se ha mostrado, no se ha ejecutado.
 
-## Tus datos
+## Sus datos
 
-Tomamos las líneas de nuestro municipio. Su tensión suele estar anotada en el mapa de OpenStreetMap, en la etiqueta `voltage`, en voltios: una línea de 132 kV figura como `132000`. Con la tabla 1 de la norma buscamos la tensión más elevada de la red [1, apdo. 1.2], y con la tabla 15, Del [1, apdo. 5.2]. Las tensiones principales de las redes en España la norma las señala como preferentes: 20, 66, 132, 220 y 400 kV, a las que corresponden Us de 24; 72,5; 145; 245 y 420 kV [2, págs. 2–3].
+Tome las líneas de su municipio. La tensión de cada línea suele estar anotada en el mapa de OpenStreetMap, en la etiqueta `voltage`, en voltios: una línea de 132 kV figura como `132000`. Con la tabla 1 de la norma busque la tensión más elevada de la red [1, apdo. 1.2], y con la tabla 15, Del [1, apdo. 5.2]. Las tensiones principales de las redes en España la norma las señala como preferentes: 20, 66, 132, 220 y 400 kV, a las que corresponden Us de 24; 72,5; 145; 245 y 420 kV [2, págs. 2–3].
 
-Añadimos al archivo una línea en cada paso: Del con su propio nombre, en «Tomamos los datos»; la fórmula, en «Calculamos»; `print`, en «Comprobamos el resultado». Para todas las líneas con Us de hasta 245 kV debe salir `5.0`, y para 400 kV, `6.1`. Si sale otra cosa, comprobamos que Del se ha tomado de la columna Del y no de la contigua, Dpp (la distancia entre los conductores de la propia línea), y que el número lleva punto y no coma.
+Añada al archivo una línea en cada paso: Del con su propio nombre, en «Tomamos los datos»; la fórmula, en «Calculamos»; `print`, en «Comprobamos el resultado». Para todas las líneas con Us de hasta 245 kV debe salir `5.0`, y para 400 kV, `6.1`. Si sale otra cosa, compruebe que Del se ha tomado de la columna Del y no de la contigua, Dpp (la distancia entre los conductores de la propia línea), y que el número lleva punto y no coma.
 
 ## Tres preguntas para pensar
 
@@ -615,7 +658,7 @@ Con un nombre se guarda en cada momento un solo valor; una asignación nueva bor
 
 ## Tres ejercicios
 
-1. En Asturias hay muchas líneas de 132 kV. Añadir a `linereach_core.py` una línea así (Us = 145 kV, Del según la tabla 15: 1,20 m), calcular su margen e imprimirlo.
+1. En Asturias hay muchas líneas de 132 kV. Añada a `linereach_core.py` una línea así (Us = 145 kV, Del según la tabla 15: 1,20 m), calcule su margen e imprímalo.
 
 :::{dropdown} Respuesta
 Una línea en cada paso del archivo:
@@ -639,11 +682,14 @@ print(strip_132kv)
 3,3 + 1,20 = 4,5, menos de cinco, así que el margen es de 5 metros, como en todas las líneas de hasta 220 kV. Si ponemos `print(strip_132kv)` por encima de la línea que calcula `strip_132kv`, saldrá un `NameError`: el archivo se lee de arriba abajo.
 :::
 
-2. Obtener en la consola la versión de QGIS, pero sin limitarse a mostrarla: guardarla con el nombre `qgis_version` e imprimirla.
+2. Obtenga en la consola la versión de QGIS, pero no se limite a mostrarla: guárdela con el nombre `qgis_version` e imprímala.
 
 :::{dropdown} Respuesta
 ```python
 qgis_version = Qgis.version()
+```
+
+```python
 print(qgis_version)
 ```
 
@@ -654,11 +700,14 @@ print(qgis_version)
 `Qgis` es el objeto del propio QGIS con los datos generales del programa. `version()` es su función que devuelve el número de versión; los paréntesis significan «ejecuta». Según el esquema de la lección, Python sustituye la llamada por su respuesta y la guarda con el nombre `qgis_version`. Por eso la primera línea no muestra nada y la segunda imprime.
 :::
 
-3. Abrir el proyecto `linereach_lena.qgz`, guardar con el nombre `project_crs` el código del sistema de referencia de coordenadas del proyecto e imprimirlo.
+3. Abra el proyecto `linereach_lena.qgz`, guarde con el nombre `project_crs` el código del sistema de referencia de coordenadas del proyecto e imprímalo.
 
 :::{dropdown} Respuesta
 ```python
 project_crs = QgsProject.instance().crs().authid()
+```
+
+```python
 print(project_crs)
 ```
 

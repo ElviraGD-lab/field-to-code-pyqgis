@@ -14,9 +14,9 @@ Soy topógrafa. Decidí aprender desde cero la geoingeniería actual para unir l
 
 ## Por qué esta pregunta todavía no tiene respuesta
 
-El trazado exacto de las líneas lo conocen las empresas a las que pertenecen. Esos datos son cerrados en la mayoría de los países, también en España: la red se considera importante para la seguridad. Ni un investigador, ni un municipio, ni un servicio de bomberos pueden verlos [1].
+El esquema exacto de las líneas lo conocen las empresas a las que pertenecen. Hasta donde sabemos, esos datos son cerrados en la mayoría de los países, también en España: la red se considera importante para la seguridad. Ni un investigador, ni un municipio, ni un servicio de bomberos pueden verlos [1].
 
-Quedan los mapas abiertos. Para Asturias hay tres: OpenStreetMap, la base nacional BTN y el mapa regional de 2003. Estos mapas casi siempre se han comprobado para las grandes líneas de transporte. Pero junto a las casas de los pueblos pasan otras líneas, las de distribución, y casi nadie ha medido lo bien dibujadas que están [1].
+Quedan los mapas abiertos. Para Asturias hay tres: OpenStreetMap, la base nacional BTN y el mapa regional de 2003. En los trabajos que hemos encontrado, estos mapas casi siempre se han comprobado para las grandes líneas de transporte. Pero junto a las casas de los pueblos pasan otras líneas, las de distribución, y, hasta donde sabemos, casi nadie ha medido lo bien dibujadas que están [1].
 
 De ahí que haya tan pocos trabajos así. Los datos cerrados no se pueden estudiar, y de los abiertos no se sabe cuánto fiarse.
 
@@ -36,7 +36,7 @@ Cuando los datos ya están delante, es fácil ajustar sin darse cuenta la conclu
 
 Registramos el plan el 7 de diciembre de 2026 en OSF, un sitio web abierto para planes científicos. El registro recibió una dirección permanente, y su fecha y su texto no se pueden cambiar a escondidas [1]. Si tenemos que apartarnos del plan, lo diremos con la fecha y el motivo.
 
-Hay una cosa que conviene decir sin rodeos. Antes del registro probamos una vez en Lena un borrador temprano del cálculo, para entender si respondía siquiera a la pregunta. En el registro está anotado. Por eso Lena es para nosotros un sitio de aprendizaje, no una prueba.
+Hay una cosa que conviene decir sin rodeos. Antes del registro, el 29 de noviembre de 2026, probamos una vez en Lena un borrador temprano del cálculo, para entender si respondía siquiera a la pregunta. En el registro está anotado [1]. Por eso Lena es para nosotros un sitio de aprendizaje, no una prueba.
 
 ## Qué preguntamos
 
@@ -50,7 +50,7 @@ Y una hipótesis, que comprobaremos una sola vez, en los 78 municipios de Asturi
 
 ## Qué no dirá el estudio
 
-Habla de territorios, no de casas concretas. Las llamadas al 112 son llamadas, no daños comprobados. No reconstruimos el trazado de la red, no decimos quién se quedará sin luz y no hacemos una lista de sus puntos débiles. Los resultados de cada vivienda se quedan en manos de quien ejecuta la herramienta.
+Habla de territorios, no de casas concretas. Las llamadas al 112 son llamadas, no daños comprobados. No reconstruimos el esquema de la red, no decimos quién se quedará sin luz y no hacemos una lista de sus puntos débiles. Los resultados de cada edificio se quedan en manos de quien ejecuta la herramienta.
 
 El trabajo es independiente y voluntario. No tiene financiación y no se hace por encargo de nadie [1].
 

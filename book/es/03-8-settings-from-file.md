@@ -57,7 +57,7 @@ band,from_m,to_m,label
 
 Ahora mismo los límites de los intervalos están escritos en dos sitios: en el archivo de intervalos y en el núcleo, en nueve líneas `band1_from_m = 0.0` y siguientes, más el diccionario de etiquetas `band_labels`. Dos sitios para una misma regla es justo de lo que huíamos cuando hicimos las funciones. Alguien corrige el archivo de intervalos, se olvida del núcleo, y la herramienta calcula con unos límites y en el informe muestra otros.
 
-Hoy los límites se quedarán solo en el archivo de intervalos, y el núcleo los leerá de allí. Pero el archivo lo escribe una persona, y las personas se equivocan: en lugar de un cero teclean la letra O, se saltan una celda, dejan un hueco entre intervalos. Por eso el núcleo no se limitará a leer el archivo de intervalos, sino que lo **aceptará**: comprobará cada línea según la regla de los intervalos y, si hay un error, se detendrá con la dirección exacta.
+Hoy los límites se quedarán solo en el archivo de intervalos, y el núcleo los leerá de allí. Pero el archivo lo escribe una persona, y las personas se equivocan: en lugar de un cero teclean la letra O, se saltan una celda, dejan un hueco entre intervalos. Por eso el núcleo no se limitará a leer el archivo de intervalos, sino que lo **aceptará**: comprobará cada línea según la regla de los intervalos y, si hay un error, se detendrá indicando el lugar exacto (archivo y línea).
 
 La comprobación de la lección es doble:
 - el script de comprobación imprime las mismas respuestas que antes;
@@ -65,7 +65,7 @@ La comprobación de la lección es doble:
 
 ## La idea de la lección: la aceptación de la libreta de campo
 
-Cuando una libreta de campo llega al gabinete, no se calcula enseguida. Primero viene la aceptación: si están rellenas todas las columnas, si se leen las cifras, si no falta nada entre dos PK, si cuadra la numeración. Si algo no está bien, la libreta se devuelve con una anotación: «pág. 3, columna "lectura": ilegible». El técnico de gabinete no se inventa la cifra: un número inventado estropearía todo lo que se calcule después.
+Cuando una libreta de campo llega al gabinete, no se calcula enseguida. Primero viene la aceptación: si están rellenas todas las columnas, si se leen las cifras, si no falta nada entre dos PK, si cuadra la numeración. Si algo no está bien, la libreta se devuelve con una nota: «pág. 3, columna "lectura": ilegible». El técnico de gabinete no se inventa la cifra: un número inventado estropearía todo lo que se calcule después.
 
 Con el archivo de intervalos pasa lo mismo:
 
@@ -87,17 +87,17 @@ Con el archivo de intervalos pasa lo mismo:
 | la libreta | el archivo de intervalos `distance_bands.csv` |
 | encontrar la libreta en la estantería | la ruta del archivo: `Path` |
 | abrir la libreta y cerrarla al terminar | `with open(...)` |
-| leer la libreta por columnas | el módulo `csv`: cada línea es un diccionario «columna → anotación» |
-| una anotación a lápiz todavía no es un número | una celda siempre es texto; el número lo saca de ella `float` |
+| leer la libreta por columnas | el módulo `csv`: cada línea es un diccionario «columna → valor» |
+| un valor escrito a lápiz todavía no es un número | una celda siempre es texto; el número lo saca de ella `float` |
 | la aceptación según las reglas | las comprobaciones dentro de la nueva función del núcleo `read_bands` |
-| devolver la libreta con una anotación | `raise ValueError("...")` |
-| «ilegible» → una anotación propia y clara | `try` / `except` |
+| devolver la libreta con una nota | `raise ValueError("...")` |
+| «ilegible» → una nota propia y clara | `try` / `except` |
 
 ## Primero corregimos una idea
 
 Parece natural que un buen programa no deba pararse con un error: ve una celda mala, se la salta y sigue adelante. Para la configuración, eso es falso.
 
-**En pocas palabras:** un error en la configuración tiene que detener el cálculo en voz alta, con la dirección. Un error que se salta en silencio da números falsos que parecen buenos.
+**En pocas palabras:** un error en la configuración tiene que detener el cálculo en voz alta e indicando el lugar. Un error que se salta en silencio da números falsos que parecen buenos.
 
 Un ejemplo. En el archivo de intervalos, en la segunda línea de intervalos, pone `1O` en lugar de `10`: la letra O en lugar del cero.
 
@@ -105,10 +105,10 @@ Un ejemplo. En el archivo de intervalos, en la segunda línea de intervalos, pon
 |---|---|---|
 | qué hace con `1O` | se salta la línea o pone 0 | se detiene |
 | qué ve la persona | una tabla con números, como siempre | `distance_bands.csv, line 3: '1O' is not a number` |
-| qué pasa con un edificio a 12 m | cae en el intervalo equivocado, y nadie lo sabe | no hay cálculo mientras no se corrija el archivo |
+| qué pasa con un edificio a 12 m | si se saltó la línea, no cae en ningún intervalo; si puso 0, cae en el suyo solo por casualidad. Y nadie lo sabe | no hay cálculo mientras no se corrija el archivo |
 | cuánto cuesta encontrar el error | no se sabe: quizá nunca se encuentre | un minuto: abrir el archivo, línea 3 |
 
-Para una herramienta que debe ayudar a decidir adónde ir primero, la variante silenciosa es inadmisible. Por eso hoy no aprendemos a evitar los errores, sino a hacerlos **ruidosos y con dirección**.
+Para una herramienta que debe ayudar a decidir adónde ir primero, la variante silenciosa es inadmisible. Por eso hoy no aprendemos a evitar los errores, sino a hacerlos **ruidosos y con el lugar exacto**.
 
 Dónde irá el código nuevo: leer y aceptar el archivo de intervalos es una regla de la herramienta, no necesita el mapa, así que va al núcleo. Y la ruta del archivo de intervalos el script de comprobación la tomará del proyecto de QGIS.
 
@@ -122,6 +122,9 @@ El punto de partida es la carpeta de trabajo. Su dirección la conoce el proyect
 
 ```python
 project_folder = Path(QgsProject.instance().homePath())
+```
+
+```python
 project_folder
 ```
 
@@ -129,7 +132,7 @@ project_folder
 PosixPath('/Users/<name>/linereach_lena')
 ```
 
-En cada ordenador saldrá una ruta propia, por ejemplo `/Users/<name>/linereach_lena`: nosotros tenemos las dos carpetas dentro de la carpeta con los archivos del libro, y lo normal es tenerlas en la carpeta personal. Lo único que importa es que la carpeta de la herramienta y la carpeta de trabajo estén una al lado de la otra. `PosixPath` es el aspecto que tiene `Path` en macOS y Linux. En Windows saldrá `WindowsPath('C:/...')` (según la documentación; no lo hemos comprobado en nuestro ordenador). A partir de aquí, el código es el mismo en todos los sistemas.
+En cada ordenador saldrá una ruta propia. Lo único que importa es que la carpeta de la herramienta y la carpeta de trabajo estén una al lado de la otra. `PosixPath` es el aspecto que tiene `Path` en macOS y Linux. En Windows saldrá `WindowsPath('C:/...')` (según la documentación; no lo hemos comprobado en nuestro ordenador). A partir de aquí, el código es el mismo en todos los sistemas.
 
 La ruta tiene partes:
 
@@ -153,6 +156,9 @@ PosixPath('/Users/<name>')
 
 ```python
 bands_file = project_folder.parent / 'linereach' / 'config' / 'distance_bands.csv'
+```
+
+```python
 bands_file
 ```
 
@@ -172,7 +178,7 @@ bands_file.exists()
 True
 ```
 
-**Si sale `False`**, en esa dirección no hay ningún archivo, y abrirlo no sirve de nada: `open` se detendrá con `FileNotFoundError` y dará la misma dirección. Comparamos la dirección con lo que se ve en el Finder (en el Explorador de archivos, en Windows): si `linereach` y `linereach_lena` están una al lado de la otra, si dentro de `linereach` hay una carpeta `config`, si el archivo se llama así. Si el archivo no existe, lo creamos como en el apartado «Preparación» y volvemos a preguntar `exists()`.
+**Si sale `False`**, en esa dirección no hay ningún archivo, y abrirlo no sirve de nada: `open` se detendrá con `FileNotFoundError` y dará la misma dirección. Comparamos la dirección con lo que se ve en el Finder en macOS, en el Explorador de archivos en Windows o en el gestor de archivos en Linux: si `linereach` y `linereach_lena` están una al lado de la otra, si dentro de `linereach` hay una carpeta `config`, si el archivo se llama así. Si el archivo no existe, lo creamos como en el apartado «Preparación» y volvemos a preguntar `exists()`.
 
 El nombre del archivo y su extensión:
 
@@ -199,18 +205,21 @@ bands_file.name, bands_file.suffix
 
 Un archivo se abre, se lee y, sin falta, se cierra. Un archivo abierto ocupa recursos del sistema, y olvidarse de cerrarlo es un error frecuente. Por eso se abre con `with`: cierra el archivo por sí solo cuando termina el bloque, aunque dentro ocurra un error [3].
 
-No hace falta separar el CSV por las comas a mano: Python tiene el módulo `csv` [2]. Su `DictReader` toma la primera línea del archivo como los nombres de las columnas y entrega cada línea siguiente como un diccionario «columna → anotación».
-
-El bloque `with` ocupa dos líneas. En la consola, después de la primera línea, la de los dos puntos, aparecerá `...`: la consola espera la continuación. Tecleamos la segunda línea con una sangría de cuatro espacios y después pulsamos Enter otra vez en una línea vacía: así la consola entiende que el bloque ha terminado.
+No hace falta separar el CSV por las comas a mano: Python tiene el módulo `csv` [2]. Su `DictReader` toma la primera línea del archivo como los nombres de las columnas y entrega cada línea siguiente como un diccionario «columna → valor». Primero importamos el módulo, con una orden aparte:
 
 ```python
 import csv
+```
+
+El bloque `with` ocupa dos líneas. En la consola, después de la primera línea, la de los dos puntos, aparecerá `...`: la consola espera la continuación. Tecleamos la segunda línea con una sangría de cuatro espacios y después pulsamos **Enter** otra vez, en una línea vacía: así la consola entiende que el bloque ha terminado.
+
+```python
 with open(bands_file, encoding='utf-8', newline='') as f:
     rows = list(csv.DictReader(f))
 
 ```
 
-Desmontamos la línea del `with`:
+Repasamos la línea del `with`:
 - `open(bands_file, ...)` abre el archivo;
 - `encoding='utf-8'` dice en qué codificación están escritas las letras. La indicamos siempre: si no, en Windows Python puede elegir otra codificación (según la documentación; no lo hemos comprobado en nuestro ordenador);
 - `newline=''` es lo que pide la documentación del módulo `csv`: los saltos de línea los interpreta él mismo [2];
@@ -245,7 +254,7 @@ rows[4]
 {'band': '5', 'from_m': '100', 'to_m': '', 'label': 'beyond 100 m'}
 ```
 
-Fijémonos en las comillas: `'1'`, `'0'`, `'10'`. **Todas las anotaciones son texto**, también las cifras. El archivo no sabe qué es un número: solo contiene caracteres. El número del intervalo también ha llegado como texto, `'1'`, y en el diccionario de etiquetas la clave era el número `1`: un número y un texto de una cifra son claves distintas. Así que también habrá que convertir el número del intervalo en número. Y en el quinto intervalo, `to_m` es un texto vacío, `''`.
+Fijémonos en las comillas: `'1'`, `'0'`, `'10'`. **Todos los valores son texto**, también las cifras. El archivo no sabe qué es un número: solo contiene caracteres. El número del intervalo también ha llegado como texto, `'1'`, y en el diccionario de etiquetas la clave era el número `1`: un número y un texto de una cifra son claves distintas. Así que también habrá que convertir el número del intervalo en número. Y en el quinto intervalo, `to_m` es un texto vacío, `''`.
 
 El archivo ya está cerrado: el bloque `with` ha terminado.
 
@@ -305,7 +314,7 @@ Los espacios de los extremos los quita el método de texto `strip`:
 'very close'
 ```
 
-Con la tercera fila de la tabla hay una pega. `float` ya se detiene, pero su mensaje, `could not convert string to float: '1O'`, no dice lo principal: en qué archivo y en qué línea. Para atrapar el error y cambiar la anotación por la nuestra está la pareja `try` / `except` [4]. Es un bloque de cuatro líneas: lo tecleamos con las sangrías tal como está escrito y al final pulsamos Enter en una línea vacía.
+Con la tercera fila de la tabla hay una pega. `float` ya se detiene, pero su mensaje, `could not convert string to float: '1O'`, no dice lo principal: en qué archivo y en qué línea. Para atrapar el error y cambiar la nota por la nuestra está la pareja `try` / `except` [4]. Es un bloque de cuatro líneas: lo tecleamos con las sangrías tal como está escrito y, después de la última línea, pulsamos **Enter** otra vez, en una línea vacía.
 
 ```python
 try:
@@ -321,7 +330,7 @@ not a number
 
 Se lee así: «**intenta** ejecutar lo que está bajo `try`; si ahí ocurre un `ValueError`, **en lugar** de detenerte, ejecuta lo que está bajo `except`». El error queda atrapado, y el programa sigue adelante.
 
-Pero atrapar el error para seguir adelante es justo lo que no podemos hacer: la idea de la lección dice que una celda mala tiene que detener el cálculo. La atraparemos solo para **detenernos de nuevo, pero con nuestra propia anotación**. Para eso está `raise`, «lanzar un error». Así sale la nueva función del núcleo `to_number`. La escribiremos en el núcleo en el apartado «Al archivo»; de momento, la leemos:
+Pero atrapar el error para seguir adelante es justo lo que no podemos hacer: la idea de la lección dice que una celda mala tiene que detener el cálculo. La atraparemos solo para **detenernos de nuevo, pero con nuestra propia nota**. Para eso está `raise`, «lanzar un error». Así sale la nueva función del núcleo `to_number`. La escribiremos en el núcleo en el apartado «Al archivo»; de momento, la leemos:
 
 ```python
 def to_number(text: str, where: str) -> float | None:
@@ -345,11 +354,11 @@ Paso a paso, para tres celdas:
 | `text = text.strip()` | `'25'` | `''` | `'1O'` |
 | `if text == "": return None` | no | **sí** → `None`, fin | no |
 | `try: return float(text)` | **`25.0`**, fin | — | error `ValueError` |
-| `except ValueError: raise ...` | — | — | **se detiene** con nuestra anotación |
+| `except ValueError: raise ...` | — | — | **se detiene** con nuestra nota |
 
 `where` es el segundo parámetro, «dónde estamos»: el nombre del archivo y el número de línea. La función no sabe por sí misma de dónde viene la celda: se lo dice quien la llama.
 
-`from None`, al final, significa «no mostrar el error original de `float`». Nuestra anotación ya lo explica, y dos errores seguidos solo confunden.
+`from None`, al final, significa «no mostrar el error original de `float`». Nuestra nota ya lo explica, y dos errores seguidos solo confunden.
 
 `to_number` podremos comprobarla en la consola al final de la lección, cuando ya esté en el núcleo.
 
@@ -359,7 +368,7 @@ Que las celdas se lean no quiere decir todavía que la libreta esté bien. En el
 
 Por eso, después de leer, comprobamos la libreta entera. La regla de los intervalos del pliego de condiciones de la herramienta [6] la convertimos en una lista de comprobaciones:
 
-| Qué comprobamos | Por qué | Anotación si hay error |
+| Qué comprobamos | Por qué | Nota si hay error |
 |---|---|---|
 | las columnas del encabezado son exactamente `band, from_m, to_m, label` | si no, el código buscará columnas que no son | `the columns must be [...], found [...]` |
 | los números van 1, 2, 3… seguidos | el número del intervalo es su nombre en los informes | `bands must be numbered 1, 2, 3... in order` |
@@ -376,9 +385,9 @@ if number > 1 and band["from_m"] != bands[number - 2]["to_m"]:
     raise ValueError(f"{where}: starts at {band['from_m']} m, but the band before ends at {bands[number - 2]['to_m']} m")
 ```
 
-`raise` detiene la función al momento, como `return`, solo que en lugar de dar una respuesta lanza un error. Las líneas de debajo no se ejecutan, y el cálculo entero tampoco. En el ejemplo, `number` es el número de orden del intervalo, desde uno, y los puestos de la lista se cuentan desde cero; por eso el intervalo anterior es `bands[number - 2]`.
+`raise` detiene la función al momento, como `return`, solo que en lugar de dar una respuesta lanza un error. Las líneas de debajo no se ejecutan, y el cálculo entero tampoco. En el ejemplo, `number` es el número de orden del intervalo, desde uno, y las posiciones de la lista se cuentan desde cero; por eso el intervalo anterior es `bands[number - 2]`.
 
-Para que la anotación nombre la línea del archivo, hace falta el número de línea. Lo da la función integrada `enumerate`, «numerar» [5]:
+Para que la nota nombre la línea del archivo, hace falta el número de línea. Lo da la función integrada `enumerate`, «numerar» [5]:
 
 ```python
 list(enumerate(['a', 'b', 'c'], start=2))
@@ -420,11 +429,11 @@ ValueError: distance_bands.csv, line 3: '1O' is not a number   <- 1. WHAT went w
 "most recent call last"                                         <- the newest step is at the bottom
 ```
 
-1. **La última línea dice qué ha pasado.** En ella ya está todo lo necesario: el archivo, la línea, la anotación mala. Casi siempre no hace falta leer más.
+1. **La última línea dice qué ha pasado.** En ella ya está todo lo necesario: el archivo, la línea, el valor malo. Casi siempre no hace falta leer más.
 2. **La línea de encima dice dónde se detuvo**: la función `to_number`, línea 69 del núcleo.
 3. **Más arriba, quién llamó a quién**: a `to_number` la llamó `read_bands`, y a esta, el script de comprobación en la línea 15.
 
-La primera línea del rastro, `File "<input>", line 1`, es la línea auxiliar `exec(...)` con la que QGIS ejecuta el script. Los números de línea pueden salir distintos en cada caso, por ejemplo si en el núcleo está `is_near`. En el esquema de abajo las líneas con las marcas `^^^` se han omitido para abreviar.
+La primera línea del rastro, `File "<input>", line 1`, es la línea auxiliar `exec(...)` con la que QGIS ejecuta el script. Los números de línea pueden salir distintos en cada caso, por ejemplo si en el núcleo hay comentarios propios o líneas en blanco por encima de estas funciones. En el esquema de arriba las líneas con las marcas `^^^` se han omitido para abreviar.
 
 Si no hubiéramos atrapado el error de `float`, en la última línea estaría `could not convert string to float: '1O'`: qué está mal se entiende, pero dónde, no. Todo el trabajo de la pieza 3 sirve para que la primera línea que leemos del rastro responda a la vez al «qué» y al «dónde».
 
@@ -594,8 +603,8 @@ def segment_minutes(segment_km: float, speed_kmh: float | None) -> float | None:
 | `reader = csv.DictReader(f)` | lee el archivo por columnas; la primera línea son los nombres de las columnas |
 | `if reader.fieldnames != columns: raise` | primero cotejamos el encabezado: si las columnas no son las que tocan, no tiene sentido seguir leyendo |
 | `for line_number, row in enumerate(reader, start=2):` | recorre las líneas del archivo, con su número de línea |
-| `where = f"{path.name}, line {line_number}"` | la dirección para las anotaciones: «archivo, línea» |
-| `to_number(...)` para las tres columnas numéricas | texto → número, vacía → `None`, error → se detiene con la dirección |
+| `where = f"{path.name}, line {line_number}"` | el lugar para las notas: «archivo, línea» |
+| `to_number(...)` para las tres columnas numéricas | texto → número, vacía → `None`, error → se detiene indicando el lugar |
 | `"band": int(band_number)` | el número llegó como texto `'1'`, `to_number` dio `1.0`, e `int` lo convierte en el entero `1`, como las claves de las etiquetas |
 | `bands.append({...})` | el intervalo, en forma de diccionario, va a la lista |
 | `if not bands: raise` | una lista vacía cuenta para Python como «no»: en el archivo no hay ningún intervalo y no hay con qué calcular |
@@ -620,7 +629,7 @@ Abrimos el script de comprobación `scripts/check_core.py` y cambiamos cuatro si
 1. **La cabecera.** Sustituimos la tercera línea del comentario de arriba: ahora el script de comprobación necesita el proyecto de QGIS abierto, porque de él toma la dirección del archivo de intervalos.
 2. **Debajo de `import importlib`** añadimos `from pathlib import Path`.
 3. **En «Take the data»**, como primeras líneas, la dirección del archivo de intervalos y la lectura de los intervalos. Si el archivo de intervalos está mal, el script de comprobación se detendrá aquí, antes de cualquier cálculo. Eso es justamente «primero la aceptación, después el cálculo».
-4. **En «Check the input»** imprimimos los intervalos leídos: la persona ve con qué límites se va a calcular. En el cálculo, `band_for_distance` recibe los intervalos como segundo parámetro, la lista de respuestas se llama `building_bands`, y las etiquetas para la tabla las reunimos a partir del archivo de intervalos.
+4. **En «Check the input»** imprimimos los intervalos leídos: la persona ve con qué límites se va a calcular. En el cálculo, `band_for_distance` recibe los intervalos como segundo parámetro, la lista de respuestas se llama `building_bands`, y las etiquetas para la tabla las reunimos a partir del archivo de intervalos. La tabla del final la imprime el bucle `for band_number in band_labels:` en lugar del antiguo `range(1, 6)`: un bucle sobre un diccionario entrega sus claves en el orden en que se escribieron [7], y `range(1, 6)` ya no sirve, porque ahora hay tantos intervalos como haya en el archivo de intervalos.
 
 El script de comprobación completo:
 
@@ -698,7 +707,9 @@ print(f"{near_count} of {len(building_bands)} buildings are closer than 25 m")
 print(band_counts)
 for band_number in band_labels:
     print(f"band {band_number} ({band_labels[band_number]}): {band_counts.get(band_number, 0)}")
-print(f"{sum(band_counts.values())} buildings in all bands, {len(distances_m)} distances")
+in_bands_count = sum([band_counts.get(band_number, 0) for band_number in band_labels])
+no_band_count = band_counts.get(None, 0)
+print(f"{in_bands_count} buildings in all bands, {no_band_count} without a band, {len(distances_m)} distances")
 
 if segment_min is None:
     print(f"road class {road_class} has no speed in the settings")
@@ -736,14 +747,29 @@ band 2 (very close): 2
 band 3 (close): 1
 band 4 (near): 1
 band 5 (beyond 100 m): 2
-7 buildings in all bands, 7 distances
+7 buildings in all bands, 0 without a band, 7 distances
 tertiary road, 2.4 km at 80 km/h -> 1.8 min
 ```
 
-Ahora que el núcleo está en memoria, comprobamos en la consola `to_number` con las tres celdas de la pieza 3. Las líneas de `scripts_folder` no hacen falta: el script de comprobación acaba de importar el núcleo.
+Ahora que el núcleo está en memoria, comprobamos en la consola `to_number` con las tres celdas de la pieza 3. El script de comprobación acaba de importar el núcleo, así que las líneas de `scripts_folder` ahora no hacen falta. En cambio, si QGIS se ha reiniciado entretanto, primero le mostramos a la consola dónde está el núcleo con dos líneas, de una en una:
+
+```python
+scripts_folder = QgsProject.instance().homePath() + '/scripts'
+```
+
+```python
+sys.path.append(scripts_folder)
+```
+
+Importamos el núcleo con el nombre `core`:
 
 ```python
 import linereach_core as core
+```
+
+Y comprobamos las tres celdas:
+
+```python
 core.to_number(' 25 ', 'test')
 ```
 
@@ -767,13 +793,6 @@ core.to_number('1O', 'test')
 ValueError: test: '1O' is not a number
 ```
 
-Si QGIS se ha reiniciado entretanto, primero le mostramos a la consola dónde está el núcleo con dos líneas, y después importamos el núcleo:
-
-```python
-scripts_folder = QgsProject.instance().homePath() + '/scripts'
-sys.path.append(scripts_folder)
-```
-
 ## Comprobamos el resultado por una segunda vía
 
 **Antes y después.** Las últimas 21 líneas coinciden palabra por palabra con la salida anterior del script de comprobación, incluida `bands as worked out by hand: True`. Se han añadido seis líneas de «Check the input»: el archivo de intervalos y los cinco intervalos con los que se calcula. El límite de 25,0 m sigue mandando el edificio al tercer intervalo: la regla se ha mudado al archivo de intervalos y no ha cambiado.
@@ -793,7 +812,7 @@ Después de cada estropicio, dejamos la línea como estaba. Ninguna de las veces
 FileNotFoundError: [Errno 2] No such file or directory: '/Users/<name>/linereach/config/distance_bands.csv'
 ```
 
-Este error no lo atrapamos: su anotación estándar ya da la dirección completa, mejor no se puede decir.
+Este error no lo atrapamos: su nota estándar ya da la dirección completa, mejor no se puede decir.
 
 Devolvemos al archivo de intervalos su nombre y sus seis líneas originales, guardamos, ejecutamos el script de comprobación: otra vez `True`.
 
@@ -803,9 +822,9 @@ Devolvemos al archivo de intervalos su nombre y sus seis líneas originales, gua
 
 ## Secretos del programador
 
-**Un error con dirección es mejor que una respuesta callada.** Si una función no puede leer honradamente un valor de configuración, se detiene y nombra el archivo, la línea y la anotación.
+**Un error que indica el lugar es mejor que una respuesta callada.** Si una función no puede leer honradamente un valor de configuración, se detiene y nombra el archivo, la línea y el valor.
 
-**Atrapamos solo para añadir la dirección.** Un `try` / `except` tras el cual el cálculo sigue en silencio esconde el error. Nuestro `except` atrapa un solo error, `ValueError`, y lo vuelve a lanzar enseguida, pero más claro.
+**Atrapamos solo para añadir el lugar.** Un `try` / `except` tras el cual el cálculo sigue en silencio esconde el error. Nuestro `except` atrapa un solo error, `ValueError`, y lo vuelve a lanzar enseguida, pero más claro.
 
 **Primero la aceptación, después el cálculo.** Leer la configuración son las primeras líneas del script de comprobación. Una libreta mala no llega al cálculo.
 
@@ -827,9 +846,9 @@ Devolvemos al archivo de intervalos su nombre y sus seis líneas originales, gua
 | `csv.DictReader` | lee un CSV por columnas: la primera línea son los nombres de las columnas, las demás, diccionarios |
 | `strip` | quitar los espacios de los extremos de un texto |
 | `enumerate` | numerar los elementos: pares «número, elemento» |
-| exception (excepción, error) | parada del programa con un tipo y una anotación: `ValueError`, `FileNotFoundError` |
+| exception (excepción, error) | parada del programa con un tipo y una nota: `ValueError`, `FileNotFoundError` |
 | `try` / `except` | intentar; si ocurre tal error, hacer otra cosa |
-| `raise` | detener el trabajo con un error propio y una anotación |
+| `raise` | detener el trabajo con un error propio y una nota |
 | `from None` | en un `raise`, no mostrar el error original que se ha atrapado |
 | traceback (rastro) | lo que imprime Python al detenerse: el camino por las líneas de los archivos hasta el error; se lee de abajo arriba |
 | settings file (archivo de configuración) | archivo con los números que la herramienta toma de fuera en lugar de guardarlos en el código; para nosotros, el archivo de intervalos y el archivo de velocidades |
@@ -860,7 +879,7 @@ Comprobamos: si en la carpeta de la herramienta está la carpeta `config` y dent
 ValueError: distance_bands.csv, line 3: '1O' is not a number
 ```
 
-Abrimos el archivo de intervalos y miramos la línea 3. Causas frecuentes: la letra O en lugar del cero, una coma dentro del número (`2,5` parte la celda en dos), un carácter de más.
+Abrimos el archivo de intervalos y miramos la línea 3. Causas frecuentes: la letra O en lugar del cero o un carácter de más.
 
 **Una celda vacía donde no debe:**
 
@@ -876,49 +895,62 @@ Solo puede estar vacío el límite superior del último intervalo: dos comas seg
 ValueError: distance_bands.csv, band 3: starts at 30.0 m, but the band before ends at 25.0 m
 ```
 
-El límite inferior de cada intervalo es igual al límite superior del anterior.
+El límite inferior de cada intervalo es igual al límite superior del anterior. El mismo mensaje, pero sobre otro intervalo, lo da una coma decimal. En la línea `2,12,5,25,very close`, la coma del número `12,5` lo parte en dos celdas, y las celdas de la derecha se corren: el límite inferior pasa a ser 12, y el superior, 5. El script de comprobación se detiene con `band 2: starts at 12.0 m, but the band before ends at 10.0 m`. Una coma en el límite superior es más traicionera: la línea `2,10,25,5,very close` pasa la aceptación. La quinta celda, la que sobra, el módulo `csv` la deja aparte [2]; los límites se leen como 10 y 25, y la etiqueta pasa a ser `5`. Solo se nota a la vista, en la línea de «Check the input»: `band 2: from 10.0 m to 25.0 m, 5`. En un archivo de configuración, los decimales se escriben con punto: `12.5`.
 
-**Un error de `float` sin nuestra anotación:** si la última línea del rastro es `could not convert string to float`, es que un número del archivo se está leyendo sin pasar por `to_number`. Todos los números de los archivos de configuración se leen solo a través de ella.
+**En una línea hay menos de cuatro celdas:**
+
+```
+AttributeError: 'NoneType' object has no attribute 'strip'
+```
+
+Este mensaje es del propio Python, no una nota nuestra, y por eso no dice ni el archivo ni la línea. Sale cuando a una línea del archivo de intervalos le falta una celda, por ejemplo `2,10,25` sin etiqueta. En el lugar de la celda que falta, el módulo `csv` pone `None` [2], y `None` no tiene el método `strip`. Abrimos el archivo de intervalos y contamos las comas: en cada línea hay tres.
+
+**Un error de `float` sin nuestra nota:** si la última línea del rastro es `could not convert string to float`, es que un número del archivo se está leyendo sin pasar por `to_number`. Todos los números de los archivos de configuración se leen solo a través de ella.
 
 **`TypeError: band_for_distance() missing 1 required positional argument: 'bands'`:** se ha llamado a la función a la antigua, con una sola distancia. Ahora necesita también los intervalos: `core.band_for_distance(distance_m, bands)`.
 
 **`AttributeError: module 'linereach_core' has no attribute 'read_bands'`:** el núcleo no está guardado, o en el script de comprobación falta la línea `importlib.reload(core)`.
 
-## Tus datos
+## Sus datos
 
-Hacemos en la carpeta `config` una copia del archivo de intervalos con otro nombre, por ejemplo `distance_bands_test.csv`, con otros límites: 0–15, 15–30, 30–60, 60–120 y más de 120 m. En el script de comprobación cambiamos el nombre del archivo en la línea `bands_file`. Lo ejecutamos. Si la línea `bands as worked out by hand` muestra `False`, es lo correcto: la respuesta a mano se dedujo para los límites antiguos. La deducimos de nuevo para los nuevos y comparamos. Así es la comprobación de robustez de las reglas de comprobación de la herramienta: los mismos edificios, otros límites, y se ve a qué edificios afecta cada límite. El archivo de intervalos en sí no lo tocamos, y el nombre en el script de comprobación lo dejamos después como estaba.
+Haga en la carpeta `config` una copia del archivo de intervalos con otro nombre, por ejemplo `distance_bands_test.csv`, con otros límites: 0–15, 15–30, 30–60, 60–120 y más de 120 m. En el script de comprobación, cambie el nombre del archivo en la línea `bands_file`. Ejecútelo. Si la línea `bands as worked out by hand` muestra `False`, es lo correcto: la respuesta a mano se dedujo para los límites antiguos. Dedúzcala de nuevo para los nuevos y compare. Así es la comprobación de robustez de las reglas de comprobación de la herramienta: los mismos edificios, otros límites, y se ve a qué edificios afecta cada límite. El archivo de intervalos en sí no lo toque, y deje después el nombre en el script de comprobación como estaba.
 
 ## Tres preguntas para pensar
 
 1. ¿Por qué el núcleo se detiene en la celda `1O` en lugar de saltársela o poner 0?
 
 :::{dropdown} Respuesta
-Un límite saltado o sustituido por cero da intervalos falsos, y el cálculo parece normal. Nadie sabrá que un edificio ha caído donde no debía. Detenerse con la dirección cuesta un minuto de trabajo: abrir el archivo, corregir la línea. Para una herramienta que debe ayudar a decidir adónde ir primero, un error silencioso es inadmisible.
+Un límite saltado o sustituido por cero da intervalos falsos, y el cálculo parece normal. Nadie sabrá que algunos edificios no han caído en ningún intervalo o han caído en el suyo solo por casualidad. Detenerse indicando el lugar cuesta un minuto de trabajo: abrir el archivo, corregir la línea. Para una herramienta que debe ayudar a decidir adónde ir primero, un error silencioso es inadmisible.
 :::
 
 2. ¿Para qué atrapa `to_number` el `ValueError` si enseguida vuelve a lanzar un error?
 
 :::{dropdown} Respuesta
-Para cambiar la anotación. `float` solo dice que el texto no es un número. Nuestra anotación dice además en qué archivo y en qué línea. El error sigue siendo un error, el cálculo se detiene igualmente, pero la última línea del rastro responde a la vez al «qué» y al «dónde».
+Para cambiar la nota. `float` solo dice que el texto no es un número. Nuestra nota dice además en qué archivo y en qué línea. El error sigue siendo un error, el cálculo se detiene igualmente, pero la última línea del rastro responde a la vez al «qué» y al «dónde».
 :::
 
 3. ¿Por qué la comprobación «no hay hueco entre intervalos» no está en el bucle que lee las líneas, sino después de él?
 
 :::{dropdown} Respuesta
-Un hueco es una relación entre dos intervalos: el límite inferior de este y el límite superior del anterior. Mientras se lee una línea, solo se ve esa línea. Por eso primero leemos la libreta entera y después comprobamos las relaciones entre las anotaciones.
+Un hueco es una relación entre dos intervalos: el límite inferior de este y el límite superior del anterior. Mientras se lee una línea, solo se ve esa línea. Por eso primero leemos la libreta entera y después comprobamos las relaciones entre sus valores.
 :::
 
 ## Tres ejercicios
 
-1. Escribir en la consola una función `read_speeds(path)` que lea el archivo de velocidades `linereach/config/road_speeds.csv` en un diccionario «clase de carretera → velocidad». Leer la velocidad con `core.to_number` y no dejar pasar una velocidad vacía. ¿Coincide lo leído con el diccionario `core.road_speeds_kmh` del núcleo?
+1. Escriba en la consola una función `read_speeds(path)` que lea el archivo de velocidades `linereach/config/road_speeds.csv` en un diccionario «clase de carretera → velocidad». Lea la velocidad con `core.to_number` y no deje pasar una velocidad vacía. ¿Coincide lo leído con el diccionario `core.road_speeds_kmh` del núcleo?
 
 :::{dropdown} Respuesta
-Primero ejecutamos el script de comprobación: después, en la consola están `core` y `project_folder`. La definición de la función es un bloque de varias líneas; al final, Enter en una línea vacía.
+Primero ejecutamos el script de comprobación: después, en la consola están `core` y `project_folder`. Las órdenes las tecleamos de una en una. La definición de la función es un bloque de varias líneas: después de la última, pulsamos **Enter** otra vez, en una línea vacía.
 
 ```python
 import csv
-speeds_file = project_folder.parent / 'linereach' / 'config' / 'road_speeds.csv'
+```
 
+```python
+speeds_file = project_folder.parent / 'linereach' / 'config' / 'road_speeds.csv'
+```
+
+```python
 def read_speeds(path):
     speeds = {}
     with open(path, encoding='utf-8', newline='') as f:
@@ -934,6 +966,9 @@ def read_speeds(path):
 
 ```python
 speeds = read_speeds(speeds_file)
+```
+
+```python
 len(speeds), speeds['tertiary'], speeds['track']
 ```
 
@@ -976,7 +1011,7 @@ None
 El quinto intervalo no tiene límite superior, así que cualquier distancia grande cae en él. Una negativa la detiene la primera comprobación de la función, antes incluso del bucle.
 :::
 
-3. Reunir con una sola lista por comprensión los límites superiores de todos los intervalos de `bands`. ¿Qué hay en el último lugar y por qué?
+3. Reúna con una sola lista por comprensión los límites superiores de todos los intervalos de `bands`. ¿Qué hay en el último lugar y por qué?
 
 :::{dropdown} Respuesta
 ```python
@@ -998,3 +1033,4 @@ En el último lugar está `None`: en el quinto intervalo, la columna `to_m` del 
 4. Python Software Foundation, «The Python Tutorial», 8. Errors and Exceptions: `try` / `except`, `raise`, una excepción dentro de otra y `from None`. <https://docs.python.org/3/tutorial/errors.html>
 5. Python Software Foundation, «Built-in Functions»: `enumerate`, `float`. <https://docs.python.org/3/library/functions.html>
 6. LineReach, archivo de configuración `config/distance_bands.csv` y pliego de condiciones de la herramienta `docs/SPEC.md` (apartado 4, regla de los intervalos). <https://github.com/ElviraGD-lab/linereach>
+7. Python Software Foundation, «Built-in Types», Mapping Types — dict: un bucle sobre un diccionario recorre sus claves (`iter(d)`); el diccionario conserva el orden de escritura. <https://docs.python.org/3/library/stdtypes.html#mapping-types-dict>

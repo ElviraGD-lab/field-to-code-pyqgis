@@ -4,11 +4,11 @@ title: "El mapa de completitud de las líneas y la versión 0.1"
 
 ## Dónde lo dejamos
 
-La comprobación en la ortofoto mostró lo principal: la herramienta calcula bien la distancia, pero los mapas de líneas están incompletos. En 47 edificios de 100, la línea sobre apoyos metálicos que se ve en la foto falta al menos en uno de los tres mapas: la BTN, OpenStreetMap o IDEAS. En tres, no está en ninguno. El resultado de la comprobación está anotado en el diario de registro en OSF, y a la descripción de la herramienta se ha añadido que el usuario puede dar sus propios datos de líneas, por ejemplo de la distribuidora.
+La comprobación en la ortofoto mostró lo principal: la herramienta calcula bien la distancia, pero los mapas de líneas están incompletos. En 47 edificios de 100, la línea sobre apoyos metálicos que se ve en la foto falta al menos en uno de los tres mapas: la BTN, OpenStreetMap o IDEAS. En tres, no está en ninguno. El resultado de la comprobación está anotado en el diario de registro del estudio, `docs/OSF-LOG.md`: lo llevamos nosotros para el LineReach study registrado, está en el repositorio de LineReach [6], y quien repita el trabajo con sus datos, sin un estudio registrado, no necesita llevarlo. Y de ese resultado sale un añadido para el pliego de condiciones: el usuario puede dar sus propios datos de líneas, por ejemplo los de la distribuidora. Lo anotamos hoy, al cerrar la versión.
 
 Hoy hacemos el último resultado de la versión 0.1, el **mapa de completitud de las líneas**. Mostrará, en todo el territorio del municipio, dónde coinciden los tres mapas y dónde una línea solo está en uno de ellos.
 
-Los archivos y las capas de la lección. Hay tres nombres nuevos:
+Los archivos y las capas de la lección. Hay cuatro nombres nuevos:
 
 | Archivo o capa | Cómo lo llamamos | Qué es |
 |---|---|---|
@@ -18,16 +18,18 @@ Los archivos y las capas de la lección. Hay tres nombres nuevos:
 | `scripts/06_08_line_completeness.py` | **script de completitud** | nuevo: corta las líneas en trozos y cuenta en cuántos mapas está cada trozo |
 | capa `line_completeness` en `output/completeness.gpkg` | **capa de completitud** | nueva: trozos de línea de 10 m con el número de mapas en los que están |
 | mapa de la capa de completitud | **mapa de completitud de las líneas** | nuevo: el resultado 5 de la herramienta, en tres colores |
+| `linereach/docs/SPEC.md` | **pliego de condiciones** | qué hace la herramienta; hoy le añadimos los datos de líneas del usuario |
+| `linereach/CHANGELOG.md` | **registro de cambios** | nuevo: las anotaciones de las versiones de la herramienta, con la fecha y lo que sabe hacer cada una |
 
 ## Dónde estamos en el proyecto
 
-LineReach responde a la pregunta de qué casas están cerca de las líneas eléctricas aéreas y cuánto tarda en llegarles la ayuda. La versión 0.1 responde a la primera mitad. Según la descripción de la herramienta, incluye tres resultados: los edificios con su distancia y su intervalo (el resultado 1, sin el tiempo de llegada), la tabla por parroquias (el resultado 3) y el mapa de completitud de las líneas (el resultado 5). Los dos primeros están listos. Hoy, el tercero, y después la versión 0.1 estará terminada [4].
+LineReach responde a la pregunta de qué casas están cerca de las líneas eléctricas aéreas y cuánto tarda en llegarles la ayuda. La versión 0.1 responde a la primera mitad. Según el pliego de condiciones, incluye tres resultados: los edificios con su distancia y su intervalo (el resultado 1, sin el tiempo de llegada), la tabla por parroquias (el resultado 3) y el mapa de completitud de las líneas (el resultado 5). Los dos primeros están listos. Hoy, el tercero, y después la versión 0.1 estará terminada [4].
 
 El mapa de completitud les hace falta a todos los que vayan a usar la herramienta. Muestra dónde se puede confiar más en sus distancias y dónde menos. Donde los tres mapas coinciden, la línea está casi con seguridad donde está dibujada. Donde la línea solo está en un mapa, o bien los otros dos la han omitido, o bien ya no existe sobre el terreno. Con datos abiertos no se puede distinguir; la respuesta la dan solo los datos de la distribuidora o una comprobación sobre el terreno.
 
 ## Preparación
 
-Abrimos el proyecto `linereach_lena.qgz` y la consola de Python (**Plugins → Python Console**) (las respuestas de esta lección son las nuestras [5]). Ponemos las tres capas de líneas en un diccionario, con nombres cortos, y miramos cuántas líneas y cuántos kilómetros tiene cada una:
+Abrimos el proyecto `linereach_lena.qgz` y la consola de Python (**Plugins → Python Console**). Las respuestas de esta lección son las nuestras [5]. Ponemos las tres capas de líneas en un diccionario, con nombres cortos, y miramos cuántas líneas y cuántos kilómetros tiene cada una:
 
 ```python
 project = QgsProject.instance()
@@ -154,7 +156,7 @@ flags = QgsSpatialIndex.Flag.FlagStoreFeatureGeometries
 index = {name: QgsSpatialIndex(layer.getFeatures(), flags=flags) for name, layer in maps.items()}
 ```
 
-La función `nearest_distance` es la distancia de un punto a la línea más cercana de un mapa. Una sola celda de tres líneas; después, una línea vacía:
+La función `nearest_distance` es la distancia de un punto a la línea más cercana de un mapa. Una sola celda de tres líneas; después de la última pulsamos **Enter** otra vez, en la línea vacía:
 
 ```python
 def nearest_distance(name, geometry):
@@ -162,7 +164,7 @@ def nearest_distance(name, geometry):
     return min(index[name].geometry(line_id).distance(geometry) for line_id in ids)
 ```
 
-La función `on_maps(name, point)` dice en cuántos mapas está un trozo del mapa `name` con el punto medio `point`. El uno es el propio mapa `name`. A él le sumamos cada otro mapa que tenga una línea a menos de 10 m. `other != name` salta el propio mapa. Una sola celda de dos líneas; después, una línea vacía:
+La función `on_maps(name, point)` dice en cuántos mapas está un trozo del mapa `name` con el punto medio `point`. El uno es el propio mapa `name`. A él le sumamos cada otro mapa que tenga una línea a menos de 10 m. `other != name` salta el propio mapa. Una sola celda de dos líneas; después de la última pulsamos **Enter** otra vez, en la línea vacía:
 
 ```python
 def on_maps(name, point):
@@ -179,7 +181,7 @@ on_maps("btn", middle)
 
 El primer trozo de la BTN está en dos mapas: en la propia BTN y en otro más.
 
-Ahora, todos los trozos de la BTN. Solo tenemos en cuenta los trozos cuyo punto medio está dentro del municipio: `boundary.contains(mid)`. En el borde de la zona, las líneas de los otros mapas están recortadas, y un trozo podría perder allí su pareja solo por el recorte. El diccionario `kilometres`: la clave es el número de mapas, y el valor, los kilómetros. Una sola celda de seis líneas; después, una línea vacía:
+Ahora, todos los trozos de la BTN. Solo tenemos en cuenta los trozos cuyo punto medio está dentro del municipio: `boundary.contains(mid)`. En el borde de la zona, las líneas de los otros mapas están recortadas, y un trozo podría perder allí su pareja solo por el recorte. El diccionario `kilometres`: la clave es el número de mapas, y el valor, los kilómetros. Primero creamos el diccionario vacío; después va el bucle, una sola celda de seis líneas: tras la última pulsamos **Enter** otra vez, en la línea vacía:
 
 ```python
 kilometres = {}
@@ -228,7 +230,7 @@ round(sum(f.geometry().length() for f in clipped.getFeatures()) / 1000, 1)
 
 202,4 km frente a 202,5 km. La diferencia de 100 m son los bordes: donde una línea cruza el límite, tomamos o no tomamos el trozo entero según su punto medio, y el recorte corta exactamente por el límite. Cada cruce da una diferencia de hasta 5 m hacia un lado o hacia el otro.
 
-**En pocas palabras:** al punto medio de un trozo le preguntamos a los otros dos mapas si hay una línea a menos de 10 m; `on_maps` da 3, 2 o 1.
+**En pocas palabras:** para el punto medio de un trozo preguntamos a los otros dos mapas si tienen una línea a menos de 10 m; `on_maps` da 3, 2 o 1.
 
 ## Pieza 3. Los kilómetros y el mapa
 
@@ -373,6 +375,7 @@ Líneas que en la consola no estaban:
 | Línea | Qué hace |
 |---|---|
 | `for field_name, field_type, length in [("source", 2, 20), ("on_maps", 1, 1)]` | dos campos vacíos en un solo bucle: el nombre, el tipo (2, texto; 1, número entero) y la longitud |
+| `if not boundary.contains(middle):` y, debajo, `continue` | el punto medio del trozo está fuera del municipio: `continue` pasa enseguida al trozo siguiente, y el resto del bucle no se ejecuta para este |
 | `changes[piece.id()] = {source_index: …, count_index: …}` | qué escribir en los dos campos de este trozo |
 | `pieces.dataProvider().changeAttributeValues(changes)` | escribir todos los valores de una vez |
 | `native:mergevectorlayers` | fundir las tres capas de trozos en una |
@@ -440,7 +443,7 @@ El mapa de completitud de las líneas de Lena: el límite del municipio y los tr
 
 La mayor parte de las líneas es gris: unos 150 km de cada mapa están en los tres. Son las líneas principales, y en ellas los mapas coinciden.
 
-Lo rojo, cada mapa tiene el suyo: la BTN, 10,5 km (el 5,2 % de su longitud en el municipio); OpenStreetMap, 18,0 km (el 8,8 %), e IDEAS, 47,1 km (el 20,8 %). Un trozo rojo es una línea que no está en los otros dos mapas. Por qué no está no se puede decir con estos datos: puede que los otros dos mapas no la hayan dibujado, o puede que este mapa haya dibujado de más. El vuelo de IDEAS es de 2003: parte de las líneas pudieron desmontarse o trasladarse desde entonces, y las nuevas pudieron no llegar a este mapa.
+Cada mapa tiene su parte de rojo: la BTN, 10,5 km (el 5,2 % de su longitud en el municipio); OpenStreetMap, 18,0 km (el 8,8 %), e IDEAS, 47,1 km (el 20,8 %). Un trozo rojo es una línea que no está en los otros dos mapas. Por qué no está no se puede decir con estos datos: puede que los otros dos mapas no la hayan dibujado, o puede que este mapa haya dibujado de más. El vuelo de IDEAS es de 2003: parte de las líneas pudieron desmontarse o trasladarse desde entonces, y las nuevas pudieron no llegar a este mapa.
 
 Y la limitación principal, que conocemos por la comprobación en la ortofoto: **en este mapa no están las líneas que no están en ninguno de los tres mapas.** Y las hay: la comprobación las encontró en tres edificios de 100. El mapa de completitud muestra dónde no coinciden los mapas abiertos. Donde todos callan, no mostrará nada. Eso solo lo ven los datos de la distribuidora o una comprobación sobre el terreno. Por eso, la herramienta acepta una capa de líneas del usuario.
 
@@ -454,7 +457,43 @@ Los tres resultados de la versión 0.1 están listos:
 | 3 | la tabla por parroquias con un umbral de 5 edificios | `output/table_by_parish.csv` |
 | 5 | el mapa de completitud de las líneas | `output/completeness.gpkg` |
 
-Y la comprobación de distancias está hecha: la regla, anotada de antemano, y el resultado, anotado en el diario de registro, junto con la conclusión sobre los datos. Una versión es una anotación en `CHANGELOG.md` con la fecha y el contenido: qué sabe hacer la herramienta y qué se sabe de ella. La publicación en GitHub con número y DOI llegará con la versión 1.0.
+Y la comprobación de distancias está hecha: la regla, anotada de antemano, y el resultado, anotado en el diario de registro, junto con la conclusión sobre los datos. Falta dejar escrita la versión en la carpeta de la herramienta `linereach`: la conclusión de la comprobación, en el pliego, y la propia versión, en el registro de cambios.
+
+**El pliego.** La comprobación mostró que los mapas abiertos de líneas están incompletos, así que la herramienta tiene que aceptar también los datos de la propia distribuidora. Abrimos en VS Code la carpeta de la herramienta (**File → Open Folder…** → `linereach`), el archivo `docs/SPEC.md`, apartado `3. Inputs`. En la tabla sustituimos la fila `Power lines` por esta:
+
+```markdown
+| Power lines | one or more line layers, with an optional voltage field; the open maps are incomplete (distance check of <date>, `CHECKS.md`), so the user can give the network operator's own line data instead of them or with them | OpenStreetMap and BTN (IGN) |
+```
+
+En lugar de `<date>` escribimos, en inglés, el día en que se hizo la comprobación de distancias; el nuestro es `23 December 2026`. Arriba del archivo subimos el número de versión y ponemos la fecha. Guardamos el archivo: **Cmd+S** en macOS, **Ctrl+S** en Windows y Linux.
+
+**El registro de cambios.** Una versión es una anotación en el archivo `CHANGELOG.md` con la fecha y el contenido: qué sabe hacer la herramienta y qué se sabe de ella. Ese archivo todavía no existe en la carpeta de la herramienta. Lo creamos: en VS Code, a la izquierda, clic derecho en el espacio vacío bajo la lista de archivos → **New File…** → `CHANGELOG.md`. El archivo tiene que quedar en la propia carpeta de la herramienta, junto a `README.md`, y no dentro de `docs`. Escribimos el título y la anotación de la versión 0.1:
+
+```markdown
+# Changelog
+
+## 0.1, <date>
+
+The first version. It is not a release: the first release, with a DOI, is planned for 1.0. For one municipality (Lena, the exploratory municipality of the study) it gives the distance from every residential building to the nearest line of BTN and OpenStreetMap, the distance band, the table by sub-area with small cells hidden, and the completeness map of the line data: outputs 1 (without travel time), 3 and 5 of the specification. The code is the scripts of chapters 5 and 6 of the book `field-to-code-pyqgis`, published with its lessons. The distance check reproduced the calculation and failed by the preregistered threshold because the open line maps are incomplete (`docs/OSF-LOG.md`, <date>).
+```
+
+En lugar de `<date>` escribimos la fecha en inglés: en el título, el día en que la versión quedó terminada; en el paréntesis del final, el día de la anotación en el diario de registro del estudio. En nuestro caso, las dos son `23 December 2026`. Sin un estudio registrado, la última frase termina en la palabra `incomplete` y un punto, sin el paréntesis. Guardamos el archivo: **Cmd+S** en macOS, **Ctrl+S** en Windows y Linux.
+
+El archivo nuevo lo añadimos a la descripción de la herramienta. En `README.md`, en la tabla de archivos, añadimos la fila:
+
+```
+| `CHANGELOG.md` | what changed and when |
+```
+
+Guardamos y lo anotamos todo en el historial: el ciclo de trabajo de git en el terminal de VS Code (**View → Terminal**). Primero, `git status` y `git diff`; después:
+
+```
+git add CHANGELOG.md README.md docs/SPEC.md
+git commit -m "Version 0.1: changelog"
+git push
+```
+
+La versión 0.1 queda anotada. La publicación en GitHub con número y DOI llegará con la versión 1.0.
 
 ## Dato curioso
 
@@ -462,7 +501,7 @@ Y la comprobación de distancias está hecha: la regla, anotada de antemano, y e
 
 ## Secretos del programador
 
-**Juzgar por el punto medio.** Para decidir algo sobre un trozo de línea, es cómodo tomar un solo punto, el punto medio. Decidir por el punto medio es honrado: el trozo es corto, 10 m, y su punto medio es el que está más cerca de todos sus puntos a la vez.
+**Juzgar por el punto medio.** Para decidir algo sobre un trozo de línea, es cómodo tomar un solo punto, el punto medio. Es una decisión justa: el trozo es corto, 10 m, y su punto medio es el que está más cerca de todos sus puntos a la vez.
 
 **Los bordes se recortan por el punto medio, no por la línea.** Donde una línea cruza el límite, no cortamos el trozo, sino que lo tomamos entero o no lo tomamos, según dónde esté su punto medio. Así, cada trozo sigue siendo un trozo de 10 m, y el recuento no se lía con los recortes.
 
@@ -478,6 +517,9 @@ Y la comprobación de distancias está hecha: la regla, anotada de antemano, y e
 | capa de completitud | `line_completeness`: trozos de línea de 10 m con el número de mapas en los que están |
 | mapa de completitud de las líneas | la capa de completitud en tres colores: el resultado 5 de la herramienta |
 | script de completitud | `scripts/06_08_line_completeness.py` |
+| `continue` | en un bucle: pasar enseguida a la pasada siguiente, sin ejecutar el resto de esta |
+| registro de cambios, `CHANGELOG.md` | archivo de la carpeta de la herramienta: una anotación por versión, con la fecha y lo que sabe hacer la herramienta |
+| `read_text(encoding="utf-8")`, `splitlines()` | todo el texto de un archivo, en una sola cadena; ese mismo texto, cortado en las líneas del archivo |
 
 ## Si algo falla
 
@@ -485,9 +527,9 @@ Y la comprobación de distancias está hecha: la regla, anotada de antemano, y e
 
 **`StopIteration`** en la línea de `boundary`: en la capa del límite no hay ningún objeto. La capa del límite hay que volver a hacerla con el script de zonas.
 
-**El script tarda muchísimo**: hay muchas líneas o son muy largas. El número de trozos es la longitud en metros dividida entre 10. Para 700 km son 70 000 trozos y alrededor de un minuto. Para una región entera se pueden tomar trozos de 25 m: el número de trozos se reducirá dos veces y media.
+**El script tarda muchísimo**: hay muchas líneas o son muy largas. El número de trozos es la longitud en metros dividida entre 10. Para 700 km son 70 000 trozos y alrededor de un minuto. Para una región entera se pueden tomar trozos de 25 m: el número de trozos será dos veces y media menor.
 
-## Tus datos
+## Sus datos
 
 **Cuántos mapas de líneas tiene.** Si tiene dos mapas, `on_maps` puede ser 1 o 2, y la comprobación «solo 1, 2 y 3» del script lo detendrá: cámbiela por una comprobación según el número de sus mapas.
 
@@ -531,7 +573,7 @@ round(100 * sum(f.geometry().length() for f in layer.getFeatures() if f["source"
 El 8,8 %, como en lo que imprime el script.
 :::
 
-2. Lea la segunda fila de la tabla del resultado de la comprobación de distancias: la comparación principal.
+2. Lea la segunda fila de la tabla del resultado de la comprobación de distancias: la comparación principal. Una pista: una ruta `Path` tiene el método `read_text(encoding="utf-8")`, que da todo el texto del archivo en una sola cadena, y un texto tiene el método `splitlines()`, que lo corta en las líneas del archivo y las devuelve en una lista.
 
 :::{dropdown} Respuesta
 ```python
@@ -542,7 +584,7 @@ El 8,8 %, como en lo que imprime el script.
 'main: BTN,70,100,0.604,0.781'
 ```
 
-70 confirmados de 100, con un intervalo de Wilson de 0,604 a 0,781.
+El método `read_text` ha leído el archivo entero, `splitlines` lo ha cortado en líneas y `[1]` ha tomado la segunda: la primera, la número 0, es el encabezado de la tabla. En la fila, 70 confirmados de 100 y un intervalo de Wilson de 0,604 a 0,781.
 :::
 
 3. ¿Cuántos edificios residenciales hay en el primer intervalo, a menos de 10 m de una línea? La capa de intervalos.
@@ -564,5 +606,6 @@ sum(1 for b in project.mapLayersByName("buildings_bands")[0].getFeatures() if b[
 1. QGIS User Guide 4.4, Processing algorithms, Vector geometry: Split lines by maximum length; Vector general: Merge vector layers. <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectorgeometry.html> ; <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectorgeneral.html>
 2. QGIS Python API 4.4: `QgsGeometry.interpolate`. <https://qgis.org/pyqgis/4.4/core/QgsGeometry.html>
 3. LineReach, supuestos `docs/ASSUMPTIONS.md`, A3: la coincidencia de las líneas BTN y OpenStreetMap en Lena (el 83,0 % y el 86,9 % de la longitud de la BTN a 5 y 10 m o menos de OpenStreetMap); registro de datos `docs/DATA.md`, D3b: la capa de IDEAS no tiene fecha de actualización, y la atribución nombra el año del vuelo. <https://github.com/ElviraGD-lab/linereach/blob/main/docs/ASSUMPTIONS.md>
-4. LineReach, descripción de la herramienta `docs/SPEC.md`, versión 0.8 (apartados 3 y 5), y plan de versiones `docs/ROADMAP.md`. <https://github.com/ElviraGD-lab/linereach>
+4. LineReach, pliego de condiciones `docs/SPEC.md`, versión 0.8 (apartados 3 y 5), plan de versiones `docs/ROADMAP.md` y registro de cambios `CHANGELOG.md` (anotación de la versión 0.1), para cotejar. <https://github.com/ElviraGD-lab/linereach>
 5. Las respuestas del código las obtuvimos el 23.12.2026 en QGIS 4.4.0 (macOS) con las líneas BTN (edición del 26.06.2026), OpenStreetMap (datos hasta el 13.12.2026), IDEAS 1:5000 (vuelo de 2003) y el límite del municipio de Lena.
+6. LineReach study, diario de registro `docs/OSF-LOG.md` del repositorio de LineReach: anotaciones del 23 de diciembre de 2026 sobre el resultado de la comprobación de distancias. <https://github.com/ElviraGD-lab/linereach/blob/main/docs/OSF-LOG.md>

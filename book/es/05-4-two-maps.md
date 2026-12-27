@@ -134,7 +134,7 @@ Después, lo mismo en sentido contrario: recorremos las líneas de OpenStreetMap
 
 En esta pieza no hay código. Hay que ponerse de acuerdo en un número.
 
-Si los dos mapas fueran perfectos, una misma línea quedaría en ellos punto por punto, y «cerca» significaría «a cero metros». Pero los mapas son imprecisos, y cuánto lo dice la propia BTN. En su especificación está anotada la precisión de posición de los puntos claramente identificables: un error cuadrático medio de 3 metros y un máximo de 5 metros [3]. Para las líneas no hay una cifra propia, así que tomamos esta como referencia: una línea del mapa BTN puede estar varios metros desplazada respecto a la real, y 5 metros es una primera tolerancia razonable.
+Si los dos mapas fueran perfectos, una misma línea quedaría en ellos punto por punto, y «cerca» significaría «a cero metros». Pero los mapas son imprecisos, y la propia BTN dice cuánto. En su especificación está anotada la precisión de posición de los puntos claramente identificables: un error cuadrático medio de 3 metros y un máximo de 5 metros [3]. Para las líneas no hay una cifra propia, así que tomamos esta como referencia: una línea del mapa BTN puede estar varios metros desplazada respecto a la real, y 5 metros es una primera tolerancia razonable.
 
 De aquí sale el primer número: **5 metros**. Si una línea de OpenStreetMap pasa a no más de 5 metros de una línea de la BTN, esa discrepancia se puede explicar entera por la imprecisión de la BTN. Lo más probable es que sea la misma línea.
 
@@ -154,7 +154,9 @@ distance from a place on BTN to the nearest line of OSM:
 
 Fijémonos: lo que cae en 5 metros cae también en 10. Por eso el número para 10 metros nunca es menor que el número para 5.
 
-Las dos tolerancias están escritas en el plan del LineReach study [1], y las dos salen de la precisión de la BTN, no de las cifras. Es importante: si la tolerancia se elige después de ver el resultado, es fácil elegir la que deja el resultado más bonito.
+Las dos tolerancias están escritas en el plan del LineReach study [1], y las dos salen de la precisión de la BTN; no se han ajustado al resultado. Es importante: si la tolerancia se ajusta mirando el resultado, es fácil elegir la que lo deja más bonito.
+
+Decimos también lo que esto no resuelve. Cuando se registró el plan, ya conocíamos las proporciones de coincidencia con estas dos tolerancias por un cálculo de prueba en Lena. Está anotado en el diario de registro del LineReach study [6]: así llamamos al archivo `docs/OSF-LOG.md` del repositorio de LineReach, donde apuntamos por fechas las desviaciones respecto al plan registrado, las decisiones y las notas sobre él. Ese diario lo llevamos nosotros para nuestro estudio registrado; quien repite el trabajo con sus propios datos no lo necesita. También por esta razón la comparación de mapas en Lena es exploratoria.
 
 **En pocas palabras:** para nosotros, «cerca» significa «a no más de 5 metros» y «a no más de 10 metros». Calculamos para las dos.
 
@@ -237,7 +239,7 @@ len(on_first_line)
 99
 ```
 
-En la primera línea hay 99 puntos. ¿Dónde están? Miramos el campo `distance` de los cuatro primeros. La escritura `[:4]` toma de la lista los cuatro primeros elementos:
+En la primera línea hay 99 puntos. ¿Dónde están? Miramos el campo `distance` de los cuatro primeros. La notación `[:4]` toma de la lista los cuatro primeros elementos:
 
 ```python
 [feature["distance"] for feature in on_first_line[:4]]
@@ -247,7 +249,7 @@ En la primera línea hay 99 puntos. ¿Dónde están? Miramos el campo `distance`
 [0.0, 5.0, 10.0, 15.0]
 ```
 
-Y el del último. La escritura `[-1]` toma el último elemento de la lista:
+Y el del último. La notación `[-1]` toma el último elemento de la lista:
 
 ```python
 on_first_line[-1]["distance"]
@@ -462,7 +464,7 @@ len(all_points) * lines_osm.featureCount()
 5860272
 ```
 
-Casi seis millones. El ordenador puede con ello, pero no al instante: a nosotros, entre medio minuto y un minuto, según el ordenador.
+Casi seis millones. El ordenador puede con ello, pero no al instante: tarda entre medio minuto y un minuto, según el ordenador.
 
 Para no leer de nuevo la capa de líneas para cada punto, sacamos una sola vez las geometrías de las líneas de OpenStreetMap y las metemos en una lista:
 
@@ -484,7 +486,7 @@ Creamos una lista vacía para las respuestas. El nombre dice lo que contiene: la
 nearest_m = []
 ```
 
-Ahora, el bucle. En él está exactamente lo que hicimos para un punto, solo que para cada uno por turno. Son tres líneas; después de la última pulsamos Enter en una línea vacía.
+Ahora, el bucle. En él está exactamente lo que hicimos para un punto, solo que para todos, uno tras otro. Son tres líneas; después de la última pulsamos **Enter** otra vez, en una línea vacía.
 
 ```python
 for point in all_points:
@@ -773,7 +775,7 @@ La franja la construye la herramienta `native:buffer`, la misma con la que const
 |---|---|
 | `INPUT` | la capa de líneas de OpenStreetMap |
 | `DISTANCE` | 10: la anchura de la franja a cada lado, en metros |
-| `SEGMENTS` | 30: con cuántos segmentos se dibujan los redondeos de los extremos |
+| `SEGMENTS` | 30: con cuántos segmentos se dibuja un cuarto de circunferencia en los redondeos de los extremos |
 | `DISSOLVE` | nuevo: `True` une las franjas de las 132 líneas en un solo objeto común |
 | `OUTPUT` | `"memory:"` |
 
@@ -931,11 +933,11 @@ El método de la franja no lo hemos inventado nosotros. En 1997, Michael Goodchi
 
 **Un cálculo largo se hace una vez y se guarda en una lista.** Las distancias tardaron un minuto en calcularse. Las preguntas a la lista ya hecha (5 metros, 10, 25, 100) se responden al instante.
 
-**A cosas distintas, nombres distintos.** A `first_point` y `last_point` los llamamos de forma distinta que a `point`, el que recorre el bucle. Después del bucle, el nombre del bucle guarda el último objeto, y es muy fácil tomarlo por error en lugar del que hace falta.
+**A cosas distintas, nombres distintos.** A `first_point` y `last_point` los llamamos de forma distinta que a `point`, el que recorre el bucle. Después del bucle, el nombre `point` guarda el último punto, y es muy fácil tomarlo por error en lugar del que hace falta.
 
 **La pregunta «en los dos sentidos».** La parte de A que tiene B cerca y la parte de B que tiene A cerca son números distintos.
 
-**La tolerancia se elige antes del cálculo.** Y se anota de dónde se ha tomado.
+**La tolerancia se toma de la fuente, no del resultado.** Y se anota de dónde se ha tomado.
 
 **Un número se comprueba con una vía construida de otra forma.** El bucle por puntos y el recorte por la franja no tienen ni una línea en común, y su respuesta es la misma.
 
@@ -950,14 +952,15 @@ El método de la franja no lo hemos inventado nosotros. En 1997, Michael Goodchi
 | `sorted` | los números de una lista, de menor a mayor |
 | `DISSOLVE` | campo de la herramienta `native:buffer`: unir el resultado en un solo objeto |
 | franja (buffer) alrededor de la línea | todos los sitios a no más de una distancia dada de la línea |
+| diario de registro (`docs/OSF-LOG.md`) | archivo del repositorio de LineReach donde apuntamos por fechas las desviaciones respecto al plan registrado del LineReach study, las decisiones y las notas sobre él |
 
 ## Si algo falla
 
 **`IndexError: list index out of range`** en la línea de `mapLayersByName(...)[0]`. En el proyecto no hay ninguna capa con ese nombre: la lista está vacía y no tiene primer elemento. Ejecutamos el script que crea esa capa.
 
-**La consola tarda mucho en responder después del bucle.** Es normal: seis millones de distancias se calculan en entre medio minuto y un minuto. Esperamos al indicador `>>>`.
+**La consola tarda mucho en responder después del bucle.** Es normal: seis millones de distancias tardan entre medio minuto y un minuto en calcularse. Esperamos al indicador `>>>`.
 
-**Después del bucle, en la consola aparece `...` y no pasa nada.** La consola espera el final del bucle. Pulsamos Enter en una línea vacía.
+**Después del bucle, en la consola aparece `...` y no pasa nada.** La consola espera el final del bucle. Pulsamos **Enter** en una línea vacía.
 
 **En `nearest_m` hay el doble de números que de puntos.** El bucle se ha ejecutado por segunda vez, y antes no se ha vuelto a crear la lista. Ejecutamos `nearest_m = []` y repetimos el bucle.
 
@@ -967,9 +970,9 @@ El método de la franja no lo hemos inventado nosotros. En 1997, Michael Goodchi
 
 **Al abrir el proyecto, `btn_near_osm_10m` está en la lista de capas, pero sus líneas no están en el mapa.** El proyecto se guardó junto con la capa de memoria: quedó el nombre, y los objetos, no. Quitamos la capa y guardamos el proyecto.
 
-## Tus datos
+## Sus datos
 
-Todo lo que hemos hecho no depende de Lena: hacen falta dos capas de líneas en un mismo sistema de referencia de coordenadas en metros. Para nuestro territorio miramos tres cosas. Cuánto se diferencian las proporciones en los dos sentidos: una diferencia grande significa que un mapa es bastante más completo que el otro. Cómo crece la proporción de 5 a 10 metros, y de ahí a 25: si casi no crece, los mapas discrepan por omisiones, no por desplazamientos. Y cuántos kilómetros conoce cada mapa en solitario: es el precio de renunciar al segundo mapa.
+Todo lo que hemos hecho no depende de Lena: hacen falta dos capas de líneas en un mismo sistema de referencia de coordenadas en metros. Para su territorio, mire tres cosas. Cuánto se diferencian las proporciones en los dos sentidos: una diferencia grande significa que un mapa es bastante más completo que el otro. Cómo crece la proporción de 5 a 10 metros, y de ahí a 25: si casi no crece, los mapas discrepan por omisiones, no por desplazamientos. Y cuántos kilómetros conoce cada mapa en solitario: es el precio de renunciar al segundo mapa.
 
 ## Tres preguntas para pensar
 
@@ -1019,7 +1022,7 @@ back_25, back_25 / len(nearest_back)
 El 88,1 % a no más de 25 metros; 27,5 km de líneas de OpenStreetMap no tienen una línea de la BTN ni siquiera a esa distancia.
 :::
 
-2. ¿Cuántas líneas de cada clase de tensión hay en la capa de líneas BTN? Contarlo con un diccionario: la clave, el código de la clase del campo `tensi_0710`; el valor, un contador.
+2. ¿Cuántas líneas de cada clase de tensión hay en la capa de líneas BTN? Cuéntelas con un diccionario: la clave, el código de la clase del campo `tensi_0710`; el valor, un contador.
 
 :::{dropdown} Respuesta
 ```python
@@ -1043,7 +1046,7 @@ counts
 43 + 3 + 6 + 5 = 57: todas las líneas de la capa.
 :::
 
-3. Imprimir la proporción de `within_10` sobre todos los puntos en una sola línea, en porcentaje con un decimal, con una f-string.
+3. Imprima la proporción de `within_10` sobre todos los puntos en una sola línea, en porcentaje con un decimal, con una f-string.
 
 :::{dropdown} Respuesta
 ```python
@@ -1057,8 +1060,9 @@ print(f"{within_10 / len(nearest_m) * 100:.1f} %")
 
 ## Notas y fuentes
 
-1. LineReach study, registro en OSF, plan de análisis, apartado 8.3 «Source agreement (RQ1)»: puntos cada 5 m, tolerancias de 5 y 10 m, en los dos sentidos; apartado 10: Lena es el municipio exploratorio, y Cabrales, el caso de confirmación. <https://doi.org/10.17605/OSF.IO/2CF6X>
+1. LineReach study, registro en OSF (lleva fecha de 7 de diciembre de 2026), plan de análisis, apartado 8.3 «Source agreement (RQ1)»: puntos cada 5 m, tolerancias de 5 y 10 m, en los dos sentidos; apartado 10: Lena es el municipio exploratorio, y Cabrales, el municipio de comprobación. <https://doi.org/10.17605/OSF.IO/2CF6X>
 2. QGIS User Guide 4.4, Processing algorithms: Points along geometry, Buffer; Clip. <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectorgeometry.html> ; <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectoroverlay.html> (consultado el 15.12.2026).
 3. Instituto Geográfico Nacional, «Base Topográfica Nacional (BTN). Puntos de interés de la Base Topográfica Nacional (BTN-POI). Especificaciones»: apartado 4.1, precisión de posición de puntos claramente identificables, págs. 4–5. <https://www.ign.es/resources/docs/IGNCnig/BTN/ESPBTN.pdf>
 4. M. F. Goodchild, G. J. Hunter, «A simple positional accuracy measure for linear features», International Journal of Geographical Information Science, 11(3), 1997, págs. 299–306. <https://doi.org/10.1080/136588197242419>
 5. Las respuestas del código las obtuvimos el 15.12.2026 en QGIS 4.4.0 (Python 3.12.11, macOS) con las capas del archivo de líneas: la BTN de la edición del 26.06.2026 y el extracto de OpenStreetMap con datos hasta el 13.12.2026.
+6. LineReach study, diario de registro `docs/OSF-LOG.md` del repositorio de LineReach, anotación del 16 de diciembre de 2026 «prior knowledge, addition to section 10»: las proporciones de coincidencia de la BTN y OpenStreetMap con las tolerancias de 5 y 10 m se conocían por un cálculo de prueba cuando las tolerancias se escribieron en el registro. <https://github.com/ElviraGD-lab/linereach/blob/main/docs/OSF-LOG.md>

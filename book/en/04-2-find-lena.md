@@ -17,7 +17,7 @@ The files and layers of the lesson. One of them is new, and that is what we will
 
 ## Preparation: is the municipalities layer in the project?
 
-We open the project `linereach_lena.qgz` and the Python console (**Plugins → Python Console**). In the bottom console line, `>>>`:
+We open the project `linereach_lena.qgz` and the Python console (**Plugins → Python Console**). In the bottom console line, `>>>` (the code answers in this lesson are ours [1]):
 
 ```python
 layer = QgsProject.instance().mapLayersByName("municipalities")[0]
@@ -143,7 +143,7 @@ The hand-out goes on from where it stopped.
 
 ## Building block 2. Going through them all: searching by name
 
-We go through all the features with a loop and print the one whose name is "Lena":
+We go through all the features with a loop and print the one whose name is "Lena". A loop in the console is a block: after its last line we press **Enter** once more, on an empty line.
 
 ```python
 for feature in layer.getFeatures():
@@ -153,7 +153,7 @@ for feature in layer.getFeatures():
 
 The console printed nothing. Lena is there, but in this layer its name is written in capitals, `LENA`, and Python compares text letter for letter: `"Lena"` and `"LENA"` are different strings for it. No error, and no answer either – the most dangerous case.
 
-We ask in capitals, and for two municipalities at once, ours and the test one. We collect the answer into a list in one line, with a list comprehension:
+We ask in capitals, and for two municipalities at once, ours and the test one. We know the word `in` from dictionaries: there it asked whether a key exists. Here it has a list of values in round brackets on its right, and the question is: "is the value on the left among those listed?" We collect the answer into a list in one line, with a list comprehension:
 
 ```python
 [(feature["CODIGO_INE"], feature["CONCEJO"], feature["CONCEYU"]) for feature in layer.getFeatures() if feature["CONCEJO"] in ("LENA", "CABRALES")]
@@ -166,7 +166,7 @@ We ask in capitals, and for two municipalities at once, ours and the test one. W
 A list comprehension reads in three parts:
 
 ```
-[ what goes into the list       for name in where from              if condition ]
+[ what goes into the list     for name in where from              if condition ]
 [ (feature["CODIGO_INE"], …)  for feature in layer.getFeatures()  if feature["CONCEJO"] in (…) ]
 ```
 
@@ -196,7 +196,7 @@ The decision follows simply: we search by code, and print the name to check it w
 
 ## Building block 3. A query: the card index searches by itself
 
-Going through all 78 features to find one is not necessary. A layer can be given a condition, and it will hand over only the features that meet it. The condition is written in the QGIS expression language – the same as in the **Select by Expression** window and in the field calculator [3]:
+Going through all 78 features to find one is not necessary. A layer can be given a condition, and it will hand over only the features that meet it. The condition is written in the QGIS expression language – the same as in the **Select by Expression** and **Field Calculator** windows [3]:
 
 ```python
 expression = '"CODIGO_INE" = 33033'
@@ -254,7 +254,7 @@ found[0]["CONCEJO"], found[0]["CONCEYU"], found[0].id()
 
 Exactly one feature, and it is Lena. If we write `found["CONCEJO"]`, without `[0]`, Python stops: a list has no fields, only the numbers of its elements.
 
-The feature number of Lena here is 34, while the first feature above had 1. The feature number of a layer from a service is the order in which QGIS received the features from the service, not a permanent passport. When we ran the search script straight after opening the project, the same Lena had the number 1. So the number is good for selecting a feature within one session, but what we remember and write into the report will be the INE code.
+The feature number of Lena here is 34, while the first feature above had 1. The feature number of a layer from a service is the order in which QGIS received the features from the service, not a permanent passport: in another session, after the project is opened again, the same Lena may have a different one. So the number is good for selecting a feature within one session, but what we remember and write into the report will be the INE code.
 
 **Which errors QGIS catches by itself, and which it does not.** We spoil the expression on purpose, in two different ways, and look at what QGIS answers.
 
@@ -408,6 +408,7 @@ print(f"selected in the layer: {municipalities.selectedFeatureCount()}")
 | Line | What it does |
 |---|---|
 | `-> QgsFeature` | a type hint: the function hands back a layer feature |
+| `code_field not in layer.fields().names()` | `not in` is the opposite question to `in`: "is the field name missing from the names of the layer's fields?" |
 | `f'"{code_field}" = {code}'` | the expression is built from the parameters: an f-string in single quotes, the field name inside in double quotes |
 | `if len(found) != 1:` | zero and two are equally bad: in both cases we do not know which municipality to calculate |
 | `return found[0]` | from a list with one feature we hand back the feature itself |
@@ -459,6 +460,8 @@ Both times the calculation stopped, and the message makes clear at once what is 
 codes = [feature["CODIGO_INE"] for feature in municipalities.getFeatures()]
 ```
 
+The function `set` turns a list into a **set**: a collection in which each value stands only once and repeats disappear. If the list of codes had equal values, the set would be shorter than the list.
+
 ```python
 len(codes), len(set(codes)), min(codes), max(codes)
 ```
@@ -477,7 +480,7 @@ The attributions on the maps and tables of this lesson lead to the holder of the
 
 ## Did you know
 
-INE codes are used by almost all Spanish open data about municipalities: the census, the cadastre, tax statistics. But not by all. The 112 table has no code, only the name. So when we bring the 112 calls together with the boundaries, we will need a separate concordance table "name in 112 → INE code". The third exercise shows how many names in it will have to be checked by hand.
+The INE code is the common key of official data about municipalities: INE itself keeps its list of municipalities by it, in its section on population [4, 5], and the same code stands in the IDEAS boundaries layer. But not all open data carry it. The 112 table has no code, only the name. So when we bring the 112 calls together with the boundaries, we will need a separate concordance table "name in 112 → INE code". The third exercise shows how many names in it will have to be checked by hand.
 
 ## Programmer's secrets
 
@@ -504,13 +507,14 @@ INE codes are used by almost all Spanish open data about municipalities: the cen
 | syntax error | an expression not written by the rules of the language; QGIS catches it by itself |
 | `QgsFeatureRequest` | a request form for a layer: which features to hand over |
 | selection | the features marked in a layer; on the map they are yellow |
+| set | a collection of values without repeats; `set(...)` makes one from a list |
 | INE municipality code | the five-digit official code: two digits for the province and three for the number of the municipality |
 
 ## If something goes wrong
 
 **The loop printed nothing, though the municipality is certainly there** – the name in the layer is written differently (in capitals, with an article, in another language). We search by code.
 
-**`IndexError: list index out of range` in the first line of the script or in the console** – the project has no municipalities layer. We run the municipalities script and save the project.
+**`IndexError: list index out of range` in the console, in the line with `[0]`** – the project has no municipalities layer. In the same case the municipality search script stops by itself, with the reason in the message: `ValueError: the project has no layer municipalities…`. In both cases we run the municipalities script and save the project.
 
 **`TypeError: list indices must be integers or slices, not str`** – `found["CONCEJO"]` was written without `[0]`: first we take the feature from the list, then its field.
 
@@ -520,13 +524,11 @@ INE codes are used by almost all Spanish open data about municipalities: the cen
 
 **`SyntaxError` in the line with the expression** – the quotes are mixed up. Single on the outside, the field name inside in double quotes.
 
-**The code is written in quotes: `'"CODIGO_INE" = \'33033\''`** – for a numeric field the text `'33033'` is no longer a number. In our layer the code is a whole number, and we write it without quotes.
-
 ## Your data
 
-We find another municipality: in the municipality search script we change one line, `municipality_code`, to its INE code. If the municipalities layer comes from another service, the field with the code may have another name: we look up the field name in `fields().names()` and change `code_field`.
+Find your own municipality: in the municipality search script change one line, `municipality_code`, to its INE code. If the municipalities layer comes from another service, the field with the code may have another name: look up the field name in `fields().names()` and change `code_field`.
 
-And we always look at what type the code has there. For the first nine provinces the code starts with a zero: for example, `01001`. If the field is numeric, this zero disappears, and the code becomes `1001`. Then in the expression we write the code without the zero and without quotes. If the field is text, we write the code in full, with the zero, in single quotes: `'"CODIGO_INE" = \'01001\''`.
+And always look at what type the code has there. For the first nine provinces the code starts with a zero: for example, `01001`. If the field is numeric, this zero disappears, and the code becomes `1001`. Then in the expression write the code without the zero and without quotes. If the field is text, write the code in full, with the zero, in single quotes: `'"CODIGO_INE" = \'01001\''`. The backslash before a quote, `\'`, tells Python that this is a quote inside the string, not its end.
 
 ## Three questions to think about
 
@@ -545,12 +547,12 @@ Two features with one code mean that the data are not what we think. Taking the 
 3. Why does the report get the INE code and not the feature number `id()`?
 
 :::{dropdown} Answer
-The number of a layer from a service is the order in which QGIS received the features. In another session the same Lena had a different number: 34 and 1. The INE code is permanent and the same in all sources.
+The number of a layer from a service is the order in which QGIS received the features. In another session, after the project is opened again, the same Lena may have a different number. The INE code is permanent and the same in all sources.
 :::
 
 ## Three exercises
 
-1. We find the test municipality, Cabrales, with the function `find_by_code`. The INE code of Cabrales is 33008. The municipality search script must already have been run: then the console knows the function and the layer.
+1. Find the test municipality, Cabrales, with the function `find_by_code`. The INE code of Cabrales is 33008. The municipality search script must already have been run: then the console knows the function and the layer.
 
 :::{dropdown} Answer
 ```python
@@ -568,7 +570,7 @@ cabrales["CONCEJO"], cabrales["CONCEYU"]
 The same function, another code, and no edits in the function's code. That is how the tool should work: the municipality is input data.
 :::
 
-2. We make a class-form `Municipality` with `@dataclass`, with the columns `code` (whole number), `name` and `name_ast` (text), and fill it in for Lena from the feature found, `municipality`. How do we get the name of Lena not in capitals but as in ordinary text?
+2. Make a class-form `Municipality` with `@dataclass`, with the columns `code` (whole number), `name` and `name_ast` (text), and fill it in for Lena from the feature found, `municipality`. How can the name of Lena be got not in capitals but as in ordinary text?
 
 :::{dropdown} Answer
 ```python
@@ -603,13 +605,13 @@ lena.name.title()
 'Lena'
 ```
 
-The string method `title()` makes the first letter of each word a capital and the rest small. Handy for printing, but no good for searching: "Cangas de Onís" becomes "Cangas De Onís".
+We paste the block from `@dataclass` to the last column into the console in one piece and then press **Enter** once more, on an empty line. The string method `title()` makes the first letter of each word a capital and the rest small. Handy for printing, but no good for searching: "Cangas de Onís" becomes "Cangas De Onís".
 :::
 
-3. How many municipality names in the 112 table do not match the IDEAS names, even when everything is compared in capitals? We collect the IDEAS names by code in a dictionary, the names from the 112 table in a set, and compare.
+3. How many municipality names in the 112 table do not match the IDEAS names, even when everything is compared in capitals? Collect the IDEAS names by code in a dictionary and the names from the 112 table in a set, and compare them.
 
 :::{dropdown} Answer
-The IDEAS names:
+The IDEAS names (after the line of the loop we press **Enter** once more, on an empty line):
 
 ```python
 names_ideas = {}
@@ -620,7 +622,7 @@ for feature in municipalities.getFeatures():
     names_ideas[feature["CODIGO_INE"]] = feature["CONCEJO"]
 ```
 
-The names in the 112 table (the table lies in `data` of the workspace):
+The names in the 112 table (the table lies in `data` of the workspace). The notation in curly brackets, `{… for … in …}`, works like a list comprehension, only it collects a set rather than a list: each name goes into it once, however many rows of the table repeat it. We paste the `with` block into the console in one piece and after it also press **Enter** on an empty line:
 
 ```python
 import csv
@@ -643,7 +645,7 @@ len(names_112)
 78
 ```
 
-We compare in capitals:
+We compare in capitals. The text method `upper()` gives a copy of the text with all its letters in capitals:
 
 ```python
 upper_ideas = {name.upper() for name in names_ideas.values()}
@@ -657,7 +659,7 @@ sorted(name for name in names_112 if name.upper() not in upper_ideas)
 ['Franco (El)', 'Regueras (Las)']
 ```
 
-Two of 78. In the 112 table the article stands in brackets after the name, while in IDEAS it comes first: "EL FRANCO", "LAS REGUERAS". Even after the letters are brought into line, two names do not agree. The third name that the 112 table writes differently from other open data, San Martín del Rey Aurelio, matches the Spanish name in IDEAS and differs only from the Asturian one: "SAMARTÍN DEL REY AURELIO". So the 112 table can be linked to the boundaries only through a concordance table checked by hand. Fuente: Servicio de Emergencias del Principado de Asturias (SEPA) – 112 Asturias. Extracción de 19/11/2026.
+Two of 78. In the 112 table the article stands in brackets after the name, while in IDEAS it comes first: "EL FRANCO", "LAS REGUERAS". Even after the letters are brought into line, two names do not agree. So the 112 table can be linked to the boundaries only through a concordance table checked by hand. Fuente: Servicio de Emergencias del Principado de Asturias (SEPA) – 112 Asturias. Extracción de 19/11/2026.
 :::
 
 ## Notes and sources

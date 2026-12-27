@@ -94,7 +94,13 @@ We build the address of the 112 table from the QGIS project: it lies in the work
 
 ```python
 project_folder = Path(QgsProject.instance().homePath())
+```
+
+```python
 calls_file = project_folder / 'data' / 'sepa_112_trees_powerlines_2012_2026.csv'
+```
+
+```python
 calls_file.exists()
 ```
 
@@ -102,12 +108,17 @@ calls_file.exists()
 True
 ```
 
-If we get `False`, there is no file at this address. We check in Finder that it lies in `linereach_lena/data` and is named exactly so, without `.txt` at the end.
+If we get `False`, there is no file at this address. We check in Finder on macOS, File Explorer on Windows or the file manager on Linux that it lies in `linereach_lena/data` and is named exactly so, without `.txt` at the end.
 
-We read the header in the same way as we read the bands file. The `with` block is two lines: after the first, the one with the colon, the console shows `...`; we type the second shifted by four spaces and at the end press Enter on an empty line.
+We read the header in the same way as we read the bands file. First we import the module `csv`, as a command of its own:
 
 ```python
 import csv
+```
+
+The `with` block is two lines: after the first, the one with the colon, the console shows `...`; we type the second shifted by four spaces and then press **Enter** once more, on an empty line.
+
+```python
 with open(calls_file, encoding='utf-8', newline='') as f:
     names = csv.DictReader(f).fieldnames
 
@@ -262,6 +273,9 @@ Now we select the rows of Lena. This is a list comprehension with a condition: o
 
 ```python
 lena_rows = [row for row in rows if row['Concejo'] == 'Lena']
+```
+
+```python
 len(lena_rows)
 ```
 
@@ -289,10 +303,13 @@ False
 
 A selection by `'lena'` with a small letter quietly gives an empty list, with no error. So we write the name exactly as it stands in the table, and always check the result of a selection by the number of rows.
 
-How many municipalities are there in all? This is a counting dictionary: against each municipality we add up its incidents, and the number of keys is the number of municipalities. A loop in the console is a block: the second line shifted, and Enter on an empty line at the end.
+How many municipalities are there in all? This is a counting dictionary: against each municipality we add up its incidents, and the number of keys is the number of municipalities. First we create an empty dictionary, then, as a separate command, we type the loop. A loop in the console is a block: the second line shifted, and after it we press **Enter** once more, on an empty line.
 
 ```python
 counts = {}
+```
+
+```python
 for row in rows:
     counts[row['Concejo']] = counts.get(row['Concejo'], 0) + int(row['Número de incidencias'])
 
@@ -352,6 +369,9 @@ We cut the date at `/` and lay the three pieces out into three names at once. It
 
 ```python
 day, month, year = '15/06/2012'.split('/')
+```
+
+```python
 day, month, year
 ```
 
@@ -481,6 +501,7 @@ The lines that do not read at once:
 | `count = int(count)` | `to_number` gives the fractional `1.0`, while incidents are whole: `1` |
 | `municipality = "Lena"` | the municipality is one name in "Take the data"; to count another, we change only this line |
 | `dates.append(f"{year}-{month}-{day}")` | each date goes into the list already in the form year-month-day, so that `min` and `max` work correctly |
+| `for incident_type in by_type:` | a loop over a dictionary goes through its keys in the order in which they were written: the types are printed in the order in which they first appear in the 112 table |
 
 We save the prologue script, make sure the QGIS project is open, and press **Run Script**:
 
@@ -503,7 +524,28 @@ Fuente: Servicio de Emergencias del Principado de Asturias (SEPA) – 112 Asturi
 
 **Against the official number.** In its reply to our request the 112 service gave 35,461 records of incidents in 78 municipalities for 15.06.2012–19.11.2026 [1]. The prologue script gave the same 35,461, the same 78 and the same period. The number of the prologue agrees with the data.
 
-**One warning.** The series is not uniform over the years. For 2012 (from 15 June) the table has 39 records, for 2013 940, and after that between 1,490 and 4,048 a year. It seems the way of recording changed in the first years. So growth from year to year cannot be read as growth in falling trees, and years are best compared from 2014 on.
+**One warning.** The series is not uniform over the years. We count the records by year in the console: after **Run Script** the list `rows` is still there. The year is the third piece of the date, `row['Fecha'].split('/')[2]`. First an empty dictionary, then the loop; after the last line of the loop we press **Enter** once more, on an empty line.
+
+```python
+by_year = {}
+```
+
+```python
+for row in rows:
+    year = row['Fecha'].split('/')[2]
+    by_year[year] = by_year.get(year, 0) + int(row['Número de incidencias'])
+
+```
+
+```python
+by_year
+```
+
+```
+{'2012': 39, '2013': 940, '2014': 1688, '2015': 1586, '2016': 1490, '2017': 2170, '2018': 2705, '2019': 3373, '2020': 2463, '2021': 2327, '2022': 2081, '2023': 3956, '2024': 3385, '2025': 3210, '2026': 4048}
+```
+
+For 2012 (from 15 June) the table has 39 records, for 2013 it has 940, and after that between 1,490 and 4,048 a year. It seems the way of recording changed in the first years. So growth from year to year cannot be read as growth in falling trees, and years are best compared from 2014 on.
 
 **The sums agree.** Each record of the table, one incident entered under one type, stands in exactly one row and in one municipality. So both the sum by type and the sum by municipality must give the same total. Both gave 35,461 records. Distinct incidents are as many or fewer: one incident could be entered under two types, so there are between 25,908 and 35,461. In Lena the sum by type is 195 + 330 + 27 + 55 + 10 = 617. This is the same number as the selection of the Lena rows in building block 3, reached by another route.
 
@@ -547,7 +589,7 @@ All the messages are from Python 3.12 inside QGIS 4.4.
 **All the columns stuck together into one** – there is no message, but `len(reader.fieldnames)` equals 1, and in the prologue script the acceptance steps in:
 
 ```
-ValueError: sepa_112_trees_powerlines_2012_2026.csv: the columns must be ['Fecha', 'Concejo', 'Localidad', 'Tipo de incidencia', 'Número de incidencias'], found ['\ufeffFecha;Concejo;Localidad;Tipo de incidencia;Número de incidencias']
+ValueError: sepa_112_trees_powerlines_2012_2026.csv: the columns must be ['Fecha', 'Concejo', 'Localidad', 'Tipo de incidencia', 'Número de incidencias'], found ['Fecha;Concejo;Localidad;Tipo de incidencia;Número de incidencias']
 ```
 
 `delimiter=";"` has been forgotten.
@@ -558,7 +600,7 @@ ValueError: sepa_112_trees_powerlines_2012_2026.csv: the columns must be ['Fecha
 
 **Lena: 0 incidents in 0 rows** – there is no message. The name of the municipality is written differently from the table: `"lena"` or `"LENA"` instead of `"Lena"`. `list(by_municipality)` gives the list of all the names.
 
-**`FileNotFoundError`**: the 112 table is not in `data` of the workspace, or the name got `.txt` at the end when it was downloaded. We look in Finder and check `calls_file.exists()`.
+**`FileNotFoundError`**: the 112 table is not in `data` of the workspace, or the name got `.txt` at the end when it was downloaded. We look in Finder (on Windows, in File Explorer; on Linux, in the file manager) and check `calls_file.exists()`.
 
 **`ValueError: too many values to unpack`** or **`not enough values to unpack`** on the line with `split("/")`: a date is not written as day/month/year. The 112 table has no such rows. If the error appears, the file is a different one.
 
@@ -566,14 +608,14 @@ ValueError: sepa_112_trees_powerlines_2012_2026.csv: the columns must be ['Fecha
 
 ## Your data
 
-The 112 table covers all 78 municipalities of Asturias. In the prologue script we change the line `municipality = "Lena"` to another municipality, written as it stands in the table, and run it. A word of care: three names in the table are written differently from other open data, for example "Franco (El)" instead of "El Franco" [1]. If the municipality is not in Asturias, its 112 service has its own data and its own conditions: they have to be requested and read before the first calculation.
+The 112 table covers all 78 municipalities of Asturias. In the prologue script, change the line `municipality = "Lena"` to your own municipality, written as it stands in the table, and run it. Take care: three names in the table are written differently from other open data, for example "Franco (El)" instead of "El Franco" [1]. If the municipality is not in Asturias, its 112 service has its own data and its own conditions: they have to be requested and read before the first calculation.
 
 ## Three questions to think about
 
-1. Why does Lena have 584 rows but 617 incidents?
+1. Why does Lena have 584 rows but 617 records of incidents?
 
 :::{dropdown} Answer
-A row of the table is a day, a place and a type, and the column "Número de incidencias" records how many such incidents there were. Where there was more than one, there is one row but several incidents. So the total is the sum of the column, not the number of rows.
+A row of the table is a day, a place and a type, and the column "Número de incidencias" holds the number of such records of incidents. Where there is more than one, there is one row but several records. So the total is the sum of the column, not the number of rows.
 :::
 
 2. Why reorder a date into year-month-day if it can be read as it is?
@@ -603,6 +645,9 @@ sum([int(row['Número de incidencias']) for row in rows if row['Fecha'] == '28/1
 
 ```python
 day_rows = [row for row in rows if row['Concejo'] == 'Lena' and row['Fecha'] == '28/10/2018']
+```
+
+```python
 len(day_rows)
 ```
 
@@ -624,11 +669,17 @@ For that day there are 259 records of incidents across Asturias, and in Lena 20,
 2. Read the bands file with the core function `read_bands` and find out which band a building at exactly 50 m and a building at 49.99 m fall into.
 
 :::{dropdown} Answer
-After **Run Script** the console has `core` and `project_folder`.
+After **Run Script** the console has `core` and `project_folder`. We type the commands one at a time.
 
 ```python
 bands_file = project_folder.parent / 'linereach' / 'config' / 'distance_bands.csv'
+```
+
+```python
 bands = core.read_bands(bands_file)
+```
+
+```python
 core.band_for_distance(50.0, bands)
 ```
 

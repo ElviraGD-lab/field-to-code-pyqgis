@@ -6,11 +6,11 @@ title: "La leyenda, la escala y las atribuciones de las fuentes"
 
 El mapa de intervalos ya está en la hoja. En el proyecto de QGIS está el diseño de impresión `LineReach bands`: una hoja A4 vertical, de 210 por 297 milímetros, y en ella un mapa de 190 por 277 milímetros a escala 1:117 480. En el mapa hay cinco capas: la capa de puntos `buildings_points` (los edificios residenciales con los colores de los intervalos), las tres capas de líneas `lines_btn`, `lines_osm`, `lines_ideas` y la capa del límite `boundary`. El script del diseño guarda esta hoja en el PDF del mapa de intervalos, `output/lena_bands.pdf`.
 
-Pero este PDF es un borrador. En la hoja no hay ni una palabra: no se entiende qué significan los colores de los puntos y de las líneas, cuántos metros hay en un centímetro del mapa ni de dónde salen los datos. Una hoja así no se puede entregar a los bomberos, y las licencias de los datos directamente prohíben mostrarlos sin la atribución de la fuente.
+Pero este PDF es un borrador. En la hoja no hay ni una palabra: no se entiende qué significan los colores de los puntos y de las líneas, cuántos metros hay en un centímetro del mapa ni de dónde salen los datos. Una hoja así no se puede entregar a los bomberos, y las condiciones de uso de los datos directamente prohíben mostrarlos sin la atribución de la fuente.
 
 Hoy ponemos en la hoja todo lo que convierte una imagen en un mapa: el título, la leyenda, la barra de escala y las atribuciones de las fuentes. Después, el PDF se podrá entregar.
 
-Los archivos y las capas de la lección. Dos nombres son nuevos, y así los llamaremos hasta el final del libro:
+Los archivos y las capas de la lección. Un nombre es nuevo, y así lo llamaremos hasta el final del libro:
 
 | Archivo o capa | Cómo lo llamamos | Qué es |
 |---|---|---|
@@ -27,9 +27,9 @@ Los archivos y las capas de la lección. Dos nombres son nuevos, y así los llam
 
 LineReach responde a la pregunta: qué casas están cerca de las líneas eléctricas aéreas y cuánto tarda en llegarles la ayuda. La primera versión de la herramienta, la 0.1, responde a la primera mitad de la pregunta: quién vive cerca de las líneas. Ya está todo calculado: la distancia de cada edificio residencial a la línea más cercana, el intervalo de cada edificio y la tabla por parroquias con las cifras pequeñas suprimidas. También hay una hoja de borrador con el mapa.
 
-Hoy, el mapa se convierte en un resultado que se puede entregar: a los bomberos, al 112, a la distribuidora y al municipio. Para eso, en la hoja tiene que haber tres cosas. La leyenda, para que quien vea el mapa por primera vez entienda qué significa cada color. La barra de escala, para que en una copia impresa se pueda estimar una distancia a ojo. Y las atribuciones de las fuentes, porque lo exigen las licencias del catastro, la BTN, OpenStreetMap e IDEAS: los datos se pueden usar solo si junto a ellos se nombra la fuente [2].
+Hoy, el mapa se convierte en un resultado que se puede entregar: a los bomberos, al 112, a la distribuidora y al municipio. Para eso, en la hoja tiene que haber tres cosas. La leyenda, para que quien vea el mapa por primera vez entienda qué significa cada color. La barra de escala, para que en una copia impresa se pueda estimar una distancia a ojo. Y las atribuciones de las fuentes, porque lo exigen las condiciones de uso de los datos del catastro, la BTN, OpenStreetMap e IDEAS: los datos se pueden usar solo si junto a ellos se nombra la fuente [1, 4, 6].
 
-Después de esta lección, para la versión 0.1 quedará una sola cosa: la comprobación de las distancias en la ortofoto, si lo que ha calculado la herramienta coincide con lo que se ve en la imagen y dónde no coinciden los mapas de líneas. Entonces, la versión 0.1 estará lista.
+Después de esto, para la versión 0.1 quedarán dos pasos. El primero, la comprobación de las distancias en la ortofoto: si lo que ha calculado la herramienta coincide con lo que se ve en la imagen. El segundo, un mapa de dónde no coinciden los tres mapas de líneas. Con ellos, la versión 0.1 estará lista.
 
 Para el LineReach study, la hoja terminada también importa: las atribuciones de las fuentes y la escala son parte obligatoria de cualquier mapa de un artículo científico, y una hoja montada con un script se puede volver a construir para cualquier municipio.
 
@@ -104,20 +104,20 @@ Paso a paso:
 4. **La leyenda.** Solo las cinco capas del mapa, con nombres comprensibles.
 5. **La barra de escala.** Tres segmentos de 2 kilómetros.
 
-La habilidad nueva de la lección es poner en la hoja, además del mapa, otros tres objetos, las etiquetas, la leyenda y la barra de escala, y unir la leyenda y la barra de escala con el mapa. El código pertenece a la capa de QGIS.
+La habilidad nueva de la lección es poner en la hoja, además del mapa, otros tres objetos, las etiquetas, la leyenda y la barra de escala [2], y unir la leyenda y la barra de escala con el mapa. El código pertenece a la capa de QGIS.
 
 La comprobación de la lección: la escala del mapa calculada a mano coincide con la de QGIS, y la longitud de un segmento de la barra de escala en la hoja, con la calculada a mano; en la leyenda hay exactamente cinco filas de capas con nuestros nombres; las atribuciones de la hoja coinciden palabra por palabra con las atribuciones de los datos.
 
 ## Datos de partida
 
-No hay datos nuevos: en la hoja van la capa de puntos (catastro, edición del 21.08.2026), las capas de líneas (BTN, edición del 26.06.2026; OpenStreetMap, datos hasta el 13.12.2026; IDEAS, mapa 1:5000, vuelo de 2003) y la capa del límite, todas en EPSG:25830. Las atribuciones son las que hoy irán a la hoja:
+No hay datos nuevos: en la hoja van la capa de puntos (catastro, edición del 21.08.2026), las capas de líneas (BTN, edición del 26.06.2026; OpenStreetMap, datos hasta el 13.12.2026; IDEAS, mapa 1:5000, vuelo de 2003) y la capa del límite (servicio de IDEAS, Unidades Administrativas), todas en EPSG:25830. Las atribuciones son las que hoy irán a la hoja:
 
 ```
 Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21
 Obra derivada de BTN 2026 CC-BY 4.0 ign.es
 © OpenStreetMap contributors, https://www.openstreetmap.org/copyright
 Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Líneas eléctricas, Mapa Topográfico de Asturias 1:5.000, vuelo 2003)
-límites municipales: Instituto Geográfico Nacional (IGN)
+Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN)
 ```
 
 Los colores de las líneas los tomamos del esquema cualitativo Paired de ColorBrewer [5].
@@ -200,7 +200,7 @@ outline.type()
 boundary.renderer().setSymbol(outline)
 ```
 
-Comprobamos los colores de las tres capas de líneas en una sola línea. `layers[1:4]` es un trozo de la lista del número 1 al número 4, sin incluir el 4: las tres capas de líneas.
+Comprobamos los colores de las tres capas de líneas con una sola instrucción. `layers[1:4]` es un trozo de la lista del número 1 al número 4, sin incluir el 4: las tres capas de líneas.
 
 ```python
 [layer.renderer().symbol().color().name() for layer in layers[1:4]]
@@ -284,7 +284,7 @@ title = QgsLayoutItemLabel(layout)
 title.setText("Lena: residential buildings by distance to the nearest power line")
 ```
 
-¿Con qué letra escribirá la etiqueta este texto? El aspecto del texto se guarda en el formato de texto, `textFormat()`. Le preguntamos el tamaño de letra y las unidades:
+¿Con qué tipo de letra escribirá la etiqueta este texto? El aspecto del texto se guarda en el formato de texto, `textFormat()`. Le preguntamos el tamaño de letra y las unidades:
 
 ```python
 title.textFormat().size(), title.textFormat().sizeUnit()
@@ -318,7 +318,7 @@ layout.addLayoutItem(title)
 title.attemptMove(QgsLayoutPoint(10, 10))
 ```
 
-El tamaño de una etiqueta es incómodo de dar a mano: depende del texto y de la letra. El método `adjustSizeToText` ajusta el tamaño del objeto al texto:
+El tamaño de una etiqueta es incómodo de dar a mano: depende del texto y del tipo de letra. El método `adjustSizeToText` ajusta el tamaño del objeto al texto:
 
 ```python
 title.adjustSizeToText()
@@ -337,7 +337,7 @@ El título ocupa 111 por 5 milímetros: cabe entre el borde superior de la hoja 
 Las atribuciones de las fuentes son una etiqueta igual, solo que con un texto de cinco líneas y letras más pequeñas. Primero ponemos las cinco líneas de las atribuciones en una lista, exactamente como están escritas en «Datos de partida»:
 
 ```python
-credit_lines = ["Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21", "Obra derivada de BTN 2026 CC-BY 4.0 ign.es", "© OpenStreetMap contributors, https://www.openstreetmap.org/copyright", "Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Líneas eléctricas, Mapa Topográfico de Asturias 1:5.000, vuelo 2003)", "límites municipales: Instituto Geográfico Nacional (IGN)"]
+credit_lines = ["Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21", "Obra derivada de BTN 2026 CC-BY 4.0 ign.es", "© OpenStreetMap contributors, https://www.openstreetmap.org/copyright", "Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Líneas eléctricas, Mapa Topográfico de Asturias 1:5.000, vuelo 2003)", "Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN)"]
 ```
 
 La etiqueta necesita un solo texto, y tenemos una lista de cadenas. El método `join` une las cadenas de la lista en una sola, poniendo entre ellas aquello sobre lo que se llama. Aquí es `"\n"`, el carácter de salto de línea: cada atribución irá en su propia línea.
@@ -381,12 +381,12 @@ round(credits.sizeWithUnits().width()), round(credits.sizeWithUnits().height())
 ```
 
 ```
-(149, 15)
+(169, 15)
 ```
 
-149 por 15 milímetros: las atribuciones empiezan a 270 milímetros y terminan hacia 285, y la hoja mide 297. Hasta el borde inferior quedan 12 milímetros.
+El primer número es la anchura de la etiqueta: la marca la línea más larga, y tiene que ser menor de 190 milímetros, la anchura de la hoja sin los márgenes. El segundo es la altura, 15 milímetros: las atribuciones empiezan a 270 milímetros y terminan hacia 285, y la hoja mide 297. Hasta el borde inferior quedan 12 milímetros.
 
-**En pocas palabras:** cualquier texto de la hoja es un `QgsLayoutItemLabel`; `setText` da el texto; `textFormat()` y `setTextFormat`, la letra y su tamaño en puntos, y `adjustSizeToText` ajusta el tamaño de la etiqueta al texto.
+**En pocas palabras:** cualquier texto de la hoja es un `QgsLayoutItemLabel`; `setText` da el texto; `textFormat()` y `setTextFormat`, el tipo de letra y su tamaño en puntos, y `adjustSizeToText` ajusta el tamaño de la etiqueta al texto.
 
 ## Pieza 4. La leyenda
 
@@ -426,7 +426,7 @@ Es importante tomar la raíz de nuevo, ya de la copia. El nombre antiguo `legend
 legend_root = legend.model().rootGroup()
 ```
 
-Ahora quitamos de la copia todas las capas que no están en el mapa. El bucle recorre todas las capas del proyecto; `layer not in layers` es «la capa no está en nuestra lista», y `removeLayer` la quita del árbol de la leyenda. Una sola celda de tres líneas; después, una línea vacía:
+Ahora quitamos de la copia todas las capas que no están en el mapa. El bucle recorre todas las capas del proyecto; `layer not in layers` es «la capa no está en nuestra lista», y `removeLayer` la quita del árbol de la leyenda. Es una sola celda de la consola, de tres líneas; después de la última, pulsamos **Enter** otra vez, en la línea vacía:
 
 ```python
 for layer in project.mapLayers().values():
@@ -486,7 +486,7 @@ El nodo de la leyenda tiene un nombre nuevo, y la capa del proyecto, el mismo de
 legend.model().refreshLayerLegend(node)
 ```
 
-Lo mismo para las cinco capas: un bucle, una sola celda de cinco líneas:
+Lo mismo para las cinco capas: un bucle, una sola celda de cinco líneas; después de la última, otra vez **Enter** en la línea vacía:
 
 ```python
 for layer in layers:
@@ -570,7 +570,7 @@ scale_bar.units(), scale_bar.unitsPerSegment(), scale_bar.numberOfSegments()
 (<DistanceUnit.Kilometers: 1>, 2.5, 2)
 ```
 
-Dos segmentos de 2,5 kilómetros. Contar de cabeza de 2,5 en 2,5 es incómodo; hacemos tres segmentos de 2 kilómetros, una barra de hasta 6 kilómetros:
+Dos segmentos de 2,5 kilómetros. Contar de cabeza con saltos de 2,5 es incómodo; hacemos tres segmentos de 2 kilómetros, una barra de hasta 6 kilómetros:
 
 ```python
 scale_bar.setUnitsPerSegment(2)
@@ -652,7 +652,7 @@ Lo reunimos todo en el script del mapa para imprimir. El script construye la hoj
 
 - **Todo lo que se puede cambiar, en el apartado de los datos:** el título, las dimensiones, los colores de las líneas, los nombres de la leyenda, los segmentos de la barra de escala y las atribuciones de las fuentes.
 - **La comprobación de la entrada:** cada capa del mapa tiene su nombre en la leyenda.
-- **La posición de la leyenda, la barra de escala y las atribuciones se calcula a partir del mapa:** la leyenda, 4 milímetros por debajo del mapa; la barra de escala, 52; las atribuciones, 70. Si cambia la altura del mapa, todo lo que está debajo se desplaza solo.
+- **La posición de la leyenda, la barra de escala y las atribuciones se calcula a partir del mapa:** la leyenda, 4 milímetros por debajo del mapa; la barra de escala, 52; las atribuciones, 70. Si cambia la altura del mapa, todo lo que está debajo se desplaza solo. Las tres distancias también están en el apartado de los datos: `legend_below_map_mm`, `scale_bar_below_map_mm` y `credits_below_map_mm`.
 - **La comprobación del resultado:** la escala coincide con la calculada a mano; en la leyenda hay exactamente nuestros cinco nombres; las capas del proyecto no han perdido sus nombres; las atribuciones de la hoja coinciden con las atribuciones de los datos, y las atribuciones no se salen por el margen inferior.
 
 Abrimos en el editor de la consola un archivo nuevo (**New Editor**), escribimos el texto y lo guardamos en `scripts` de la carpeta de trabajo con el nombre `06_05_print_map.py`. Es el **script del mapa para imprimir**, y así lo llamaremos hasta el final del libro.
@@ -679,6 +679,9 @@ margin_mm = 10
 title_text = "Lena: residential buildings by distance to the nearest power line"
 map_top_mm = 20
 map_height_mm = 180
+legend_below_map_mm = 4                  # from the bottom edge of the map down to the legend,
+scale_bar_below_map_mm = 52              # to the scale bar
+credits_below_map_mm = 70                # and to the attributions
 map_layers = ["buildings_points", "lines_btn", "lines_osm", "lines_ideas", "boundary"]  # the first is drawn on top
 line_colours = {"lines_btn": "#1f78b4", "lines_osm": "#33a02c", "lines_ideas": "#6a3d9a"}
 legend_names = {
@@ -696,7 +699,8 @@ credit_lines = [
     "© OpenStreetMap contributors, https://www.openstreetmap.org/copyright",
     "Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 "
     "(Líneas eléctricas, Mapa Topográfico de Asturias 1:5.000, vuelo 2003)",
-    "límites municipales: Instituto Geográfico Nacional (IGN)",
+    "Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 "
+    "(Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN)",
 ]
 target_crs = "EPSG:25830"                # ETRS89 / UTM zone 30N, metres
 
@@ -774,7 +778,7 @@ for layer in layers:
 legend.setTitle("")
 legend.setColumnCount(2)
 layout.addLayoutItem(legend)
-legend.attemptMove(QgsLayoutPoint(margin_mm, map_top_mm + map_height_mm + 4))
+legend.attemptMove(QgsLayoutPoint(margin_mm, map_top_mm + map_height_mm + legend_below_map_mm))
 
 scale_bar = QgsLayoutItemScaleBar(layout)
 scale_bar.setStyle("Single Box")
@@ -785,7 +789,7 @@ scale_bar.setNumberOfSegments(segments)
 scale_bar.setNumberOfSegmentsLeft(0)
 scale_bar.setUnitLabel("km")
 layout.addLayoutItem(scale_bar)
-scale_bar.attemptMove(QgsLayoutPoint(margin_mm, map_top_mm + map_height_mm + 52))
+scale_bar.attemptMove(QgsLayoutPoint(margin_mm, map_top_mm + map_height_mm + scale_bar_below_map_mm))
 
 credits = QgsLayoutItemLabel(layout)
 credits.setText("\n".join(credit_lines))
@@ -793,7 +797,7 @@ credits_format = credits.textFormat()
 credits_format.setSize(7)                # points
 credits.setTextFormat(credits_format)
 layout.addLayoutItem(credits)
-credits.attemptMove(QgsLayoutPoint(margin_mm, map_top_mm + map_height_mm + 70))
+credits.attemptMove(QgsLayoutPoint(margin_mm, map_top_mm + map_height_mm + credits_below_map_mm))
 credits.adjustSizeToText()
 manager.addLayout(layout)
 
@@ -831,7 +835,7 @@ Líneas que en la consola no estaban:
 | `if layer.name() in line_colours:` | el símbolo de línea se pone solo a las capas que tienen color en el diccionario de colores: las tres capas de líneas |
 | `layer.triggerRepaint()` | le pide a QGIS que vuelva a dibujar la capa en la ventana del mapa con el símbolo nuevo |
 | `"Origen ... CC BY 4.0 "` y `"(Líneas ...)"` en dos líneas | Python une en una sola dos cadenas entre comillas seguidas: así, una atribución larga cabe a lo ancho de la pantalla |
-| `map_top_mm + map_height_mm + 4` | la leyenda, 4 milímetros por debajo del borde inferior del mapa |
+| `map_top_mm + map_height_mm + legend_below_map_mm` | la parte superior de la leyenda: el borde inferior del mapa más la distancia del apartado de los datos, 4 milímetros |
 | `credits.text().split("\n") != credit_lines` | `split("\n")` vuelve a cortar el texto de la etiqueta en líneas, y se comparan con la lista de atribuciones |
 | `credits.positionWithUnits().y() + credits.sizeWithUnits().height()` | dónde terminan las atribuciones en la hoja: la parte superior de la etiqueta más su altura |
 
@@ -844,10 +848,10 @@ layers on the map: buildings_points, lines_btn, lines_osm, lines_ideas, boundary
 the old layout LineReach bands removed from the project
 layout LineReach bands: map 190 x 180 mm, scale 1:149118
 legend: 5 entries; scale bar: 3 x 2 km; attributions: 5 lines, end at 285 mm
-saved: lena_bands.pdf, 694 KB
+saved: lena_bands.pdf, 734 KB
 ```
 
-La segunda línea: el script ha quitado el diseño de impresión que montamos en la consola y lo ha construido de nuevo. Escala 1:149 118, cinco filas en la leyenda, una barra de escala de tres segmentos de 2 kilómetros, y cinco líneas de atribuciones que terminan a 285 milímetros. El tamaño del archivo puede ser algo distinto: depende de las letras del sistema. Guardamos el proyecto (**Project → Save**): ahora contiene el diseño de impresión terminado y los nuevos símbolos de las líneas y del límite.
+La segunda línea: el script ha quitado el diseño de impresión que montamos en la consola y lo ha construido de nuevo. Escala 1:149 118, cinco nombres de capas en la leyenda, una barra de escala de tres segmentos de 2 kilómetros, y cinco líneas de atribuciones que terminan a 285 milímetros. El tamaño del archivo puede ser algo distinto: depende de los tipos de letra instalados en el sistema. Guardamos el proyecto (**Project → Save**): ahora contiene el diseño de impresión terminado y los nuevos símbolos de las líneas y del límite.
 
 ## Comprobamos el resultado por una segunda vía
 
@@ -869,7 +873,7 @@ sorted(items)
 ['QGraphicsRectItem', 'QgsLayoutItemLabel', 'QgsLayoutItemLabel', 'QgsLayoutItemLegend', 'QgsLayoutItemMap', 'QgsLayoutItemPage', 'QgsLayoutItemScaleBar']
 ```
 
-Dos etiquetas, una leyenda, un mapa y una barra de escala. `QgsLayoutItemPage` es la propia página, y `QGraphicsRectItem`, un rectángulo auxiliar con el que QGIS dibuja la sombra de la página en la ventana del diseño; en el PDF no está.
+Dos etiquetas, una leyenda, un mapa y una barra de escala. `QgsLayoutItemPage` es la propia página, y `QGraphicsRectItem`, el rectángulo auxiliar de la cuadrícula de la página: en él dibuja QGIS la cuadrícula de ayuda en la ventana del diseño, cuando está activada; en el PDF no está [8].
 
 **La escala y la barra de escala, a mano.** Tomamos del diseño de impresión el mapa y la barra de escala. `isinstance(item, QgsLayoutItemMap)` responde `True` si el objeto es un mapa:
 
@@ -921,7 +925,7 @@ round(2000 / maps[0].scale() * 1000, 1)
 13.4
 ```
 
-13,4 milímetros por segmento, y la barra entera, unos 40 milímetros. Ponga una regla sobre la copia impresa o mida en un programa para PDF al 100 %: el segmento de 0 a 2 medirá 13–14 milímetros.
+13,4 milímetros por segmento, y la barra entera, unos 40 milímetros. Ponemos una regla sobre la copia impresa o medimos en un programa para PDF al 100 %: el segmento de 0 a 2 medirá 13–14 milímetros.
 
 **La leyenda.** Los nombres de las filas de la leyenda en el diseño de impresión guardado:
 
@@ -958,19 +962,19 @@ Las atribuciones de las fuentes y el título. Y que las cinco líneas de las atr
 **A simple vista.** Abrimos `output/lena_bands.pdf`. Arriba, el título. El mapa: el límite del municipio con un contorno negro sin relleno; las líneas BTN, azules; las de OpenStreetMap, verdes; las de IDEAS, moradas; y encima, los puntos de los edificios con los colores de los intervalos. Debajo del mapa, la leyenda en dos columnas: a la izquierda, los cinco intervalos; a la derecha, los tres mapas de líneas y el límite. Más abajo, la barra de escala 0–2–4–6 km y las cinco líneas de las atribuciones de las fuentes.
 
 ```{figure} ../images/ch06-05-print-map.png
-:alt: El PDF terminado del mapa de intervalos: una hoja A4 vertical con el título, el mapa del municipio de Lena (los edificios residenciales como puntos con los colores de los intervalos, las líneas BTN, OpenStreetMap e IDEAS en colores distintos y el límite del municipio), la leyenda en dos columnas, la barra de escala y las atribuciones de las fuentes. Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21; Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Líneas eléctricas, Mapa Topográfico de Asturias 1:5.000, vuelo 2003); Obra derivada de BTN 2026 CC-BY 4.0 ign.es; © OpenStreetMap contributors; límites municipales: Instituto Geográfico Nacional (IGN)
+:alt: El PDF terminado del mapa de intervalos: una hoja A4 vertical con el título, el mapa del municipio de Lena (los edificios residenciales como puntos con los colores de los intervalos, las líneas BTN, OpenStreetMap e IDEAS en colores distintos y el límite del municipio), la leyenda en dos columnas, la barra de escala y las atribuciones de las fuentes. Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21; Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Líneas eléctricas, Mapa Topográfico de Asturias 1:5.000, vuelo 2003); Obra derivada de BTN 2026 CC-BY 4.0 ign.es; © OpenStreetMap contributors; Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN)
 :width: 80%
 
-El PDF terminado del mapa de intervalos: una hoja A4 vertical con el título, el mapa del municipio de Lena (los edificios residenciales como puntos con los colores de los intervalos, las líneas BTN, OpenStreetMap e IDEAS en colores distintos y el límite del municipio), la leyenda en dos columnas, la barra de escala y las atribuciones de las fuentes. Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21; Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Líneas eléctricas, Mapa Topográfico de Asturias 1:5.000, vuelo 2003); Obra derivada de BTN 2026 CC-BY 4.0 ign.es; © OpenStreetMap contributors; límites municipales: Instituto Geográfico Nacional (IGN).
+El PDF terminado del mapa de intervalos: una hoja A4 vertical con el título, el mapa del municipio de Lena (los edificios residenciales como puntos con los colores de los intervalos, las líneas BTN, OpenStreetMap e IDEAS en colores distintos y el límite del municipio), la leyenda en dos columnas, la barra de escala y las atribuciones de las fuentes. Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21; Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Líneas eléctricas, Mapa Topográfico de Asturias 1:5.000, vuelo 2003); Obra derivada de BTN 2026 CC-BY 4.0 ign.es; © OpenStreetMap contributors; Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN).
 ```
 
 ## Dato curioso
 
-¿Por qué las atribuciones de las fuentes suenan tan distintas, y por qué no se pueden abreviar en un solo «fuentes: catastro, IGN, OSM»? Cada atribución la dicta la licencia de sus datos.
+¿Por qué las atribuciones de las fuentes suenan tan distintas, y por qué no se pueden abreviar en un solo «fuentes: catastro, IGN, OSM»? Cada atribución la dictan las condiciones de uso de sus datos.
 
 Las líneas BTN y las de IDEAS se entregan con la licencia Creative Commons Attribution 4.0, CC BY 4.0. Su condición principal es la que está en su nombre, attribution, el reconocimiento de la autoría: quien comparte los datos tiene que conservar el nombre del autor, indicar si los datos se han modificado y dar un enlace a la licencia [6]. Por eso, la atribución de la BTN empieza con las palabras «Obra derivada»: no mostramos la BTN tal cual, la hemos procesado. OpenStreetMap entrega los datos con otra licencia, la Open Database License, y pide la atribución «© OpenStreetMap contributors» con un enlace a la página de derechos de autor [4]. Y el catastro pone su propia condición: nombrar a la Dirección General del Catastro como autora y titular de los datos [1].
 
-Por eso, en la hoja hay cinco líneas, y no una. Cada una cumple la condición de su licencia, y si se quita, el uso de los datos pasa a ser una infracción, aunque todo lo demás esté bien hecho.
+Por eso, en la hoja hay cinco líneas, y no una. Cada una cumple la condición de su fuente, y si se quita, el uso de los datos pasa a ser una infracción, aunque todo lo demás esté bien hecho.
 
 ## Secretos del programador
 
@@ -1022,17 +1026,17 @@ len(test_legend.model().rootGroup().children())
 
 Doce filas: unir la leyenda al mapa no selecciona las capas por sí solo. Modo manual, y después `removeLayer` para las que sobran.
 
-**Después del script, en el proyecto «ha desaparecido» una capa, y otro script escribe `ValueError: the project has no layer lines_btn`.** El nodo de la capa se ha renombrado sin `setUseLayerName(False)`: `setName`, en un nodo que muestra el nombre de la capa, cambia el nombre de la propia capa [3]. La capa está en su sitio, pero con el nombre «Power lines, BTN», y con el nombre antiguo no se encuentra. Para devolverle el nombre: clic derecho en la capa en el panel **Layers** → **Rename Layer** y el nombre de antes. En el script del mapa para imprimir esta trampa está cerrada, y la comprobación del resultado detendrá el script si alguna capa pierde su nombre.
+**Después del script, en el proyecto «ha desaparecido» una capa, y otro script da el error `ValueError: the project has no layer lines_btn`.** El nodo de la capa se ha renombrado sin `setUseLayerName(False)`: `setName`, en un nodo que muestra el nombre de la capa, cambia el nombre de la propia capa [3]. La capa está en su sitio, pero con el nombre «Power lines, BTN», y con el nombre antiguo no se encuentra. Para devolverle el nombre: clic derecho en la capa en el panel **Layers** → **Rename Layer** y el nombre de antes. En el script del mapa para imprimir esta trampa está cerrada, y la comprobación del resultado detendrá el script si alguna capa pierde su nombre.
 
 **En la leyenda, las líneas tienen los nombres de las capas, y no los nuestros.** Los nombres se han cambiado, pero las filas de la leyenda no se han reconstruido. Después de `setName` hace falta `legend.model().refreshLayerLegend(node)`.
 
 **La barra de escala muestra metros y las cifras se montan unas encima de otras.** `applyDefaultSize()` sin unidades elige la barra en metros. Damos las unidades de forma explícita: `applyDefaultSize(Qgis.DistanceUnit.Kilometers)`, y solo después indicamos los segmentos.
 
-## Tus datos
+## Sus datos
 
 El script del mapa para imprimir funciona para cualquier municipio que tenga la capa de puntos, las capas de líneas y la capa del límite. Con sus datos, merece la pena mirar tres cosas.
 
-**Si cabe la leyenda.** La leyenda tiene diez filas en dos columnas. Si tiene más intervalos o nombres más largos, la leyenda será más alta y puede montarse sobre la barra de escala. Mire la hoja en la ventana del diseño (**Project → Layouts → LineReach bands**) y, si hace falta, desplace la barra de escala y las atribuciones: en el apartado de los datos del script es un solo número, la altura del mapa.
+**Si cabe la leyenda.** La leyenda tiene diez filas en dos columnas. Si tiene más intervalos o nombres más largos, la leyenda será más alta y puede montarse sobre la barra de escala. Mire la hoja en la ventana del diseño (**Project → Layouts → LineReach bands**) y, si hace falta, desplace hacia abajo la barra de escala y las atribuciones: en el apartado de los datos del script son dos números, `scale_bar_below_map_mm` y `credits_below_map_mm`. Si entonces las atribuciones se salen por el margen inferior, la comprobación del resultado detendrá el script; en ese caso, reduzca la altura del mapa, `map_height_mm`: todo lo que está debajo subirá con su borde inferior.
 
 **Si la barra de escala es cómoda.** Tres segmentos de 2 kilómetros van bien para un municipio de 20–30 kilómetros. Para un municipio pequeño, use segmentos de 500 metros; para uno grande, de 5 kilómetros: la barra de escala debe medir en la hoja unos cuantos centímetros.
 
@@ -1112,4 +1116,5 @@ QgsProject.instance().mapLayersByName("lines_btn")[0].featureCount()
 4. OpenStreetMap, Copyright and License: la atribución «© OpenStreetMap contributors», licencia ODbL. <https://www.openstreetmap.org/copyright>
 5. C. Brewer, M. Harrower, ColorBrewer 2.0: esquema cualitativo Paired. <https://colorbrewer2.org/> (consultado el 22.12.2026).
 6. Creative Commons, Attribution 4.0 International, texto legal, apartado 3(a): condiciones del reconocimiento de la autoría. <https://creativecommons.org/licenses/by/4.0/legalcode>
-7. Las respuestas del código las obtuvimos el 22.12.2026 en QGIS 4.4.0 (macOS) con la capa de puntos (catastro, edición del 21.08.2026; líneas BTN, edición del 26.06.2026; líneas de OpenStreetMap, datos hasta el 13.12.2026; líneas de IDEAS 1:5000).
+7. Las respuestas del código las obtuvimos el 22.12.2026 en QGIS 4.4.0 (macOS) con la capa de puntos (catastro, edición del 21.08.2026; líneas BTN, edición del 26.06.2026; líneas de OpenStreetMap, datos hasta el 13.12.2026; líneas de IDEAS 1:5000). Las celdas añadidas después se ejecutaron allí mismo el 27.12.2026.
+8. QGIS, código fuente, rama `release-4_4`, `src/core/layout/qgslayoutitempage.cpp`: la clase `QgsLayoutItemPageGrid`, derivada de `QGraphicsRectItem`, dibuja la cuadrícula de la página, y solo en la ventana del diseño. <https://github.com/qgis/QGIS/blob/release-4_4/src/core/layout/qgslayoutitempage.cpp> (consultado el 27.12.2026).

@@ -4,7 +4,7 @@ title: "How many buildings in each band"
 
 ## Where we left off
 
-The `scripts` folder of the workspace `linereach_lena` holds `linereach_core.py` – the LineReach core. It has a list of seven test distances from a building to a line: 4.2; 10.0; 24.9; 25.0; 99.99; 100.0 and 250.0 m. A `for` loop goes through the list. A fork inside the loop sorts each distance into five bands: 0–10, 10–25, 25–50, 50–100 m and from 100 m onwards. The answers are collected in the list `bands`, and at the end the file prints `[1, 2, 2, 3, 4, 5, 5]` and `3 of 7 buildings are closer than 25 m`.
+The `scripts` folder of the workspace `linereach_lena` holds `linereach_core.py` – the LineReach core. It has a list of seven test distances from a building to a line: 4.2; 10.0; 24.9; 25.0; 99.99; 100.0 and 250.0 m. A `for` loop goes through the list. An if statement inside the loop sorts each distance into five bands: 0–10, 10–25, 25–50, 50–100 m and from 100 m onwards. The answers are collected in the list `bands`, and at the end the file prints `[1, 2, 2, 3, 4, 5, 5]` and `3 of 7 buildings are closer than 25 m`.
 
 And in the tool folder, in `linereach/config`, there are two settings files: the bands file `distance_bands.csv`, with the boundaries and labels of the bands, and the speeds file `road_speeds.csv`, with the speeds by road class.
 
@@ -18,7 +18,7 @@ Both tasks use one and the same Python tool: the **dictionary**. The code again 
 2. **Calculate** – the number of buildings in each band and the time on the stretch.
 3. **Check the result** – the total over the bands against the number of buildings, and the time calculated by hand.
 
-By the end of the lesson the file will print the table `band 1 (under or beside the conductors): 1` … `band 5 (beyond 100 m): 2`, the check `7 buildings in all bands, 7 distances` and the time `tertiary road, 2.4 km at 80 km/h -> 1.8 min`.
+By the end of the lesson the file will print the table `band 1 (under or beside the conductors): 1` … `band 5 (beyond 100 m): 2`, the check `7 buildings in all bands, 0 without a band, 7 distances` and the time `tertiary road, 2.4 km at 80 km/h -> 1.8 min`.
 
 ## Data for this lesson
 
@@ -210,7 +210,7 @@ road_speeds_kmh
 
 If the key was there, the value has been replaced: `track` now has 25. If the key was not there, a new pair has appeared: `service` has been added at the end. A dictionary, like a list, changes in place.
 
-Now the main thing in the lesson: a counter by band. This is the hardest line, so we go through it in detail. We read it with our eyes rather than run it: it contains the names `band_counts` and `band`, and we have neither of them yet.
+Now the main thing in the lesson: a counter by band. This is the hardest line, so we go through it in detail. We read it with our eyes rather than run it: it contains the name `band_counts`, and we have no such dictionary yet.
 
 ```
 band_counts[band] = band_counts.get(band, 0) + 1
@@ -285,7 +285,7 @@ We note the order: band 3 stands first in the dictionary, because it was met fir
 
 ## Building block 4. Going through a dictionary: `items` and `values`
 
-The next loop, like any loop in the console, is typed with a shift in the second line and finished by pressing Enter on an empty line.
+The next loop, like any loop in the console, is typed with a shift in the second line and finished by pressing **Enter** on an empty line.
 
 A dictionary, like a list, can be gone through with a loop. The method `items` gives the pairs "key, value" [4]:
 
@@ -311,7 +311,7 @@ sum(band_counts.values())
 3
 ```
 
-Three buildings, three tally marks. In our file this will be a check: the total over the bands must equal the number of buildings. Every building falls into exactly one band, so if the total differs from the number of buildings, a building has been lost or counted twice.
+Three buildings, three tally marks. In our file the total over the bands will be a check: it must equal the number of buildings. Every building falls into exactly one band, so if the total differs from the number of buildings, some building has been left without a band or counted twice. Only we will count it more strictly than with `values`: by the band numbers from 1 to 5. The next building block shows why.
 
 ## Building block 5. `range`: the band numbers in order
 
@@ -354,6 +354,48 @@ Step by step:
 
 The table goes in order, and the empty bands show as zeros. Without `get(..., 0)`, with square brackets, number 2 would give the error `KeyError: 2`.
 
+The same pass over the numbers also gives the total over the bands, and here it is more exact than `values`. To see the difference, we add a building with no band to the counter. Such a building, for example one with a negative distance, has `None` in the list `bands`, and the counter honestly opens a separate line for it: `None` can be a dictionary key too.
+
+```python
+band_counts[None] = band_counts.get(None, 0) + 1
+```
+
+```python
+band_counts
+```
+
+```
+{3: 2, 1: 1, None: 1}
+```
+
+```python
+sum(band_counts.values())
+```
+
+```
+4
+```
+
+Four tally marks for four buildings: `values` adds up every line of the counter, and the total agrees with the number of buildings although one of them has no band. Such a check would have noticed nothing. Now we add up only what stands against the numbers from 1 to 5. It is a list comprehension with `sum`, the same technique with which we counted the buildings closer than 25 metres:
+
+```python
+sum([band_counts.get(band_number, 0) for band_number in range(1, 6)])
+```
+
+```
+3
+```
+
+```python
+band_counts.get(None, 0)
+```
+
+```
+1
+```
+
+Three buildings in the bands and one with no band. Three is not four, and the difference shows at once. This is how we will write the check into the file: the total by band number and, separately, the number of buildings with no band.
+
 ## Into the file
 
 **Take the data.** We add two look-up sheets and one stretch of road. The band labels we copy from the column `label` of the bands file [1], and the speeds – all 16 lines of `road_speeds.csv` [2]. A long dictionary is convenient to write as a column: one pair per line, shifted, with the closing bracket on a line of its own. Python allows this: inside brackets a line break does no harm.
@@ -387,7 +429,17 @@ road_speeds_kmh = {
 }
 ```
 
-We note the comma after the last pair, before the closing bracket. It is not required: `{1: "a", 2: "b",}` and `{1: "a", 2: "b"}` are one and the same dictionary; Python checks this and answers `True`. It is put out of habit when each pair stands on its own line. This is what the Python style guide, PEP 8, recommends: if the elements are written as a column and the closing bracket stands on a separate line, a comma goes after every element, the last one too [8]. Why shows up when a new line is added to the dictionary. If the last pair had no comma, it is easy to forget:
+We note the comma after the last pair, before the closing bracket. It is not required: `{1: "a", 2: "b",}` and `{1: "a", 2: "b"}` are one and the same dictionary. We check it in the console:
+
+```python
+{1: "a", 2: "b",} == {1: "a", 2: "b"}
+```
+
+```
+True
+```
+
+The comma is put out of habit when each pair stands on its own line. This is what the Python style guide, PEP 8, recommends: if the elements are written as a column and the closing bracket stands on a separate line, a comma goes after every element, the last one too [8]. Why shows up when a new line is added to the dictionary. If the last pair had no comma, it is easy to forget:
 
 ```
 band_labels = {
@@ -420,7 +472,7 @@ for band in bands:
     band_counts[band] = band_counts.get(band, 0) + 1
 ```
 
-Here the counter line stands after `band_counts = {}` and inside the loop over `bands`, so both names already exist for it. We take all seven buildings through this loop. The list `bands` is `[1, 2, 2, 3, 4, 5, 5]`:
+Here the counter line stands after `band_counts = {}` and inside the loop over `bands`, so by this line both names already exist. We take all seven buildings through this loop. The list `bands` is `[1, 2, 2, 3, 4, 5, 5]`:
 
 | Pass | `band` | `get(band, 0)` | Dictionary after writing |
 |---|---|---|---|
@@ -454,7 +506,7 @@ segment_min = segment_km / speed_kmh * 60
 - `* 60` – hours are converted to minutes;
 - `segment_min` – the time on the stretch, min.
 
-The order of the lines is the same as in the band fork. First we honestly write down "no time yet", `segment_min = None`. We calculate the time only if the speed was found. We take two stretches through these lines: our `tertiary` and, for comparison, `path`, which is not in the table.
+The order of the lines is the same as in the if statement for the bands. First we honestly write down "no time yet", `segment_min = None`. We calculate the time only if the speed was found. We take two stretches through these lines: our `tertiary` and, for comparison, `path`, which is not in the table.
 
 | Line | `tertiary`, 2.4 km | `path`, 0.8 km |
 |---|---|---|
@@ -465,13 +517,15 @@ The order of the lines is the same as in the band fork. First we honestly write 
 
 Without the check for `None`, `path` would give the division `0.8 / None` and an error. With the check the time stays `None`, and we say so in the output. The long tail `1.7999999999999998` is the same binary error of fractional numbers that is already familiar from the margin calculation. When printing, we round to tenths.
 
-**Check the result.** We print the counter as it is, then the table by band number with labels, the total check and the time:
+**Check the result.** We print the counter as it is, then the table by band number with labels, the total check with the number of buildings with no band, and the time:
 
 ```python
 print(band_counts)
 for band_number in range(1, 6):
     print(f"band {band_number} ({band_labels[band_number]}): {band_counts.get(band_number, 0)}")
-print(f"{sum(band_counts.values())} buildings in all bands, {len(distances_m)} distances")
+in_bands_count = sum([band_counts.get(band_number, 0) for band_number in range(1, 6)])
+no_band_count = band_counts.get(None, 0)
+print(f"{in_bands_count} buildings in all bands, {no_band_count} without a band, {len(distances_m)} distances")
 
 if segment_min is None:
     print(f"road class {road_class} has no speed in the settings")
@@ -479,7 +533,7 @@ else:
     print(f"{road_class} road, {segment_km} km at {speed_kmh} km/h -> {round(segment_min, 1)} min")
 ```
 
-The table line has two dictionary look-ups at once. `band_labels[band_number]` takes the label: square brackets here, because every one of the five bands has a label, and its absence would be an error in the data. `band_counts.get(band_number, 0)` takes the number of buildings: `get` with zero here, because a band may turn out to have no buildings at all.
+The table line has two dictionary look-ups at once. `band_labels[band_number]` takes the label: square brackets here, because every one of the five bands has a label, and its absence would be an error in the data. `band_counts.get(band_number, 0)` takes the number of buildings: `get` with zero here, because a band may turn out to have no buildings at all. The two lines under the table prepare the check. `in_bands_count` adds up the numbers of buildings by band number from 1 to 5, as we have just done in the console. `no_band_count` is the number of buildings with no band: `band_counts.get(None, 0)` asks the counter for the key `None` and answers zero if there is no such key. The last line prints both numbers next to the number of distances.
 
 The whole file:
 
@@ -609,7 +663,9 @@ print(f"the same count in one line: {near_count_short}")
 print(band_counts)
 for band_number in range(1, 6):
     print(f"band {band_number} ({band_labels[band_number]}): {band_counts.get(band_number, 0)}")
-print(f"{sum(band_counts.values())} buildings in all bands, {len(distances_m)} distances")
+in_bands_count = sum([band_counts.get(band_number, 0) for band_number in range(1, 6)])
+no_band_count = band_counts.get(None, 0)
+print(f"{in_bands_count} buildings in all bands, {no_band_count} without a band, {len(distances_m)} distances")
 
 if segment_min is None:
     print(f"road class {road_class} has no speed in the settings")
@@ -617,7 +673,7 @@ else:
     print(f"{road_class} road, {segment_km} km at {speed_kmh} km/h -> {round(segment_min, 1)} min")
 ```
 
-We save it (**Cmd+S** on macOS, **Ctrl+S** on Windows and Linux; on those systems from the documentation, we have not tested it) and run it with the **Run Script** button:
+We save it (**Cmd+S** on macOS, **Ctrl+S** on Windows and Linux; for those two systems this is from the documentation: we have not tested it) and run it with the **Run Script** button:
 
 ```
 7 distances, from 4.2 m to 250.0 m
@@ -644,7 +700,7 @@ band 2 (very close): 2
 band 3 (close): 1
 band 4 (near): 1
 band 5 (beyond 100 m): 2
-7 buildings in all bands, 7 distances
+7 buildings in all bands, 0 without a band, 7 distances
 tertiary road, 2.4 km at 80 km/h -> 1.8 min
 ```
 
@@ -652,7 +708,21 @@ tertiary road, 2.4 km at 80 km/h -> 1.8 min
 
 **The table against the list, by eye.** The list `[1, 2, 2, 3, 4, 5, 5]` has one 1, two 2s, one 3, one 4 and two 5s. The table has 1, 2, 1, 1, 2. They agree.
 
-**The total over the bands against the number of buildings.** 1 + 2 + 1 + 1 + 2 = 7, and there are 7 buildings. Every building fell into exactly one band: none was lost, none was counted twice. This is the very rule for which the bands are half-open, and now it is checked with one line.
+**The total over the bands against the number of buildings.** 1 + 2 + 1 + 1 + 2 = 7, there are 7 buildings, and none is left with no band. So every building fell into exactly one band: none was lost, none was counted twice. This is the very rule for which the bands are half-open, and now it is checked with one line.
+
+**A building with no band.** We check the check itself too. We add the distance `-3.0` at the start of the list `distances_m`, save and run. Among other lines, the output has these:
+
+```
+{None: 1, 1: 1, 2: 2, 3: 1, 4: 1, 5: 2}
+band 1 (under or beside the conductors): 1
+band 2 (very close): 2
+band 3 (close): 1
+band 4 (near): 1
+band 5 (beyond 100 m): 2
+7 buildings in all bands, 1 without a band, 8 distances
+```
+
+The counter has a line with the key `None`, the bands hold seven buildings of eight, and one is named outright: no band. We put the list back as it was.
 
 **The time by hand.** 80 km/h is 80 km in 60 minutes. So one kilometre takes 60 / 80 = 0.75 minutes, and 2.4 km takes 2.4 × 0.75 = 1.8 minutes. The code gave 1.8.
 
@@ -765,7 +835,7 @@ Two road classes have merged into one that does not exist. So in a column we put
 
 ## Your data
 
-We open <https://www.openstreetmap.org> in the browser, find a road along which help drives to a building in our own municipality, and click it (the data layer is switched on with the layers icon on the right, **Map Data**). The **Tags** table will have the tag `highway`; that is the class of the road. We measure the length of the stretch in QGIS with the **Measure Line** tool, which is easiest to find through the search bar at the bottom left. We put the class and length into `road_class` and `segment_km` and run the file. If the class is not in the table of speeds, the file says so, and that is an answer too: we think about whether a vehicle can get through there.
+Open <https://www.openstreetmap.org> in the browser, find a road along which help drives to a building in your municipality, and click it (the data layer is switched on with the layers icon on the right, **Map Data**). The **Tags** table will have the tag `highway`; that is the class of the road. Estimate the length of the stretch against the scale bar in the bottom left corner of the map: for this exercise an accuracy of a hundred metres or so is enough. Put the class and length into `road_class` and `segment_km` and run the file. If the class is not in the table of speeds, the file says so, and that is an answer too: think about whether a vehicle can get through there.
 
 ## Three questions to think about
 
@@ -794,7 +864,13 @@ The dictionary keeps the bands in the order they appeared, and in real data the 
 :::{dropdown} Answer
 ```python
 road_speeds_kmh = {"tertiary": 80, "track": 30}
+```
+
+```python
 speed_kmh = road_speeds_kmh.get("track")
+```
+
+```python
 0.8 / speed_kmh * 60
 ```
 
@@ -824,6 +900,9 @@ Exactly 100 metres is included: the lower boundary belongs to the band, so it is
 :::{dropdown} Answer
 ```python
 voltage_tag = "45000"
+```
+
+```python
 int(voltage_tag.split(";")[0]) / 1000
 ```
 
@@ -836,8 +915,8 @@ There is no semicolon, so `split` returns a list of one piece, `[0]` takes it, `
 
 ## Notes and sources
 
-1. LineReach, bands file `config/distance_bands.csv`; for comparison: <https://github.com/ElviraGD-lab/linereach/blob/main/config/distance_bands.csv>
-2. LineReach, speeds file `config/road_speeds.csv`: speed limits for lorries, the source of each value in the column `source`; for comparison: <https://github.com/ElviraGD-lab/linereach/blob/main/config/road_speeds.csv>
+1. LineReach, bands file `config/distance_bands.csv`; to compare: <https://github.com/ElviraGD-lab/linereach/blob/main/config/distance_bands.csv>
+2. LineReach, speeds file `config/road_speeds.csv`: speed limits for lorries, the source of each value in the column `source`; to compare: <https://github.com/ElviraGD-lab/linereach/blob/main/config/road_speeds.csv>
 3. Python Software Foundation, "The Python Tutorial", 5.5 Dictionaries. <https://docs.python.org/3/tutorial/datastructures.html#dictionaries>
 4. Python Software Foundation, "Built-in Types", Mapping Types — dict (`get`, `items`, `values`). <https://docs.python.org/3/library/stdtypes.html> ; "The Python Tutorial", 5.6 Looping Techniques. <https://docs.python.org/3/tutorial/datastructures.html#looping-techniques>
 5. OpenStreetMap Wiki, Key:highway (the values `primary`, `tertiary`, `track`, `path`), accessed 06.12.2026. <https://wiki.openstreetmap.org/wiki/Key:highway>

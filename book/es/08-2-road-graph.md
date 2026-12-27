@@ -24,6 +24,8 @@ LineReach responde a la pregunta de qué casas están cerca de las líneas eléc
 
 El código de la lección pertenece a la capa QGIS: el grafo lo construye la biblioteca de QGIS, y nuestras reglas (qué servicio, qué margen, qué parques de noche) llegan de la tabla de parques y de los ajustes del script.
 
+En la carpeta de la herramienta `linereach` cambia hoy un documento: los supuestos `docs/ASSUMPTIONS.md`.
+
 ## Preparación
 
 No hace falta reiniciar QGIS: hoy el núcleo no cambia. Abrimos el proyecto `linereach_lena.qgz` y la consola de Python.
@@ -51,9 +53,9 @@ for name, file_name in [("roads", "roads.gpkg"), ("boundary", "boundary.gpkg")]:
 
 ```
 
-Después de la segunda línea del bucle pulsamos **Enter** otra vez, en la línea vacía. Si no existe el archivo `roads.gpkg`, ejecutamos antes el script de carreteras `08_01_roads.py`, y si no existe `boundary.gpkg`, el script de zonas `04_04_zones.py`.
+Después de la última línea del bucle pulsamos **Enter** otra vez, en la línea vacía. Si no existe el archivo `roads.gpkg`, ejecutamos antes el script de carreteras `08_01_roads.py`, y si no existe `boundary.gpkg`, el script de zonas `04_04_zones.py`.
 
-La biblioteca de análisis de redes no se carga sola en la consola. Tomamos de ella cinco clases:
+Las clases de la biblioteca de análisis de redes la consola ya las conoce: al arrancar importa el módulo `qgis.analysis` entero. Aun así ejecutamos la línea de importación: en el script es obligatoria, y en ella se ve qué cinco clases harán falta hoy:
 
 ```python
 from qgis.analysis import QgsGraph, QgsGraphAnalyzer, QgsGraphBuilder, QgsNetworkSpeedStrategy, QgsVectorLayerDirector
@@ -61,7 +63,7 @@ from qgis.analysis import QgsGraph, QgsGraphAnalyzer, QgsGraphBuilder, QgsNetwor
 
 Qué hace cada una lo veremos a lo largo de la lección.
 
-Las respuestas de esta lección son nuestras [5].
+Las respuestas de esta lección son nuestras [6].
 
 ## Qué queremos saber
 
@@ -153,7 +155,7 @@ for x, y in [(0, 0), (2, 0), (1, 1), (3, 1)]:
 
 ```
 
-`addVertex` añade un nodo y devuelve su número. Ese número lo guardamos en el nombre `vertex`; si no, la consola lo imprimiría en cada vuelta del bucle.
+Después de la línea del bucle pulsamos **Enter** otra vez, en la línea vacía: así sabe la consola que el bucle ha terminado. `addVertex` añade un nodo y devuelve su número. Ese número lo guardamos en el nombre `vertex`; si no, la consola lo imprimiría en cada vuelta del bucle.
 
 ```python
 for start, end, minutes in [(0, 1, 5), (0, 2, 2), (2, 1, 2), (1, 3, 4), (2, 3, 7)]:
@@ -216,7 +218,7 @@ A D (nodo 3) se llegó desde B (nodo 1), y a B, desde C (nodo 2). Yendo así hac
 
 No hace falta construir el grafo de carreteras a mano, arista por arista: lo hacen tres clases de la biblioteca [2].
 
-**El director**, `QgsVectorLayerDirector`, lee la capa de líneas y decide cómo se puede circular por cada línea. Para ello necesita el campo del sentido y tres valores: qué significa «en el sentido de la línea», «en contra» y «en los dos sentidos». En nuestro caso es el campo `oneway`, con los valores de OpenStreetMap: `yes`, solo en el sentido en que está dibujada la línea; `-1`, solo en contra; `no`, en los dos sentidos [3]. El último parámetro es qué hacer si el valor está vacío: `DirectionBoth`, en los dos sentidos. Así es en OpenStreetMap: una carretera sin la etiqueta `oneway` es de doble sentido [3].
+**El director**, `QgsVectorLayerDirector`, lee la capa de líneas y decide cómo se puede circular por cada línea. Para ello necesita el campo del sentido y tres valores: qué significa «en el sentido de la línea», «en contra» y «en los dos sentidos». En nuestro caso es el campo `oneway`, con los valores de OpenStreetMap: `yes`, solo en el sentido en que está dibujada la línea; `-1`, solo en contra; `no`, en los dos sentidos [3]. El último parámetro es qué hacer si el valor está vacío: `DirectionBoth`, en los dos sentidos. En OpenStreetMap, la etiqueta `oneway` se pone donde solo se puede circular en un sentido, así que una carretera sin ella suele ser de doble sentido. Las excepciones las anotamos al hacer la capa de carreteras: en una autopista o autovía (`highway=motorway`) y en una glorieta (`junction=roundabout`), el sentido único se sobrentiende, y la etiqueta `oneway` es opcional [3]. El director solo mira el campo `oneway`: no lee ni la clase de la carretera ni la etiqueta `junction`. Por eso, una autopista o una glorieta sin la etiqueta `oneway` cuenta en nuestro grafo como de doble sentido. Con ello, el tiempo solo puede salir menor: el grafo gana un camino permitido de más y no pierde ninguno. Para un límite inferior del tiempo, es un error hacia el lado seguro.
 
 ```python
 roads = project.mapLayersByName("roads")[0]
@@ -230,7 +232,7 @@ director = QgsVectorLayerDirector(roads, roads.fields().indexOf("oneway"), "yes"
 
 Un tramo de la capa tiene el valor `reversible`: el sentido se cambia según un horario. No es `yes`, ni `-1`, ni `no`; el director considera ese tramo de doble sentido, como uno vacío. Un tramo en toda la zona de 20 km no afecta de forma apreciable al resultado, y lo tenemos presente.
 
-**La estrategia** dice qué se considera coste de una arista. `QgsNetworkSpeedStrategy` calcula el tiempo: divide la longitud de la arista entre la velocidad del campo [2]. Nuestra velocidad está en km/h, y la longitud, en metros. Para obtener segundos, pasamos la velocidad a metros por segundo: 1 km/h = 1000 m en 3600 segundos. Ese factor, `1000 / 3600`, es el tercer parámetro. El segundo, `0`, es la velocidad si el campo está vacío; en la capa de carreteras no hay velocidades vacías, lo comprobamos al hacerla.
+**La estrategia** dice qué se considera coste de una arista. `QgsNetworkSpeedStrategy` calcula el tiempo: divide la longitud de la arista entre la velocidad del campo [2]. Nuestra velocidad está en km/h, y la longitud, en metros. Para obtener segundos, pasamos la velocidad a metros por segundo: 1 km/h = 1000 m en 3600 segundos. Ese factor, `1000 / 3600`, es el tercer parámetro. El segundo, `0`, es la velocidad si el campo está vacío; en la capa de carreteras no hay velocidades vacías: el script de carreteras se habría detenido si alguna carretera no tuviera velocidad.
 
 ```python
 director.addStrategy(QgsNetworkSpeedStrategy(roads.fields().indexOf("speed_kmh"), 0, 1000 / 3600))
@@ -290,6 +292,14 @@ round(tied[0].distance(mieres), 1)
 
 El punto del parque está enganchado a la carretera a 18,1 m del propio parque. Esos 18 metros de la puerta del parque a la carretera no entran en el cálculo: un par de segundos, que no contamos.
 
+**Lo anotamos en los supuestos.** El grafo está construido y tiene en cuenta el sentido único. Pero los supuestos de la herramienta siguen diciendo que esas reglas todavía no están. Abrimos en VS Code la carpeta de la herramienta `linereach`, el archivo `docs/ASSUMPTIONS.md`, y en el apartado A6 quitamos las palabras `no one-way rules yet, `, con su coma y el espacio que la sigue. Arriba del archivo subimos el número de versión y ponemos la fecha. Guardamos (**Cmd+S** en macOS, **Ctrl+S** en Windows y Linux) y anotamos el cambio en el historial: el ciclo de trabajo de git en el terminal de VS Code. Primero, `git status` y `git diff`; después:
+
+```
+git add docs/ASSUMPTIONS.md
+git commit -m "Assumption A6: one-way roads are followed"
+git push
+```
+
 **En pocas palabras:** el director lee la capa y el sentido de circulación, la estrategia hace que el coste de cada arista sean segundos, y el constructor monta el grafo; los parques se enganchan a la carretera más cercana al construir el grafo.
 
 ## Pieza 3. El tiempo desde un parque
@@ -336,11 +346,11 @@ round(graph.vertex(node).point().distance(centre)), round(cost[node] / 60, 1)
 
 El nodo más cercano está a 263 m del centro de Lena, y desde Mieres hasta él hay 20,6 minutos.
 
-**En pocas palabras:** `dijkstra` desde el nodo del parque da los segundos hasta cada nodo; `inf` significa que aquí no lleva ninguna carretera.
+**En pocas palabras:** `dijkstra` desde el nodo del parque da los segundos hasta cada nodo; `inf` significa que hasta aquí no llega ninguna carretera.
 
 ## Pieza 4. El más cercano de varios parques
 
-**El más cercano es el más rápido.** Para cada nodo no necesitamos Mieres, sino el parque desde el que se llega antes. La regla es sencilla: lanzamos `dijkstra` desde cada parque y, para cada nodo, tomamos el tiempo menor. Como en el ejemplo pequeño: si hubiera dos parques, en A y en D, el tiempo hasta B sería el menor de «4 desde A» y «4 desde D».
+**El más cercano es el más rápido.** Para cada nodo no necesitamos Mieres, sino el parque desde el que se llega antes. La regla es sencilla: lanzamos `dijkstra` desde cada parque y, para cada nodo, tomamos el tiempo menor. Como en el ejemplo pequeño: si hubiera dos parques, en A y en D, el tiempo hasta C sería el menor de «2 desde A» y «6 desde D» (desde D se llega antes por B: 4 + 2), es decir, 2, y el parque más cercano para C sería el de A.
 
 **El día y la noche.** De día trabajan todos los parques; de noche, solo los de 24 horas. Así que el tiempo de noche es la misma regla, pero el menor se toma solo entre los parques de 24 horas. No hace falta volver a lanzar `dijkstra`: los tiempos desde cada parque ya están calculados, solo cambia el grupo de parques entre los que elegimos.
 
@@ -475,7 +485,7 @@ else:
     print(f"added to the project: road_times, {saved_layer.featureCount()} features, {saved_layer.crs().authid()}")
 ```
 
-Guardamos. La mayor parte nos resulta conocida: la elección de los parques sigue las mismas reglas que comprobamos en la consola con la tabla de parques, y el grafo, las mismas tres clases de la pieza 2 de esta lección. Desmontamos lo nuevo:
+Guardamos. La mayor parte nos resulta conocida: la elección de los parques sigue las mismas reglas que comprobamos en la consola con la tabla de parques, y el grafo, las mismas tres clases de la pieza 2 de esta lección. Repasamos lo nuevo:
 
 | Línea | Qué hace |
 |---|---|
@@ -485,7 +495,7 @@ Guardamos. La mayor parte nos resulta conocida: la elección de los parques sigu
 | `director.makeGraph(builder, [chosen[name][0] for name in names])` | el grafo se construye una sola vez, y en el mismo paso se le enganchan todos los parques elegidos |
 | `for name, tied in zip(names, tied_points):` | `zip` recorre dos listas a la vez: el nombre del parque y su punto enganchado, en el mismo orden en que dimos los puntos al director |
 | `seconds[name] = cost` | los segundos desde este parque hasta cada nodo |
-| `def nearest(node, station_names)` | para un nodo: el menor tiempo entre estos parques y el nombre del parque; `inf` y `None` si no lleva aquí ninguna carretera |
+| `def nearest(node, station_names)` | para un nodo: el menor tiempo entre estos parques y el nombre del parque; `inf` y `None` si hasta aquí no llega ninguna carretera |
 | `min((seconds[name][node], name) for name in station_names)` | `min` sobre parejas «tiempo, nombre» compara primero el tiempo; así, junto con el tiempo menor, llega también el nombre del parque |
 | `QgsVectorLayer(f"Point?crs=…&field=minutes_day:double&field=station_day:string…", "road_times", "memory")` | una capa de puntos nueva en memoria: después de `?`, el sistema de coordenadas y los campos, con el nombre y el tipo separados por dos puntos (`double`, número decimal; `string`, texto) |
 | `QgsFeature(road_times.fields())`, `setGeometry`, `setAttributes` | un objeto nuevo con los campos de la capa de tiempos: el punto del nodo y cuatro valores en el orden de los campos |
@@ -510,7 +520,7 @@ saved: roads.gpkg, layer road_times
 added to the project: road_times, 288825 features, EPSG:25830
 ```
 
-De día y de noche, los mismos tres parques. El grafo tiene un nodo y dos aristas más que cuando enganchamos solo Mieres: uno de los dos puntos nuevos cayó sobre una arista y la dividió, lo que da un nodo nuevo y dos aristas nuevas, porque un tramo de doble sentido son dos aristas; el otro cayó justo sobre un nodo que ya existía, y el grafo no creció por él. Los tres parques están enganchados a las carreteras a 18–22 m de los propios parques. A 288 825 nodos lleva alguna carretera; a 5516, no. Dentro de Lena hay 36 413 nodos, y el camino más largo hasta un nodo de Lena es de 42,9 minutos.
+De día y de noche, los mismos tres parques. El grafo tiene un nodo y dos aristas más que cuando enganchamos solo Mieres. Un punto que cae sobre una arista la divide: eso da un nodo nuevo y dos aristas nuevas, porque un trozo de carretera de doble sentido son dos aristas. Los puntos nuevos son dos, y solo se ha añadido un nodo; así que uno de ellos dividió una arista, y el otro cayó justo sobre un nodo que ya existía, y el grafo no creció por él. Los tres parques están enganchados a las carreteras a 18–22 m de los propios parques. A 288 825 nodos lleva alguna carretera; a 5516, no. Dentro de Lena hay 36 413 nodos, y el camino más largo hasta un nodo de Lena es de 42,9 minutos.
 
 ¿Cuál es el parque más cercano para los nodos de Lena? El script ha dejado en la consola la lista `inside`, los nodos dentro del municipio:
 
@@ -604,7 +614,7 @@ while tree[node] != -1:
 
 ```
 
-`while` es «mientras»: el bucle se repite mientras la condición se cumpla. Mientras el nodo tenga una arista de entrada (que no sea −1), metemos esa arista en la lista y pasamos al nodo del que viene. En el nodo del parque no hay arista de entrada, y el bucle termina.
+Después de la última línea pulsamos de nuevo **Enter** en la línea vacía. `while` es «mientras»: el bucle se repite mientras la condición se cumpla. Mientras el nodo tenga una arista de entrada (que no sea −1), metemos esa arista en la lista y pasamos al nodo del que viene. En el nodo del parque no hay arista de entrada, y el bucle termina.
 
 ```python
 len(route_edges)
@@ -665,7 +675,23 @@ round(shared_km, 2), round(by_hand, 2)
 (38.12, 42.85)
 ```
 
-A mano, 42,85 minutos; en el grafo, 42,90. La diferencia es de 0,05 minutos, tres segundos. ¿De dónde sale? Los trozos comunes de las carreteras y la ruta han dado 38,12 km, y la propia ruta, 38,14 km: en las uniones entre carreteras, `intersection` pierde unos pocos metros, unos veinte en todo el camino. Veinte metros a 30–80 km/h son uno o dos segundos. El resto son detalles de cómo medimos la longitud el grafo y nosotros: el grafo suma las longitudes de sus aristas, y nosotros, las de los trozos comunes. La diferencia está en la forma de medir, no en el cálculo del tiempo: la regla «longitud / velocidad» la han aplicado igual el grafo y el cálculo a mano, y el resultado ha coincidido con tres segundos de diferencia en 43 minutos.
+A mano, 42,85 minutos; en el grafo, 42,90. La diferencia es de 0,05 minutos, tres segundos. ¿De dónde sale? El grafo y nosotros medimos la longitud de forma distinta, y hay dos causas.
+
+La primera. Los trozos comunes de las carreteras y la ruta han dado 38,12 km, y la propia ruta, 38,14 km: `intersection` no encuentra la parte común de dos líneas al metro en todos los sitios, y en todo el camino pierde unos veinte metros. Veinte metros son desde un segundo en una carretera principal, donde contamos 80–90 km/h, hasta tres segundos y medio en una vía de acceso de la clase `service`, donde contamos 20 km/h. En eso se queda corto el cálculo a mano.
+
+La segunda causa tira en sentido contrario. El constructor del grafo no mide cada arista en el plano del mapa, sino sobre el elipsoide: `QgsGraphBuilder` tiene para ello el parámetro `ellipsoidID`, que por defecto vale `"WGS84"` [5]. En cambio, `length()` e `intersection` calculan en el plano UTM, que en Lena está un poco estirado: cuando medimos la longitud de las líneas de la BTN, salieron 221,85 km en el plano y 221,79 km sobre el elipsoide, una diferencia del 0,03 %. Para nuestra ruta de 38 km son unos diez metros, y para 43 minutos, menos de un segundo. Lo comprobamos: preguntamos al constructor con qué elipsoide ha medido y cuántos metros más larga es la ruta en el plano que según su medida. El script ha dejado el constructor en la consola con el nombre `builder`; su herramienta de medida, `distanceArea()`, es el `QgsDistanceArea` que ya conocemos:
+
+```python
+builder.distanceArea().ellipsoid(), round(route.length() - builder.distanceArea().measureLength(route), 1)
+```
+
+```
+('WGS84', 8.6)
+```
+
+Lo primero de la respuesta es el elipsoide; lo segundo, los metros: eso es lo que la ruta mide de más en el plano que sobre el elipsoide. El grafo ha calculado el tiempo con la longitud menor, así que su tiempo es un poco menor de lo que saldría con la longitud en el plano.
+
+Las dos causas están en la forma de medir la longitud, y las dos dan segundos. La regla «longitud / velocidad» la han aplicado igual el grafo y el cálculo a mano, y el resultado ha coincidido con tres segundos de diferencia en 43 minutos.
 
 Mostramos la ruta en el mapa con una capa temporal:
 
@@ -703,7 +729,7 @@ En el mapa se ve cómo la ruta sale de Mieres y va por el valle hacia el sur, at
 
 ## Dato curioso
 
-El algoritmo que hoy ha encontrado casi trescientos mil caminos se inventó sin papel ni lápiz. En una entrevista de 2001, Edsger Dijkstra contó que se le ocurrió en unos veinte minutos: una mañana estaba de compras en Amsterdam con su novia, se cansaron y se sentaron a tomar un café en la terraza de una cafetería [4]. El problema se lo planteó así: cuál es la forma más rápida de ir de Rotterdam a Groningen. El algoritmo se ideó en 1956 y se publicó en 1959: un artículo de tres páginas en el primer volumen de la revista Numerische Mathematik [1].
+El algoritmo que hoy ha encontrado casi trescientos mil caminos se inventó sin papel ni lápiz. En una entrevista de 2001, Edsger Dijkstra contó que se le ocurrió en unos veinte minutos: una mañana estaba de compras en Amsterdam con su prometida, se cansaron y se sentaron a tomar un café en la terraza de una cafetería [4]. El problema se lo planteó así: cuál es la forma más rápida de ir de Rotterdam a Groningen. El algoritmo se ideó en 1956 y se publicó en 1959: un artículo de tres páginas en el primer volumen de la revista Numerische Mathematik [1].
 
 ## Secretos del programador
 
@@ -737,17 +763,15 @@ El algoritmo que hoy ha encontrado casi trescientos mil caminos se inventó sin 
 
 ## Si algo falla
 
-**`NameError: name 'QgsGraph' is not defined`** (u otra clase de la lista): no se ha ejecutado la celda `from qgis.analysis import …`. La biblioteca de análisis de redes no se carga sola en la consola.
+**`ValueError: the layer roads has no field oneway`**: la capa de carreteras se hizo con una versión antigua del script de carreteras, sin la etiqueta de sentido único. Quitamos la capa `roads` del proyecto, movemos `output/roads.gpkg` a la carpeta `archive` y volvemos a ejecutar el script de carreteras.
 
-**`ValueError: the layer roads has no field oneway`**: la capa de carreteras se hizo con una versión antigua del script de carreteras, sin la etiqueta de sentido único. Quite la capa `roads` del proyecto, mueva `output/roads.gpkg` a la carpeta `archive` y vuelva a ejecutar el script de carreteras.
+**Todos los tiempos son `inf`, o casi todos los nodos son inalcanzables**: el parque se ha enganchado a un trozo de carretera que no está unido a la red, o en el campo de la velocidad hay ceros. Miramos a qué carretera está enganchado el punto del parque (`tied`) y comprobamos el campo `speed_kmh` de la capa de carreteras.
 
-**Todos los tiempos son `inf`, o casi todos los nodos son inalcanzables**: el parque se ha enganchado a un trozo de carretera que no está unido a la red, o en el campo de la velocidad hay ceros. Mire a qué carretera está enganchado el punto del parque (`tied`) y compruebe el campo `speed_kmh` de la capa de carreteras.
+**`NameError: name 'graph' is not defined`** en la comprobación de la ruta: el script de tiempos no se ha ejecutado en esta sesión de QGIS, o QGIS se ha reiniciado después. La comprobación usa el grafo que el script dejó en la consola: volvemos a ejecutar el script.
 
-**`NameError: name 'graph' is not defined`** en la comprobación de la ruta: el script de tiempos no se ha ejecutado en esta sesión de QGIS, o QGIS se ha reiniciado después. La comprobación usa el grafo que el script dejó en la consola: vuelva a ejecutar el script.
+**El script tarda mucho.** Es normal: un grafo de casi trescientos mil nodos y tres búsquedas. Si QGIS parece colgado, esperamos: en el log de la consola las líneas irán apareciendo a medida que avance.
 
-**El script tarda mucho.** Es normal: un grafo de casi trescientos mil nodos y tres búsquedas. Si QGIS parece colgado, espere: en el log de la consola las líneas irán apareciendo a medida que avance.
-
-## Tus datos
+## Sus datos
 
 **Su propio grafo pequeño.** Dibuje en un papel cinco o seis nodos con sus costes, calcule de cabeza el camino más rápido hasta cada uno, y después construya ese grafo en la consola y compare con `dijkstra`.
 
@@ -799,6 +823,7 @@ El límite inferior pertenece al intervalo: 25,0 m es el comienzo del tercero. `
 
 1. Dijkstra E. W. A note on two problems in connexion with graphs. Numerische Mathematik, 1959, vol. 1, pp. 269–271. <https://doi.org/10.1007/BF01386390>
 2. PyQGIS Developer Cookbook, Network analysis library: `QgsVectorLayerDirector`, estrategias (`QgsNetworkSpeedStrategy`: campo de velocidad, velocidad por defecto, factor de conversión), `QgsGraphBuilder`, enganche de puntos en `makeGraph`, `QgsGraphAnalyzer.dijkstra` (árbol de caminos, −1 sin arista de entrada, DOUBLE_MAX para los inalcanzables). <https://docs.qgis.org/latest/en/docs/pyqgis_developer_cookbook/network_analysis.html>
-3. OpenStreetMap Wiki, Key:oneway: `yes`, `-1`, `no`, `reversible`; una carretera sin la etiqueta es de doble sentido. <https://wiki.openstreetmap.org/wiki/Key:oneway>
+3. OpenStreetMap Wiki, Key:oneway: valores `yes`, `-1`, `no`, `reversible`; apartado «Implied oneway restriction»: `junction=roundabout` y `highway=motorway` implican `oneway=yes`, y en ellas la etiqueta es opcional; consultado el 27.12.2026. <https://wiki.openstreetmap.org/wiki/Key:oneway>
 4. Frana P. L., Misa T. J. An interview with Edsger W. Dijkstra. Communications of the ACM, 2010, vol. 53, no. 8, pp. 41–47. <https://doi.org/10.1145/1787234.1787249>
-5. Las respuestas las obtuvimos el 26.12.2026: la consola y el script, en QGIS 4.4.0 (macOS).
+5. QGIS, código fuente de la biblioteca de análisis de redes, rama `release-4_4`, archivo `src/analysis/network/qgsgraphbuilderinterface.h`: el parámetro `ellipsoidID`, el elipsoide con el que se miden las aristas, vale por defecto `"WGS84"`; consultado el 27.12.2026. <https://github.com/qgis/QGIS/blob/release-4_4/src/analysis/network/qgsgraphbuilderinterface.h>
+6. Las respuestas las obtuvimos el 26.12.2026: la consola y el script, en QGIS 4.4.0 (macOS). Las celdas añadidas después se ejecutaron allí mismo el 27.12.2026.

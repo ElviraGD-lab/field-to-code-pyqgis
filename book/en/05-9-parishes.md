@@ -304,7 +304,25 @@ len(outside), sum(f["numberOfDwellings"] for f in outside)
 (2, 2)
 ```
 
-Two buildings, with one dwelling each. These are the two residential buildings from the Lena cadastre that stand outside the municipal boundary, 8.4 and 148.1 metres from it: the parish map is fitted to the same boundary, and beyond it there are no Lena parishes. The two buildings that cross the boundary line did get a parish: they intersect a Lena parish with their part inside the boundary.
+Two buildings. The dwellings of these two buildings do not go into the open results, that is, into the table by sub-area: under the rule in the specification a total is not shown where there are fewer than five residential buildings. Here, in the check of the sums, this remainder is visible: without it the sums do not add up.
+
+Which buildings are they? We look at how far each of them stands from the municipal boundary. First we take the boundary geometry from the layer `boundary`:
+
+```python
+boundary_geometry = next(QgsProject.instance().mapLayersByName("boundary")[0].getFeatures()).geometry()
+```
+
+Then the distance from each of the two buildings to the boundary, in metres, to one decimal place:
+
+```python
+[round(f.geometry().distance(boundary_geometry), 1) for f in outside]
+```
+
+```
+[148.1, 8.4]
+```
+
+8.4 and 148.1 metres: these are the two residential buildings from the Lena cadastre that stand entirely outside the municipal boundary. The parish map is fitted to the same boundary, and beyond it there are no Lena parishes. Assumption A8 records four residential buildings that are not inside the boundary: two stand outside it and two cross it. Only the first two were left without a parish. The buildings that cross the boundary line did get a parish: they intersect a Lena parish with their part inside the boundary.
 
 **In short:** `native:joinattributesbylocation` gives each building the fields of the parish it stands in; `METHOD: 2` means exactly one parish per building; the 2 buildings outside the boundary were left without a parish.
 
@@ -331,7 +349,7 @@ by_parish.featureCount(), by_parish.fields().names()
 
 This is a table without outlines: one row per group. There are 25 rows: 24 parishes and one more group, about which below. Of all the columns we need two: `count`, how many features are in the group, that is, residential buildings, and `sum`, the sum of dwellings.
 
-We look at two rows: the largest parish, La Pola, with the code `331600`, and the group without a code:
+We look at two rows of the table: the group without a code and one parish, La Pola. We will find the parish row by its code. The code can be seen in the service answer we opened in the browser. We search it for `POLA, LA` (**Cmd+F** on macOS, **Ctrl+F** on Windows and Linux): that is how the service writes this name. Next to it, in the same `properties`, is the code `331600`. Now both rows. It is a loop of three lines, one cell. After the last line we press **Enter** once more, on an empty line.
 
 ```python
 for f in by_parish.getFeatures():
@@ -344,7 +362,7 @@ None 2 2.0
 331600 966 4550.0
 ```
 
-The twenty-fifth group is `None`: the two buildings without a parish, with two dwellings. The tool did not throw them away but gathered them into a group of their own. The sum came as a decimal number, `4550.0`: the tool always answers like that, whatever the field.
+The twenty-fifth group is `None`: the two buildings without a parish. The tool did not throw them away but gathered them into a group of their own. The sum came as a decimal number, `4550.0`: the tool always answers like that, whatever the field.
 
 **In short:** `native:statisticsbycategories` splits the buildings by parish code and computes for each group the number of buildings (`count`) and the sum of dwellings (`sum`).
 
@@ -448,11 +466,11 @@ in_parishes + sum(f["numberOfDwellings"] for f in outside) == all_dwellings
 True
 ```
 
-By parish 8,194, outside every parish 2, together exactly 8,196. Not one dwelling has been lost and not one counted twice.
+By parish 8,194, and together with the dwellings of the two buildings outside every parish, exactly 8,196. Not one dwelling has been lost and not one counted twice.
 
 Why do we not simply compare "by parish" with "by building"? Because 8,194 is not 8,196, and the check in that form would fail. But the difference is not a calculation error: it is the two known buildings outside the boundary, which are recorded in the assumptions. So in the report the totals by parish will have one more row, "outside every parish", and the check requires exact equality of the whole sum. If the equality ever breaks, some building has been duplicated in the join or has gone missing, and that is an error.
 
-**In short:** 8,194 by parish + 2 outside every parish = 8,196 by building; the row "outside every parish" is part of the report, not an error.
+**In short:** the dwellings by parish, 8,194, together with those of the two buildings outside every parish give exactly 8,196 by building; the row "outside every parish" is part of the report, not an error.
 
 ## Into the script file
 
@@ -643,11 +661,18 @@ len([f for f in buildings.getFeatures() if pola.intersects(f.geometry())]), sum(
 (966, 4550)
 ```
 
-966 buildings and 4,550 dwellings, as in the parishes layer.
+966 buildings and 4,550 dwellings, as in the parishes layer. The rule here is not quite the one in the script: `intersects` also counts a building that reaches into La Pola only with an edge, while `METHOD: 2` would give such a building to the neighbouring parish if most of it stands there. In Lena the two counts match exactly. On other data they may differ by the buildings that cross a parish outline, and then those are the ones to look at.
 
 **With the mouse.** Right-click the layer `parishes` and **Open Attribute Table**: the window title shows 24 features; a click on the `sum` column header sorts the parishes by number of dwellings.
 
-The totals can be seen on the map too. We colour the parishes layer by the field `sum`: double-click the layer `parishes`, tab **Symbology**, instead of **Single Symbol** choose **Graduated**, in **Value** `sum`, press **Classify** and **OK**. Labels: tab **Labels**, **Single Labels**, in **Value** `sum`.
+The totals can be seen on the map too. We colour the parishes layer by the field `sum` and label each parish with its number of dwellings. Step by step:
+
+1. Double-click the layer `parishes` in the **Layers** panel. The **Layer Properties** window opens.
+2. On the left we choose the **Symbology** tab. In the list at the top we choose **Graduated** instead of **Single Symbol**: the colour of each parish will depend on the number in the field.
+3. In **Value** we choose `sum` and press **Classify**. QGIS divides the numbers into classes and gives each class its own colour.
+4. We press **Apply**. The map is recoloured, and the window stays open.
+5. On the left we choose the **Labels** tab. In the list at the top we choose **Single Labels** instead of **No Labels**, and in **Value**, `sum`.
+6. We press **OK**. The window closes, and each parish carries its number of dwellings.
 
 ```{figure} ../images/ch05-09-parishes.png
 :alt: The parishes layer of Lena in the QGIS project; the colour and the label of each parish give its number of dwellings (field `sum`); around it, the 1 km zone and the lines of the three maps. Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Líneas eléctricas, Mapa Topográfico de Asturias 1:5.000, vuelo 2003); límites municipales: Instituto Geográfico Nacional (IGN); Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21; Obra derivada de BTN 2026 CC-BY 4.0 ign.es; © OpenStreetMap contributors
@@ -664,7 +689,7 @@ In VS Code we open the tool folder `linereach`, file `docs/DATA.md`. In the "Dow
 | D1 | IDEAS map service (REST) `UnidadesAdministrativas`, layer 3 `Parroquias`, the parishes of the municipality; saved as `output/parishes.gpkg` in the workspace | the state of the service on the day of download | <date> | 24 parishes, EPSG:25830; a statistical map, not an official boundary (description of the layer); the file is not kept in this folder |
 ```
 
-At the top of the file we raise the version number and put the date. We record the change in the history. In the VS Code terminal:
+At the top of the file we update the version line: `Version 0.7` and the date. We record the change in the history. In the VS Code terminal:
 
 ```bash
 git status
@@ -731,11 +756,11 @@ Parishes in Asturias are not only church districts. The layer description says t
 
 In Asturias the parishes script works for any municipality: one line changes, `municipality_name`, in capital letters, as the name appears in the field `concejo`. Look at three things.
 
-**How many buildings are outside every parish.** These are the same buildings that do not lie inside the boundary. If there are many, open them on the orthophoto.
+**How many buildings are outside every parish.** These are the buildings that intersect no parish; usually they stand entirely outside the municipal boundary. A building that only crosses the boundary does get a parish. So there can be fewer buildings outside every parish than buildings that are not inside the boundary: in Lena, 2 of 4. If there are many, open them on the orthophoto.
 
 **Parishes with fewer than five residential buildings.** The script gives their number. In the open results the numbers of these parishes are not shown.
 
-**What the parts of your municipality are.** Parishes as statistical units exist in Asturias and in Galicia. In other regions the parts will be districts or census sections (secciones censales), with their own source, their own fields and their own key field. Then the service address, the query parameters and the key field name change, but the three steps stay the same: give each building its part, add up by part, join the totals by the key field.
+**What the parts of your municipality are.** Parishes as statistical units do not exist all over Spain. INE calls such parts of a municipality "entidades colectivas de población" and says that they exist only in some regions: parishes, hermandades, concejos, diputaciones and others [7]. In other regions the parts will be districts or census sections (secciones censales), with their own source, their own fields and their own key field. Then the service address, the query parameters and the key field name change, but the three steps stay the same: give each building its part, add up by part, join the totals by the key field.
 
 ## Three questions to think about
 
@@ -748,7 +773,7 @@ With `0`, a building that intersects two parishes becomes two features, one per 
 2. The sum of dwellings by parish is 8,194, and by building 8,196. Why do we consider the "Sums" check passed?
 
 :::{dropdown} Answer
-Because the difference is two known buildings with one dwelling each, which stand outside the municipal boundary, where there are no parishes. We do not force the sums to fit; we show the remainder on a separate row, "outside every parish". The check requires that by parish plus outside every parish gives exactly as much as by building, and this holds: 8,194 + 2 = 8,196.
+Because the difference is the dwellings of two known buildings, which stand outside the municipal boundary, where there are no parishes. We do not force the sums to fit; we show the remainder on a separate row, "outside every parish". The check requires that by parish plus outside every parish gives exactly as much as by building, and this holds: together they come to exactly 8,196.
 :::
 
 3. Why check the number of parishes that arrived against the `returnCountOnly` answer, if there are only 24 parishes and the service limit is 2,000?
@@ -816,4 +841,5 @@ The same: the parish map is fitted to the same municipal boundary.
 3. QGIS User Guide 4.4, Processing algorithms, Vector general: Join attributes by location; Join attributes by field value. <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectorgeneral.html> (accessed 19.12.2026).
 4. QGIS User Guide 4.4, Processing algorithms, Vector analysis: Statistics by categories. <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectoranalysis.html> (accessed 19.12.2026).
 5. Esri, ArcGIS REST API, "Query (Map Service/Layer)": parameters `where`, `outFields`, `outSR`, `f`, `returnCountOnly`. <https://developers.arcgis.com/rest/services-reference/enterprise/query-map-service-layer/> (accessed 19.12.2026).
-6. Code answers obtained by us on 19.12.2026 in QGIS 4.4.0 (macOS) on the residential buildings layer (cadastre, release of 21.08.2026) and the IDEAS service answer of the same day.
+6. Code answers obtained by us on 19.12.2026 in QGIS 4.4.0 (macOS) on the residential buildings layer (cadastre, release of 21.08.2026) and the IDEAS service answer of the same day. The cells added later were run in the same place on 27.12.2026.
+7. Instituto Nacional de Estadística (INE), "Nomenclátor. Población por unidad poblacional. Metodología": the entidad colectiva de población, a unit between the entidad singular and the municipality, exists in some regions. <https://ine.es/nomenclator/metodologia.htm> (accessed 27.12.2026).

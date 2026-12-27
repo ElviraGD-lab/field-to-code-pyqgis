@@ -4,11 +4,11 @@ title: "Settings files"
 
 ## Where we left off
 
-The tool folder `linereach` holds five documents: the specification, the version plan, the assumptions, the rules of checking and the data register. The specification, in its inputs section, names two more files besides the data layers: `config/distance_bands.csv` with the boundaries of the distance bands and `config/road_speeds.csv` with the road speeds. And in assumption A7 we promised that each speed would have a source. Neither file exists yet.
+The tool folder `linereach` holds five documents: the specification, the version plan, the assumptions, the rules of checking and the data register. The specification, in its inputs section, names three settings files besides the data layers. Two of them are due now: `config/distance_bands.csv` with the boundaries of the distance bands and `config/road_speeds.csv` with the road speeds. The third, the urgency matrix `config/urgency_matrix.csv`, we will create when we have travel times. And in assumption A7 we promised that each speed would have a source. Neither of the first two files exists yet.
 
 ## What we want to know
 
-Today a folder `config` with these two files appears in the tool folder. For this we look at the CSV format: how to write a table as plain text that a person, an editor and a program will all understand the same way. And for the speeds we find an answer that can be cited: which speed to take on each road and why. At the end we update assumption A7: now we know where the speeds come from and which way they shift the time.
+Today a folder `config` with the first two files appears in the tool folder. For this we look at the CSV format: how to write a table as plain text that a person, an editor and a program will all understand the same way. And for the speeds we find an answer that can be cited: which speed to take on each road and why. At the end we update assumption A7: now we know where the speeds come from and which way they shift the time.
 
 ## First, one picture to correct
 
@@ -45,7 +45,7 @@ It reads just as it would on paper. The first line holds the column headings: th
 3. **If the text of a cell contains a comma, the cell is put in double quotation marks.** Otherwise the comma cuts the cell in two. It is simplest to do without commas in the text, and in our files that is what we will do.
 4. **The decimal part of a number is separated by a point, not a comma.** `2.5`, not `2,5`: the comma is already taken; it divides the cells.
 
-We go through the rules with an example. Two lines with something wrong in them:
+We go through the rules with an example. We add a fourth column to the table, `label`, with a short label for the band: the header becomes `band,from_m,to_m,label`. Here are two lines of such a table with something wrong in them:
 
 | Line | What is wrong | How it should be |
 |---|---|---|
@@ -110,6 +110,8 @@ First, one more picture to correct. A speed limit is not the speed at which a ve
 
 But it is exactly this that makes the limit convenient for us. We have already promised to calculate the travel time as a lower bound (assumption A6). If on every road we put a speed no lower than the real one, the time comes out no greater than the real one. That is, a lower bound, as promised.
 
+We compare two buildings. Building A is reached by the autovía towards Mieres, the municipality next to Lena. Autovía and autopista are the Spanish fast roads with a separate carriageway for each direction and no junctions on the level; we keep their Spanish names, as in the law. Building B is reached by a narrow road into the mountains.
+
 | Road | Real speed | Speed in the file | Time from the file |
 |---|---|---|---|
 | building A: the autovía to Mieres | about the limit | the limit | close to the real one |
@@ -117,7 +119,7 @@ But it is exactly this that makes the limit convenient for us. We have already p
 
 For building A the time is almost right. For building B it is understated, and we know which way the error goes. An error with a known direction, as we agreed, is knowledge too.
 
-The limits themselves are written in the RGC, in the BOE consolidated text [1]. For lorries outside built-up areas, article 48.1.a:
+The limits themselves are written in the RGC. We read it in the consolidated text, that is, with all the amendments worked in, on the website of the BOE, Spain's official gazette [1]. For lorries outside built-up areas, article 48.1.a:
 
 | Road type | Limit for lorries |
 |---|---|
@@ -278,7 +280,7 @@ Urban speed limits in Spain changed quite recently. Until 2021, on most urban st
 
 ## Your data
 
-The speeds depend on a country's law, and ours is the same for the whole of Spain, so the speeds file will suit any Spanish municipality. But two places are worth looking at with our own territory in mind. If the municipality has many paved forest and field roads, the `track` exception weighs more than in Lena. And if the fire station sends a vehicle that the law treats as a car or a pick-up, another column of the law applies to it: 120 km/h on autopista and autovía and 90 km/h on a conventional road [1]. This decision is written into assumption A7, not quietly edited in the file.
+The speeds depend on a country's law, and ours is the same for the whole of Spain, so the speeds file will suit any Spanish municipality. But look at two places with your own territory in mind. If your municipality has many paved forest and field roads, the `track` exception weighs more than in Lena. And if the fire station sends a vehicle that the law treats as a car or a pick-up, another column of the law applies to it: 120 km/h on autopista and autovía and 90 km/h on a conventional road [1]. Write this decision into assumption A7; do not quietly edit it in the file.
 
 ## Three questions to think about
 
@@ -305,7 +307,15 @@ Because each speed is taken from its own place, and the link "number – where i
 1. The route from a fire station to a building runs along 6 km of `primary` and 1.5 km of `residential`. Calculate the travel time from our speeds file.
 
 :::{dropdown} Answer
-`primary` is 80 km/h: 6 / 80 × 60 = 4.5 minutes. `residential` is 50 km/h: 1.5 / 50 × 60 = 1.8 minutes. In all, 6.3 minutes. This is a lower bound: in real life it will most likely take longer.
+We calculate as for the `tertiary` stretch in the check: length divided by speed and multiplied by 60. The speed of `primary` is 80 km/h, and of `residential`, 50 km/h.
+
+```
+6 / 80 * 60 = 4.5 minutes
+1.5 / 50 * 60 = 1.8 minutes
+4.5 + 1.8 = 6.3 minutes
+```
+
+In all, 6.3 minutes. This is a lower bound: in real life it will most likely take longer.
 :::
 
 2. By the file `distance_bands.csv` and the rule "the lower boundary belongs, the upper one does not": which band will a building exactly at 25 metres fall into? And exactly at 100?
@@ -314,10 +324,30 @@ Because each speed is taken from its own place, and the link "number – where i
 The building at 25 metres: 25 does not belong to the second band, because it is its upper boundary, but it belongs to the third, because it is its lower one. So the third band. The building at 100 metres falls into the fifth: for the fourth, 100 is the upper boundary, and for the fifth the lower one.
 :::
 
-3. Can `config/road_speeds.csv` be put in the tool's repository? And the ZIP archive of Lena's buildings from the cadastre?
+3. This piece of the bands file has three format errors. Find and fix them.
+
+```
+band,from_m,to_m,label
+1,0,10,under or beside the conductors
+2,10,25,very close, almost under
+3,25,50
+4,50,100,near
+5,100,beyond 100 m
+```
 
 :::{dropdown} Answer
-The speeds file, yes: it is our own file, its numbers are taken from the law, and the law is public. The cadastre archive, no: the cadastre licence forbids distributing the original files without transformation. The repository holds only the line of the register `DATA.md`, with which everyone can download the buildings themselves.
+The errors are in the lines of bands 2, 3 and 5. In band 2 the comma inside the label has cut it into two cells: five cells instead of four. In band 3 there are three cells: the label is missing. We have added it; and if there were no label at all, the line would still end with a comma, `3,25,50,`, because an empty cell has to be marked too. In band 5 the empty cell `to_m` is missing, and the label has slid into its place. The corrected file:
+
+```
+band,from_m,to_m,label
+1,0,10,under or beside the conductors
+2,10,25,very close: almost under
+3,25,50,close
+4,50,100,near
+5,100,,beyond 100 m
+```
+
+The check is the same as before: every line has three commas, like the header.
 :::
 
 ## Notes and sources

@@ -20,7 +20,7 @@ title: "Линии OpenStreetMap"
 
 ## Подготовка: проект и файл линий
 
-Откроем проект `linereach_lena.qgz` и консоль Python (**Plugins → Python Console**) (ответы в этом уроке — наши [8]):
+Откроем проект `linereach_lena.qgz` и консоль Python (**Plugins → Python Console**). Ответы в этом уроке — наши [8]. Спросим, какие слои есть в проекте:
 
 ```python
 [layer.name() for layer in QgsProject.instance().mapLayers().values()]
@@ -117,7 +117,7 @@ hashlib.md5(osm_file.read_bytes()).hexdigest()
 
 Откроем на странице Geofabrik ссылку **.md5** и сравним строку с нашей. У нас совпало. Если строки разные, файл скачался не полностью: скачиваем заново.
 
-Подписи на картах и в таблицах этого урока ведут к владельцу данных: Administración del Principado de Asturias, <https://www.asturias.es/>; OpenStreetMap, <https://www.openstreetmap.org/copyright>.
+Подписи на картах и в таблицах этого урока ведут к владельцам данных: Instituto Geográfico Nacional, <https://www.ign.es/>; Administración del Principado de Asturias, <https://www.asturias.es/>; OpenStreetMap, <https://www.openstreetmap.org/copyright>.
 
 ## Картина урока: от всех линий Asturias к проводам у Lena
 
@@ -140,6 +140,8 @@ EPSG:4326, degrees          wires: all together           line or minor_line    
 ```python
 sublayers = QgsProviderRegistry.instance().providerMetadata("ogr").querySublayers(str(osm_file))
 ```
+
+Цикл в консоли заканчиваем как обычно: после последней строки нажимаем **Enter** ещё раз, на пустой строке.
 
 ```python
 for sublayer in sublayers:
@@ -517,7 +519,17 @@ for feature in lines_osm.getFeatures():
 
 `if voltage_tag:` значит «если тег не пустой». Линии без тега получают `None` и складываются под этим ключом отдельно.
 
-Словарь `osm_length_km` покажем не ответом консоли, а таблицей, по возрастанию напряжения и с округлением:
+Посмотрим на словарь, округлив километры до одного знака:
+
+```python
+{voltage_kv: round(km, 1) for voltage_kv, km in osm_length_km.items()}
+```
+
+```
+{None: 22.1, 132.0: 2.7, 220.0: 31.6, 12.0: 47.6, 30.0: 37.2, 400.0: 58.1, 20.0: 17.6, 45.0: 10.3, 13.2: 3.3, 3.0: 0.4}
+```
+
+Ключи идут в том порядке, в каком напряжения встретились в слое. Те же числа соберём в таблицу, по возрастанию напряжения:
 
 | Напряжение | Длина в зоне |
 |---|---|
@@ -676,6 +688,7 @@ else:
 | Строка | Что делает |
 |---|---|
 | `import linereach_core as core` | подключает ядро под коротким именем `core` |
+| `… AND …` | `AND` — «и»: должны выполняться оба условия сразу, и про `power`, и про `location` |
 | `coalesce(..., '') <> 'underground'` | `<>` — «не равно». У линии без тега `location` значения нет, и сравнение «нет значения» с текстом не даёт ни «да», ни «нет»: такая линия выпала бы из отбора. `coalesce` подставляет вместо «нет значения» пустой текст, и линия остаётся |
 | `if voltage_tag:` | тег есть и не пустой? |
 | `feature["power"] not in power_values` | значение `power` не входит в список разрешённых |
@@ -970,5 +983,5 @@ print(f"{22.1 / 231.0 * 100:.1f} %")
 4. OpenStreetMap Wiki: «Key:voltage» (вольты, несколько значений через точку с запятой, наибольшее первым); «Tag:power=minor_line». <https://wiki.openstreetmap.org/wiki/Key:voltage> ; <https://wiki.openstreetmap.org/wiki/Tag:power%3Dminor_line> (открыто 14.12.2026).
 5. QGIS Python API 4.4, класс `QgsHstoreUtils`. <https://qgis.org/pyqgis/4.4/core/QgsHstoreUtils.html> (открыто 14.12.2026).
 6. Python, модуль `hashlib`. <https://docs.python.org/3/library/hashlib.html> (открыто 14.12.2026).
-7. LineReach study, регистрация на OSF, план анализа, раздел 10 «Prior knowledge of the data». <https://doi.org/10.17605/OSF.IO/2CF6X>
-8. Ответы кода получены у нас 14.12.2026 в QGIS 4.4.0 (Python 3.12.11, macOS) на выгрузке с данными до 13.12.2026, 21:20:59 UTC. © OpenStreetMap contributors.
+7. LineReach study, регистрация на OSF (запись датирована 7 декабря 2026 года), план анализа, раздел 10 «Prior knowledge of the data». <https://doi.org/10.17605/OSF.IO/2CF6X>
+8. Ответы кода получены у нас 14.12.2026 в QGIS 4.4.0 (Python 3.12.11, macOS) на выгрузке с данными до 13.12.2026, 21:20:59 UTC. © OpenStreetMap contributors. Ячейки, добавленные позже, выполнены там же 27.12.2026.

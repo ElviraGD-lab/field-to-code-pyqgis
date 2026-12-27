@@ -70,4 +70,4 @@ print("share of the length of the first map that has a line of the second map ne
 for key in results:
     shares = [share_within(results[key], limit) for limit in tolerances_m]
     far_km = len([d for d in results[key] if d > max(tolerances_m)]) * step_m / 1000
-    print(f"  {key:14} within 5 m {shares[0]:.1%}   within 10 m {shares[1]:.1%}   beyond 10 m {far_km:.1f} km")
+    print(f"  {key:14} within {tolerances_m[0]} m {shares[0]:.1%}   within {tolerances_m[1]} m {shares[1]:.1%}   beyond {max(tolerances_m)} m {far_km:.1f} km")

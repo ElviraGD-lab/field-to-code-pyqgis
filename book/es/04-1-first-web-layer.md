@@ -17,7 +17,7 @@ Los archivos y las capas de la lección. Dos de ellos son nuevos, y así los lla
 
 ## Preparación: el proyecto abierto, internet disponible
 
-Abrimos en QGIS el proyecto `linereach_lena.qgz` y la consola de Python (**Plugins → Python Console**). Comprobamos que la consola conoce el proyecto:
+Abrimos en QGIS el proyecto `linereach_lena.qgz` y la consola de Python (**Plugins → Python Console**). Comprobamos que la consola conoce el proyecto (las respuestas del código de esta lección son las nuestras [1]):
 
 ```python
 QgsProject.instance().homePath()
@@ -50,7 +50,7 @@ Seguimos por piezas: las secciones del almacén, el catálogo, la dirección del
 
 ## Pieza 1. Las secciones del almacén: los módulos de PyQGIS
 
-Las clases de PyQGIS están en varios módulos [4]. La consola de QGIS, al arrancar, ya los ha importado todos, así que conoce sus nombres. Les preguntamos a las clases de qué módulo son. La respuesta la imprimimos con `print`: así se ve siempre, tanto en la consola como en el editor después de **Run Script**. Cada línea la tecleamos por separado en la línea inferior de la consola, `>>>`, y pulsamos **Enter**.
+Las clases de PyQGIS están en varios módulos [4]. La consola de QGIS, al arrancar, ya los ha importado todos, así que conoce sus nombres. Les preguntamos a las clases de qué módulo son. La respuesta la imprimimos con `print`: así se ve siempre, tanto en la consola como en el editor después de **Run Script**. Cada línea la tecleamos por separado en la línea inferior de la consola, `>>>`, y pulsamos **Enter**. Delante de dos de las clases hay además una línea `from … import …`. En la consola no cambia nada, porque la clase ya está importada, y la consola no responde nada a esa línea. La escribimos para que se vea de qué módulo se importa esa clase en un archivo que funciona sin la consola.
 
 ```python
 print(QgsVectorLayer.__module__)
@@ -351,11 +351,11 @@ Unos 222 por 99 kilómetros. Es el marco en el que el servicio inscribe la capa,
 
 Unidades Administrativas, servicio WFS de IDEAS, Principado de Asturias. Licencia CC BY 4.0: se pueden usar para cualquier fin, con atribución de la fuente [6]. Atribución al pie del mapa o de la tabla: «Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN)».
 
-Las atribuciones de los mapas y las tablas de esta lección remiten al titular de los datos: Administración del Principado de Asturias, <https://www.asturias.es/>.
+El titular de los datos es la Administración del Principado de Asturias, <https://www.asturias.es/>.
 
 ## Dato curioso
 
-El servicio del que hemos tomado hoy la capa forma parte de la infraestructura de datos espaciales de Asturias, IDEAS. Servicios así, con estándares comunes, los mantienen organismos públicos de toda Europa, así que el mismo código, con otros `url` y `typename`, tomará una capa de otro servicio. En «Tus datos» está cómo encontrar el nuestro.
+El servicio del que hemos tomado hoy la capa forma parte de la infraestructura de datos espaciales de Asturias, IDEAS. Servicios así, con estándares comunes, los mantienen organismos públicos de toda Europa, así que el mismo código, con otros `url` y `typename`, tomará una capa de otro servicio. En «Sus datos» está cómo encontrar el de nuestra región.
 
 ## Secretos del programador
 
@@ -397,9 +397,9 @@ El servicio del que hemos tomado hoy la capa forma parte de la infraestructura d
 
 **Al abrir el proyecto, la capa tiene un triángulo amarillo o está vacía**: no hay conexión con el servicio. Comprobamos internet y volvemos a abrir el proyecto.
 
-## Tus datos
+## Sus datos
 
-Para otra región de España hace falta su propio servicio. El catálogo nacional de servicios es el geoportal de la IDEE (https://www.idee.es): ahí hay servicios WFS de cada región. Buscamos el servicio de unidades administrativas de nuestra región, abrimos su catálogo (`GetCapabilities`), encontramos la capa de municipios y cambiamos en el script `url` y `typename`. Si el servicio no entrega EPSG:25830, `srsname` lo escribimos tal como figura en el catálogo, y la transformación a nuestro sistema la haremos más adelante, con código. Y siempre miramos la licencia del servicio antes de la primera ejecución.
+Para otra región de España hace falta su propio servicio. El catálogo nacional de servicios es el geoportal de la IDEE (https://www.idee.es): ahí hay servicios WFS de cada región. Busque el servicio de unidades administrativas de su región, abra su catálogo (`GetCapabilities`), localice la capa de municipios y cambie en el script `url` y `typename`. Si el servicio no entrega EPSG:25830, escriba `srsname` tal como figura en el catálogo; la transformación a nuestro sistema la haremos más adelante, con código. Y mire siempre la licencia del servicio antes de la primera ejecución.
 
 ## Tres preguntas para pensar
 
@@ -423,7 +423,7 @@ Se guarda la dirección de la capa, y los objetos QGIS los vuelve a tomar del se
 
 ## Tres ejercicios
 
-1. El servicio entrega además la capa `UnidadesAdministrativas:Asturias`. Crearla en la consola con el nombre `region` y averiguar si se ha cargado, cuántos objetos tiene, qué campos y qué tipo de geometría.
+1. El servicio entrega además la capa `UnidadesAdministrativas:Asturias`. Créela en la consola con el nombre `region` y averigüe si se ha cargado, cuántos objetos tiene, qué campos y qué tipo de geometría.
 
 :::{dropdown} Respuesta
 ```python
@@ -457,7 +457,7 @@ QgsWkbTypes.displayString(region.wkbType())
 Un solo objeto: toda Asturias. Aquí los campos están en minúsculas, y en los municipios, en mayúsculas: cada capa del servicio tiene sus costumbres, así que los nombres de los campos siempre los miramos, no los adivinamos. Si la consola no conoce `url`, escribimos primero la línea `url = ...` de la pieza 4.
 :::
 
-2. La dirección de una capa se monta siempre con el mismo esquema. Hacer para ella un estadillo de clase, `ServiceLayer`, con `@dataclass`: las casillas `url`, `typename` y `crs`, esta con el valor por defecto `"EPSG:25830"`, y un método `uri()` que devuelva la cadena de dirección ya montada. Comprobar que la capa creada con ella da 78 objetos.
+2. La dirección de una capa se monta siempre con el mismo esquema. Haga para ella un estadillo de clase, `ServiceLayer`, con `@dataclass`: las casillas `url`, `typename` y `crs`, esta con el valor por defecto `"EPSG:25830"`, y un método `uri()` que devuelva la cadena de dirección ya montada. Compruebe que la capa creada con ella da 78 objetos.
 
 :::{dropdown} Respuesta
 ```python
@@ -470,7 +470,6 @@ class ServiceLayer:
     url: str
     typename: str
     crs: str = "EPSG:25830"
-
     def uri(self) -> str:
         return f"url='{self.url}' typename='{self.typename}' srsname='{self.crs}' version='2.0.0'"
 ```
@@ -495,10 +494,10 @@ QgsVectorLayer(concejos.uri(), "municipalities", "WFS").featureCount()
 78
 ```
 
-La casilla con valor por defecto va la última. Igual que en las funciones: los parámetros con valor por defecto van después de los obligatorios.
+El bloque que va de `@dataclass` a la línea de `return` lo pegamos entero en la consola y después pulsamos **Enter** una vez más, en una línea vacía. La casilla con valor por defecto va la última. Igual que en las funciones: los parámetros con valor por defecto van después de los obligatorios.
 :::
 
-3. Con un diccionario y un bucle: para tres capas del servicio (`region`, `Asturias`; `municipalities`, `Concejos`; `localities`, `Localidades`), imprimir una línea por capa: si se ha cargado, cuántos objetos tiene y el tipo de geometría. La clase `ServiceLayer` del ejercicio anterior tiene que estar ya en la consola.
+3. Con un diccionario y un bucle: para tres capas del servicio (`region`, `Asturias`; `municipalities`, `Concejos`; `localities`, `Localidades`), imprima una línea por capa: si se ha cargado, cuántos objetos tiene y el tipo de geometría. La clase `ServiceLayer` del ejercicio anterior tiene que estar ya en la consola.
 
 :::{dropdown} Respuesta
 ```python
@@ -517,7 +516,7 @@ municipalities True 78 MultiPolygon
 localities True 6663 Point
 ```
 
-Las localidades el servicio las entrega como puntos, y son 6663. El bucle no ha añadido nada al proyecto: las capas solo se han creado en la consola.
+Después de la última línea del bucle pulsamos **Enter** una vez más, en una línea vacía. Las localidades el servicio las entrega como puntos, y son 6663. El bucle no ha añadido nada al proyecto: las capas solo se han creado en la consola.
 :::
 
 ## Notas y fuentes

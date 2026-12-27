@@ -41,7 +41,7 @@ We write the names in English, in lower case, without spaces and without accente
 
 The most convenient place for the folder is the user's home folder. We create it the usual way, with the mouse, and inside it three empty folders: `data`, `output`, `scripts`. Code that creates folders by itself we will write later, when we get to working with files.
 
-**macOS:** in Finder the home folder is the folder with the user's name; the path will be `/Users/<name>/linereach_lena`.
+**macOS:** in Finder the home folder is the folder with the user's name; the path will be `/Users/<name>/linereach_lena`, with that name in place of `<name>`.
 
 **Windows:** in File Explorer the home folder is `C:\Users\<name>`; the path will be `C:\Users\<name>\linereach_lena`. In Windows the parts of a path are separated by a backslash `\`, not by `/`. (not tested on our computer)
 
@@ -72,29 +72,39 @@ We open the Python Console (**Plugins → Python Console**) and ask the project 
 QgsProject.instance().fileName()
 ```
 
-We go through the words. `QgsProject` is the QGIS project, the one open in the window now. The prefix `Qgs`, as always, says that this is a part of QGIS. `instance()` means "instance": in QGIS only one project is open at a time, and `instance()` returns exactly that one [2]. The brackets, as before, mean "do it". Then comes a dot and `fileName()` – "file name": from the open project, do "give the file name".
-
-If we had asked this before saving, the answer would have been an empty string `''`: an unsaved project has no file yet. After saving, the answer is the full path to `linereach_lena.qgz`. On macOS the answer looks like this, only with the user name instead of `<name>`; on Windows and Linux the path will be as in the section "Creating the folder":
+The answer is the full path to `linereach_lena.qgz`. On macOS it looks like this, only with the user name instead of `<name>`; on Windows and Linux the path will be as in the section "Creating the folder":
 
 ```
 '/Users/<name>/linereach_lena/linereach_lena.qgz'
 ```
 
-Everyone's path will be different: with a different user name and wherever their folder lies.
+Everyone's path will be different: with a different user name and wherever their folder lies. If we had asked this before saving, the answer would have been an empty string `''`: an unsaved project has no file yet.
 
-Two more questions in the same way:
+We go through the words. `QgsProject` is the QGIS project, the one open in the window now. The prefix `Qgs`, as always, says that this is a part of QGIS. `instance()` means "instance": in QGIS only one project is open at a time, and `instance()` returns exactly that one [2]. The brackets, as before, mean "do it". Then comes a dot and `fileName()` – "file name": from the open project, do "give the file name".
+
+Two more questions in the same way. The first: which folder the project lies in.
 
 ```python
 QgsProject.instance().homePath()
-QgsProject.instance().crs().authid()
 ```
 
-`homePath()` is the project's "home path", that is, the folder in which its file lies. All relative paths are counted from it. `crs()` is the project's coordinate reference system, and `authid()` is its code in the EPSG registry [3]. Here there are two dots in a row, and they are read in order, from left to right: from the project take the coordinate reference system, and from that the code. The answers on macOS:
+The answer on macOS:
 
 ```
 '/Users/<name>/linereach_lena'
+```
+
+`homePath()` is the project's "home path", that is, the folder in which its file lies. All relative paths are counted from it. The second question: which coordinate reference system the project is in.
+
+```python
+QgsProject.instance().crs().authid()
+```
+
+```
 'EPSG:25830'
 ```
+
+`crs()` is the project's coordinate reference system, and `authid()` is its code in the EPSG registry [3]. Here the chain is longer, with three dots, and it is read in order, from left to right: take the open project, from it the coordinate reference system, and from that the code.
 
 ## From the console to a file
 
@@ -117,7 +127,7 @@ And a new word, `print`. In the console the answer appeared by itself, but when 
 
 A file of code that is run as a whole is called a **script**. We will call this file the **project script** `02_02_project.py`: it asks the QGIS project about itself.
 
-We save the file in the `scripts` folder under the name `02_02_project.py` and run it with the **Run Script** button in the editor. Three lines appear in the console. On macOS they are:
+We save the file with the **Save As…** button on the editor toolbar: in the window we choose the `scripts` folder and give the file the name `02_02_project.py`. Then we run it with the **Run Script** button on the same toolbar. Three lines appear in the console. On macOS they are:
 
 ```
 /Users/<name>/linereach_lena/linereach_lena.qgz
@@ -175,15 +185,15 @@ The rule "nothing in `data/` is edited" is worth keeping strictly, even when we 
 
 **`AttributeError: 'builtin_function_or_method' object has no attribute 'fileName'`.** We forgot the brackets after `instance` and wrote `QgsProject.instance.fileName()`. Without brackets `instance` is not executed, and Python tries to find `fileName` on the action itself rather than on the project. Correct: `QgsProject.instance().fileName()`.
 
-**`AttributeError: 'QgsProject' object has no attribute 'filename'`.** A small `n` in `filename`. The project has only `fileName`, with a capital `N`.
+**`AttributeError: 'QgsProject' object has no attribute 'filename'`.** A small `n` in `filename`. The project has only `fileName`, with a capital `N`. At the end of the message Python itself suggests a similar name: `Did you mean: 'fileName'?`.
 
-**The answer `'EPSG:4326'` instead of `'EPSG:25830'`.** The project's coordinate reference system is the wrong one. This means we did not change it in **Project → Properties… → CRS**, or changed it but did not save the project.
+**The answer `'EPSG:4326'` instead of `'EPSG:25830'`.** The project's coordinate reference system is the wrong one. This means we did not change it in **Project → Properties… → CRS**, or another project is open.
 
-**The file does not run.** If the editor asks to save the file before running it, the file is new and does not lie anywhere yet. We save it in `scripts/` and run it again.
+**The file does not run.** There are usually two causes. If we press **Run Script** on a new tab where nothing has been typed yet, the editor answers `Empty scripts cannot be run!`: there is nothing to run. And if the code has a typo that keeps Python from even reading it, for example an unclosed bracket, the editor marks the line with the error, puts the cursor on it and does not run the file at all; we correct that line and run again [5]. An unsaved file is no obstacle: it runs as a temporary copy, as said above. (from the QGIS source code, not tested on our computer)
 
 ## Your data
 
-We set up the same kind of folder for our own municipality: `linereach_` followed by its name in Latin letters, in lower case, without spaces or accents. We take the coordinate reference system in which our own region publishes its official data, not the one that follows from longitude. In Asturias that is EPSG:25830 for the whole region, including the western municipalities beyond 6° W. Elsewhere it may be EPSG:25829 (ETRS89 / UTM zone 29N), as in Galicia, or EPSG:25831 (zone 31N), as in Catalunya. We run the same file `02_02_project.py`. The third line should show the code of our own coordinate reference system.
+Set up the same kind of folder for your own municipality: `linereach_` followed by its name in Latin letters, in lower case, without spaces or accents. Take the coordinate reference system in which your region publishes its official data, not the one that follows from longitude. In Asturias that is EPSG:25830 for the whole region, including the western municipalities beyond 6° W. Elsewhere it may be EPSG:25829 (ETRS89 / UTM zone 29N), as in Galicia, or EPSG:25831 (zone 31N), as in Catalunya. Run the same file `02_02_project.py`. The third line should show the code of your coordinate reference system.
 
 ## Three questions to think about
 
@@ -214,7 +224,13 @@ The console itself shows the result of the last line we typed. When a file runs,
 print(QgsProject.instance().crs().description())
 ```
 
-For us this line printed `ETRS89 / UTM zone 30N`. It is the same name we chose in **Project Properties**.
+For us this line printed:
+
+```
+ETRS89 / UTM zone 30N
+```
+
+It is the same name we chose in **Project Properties**.
 :::
 
 2. Add to the same file a line that prints the QGIS version, so that the output shows which version the code was run in.
@@ -224,7 +240,13 @@ For us this line printed `ETRS89 / UTM zone 30N`. It is the same name we chose i
 print(Qgis.version())
 ```
 
-For us: `4.4.0-Auckland`. Recording the version next to the result is the same idea as in the LineReach run report: later it lets us understand why a result differs on another version.
+For us it printed:
+
+```
+4.4.0-Auckland
+```
+
+Recording the version next to the result is the same idea as in the LineReach run report: later it lets us understand why a result differs on another version.
 :::
 
 3. Why did we choose EPSG:25830 for the distances from buildings to lines, and not EPSG:4326, in which the OpenStreetMap data arrive?
@@ -235,7 +257,8 @@ In EPSG:4326 the coordinates are degrees of latitude and longitude, and a distan
 
 ## Notes and sources
 
-1. The code answers and error messages were obtained by us on 02.12.2026 in QGIS 4.4.0 (Python from QGIS, macOS, Intel processor): the empty answers of the unsaved project; after saving, the file path, the workspace, `EPSG:25830`, `ETRS89 / UTM zone 30N`; relative paths by default; the contents of the `.qgz` archive; the texts of the two `AttributeError` messages.
-2. QGIS Python API, class `QgsProject`. <https://qgis.org/pyqgis/4.4/core/QgsProject.html>
-3. EPSG registry: EPSG:25830, ETRS89 / UTM zone 30N. <https://epsg.org/crs_25830/ETRS89-UTM-zone-30N.html>
-4. QGIS User Guide, "QGIS File Formats": a QGZ file is a zip archive with a QGS and a QGD file; QGD is an SQLite database with the auxiliary data of the project. <https://docs.qgis.org/4.4/en/docs/user_manual/appendices/qgis_file_formats.html>
+1. The code answers and error messages were obtained by us on 02.12.2026 in QGIS 4.4.0 (Python from QGIS, macOS, Intel processor): the empty answers of the unsaved project; after saving, the file path, the workspace, `EPSG:25830`, `ETRS89 / UTM zone 30N`; relative paths by default; the contents of the `.qgz` archive; the texts of the two `AttributeError` messages. The cells added later were run in the same place on 27.12.2026.
+2. QGIS Python API, class `QgsProject`. <https://qgis.org/pyqgis/4.4/core/QgsProject.html> (accessed 27.12.2026).
+3. EPSG registry: EPSG:25830, ETRS89 / UTM zone 30N. <https://epsg.org/crs_25830/ETRS89-UTM-zone-30N.html> (accessed 27.12.2026).
+4. QGIS User Guide, "QGIS File Formats": a QGZ file is a zip archive with a QGS and a QGD file; QGD is an SQLite database with the auxiliary data of the project. <https://docs.qgis.org/4.4/en/docs/user_manual/appendices/qgis_file_formats.html> (accessed 27.12.2026).
+5. QGIS, source code of the Python console editor, branch `release-4_4`, `python/console/console_editor.py`, functions `runScriptCode` and `syntaxCheck`: an empty file is not run (message `Empty scripts cannot be run!`), a file with a syntax error is not run, and an unsaved file is run as a temporary copy. <https://github.com/qgis/QGIS/blob/release-4_4/python/console/console_editor.py> (accessed 27.12.2026).

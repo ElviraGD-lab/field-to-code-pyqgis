@@ -12,7 +12,7 @@ Los archivos y las capas de la lección. Cinco de ellos son nuevos, y así los l
 |---|---|---|
 | `linereach_lena.qgz` | **proyecto de QGIS** | el archivo del proyecto en la carpeta de trabajo `linereach_lena` |
 | capa `municipalities` | **capa de municipios** | capa del proyecto de QGIS; sus datos llegan del servicio de IDEAS |
-| `scripts/04_04_zones.py` | **script de zonas** | script nuevo: recorta el límite del municipio, construye zonas a su alrededor y lo guarda todo en un archivo |
+| `scripts/04_04_zones.py` | **script de zonas** | script nuevo: extrae el límite del municipio, construye zonas a su alrededor y lo guarda todo en un archivo |
 | `output/boundary.gpkg` | **archivo de límites** | archivo de resultados nuevo: tres capas en un solo archivo GeoPackage |
 | capa `boundary` | **capa del límite** | capa nueva: el límite de un municipio, Lena |
 | capa `zone_1km` | **capa de la zona de 1 km** | capa nueva: el límite ampliado 1 km |
@@ -119,7 +119,7 @@ len(registry.algorithms())
 
 `QgsApplication` es el propio programa QGIS en marcha. `processingRegistry()` devuelve el registro, y su método `algorithms()`, la lista de todas las herramientas. En el código, a una herramienta de Processing se le llama **algoritmo**. Nosotros tenemos 802. El número depende de los complementos instalados: en un QGIS sin complementos hay menos; a nosotros, dos complementos nos han añadido 15 herramientas.
 
-Recorremos la lista con un bucle e imprimimos las que tienen la palabra `buffer` en el identificador [2]. Un bucle en la consola es un bloque: la segunda y la tercera línea las tecleamos con sangría y, al final, pulsamos **Enter** en una línea vacía.
+Recorremos la lista con un bucle e imprimimos las que tienen la palabra `buffer` en el identificador [2]. Un bucle en la consola es un bloque: la segunda y la tercera línea las tecleamos con sangría y, después de la última, pulsamos **Enter** una vez más, en una línea vacía.
 
 ```python
 for algorithm in registry.algorithms():
@@ -146,7 +146,7 @@ La palabra `in` entre dos textos pregunta: «¿está el primer texto dentro del 
 
 El identificador consta de dos partes separadas por dos puntos: quién hizo la herramienta y cómo se llama. `native` son las herramientas del propio QGIS; `gdal` y `grass`, herramientas de otros programas que QGIS sabe ejecutar. La nuestra es `native:buffer`.
 
-Nos harán falta otras dos herramientas. Una recorta de una capa los objetos que cumplen una expresión, y la otra reúne varias capas en un solo archivo. Las buscamos de la misma manera:
+Nos harán falta otras dos herramientas. Una extrae de una capa los objetos que cumplen una expresión, y la otra reúne varias capas en un solo archivo. Las buscamos de la misma manera:
 
 ```python
 for algorithm in registry.algorithms():
@@ -236,7 +236,7 @@ Buffer tiene nueve campos, y nos hacen falta tres. Los demás tienen valores por
 
 ## Pieza 3. La ejecución: un diccionario a la entrada, un diccionario a la salida
 
-Empezamos recortando Lena. La herramienta `native:extractbyexpression` tiene tres campos que nos hacen falta: `INPUT`, la capa; `EXPRESSION`, una expresión en el lenguaje de QGIS; `OUTPUT`, dónde escribir el resultado. Rellenamos la ventana con un diccionario:
+Empezamos extrayendo Lena. La herramienta `native:extractbyexpression` tiene tres campos que nos hacen falta: `INPUT`, la capa; `EXPRESSION`, una expresión en el lenguaje de QGIS; `OUTPUT`, dónde escribir el resultado. Rellenamos la ventana con un diccionario:
 
 ```python
 parameters = {"INPUT": layer, "EXPRESSION": '"CODIGO_INE" = 33033', "OUTPUT": "memory:"}
@@ -425,7 +425,7 @@ next(wrong.getFeatures()).geometry().area() / 1_000_000
 
 **En pocas palabras:** un campo con un nombre desconocido `processing.run` se lo salta en silencio, y para el campo de verdad, `DISTANCE`, toma el valor por defecto, 10 metros.
 
-Ha salido una zona de 10 metros de anchura en lugar de un kilómetro. Las dos primeras preguntas las pasa: es mayor que el límite y lo contiene. Solo la atrapa la tercera: 319,3 km² está formalmente entre las cotas, pero casi pegado a la inferior, cuando con un kilómetro esperamos unos 411. Por eso, en el script, imprimiremos la superficie de la zona junto a sus límites, y el ojo verá dónde está.
+Ha salido una zona de 10 metros de anchura en lugar de un kilómetro. Las dos primeras preguntas las pasa: es mayor que el límite y lo contiene. Solo la atrapa la tercera: 319,3 km² está formalmente entre las cotas, pero casi pegado a la inferior, cuando con un kilómetro esperamos unos 411. Por eso, en el script, imprimiremos la superficie de la zona junto a sus cotas, y el ojo verá dónde está.
 
 | | Con la errata `DISTANSE` | Bien, `DISTANCE` |
 |---|---|---|
@@ -467,7 +467,7 @@ El archivo todavía no existe. Reúne capas en un GeoPackage la herramienta `nat
 | `OUTPUT` | la dirección del archivo, como texto |
 | `OVERWRITE` | `True`: si el archivo ya existe, primero se borra entero y se crea de nuevo; `False`: las capas se añaden al archivo existente |
 
-Usamos `False`. Qué pasa en ese caso con una capa cuyo nombre ya está en el archivo, la documentación no lo dice, así que lo hemos comprobado ejecutándolo: la capa se sustituye por la nueva, y no aparece una segunda igual.
+Usamos `False`. Qué pasa en ese caso con una capa cuyo nombre ya está en el archivo, la documentación no lo dice [5]. Lo comprobaremos nosotros mismos cuando ejecutemos el script de zonas por segunda vez: si los objetos se añadieran a la capa anterior, en ella habría dos.
 
 ```python
 saved = processing.run("native:package", {"LAYERS": [boundary, zone], "OUTPUT": str(output_file), "OVERWRITE": False})
@@ -650,7 +650,20 @@ the project already has the layer zone_1km: nothing to add
 the project already has the layer boundary: nothing to add
 ```
 
-Las capas del archivo se han sustituido por otras iguales, y en el proyecto no se ha duplicado nada. Guardamos el proyecto: **Project → Save**.
+En el proyecto no se ha duplicado nada. ¿Y qué ha pasado con las capas del archivo de límites? Abrimos cada capa desde el archivo y contamos sus objetos; el nombre `output_file` la consola lo conoce después de **Run Script**. Después de la segunda línea del bucle pulsamos **Enter** una vez más, en una línea vacía.
+
+```python
+for layer_name in ["boundary", "zone_1km", "zone_20km"]:
+    print(layer_name, QgsVectorLayer(f"{output_file}|layername={layer_name}", layer_name, "ogr").featureCount())
+```
+
+```
+boundary 1
+zone_1km 1
+zone_20km 1
+```
+
+En cada capa sigue habiendo un solo objeto: con `"OVERWRITE": False`, una capa con el mismo nombre se sustituye por la nueva, no se amplía. Guardamos el proyecto: **Project → Save**.
 
 ## Comprobamos el resultado por una segunda vía
 
@@ -748,7 +761,17 @@ En el sitio más cercano, el borde de la zona de 1 km pasa a 974 m del límite, 
 26.408006142413168
 ```
 
-Unos 26°. Por qué la herramienta ha puesto en ese sitio un segmento más largo de lo que esperábamos, su documentación no lo explica. Por eso nos apoyamos en el número medido y no en el calculado: el borde de la zona puede quedar un 2,6 % más cerca que el margen.
+Unos 26°. La causa está en cómo se construye el buffer por dentro. QGIS lo calcula con la biblioteca GEOS, y esta, en cada esquina saliente del límite, divide el arco del redondeo en un número entero de segmentos: el ángulo que gira el límite en ese sitio se divide entre 18° y se redondea al entero más próximo [8]. A un ángulo de 26,4° le corresponde 26,4 / 18 ≈ 1,47, es decir, un segmento y no dos, y ese segmento abarca todo el arco. Un solo segmento lo reciben los ángulos de hasta casi 27°; a partir de ahí ya son dos. Por tanto, el arco más ancho bajo un solo segmento es de 27°, y el punto medio de ese segmento queda de la esquina a la distancia del margen multiplicada por el coseno de 13,5°:
+
+```python
+round(1000 * math.cos(math.radians(13.5)), 1)
+```
+
+```
+972.4
+```
+
+Con un margen de 1000 m son 972,4 m: en un redondeo, un segmento puede recortar hasta un 2,8 % del margen. Nuestros 2,6 y 2,5 % son el caso del límite de Lena, y caben en esa regla.
 
 Para un marco con el que seleccionamos datos, eso basta. El arco lo hace más exacto el campo `SEGMENTS`. Lo comprobamos con 30 segmentos por cuarto de circunferencia:
 
@@ -766,13 +789,17 @@ boundary_geometry.distance(edge_fine)
 
 Con 30 segmentos, la zona de 20 km solo se queda 12 m corta respecto al margen.
 
-**El archivo vive sin el servicio.** Cerramos el proyecto (**Project → Close**) y volvemos a abrir `linereach_lena.qgz`. En la consola:
+**El archivo vive sin el servicio.** Cerramos el proyecto (**Project → Close**) y volvemos a abrir `linereach_lena.qgz`. En la consola preguntamos los nombres de todas las capas del proyecto: `mapLayers()` entrega el diccionario de capas del proyecto, y `values()`, las propias capas.
 
 ```python
 [layer.name() for layer in QgsProject.instance().mapLayers().values()]
 ```
 
-En la lista tienen que estar `boundary`, `municipalities`, `zone_1km` y `zone_20km`; el orden de los nombres en la respuesta puede ser cualquiera. Las tres capas nuevas se leen ahora del archivo de límites y se abrirán también sin internet.
+```
+['boundary', 'municipalities', 'zone_1km', 'zone_20km']
+```
+
+El orden de los nombres en la respuesta puede ser otro. Lo importante es que en la lista están `boundary`, `zone_1km` y `zone_20km`: las tres capas nuevas se leen ahora del archivo de límites y se abrirán también sin internet.
 
 ## Anotamos la descarga en el registro de datos
 
@@ -782,7 +809,7 @@ Hoy hemos guardado por primera vez en nuestro disco datos de la fuente D1, el l�
 | D1 | IDEAS WFS, `UnidadesAdministrativas:Concejos`; the boundary of the municipality is saved as `output/boundary.gpkg` in the workspace | the state of the service on the day of download | <date> | 78 municipalities, EPSG:25830; the file is not kept in this folder |
 ```
 
-El servicio no tiene una fecha de versión que se pueda leer de la capa, así que escribimos con franqueza: el estado del servicio el día de la descarga. La línea de la versión de arriba del archivo también la actualizamos: `Version 0.2` y la fecha.
+El servicio no tiene una fecha de versión que se pueda leer de la capa, así que escribimos con franqueza: el estado del servicio el día de la descarga. La línea de la versión de arriba del archivo también la actualizamos: `Version 0.2` y la fecha. Guardamos el archivo.
 
 ## Dato curioso
 
@@ -850,7 +877,7 @@ Could not create destination layer for OUTPUT: no value specified for parameter
 
 `OUTPUT` no tiene valor por defecto: dónde escribir el resultado hay que decirlo siempre.
 
-**A la entrada no hay una capa.** Por ejemplo, un texto con el nombre de una capa que no está en el proyecto:
+**A la entrada no hay una capa.** Por ejemplo, en `INPUT` se ha escrito el texto `"no such layer"`, y en el proyecto no hay ninguna capa con ese nombre. En la última línea del mensaje, las palabras `no such layer` son el texto que hemos escrito:
 
 ```
 _core.QgsProcessingException: Unable to execute algorithm
@@ -875,9 +902,9 @@ La respuesta es un diccionario normal. El nombre del resultado se toma del apart
 
 **La distancia en grados.** Si la capa de entrada está en un sistema de referencia de coordenadas en grados, por ejemplo EPSG:4326, `DISTANCE: 1000` son mil grados. Antes del buffer miramos `crs().authid()`: tiene que ser EPSG:25830.
 
-## Tus datos
+## Sus datos
 
-En el script de zonas cambiamos una línea, `municipality_code`, por el código INE de nuestro municipio. Si la capa de municipios se ha tomado de otro servicio, cambiamos también `code_field`, y el sistema de referencia de coordenadas de la capa tiene que estar en metros. Miramos las líneas con las superficies: la zona de 1 km suele quedar cerca de la cota superior, y la de 20 km, bastante por debajo. Cuanto más recortado sea el límite, más lejos quedará la superficie de la zona de la cota superior. El nombre del archivo `boundary.gpkg` no lo cambiamos: está en la carpeta de trabajo de su municipio, y por la carpeta se ve de quién es el límite.
+En el script de zonas cambie una línea, `municipality_code`, por el código INE de su municipio. Si la capa de municipios se ha tomado de otro servicio, cambie también `code_field`, y el sistema de referencia de coordenadas de la capa tiene que estar en metros. Mire las líneas con las superficies: la zona de 1 km suele quedar cerca de la cota superior, y la de 20 km, bastante por debajo. Cuanto más recortado sea el límite, más lejos quedará la superficie de la zona de la cota superior. No cambie el nombre del archivo `boundary.gpkg`: está en la carpeta de trabajo de su municipio, y por la carpeta se ve de quién es el límite.
 
 ## Tres preguntas para pensar
 
@@ -901,7 +928,7 @@ La capa en memoria no tiene archivo: desaparece cuando se cierra QGIS, y el proy
 
 ## Tres ejercicios
 
-1. Construir en la consola una zona de 5 km alrededor de Lena y averiguar su superficie. Antes de ejecutar, calcular la cota superior. El script de zonas tiene que estar ya ejecutado: así la consola conoce la capa `boundary`.
+1. Construya en la consola una zona de 5 km alrededor de Lena y averigüe su superficie. Antes de ejecutar, calcule la cota superior. El script de zonas tiene que estar ya ejecutado: así la consola conoce la capa `boundary`.
 
 :::{dropdown} Respuesta
 La cota superior, antes de ejecutar:
@@ -931,7 +958,7 @@ round(next(zone_5km.getFeatures()).geometry().area() / 1_000_000, 1)
 810,6 km²: mayor que el límite (318,4) y menor que la cota superior (873,2). La zona queda más lejos de la cota superior que la zona de 1 km: con 5 km se solapan más curvas del límite. Para que la zona entrara en el archivo de límites, en el script de zonas bastaría con añadir al diccionario `zone_margins_m` el par `"zone_5km": 5000`.
 :::
 
-2. La superficie de la zona de 1 km la hemos calculado en el plano UTM. ¿Cuánto saldrá sobre el elipsoide? Tomar la capa de la zona de 1 km del proyecto y calcular las dos superficies.
+2. La superficie de la zona de 1 km la hemos calculado en el plano UTM. ¿Cuánto saldrá sobre el elipsoide? Tome la capa de la zona de 1 km del proyecto y calcule las dos superficies.
 
 :::{dropdown} Respuesta
 ```python
@@ -973,7 +1000,7 @@ round(zone_1km_geometry.area() / 1_000_000, 3), round(distance_area.measureArea(
 En el plano UTM, 410,897 km²; sobre el elipsoide, 410,691. Una diferencia de 0,2 km², el mismo 0,05 % que en la propia Lena: aquí el mapa UTM está un poco estirado. `QgsDistanceArea` mide longitudes y superficies sobre el elipsoide; el elipsoide lo tomamos del sistema de referencia de coordenadas de los datos. Para un marco con el que seleccionamos datos, la diferencia no importa, pero para una superficie en un informe tomaríamos el elipsoide.
 :::
 
-3. El margen para las carreteras es de 20 km. ¿Cuántos minutos se tarda en recorrer 20 km por una carretera `primary` (80 km/h), por una calle `residential` (50 km/h) y por un camino de tierra `track` (30 km/h)? Calcularlo con un diccionario y un bucle.
+3. El margen para las carreteras es de 20 km. ¿Cuántos minutos se tarda en recorrer 20 km por una carretera `primary` (80 km/h), por una calle `residential` (50 km/h) y por un camino de tierra `track` (30 km/h)? Calcúlelo con un diccionario y un bucle.
 
 :::{dropdown} Respuesta
 ```python
@@ -991,7 +1018,7 @@ residential: 20 km at 50 km/h -> 24 min
 track: 20 km at 30 km/h -> 40 min
 ```
 
-La longitud dividida entre la velocidad da horas, y multiplicada por 60, minutos; `:.0f` imprime el número sin decimales. Por una carretera principal, 20 km son un cuarto de hora. Por tanto, el margen de 20 km abarca los parques de bomberos que están a unos 15 minutos del límite por una buena carretera, y es un límite inferior del tiempo: con los límites de velocidad.
+Después de la segunda línea del bucle pulsamos **Enter** una vez más, en una línea vacía. La longitud dividida entre la velocidad da horas, y multiplicada por 60, minutos; `:.0f` imprime el número sin decimales. Por una carretera principal, 20 km son un cuarto de hora. Por tanto, el margen de 20 km abarca los parques de bomberos que están a unos 15 minutos del límite por una buena carretera, y es una cota inferior del tiempo: con los límites de velocidad.
 :::
 
 ## Notas y fuentes
@@ -1002,4 +1029,5 @@ La longitud dividida entre la velocidad da horas, y multiplicada por 60, minutos
 4. Open Geospatial Consortium, GeoPackage: un formato abierto, independiente de la plataforma, portable y autodescriptivo para intercambiar datos geográficos. <https://www.geopackage.org/> (consultado el 12.12.2026).
 5. QGIS User Guide 4.4, Processing algorithms: Package layers (el parámetro `OVERWRITE`), Buffer, Extract by expression. <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/database.html> ; <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectorgeometry.html> ; <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectorselection.html> (consultado el 12.12.2026).
 6. PyQGIS Developer Cookbook, Loading Layers: el proveedor `ogr`, la dirección de una capa en un GeoPackage con `|layername=`. <https://docs.qgis.org/4.4/en/docs/pyqgis_developer_cookbook/loadlayer.html> (consultado el 12.12.2026).
-7. Las respuestas del código y las distancias del borde de las zonas al límite las obtuvimos el 12.12.2026 en QGIS 4.4.0 (Python 3.12.11, macOS), y las del servicio WFS de IDEAS, el mismo día. LineReach, pliego de condiciones (`docs/SPEC.md`), apartado 3. <https://github.com/ElviraGD-lab/linereach/blob/main/docs/SPEC.md>
+7. Las respuestas del código y las distancias del borde de las zonas al límite las obtuvimos el 12.12.2026 en QGIS 4.4.0 (Python 3.12.11, macOS), y las del servicio WFS de IDEAS, el mismo día. LineReach, pliego de condiciones (`docs/SPEC.md`), apartado 3. <https://github.com/ElviraGD-lab/linereach/blob/main/docs/SPEC.md> Las celdas añadidas después se ejecutaron allí mismo el 27.12.2026.
+8. GEOS, código fuente de la construcción del buffer, archivo `OffsetSegmentGenerator.cpp`, función `addDirectedFillet`: el número de segmentos de una esquina es el ángulo de giro dividido entre el paso (90° entre el número de segmentos por cuarto de circunferencia) y redondeado al entero. <https://github.com/libgeos/geos/blob/main/src/operation/buffer/OffsetSegmentGenerator.cpp> ; QGIS 4.4 calcula el buffer con esta biblioteca: `QgsGeometry::buffer` llama a `QgsGeos::buffer`. <https://github.com/qgis/QGIS/blob/release-4_4/src/core/geometry/qgsgeometry.cpp> (consultado el 27.12.2026).

@@ -4,7 +4,7 @@ title: "Третья карта: линии IDEAS"
 
 ## Где мы остановились
 
-В файле линий два слоя: линии BTN (57 объектов, 221,8 км) и линии OpenStreetMap (132 объекта, 231,0 км). Обе карты современные. Есть ещё третья, региональная: топографическая карта Asturias масштаба 1:5000. Она старше, зато подробнее. Инструмент считает по двум картам, а третья нужна LineReach study: в его плане сравниваются три. Там же стоит условие: третью карту берём, только если это позволит её лицензия.
+В файле линий два слоя: линии BTN (57 объектов, 221,8 км) и линии OpenStreetMap (132 объекта, 231,0 км). Обе карты современные. Есть ещё третья, региональная: топографическая карта Asturias масштаба 1:5000. Она старше, зато подробнее. Инструмент считает по двум картам, а третья нужна LineReach study: в его плане сравниваются три. Там же стоит условие: третью карту берём, только если это позволит её лицензия [7].
 
 Файлы и слои урока. Два имени новые, и так мы будем называть их до конца книги:
 
@@ -18,7 +18,7 @@ title: "Третья карта: линии IDEAS"
 
 ## Подготовка: проект и интернет
 
-Откроем проект `linereach_lena.qgz` и консоль Python (**Plugins → Python Console**) (ответы в этом уроке — наши [6]):
+Откроем проект `linereach_lena.qgz` и консоль Python (**Plugins → Python Console**). Ответы в этом уроке — наши [6]. Спросим, какие слои есть в проекте:
 
 ```python
 [layer.name() for layer in QgsProject.instance().mapLayers().values()]
@@ -67,7 +67,13 @@ title: "Третья карта: линии IDEAS"
 | **Copyright Text** | Servicio de Cartografía del Principado de Asturias | хозяин данных |
 | **MaxRecordCount** | 1000 | это число запомним: оно понадобится |
 
-Лицензию служба называет в своём общем описании: в нём стоит «CC BY 4.0 Principado de Asturias» [2]. Это та же лицензия, что у границ муниципалитетов: пользоваться можно, подпись обязательна. Условия IDEAS просят назвать источник словами «Origen de los datos: Administración del Principado de Asturias», со ссылкой на её сайт, и указать дату последнего обновления данных [3]. Лицензию, название слоя и год съёмки дописываем сами. Для нашего слоя:
+Лицензию служба называет в своём общем описании, в каталоге службы: это её ответ на запрос `GetCapabilities`. Откроем его в браузере:
+
+```
+https://sig.asturias.es/servicios/services/ServiciosInstalaciones/MapServer/WFSServer?service=WFS&request=GetCapabilities&version=2.0.0
+```
+
+Ответ длинный. Ищем в нём поиском по странице (**Cmd+F** на macOS, **Ctrl+F** на Windows и Linux) слово `AccessConstraints`: так в каталоге называется строка с условиями доступа к данным. В ней стоит «CC BY 4.0 Principado de Asturias» [2]. Если браузер показывает ответ сплошным текстом, без слов в угловых скобках, ищем сами слова «CC BY 4.0». Это та же лицензия, что у границ муниципалитетов: пользоваться можно, подпись обязательна. Условия IDEAS просят назвать источник словами «Origen de los datos: Administración del Principado de Asturias», со ссылкой на её сайт, и указать дату последнего обновления данных [3]. Лицензию, название слоя и год съёмки дописываем сами. Для нашего слоя:
 
 ```
 Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Líneas eléctricas, Mapa Topográfico de Asturias 1:5.000, vuelo 2003)
@@ -75,7 +81,7 @@ Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Lín
 
 Даты последнего обновления у этого слоя служба не называет: в его описании стоит только год съёмки, 2003 [1]. Его мы и пишем. Условие выполнено, слой берём. Числа этого урока получены со службы 14.12.2026. Служба живая: если данные на ней обновят, у вас числа могут быть другими, и это не ошибка кода.
 
-Подписи на картах и в таблицах этого урока ведут к владельцу данных: Administración del Principado de Asturias, <https://www.asturias.es/>; OpenStreetMap, <https://www.openstreetmap.org/copyright>.
+Подписи на картах и в таблицах этого урока ведут к владельцам данных: Instituto Geográfico Nacional, <https://www.ign.es/>; Administración del Principado de Asturias, <https://www.asturias.es/>; OpenStreetMap, <https://www.openstreetmap.org/copyright>.
 
 ## Картина урока: спросить всё или спросить своё
 
@@ -190,7 +196,7 @@ len(received), ideas.featureCount()
 (1000, 11138)
 ```
 
-Пришла ровно тысяча из одиннадцати тысяч. Это то самое число со страницы слоя, `MaxRecordCount`: служба отдаёт не больше 1000 объектов за один запрос. Остальные она не отдала. В своём ответе служба пишет оба числа: сколько объектов подходит (11 138) и сколько отдано (1000); отсюда слой и знает своё 11 138. Но QGIS это расхождение нам не показал: ни ошибки, ни предупреждения.
+Пришла ровно тысяча из одиннадцати тысяч. Это то самое число со страницы слоя, `MaxRecordCount`: служба отдаёт не больше 1000 объектов за один запрос. Остальные она не отдала. В своём ответе служба пишет оба числа: сколько объектов подходит, `numberMatched` (11 138), и сколько отдано, `numberReturned` (1000) [8]; отсюда слой и знает своё 11 138. Но QGIS это расхождение нам не показал: ни ошибки, ни предупреждения.
 
 Значит, первая попытка резала по зоне не карту, а её первую тысячу линий по номерам. 200,4 км — длина тех линий зоны, которым повезло попасть в первую тысячу.
 
@@ -222,7 +228,7 @@ zone.extent().toString(0)
 '257859,4759479 : 282170,4788313'
 ```
 
-Два угла прямоугольника в метрах. Теперь запрос. `QgsFeatureRequest` мы уже использовали с выражением; у него есть и отбор по прямоугольнику, `setFilterRect` [5]:
+Два угла прямоугольника в метрах: левый нижний и правый верхний. Метод `toString(0)` показывает прямоугольник текстом, 0 — без знаков после запятой. Теперь запрос. `QgsFeatureRequest` мы уже использовали с выражением; у него есть и отбор по прямоугольнику, `setFilterRect` [5]:
 
 ```python
 in_rectangle = list(ideas.getFeatures(QgsFeatureRequest().setFilterRect(zone.extent())))
@@ -267,7 +273,7 @@ sum(feature.geometry().length() for feature in lines_ideas.getFeatures()) / 1000
 
 Первая попытка потеряла 52,1 км, пятую часть длины, и ничем себя не выдала.
 
-Проверим обрезку счётом. Прямоугольник шире зоны, поэтому из 609 линий зоны касаются не все. Метод геометрии `intersects` отвечает, есть ли у двух геометрий общие точки:
+Проверим обрезку счётом. Прямоугольник шире зоны, поэтому общие точки с зоной есть не у всех 609 линий. Метод геометрии `intersects` отвечает, есть ли у двух геометрий общие точки:
 
 ```python
 zone_geometry = next(zone.getFeatures()).geometry()
@@ -281,7 +287,7 @@ len([feature for feature in in_rectangle if feature.geometry().intersects(zone_g
 381
 ```
 
-Из 609 линий прямоугольника зоны касается 381. Столько же объектов дала обрезка.
+Из 609 линий прямоугольника общие точки с зоной есть у 381. Столько же объектов дала обрезка.
 
 ## Кирпичик 5. Что получилось
 
@@ -331,9 +337,9 @@ len([length for length in lengths if length < 100])
 
 Соберём всё в скрипт линий IDEAS. Что в нём нового по сравнению с консолью:
 
-- **Предел службы записан настройкой** `service_limit = 1000`, с комментарием, откуда он.
+- **Предел службы записан настройкой** `service_limit = 1000`, с комментарием о том, что это за число. Берём его со страницы слоя, из строки **MaxRecordCount**.
 - **Скрипт сам проверяет, что ответ полный.** Если в прямоугольнике окажется 1000 объектов или больше, он остановится: ответ службы мог быть обрезан.
-- **Обрезка сверяется со счётом:** число объектов после обрезки равно числу линий прямоугольника, которые касаются зоны.
+- **Обрезка сверяется со счётом:** число объектов после обрезки равно числу линий прямоугольника, у которых есть общие точки с зоной.
 
 Откроем в редакторе консоли новый файл (**New Editor**), впишем текст и сохраним в `scripts` под именем `05_03_lines_ideas.py`. Это **скрипт линий IDEAS**, так мы будем называть его до конца книги.
 
@@ -427,7 +433,7 @@ else:
 | `QgsFeatureRequest().setFilterRect(zone.extent())` | запрос: только объекты в прямоугольнике вокруг зоны |
 | `if len(in_rectangle) >= service_limit:` | пришло столько же, сколько служба отдаёт самое большее? Тогда ответ мог быть обрезан |
 | `feature.geometry().intersects(zone_geometry)` | есть ли у линии общие точки с зоной |
-| `lines_ideas.featureCount() != touching` | обрезка дала не столько объектов, сколько линий касается зоны |
+| `lines_ideas.featureCount() != touching` | обрезка дала не столько объектов, сколько линий имеет общие точки с зоной |
 
 ## Запускаем
 
@@ -487,6 +493,8 @@ https://sig.asturias.es/servicios/rest/services/ServiciosInstalaciones/MapServer
 ```python
 lines_file = Path(QgsProject.instance().homePath()) / "output" / "lines.gpkg"
 ```
+
+Цикл в консоли заканчиваем как обычно: после последней строки нажимаем **Enter** ещё раз, на пустой строке.
 
 ```python
 for name in ["lines_btn", "lines_osm", "lines_ideas"]:
@@ -580,6 +588,8 @@ git push
 | `restrictToRequestBBOX` | часть адреса слоя WFS: спрашивать у службы только нужный прямоугольник |
 | `setFilterRect` | отбор по прямоугольнику в запросе `QgsFeatureRequest` |
 | `intersects` | метод геометрии: есть ли общие точки с другой геометрией |
+| `AccessConstraints` | строка в каталоге службы (`GetCapabilities`) с условиями доступа к данным |
+| `numberMatched`, `numberReturned` | два числа в ответе службы WFS: сколько объектов подходит под запрос и сколько отдано |
 
 ## Возможные ошибки
 
@@ -645,6 +655,10 @@ round(sum(feature.geometry().intersection(boundary_geometry).length() for featur
 
 :::{dropdown} Ответ
 ```python
+saved = QgsProject.instance().mapLayersByName("lines_ideas")[0]
+```
+
+```python
 len([feature for feature in saved.getFeatures() if feature.geometry().length() > 5000])
 ```
 
@@ -672,8 +686,10 @@ print(f"{200.4 / 252.5 * 100:.0f} %")
 ## Источники
 
 1. IDEAS, служба «Servicios e Instalaciones», слой 6 «Líneas eléctricas»: описание, год съёмки, `MaxRecordCount`. <https://sig.asturias.es/servicios/rest/services/ServiciosInstalaciones/MapServer/6> (открыто 14.12.2026).
-2. IDEAS, описание службы WFS «Servicios e Instalaciones» (GetCapabilities): источник данных MTA05, условия доступа «CC BY 4.0 Principado de Asturias». <https://sig.asturias.es/servicios/services/ServiciosInstalaciones/MapServer/WFSServer?service=WFS&request=GetCapabilities&version=2.0.0> (открыто 14.12.2026).
+2. IDEAS, описание службы WFS «Servicios e Instalaciones» (GetCapabilities): источник данных MTA05; условия доступа, строка `AccessConstraints`: «CC BY 4.0 Principado de Asturias». <https://sig.asturias.es/servicios/services/ServiciosInstalaciones/MapServer/WFSServer?service=WFS&request=GetCapabilities&version=2.0.0> (открыто 14.12.2026).
 3. IDEAS, «Licencias y términos de uso»: CC BY 4.0, слова «Origen de los datos: Administración del Principado de Asturias» и дата последнего обновления. <https://ideas.asturias.es/licencias-terminos-uso> (открыто 14.12.2026).
 4. QGIS User Guide 4.4, «Working with OGC / ISO protocols», WFS: настройка «Only request features overlapping the view extent». <https://docs.qgis.org/4.4/en/docs/user_manual/working_with_ogc/ogc_client_support.html> (открыто 14.12.2026).
 5. QGIS Python API 4.4, класс `QgsFeatureRequest` (`setFilterRect`). <https://qgis.org/pyqgis/4.4/core/QgsFeatureRequest.html> (открыто 14.12.2026).
 6. Ответы кода и службы получены у нас 14.12.2026 в QGIS 4.4.0 (Python 3.12.11, macOS).
+7. LineReach study, регистрация на OSF (запись датирована 7 декабря 2026 года), план анализа, раздел 11, условие «IDEAS licence». <https://doi.org/10.17605/OSF.IO/2CF6X>
+8. Open Geospatial Consortium, «OGC Web Feature Service 2.0 Interface Standard – With Corrigendum» (OGC 09-025r2), разделы 7.7.4.2 и 7.7.4.3: `numberMatched` и `numberReturned`. <https://docs.ogc.org/is/09-025r2/09-025r2.html> (открыто 27.12.2026).

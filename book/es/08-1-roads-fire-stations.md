@@ -28,7 +28,7 @@ Hoy reunimos la materia prima para el cálculo del tiempo. El código es de dos 
 
 Hoy modificamos el núcleo. El Python de QGIS recuerda el módulo que ha cargado una vez y no lo vuelve a leer por sí solo. Si el núcleo ya se cargó en el QGIS abierto, después de modificarlo habrá que reiniciar QGIS; diremos dónde exactamente en su momento.
 
-Abrimos el proyecto `linereach_lena.qgz` y la consola de Python. Para la lección hacen falta dos capas, el límite de Lena `boundary` y la zona de 20 km a su alrededor `zone_20km`, y el archivo de la descarga de OpenStreetMap. Comprobamos que todo está en su sitio:
+Abrimos el proyecto `linereach_lena.qgz` y la consola de Python. Para la lección hacen falta dos capas, el límite de Lena `boundary` y la zona de 20 km a su alrededor `zone_20km`, y el archivo del extracto de OpenStreetMap. Comprobamos que todo está en su sitio:
 
 ```python
 project = QgsProject.instance()
@@ -51,9 +51,9 @@ for name in ["boundary", "zone_20km"]:
 
 ```
 
-Después de la segunda línea del bucle, en la consola, pulsamos **Enter** otra vez, en la línea vacía. Si no existe el archivo `boundary.gpkg`, ejecutamos antes el script de zonas `04_04_zones.py`.
+Después de la última línea del bucle, en la consola, pulsamos **Enter** otra vez, en la línea vacía. Si no existe el archivo `boundary.gpkg`, ejecutamos antes el script de zonas `04_04_zones.py`.
 
-Las carreteras el script las tomará directamente del archivo de la descarga; para eso no hace falta la capa de OpenStreetMap en el proyecto. Solo hace falta el propio archivo:
+Las carreteras el script las tomará directamente del archivo del extracto; para eso no hace falta la capa de OpenStreetMap en el proyecto. Solo hace falta el propio archivo:
 
 ```python
 (Path(project.homePath()) / "data" / "asturias-latest.osm.pbf").exists()
@@ -88,7 +88,7 @@ asturias-latest.osm.pbf, layer lines  ->  roads with a speed class, clipped to z
                      roads layer: every segment with speed_kmh and minutes
 ```
 
-El esquema se lee de arriba abajo. Arriba, nuestra tabla de parques: 21 filas, cada una con su fuente. QGIS la lee como una capa de puntos sin ninguna transformación. Con la capa de parques decidimos qué parques pueden ir a Lena: solo los del servicio responsable del municipio, y solo a 20 km como mucho. En medio, la regla de la velocidad. El núcleo lee el archivo de velocidades y, para cada tramo de carretera, elige la velocidad según su clase, o según la señal de limitación si es más estricta. Abajo, las carreteras de la descarga de OpenStreetMap: tomamos solo las clases que tienen velocidad y las recortamos por la zona de 20 km. El resultado es la capa de carreteras, con la velocidad y los minutos anotados en cada tramo.
+El esquema se lee de arriba abajo. Arriba, nuestra tabla de parques: 21 filas, cada una con su fuente. QGIS la lee como una capa de puntos sin ninguna transformación. Con la capa de parques decidimos qué parques pueden ir a Lena: solo los del servicio responsable del municipio, y solo a 20 km como mucho. En medio, la regla de la velocidad. El núcleo lee el archivo de velocidades y, para cada tramo de carretera, elige la velocidad según su clase, o según la señal de limitación si es más estricta. Abajo, las carreteras del extracto de OpenStreetMap: tomamos solo las clases que tienen velocidad y las recortamos por la zona de 20 km. El resultado es la capa de carreteras, con la velocidad y los minutos anotados en cada tramo.
 
 Paso a paso:
 
@@ -107,8 +107,8 @@ La comprobación de la lección: 21 parques en la capa, y para Lena, tres parque
 |---|---|---|
 | Parques de bomberos del SEPA: ubicación y horario | las páginas de 19 parques en la web de 112 Asturias, consultadas el 13.12.2026 [1] | el nombre, el «dónde» y el horario de guardia |
 | Direcciones de los parques del occidente de Asturias | el anuncio de licitación de la limpieza de los parques, TED, 2021 [2] | la calle o el pueblo donde está el parque |
-| Puntos de los parques, puntos de los pueblos, carreteras | la descarga de OpenStreetMap para Asturias, Geofabrik, datos hasta el 13.12.2026 [3] | los edificios de los parques, los pueblos, las líneas con la etiqueta `highway` |
-| Velocidades por clase de carretera | el archivo de velocidades `config/road_speeds.csv`, límites para camiones según el Reglamento General de Circulación [4] | 16 clases de carretera |
+| Puntos de los parques, puntos de los pueblos, carreteras | el extracto de OpenStreetMap para Asturias, Geofabrik, datos hasta el 13.12.2026 [3] | los edificios de los parques, los pueblos, las líneas con la etiqueta `highway` |
+| Velocidades por clase de carretera | el archivo de velocidades `config/road_speeds.csv`, límites para camiones según el Reglamento General de Circulación [4, 16] | 16 clases de carretera |
 
 Los datos al empezar el cálculo:
 
@@ -116,7 +116,7 @@ Los datos al empezar el cálculo:
 |---|---|---|
 | `boundary` | `output/boundary.gpkg` | el límite de Lena, EPSG:25830 |
 | `zone_20km` | `output/boundary.gpkg` | el límite de Lena con un margen de 20 km, EPSG:25830 |
-| `asturias-latest.osm.pbf` | `linereach_lena/data` | la descarga de OpenStreetMap de toda Asturias, EPSG:4326 |
+| `asturias-latest.osm.pbf` | `linereach_lena/data` | el extracto de OpenStreetMap de toda Asturias, EPSG:4326 |
 | `road_speeds.csv` | `linereach/config` | 16 clases de carretera con su velocidad y su fuente |
 | `fire_stations.csv` | `linereach_lena/data` | la creamos ahora |
 
@@ -126,7 +126,7 @@ Los datos al empezar el cálculo:
 
 **De dónde salen los datos.** En Asturias hay diecinueve parques de bomberos de un mismo servicio, el SEPA, Servicio de Emergencias del Principado de Asturias. Cada uno tiene su página en la web de 112 Asturias, con unas palabras sobre dónde está y su horario de guardia [1]. Quince tienen guardia las 24 horas, y cuatro, de día y de tarde: Caso, Grandas de Salime, Ibias y Somiedo. En esas páginas no hay coordenadas. Por eso el punto de cada parque lo tomamos de OpenStreetMap: el edificio con la etiqueta de parque de bomberos, con el nombre del parque o situado donde lo describe su página [3]. Quince parques del SEPA aparecen en OpenStreetMap. Cómo encontrar uno mismo un parque en openstreetmap.org lo mostramos más abajo.
 
-Cuatro parques no están en OpenStreetMap: Cangas del Narcea, Somiedo, Tineo y Valdés. Sus direcciones figuran en el anuncio de licitación de la limpieza de los parques del occidente de Asturias [2]: el parque de Cangas del Narcea está en el pueblo de Tebongo; el de Somiedo, en la Plaza del Mercado de Pola de Somiedo; el de Tineo, en la calle El Pascón de Tineo; el de Valdés, en la Avenida Argentina de Luarca. Para ellos tomamos el punto del propio pueblo en OpenStreetMap y anotamos en la tabla que es el punto del pueblo, no del edificio: su error de ubicación es de cientos de metros. Para el cálculo del tiempo por carretera es poco, pero lo tenemos presente.
+Cuatro parques no están en OpenStreetMap: Cangas del Narcea, Somiedo, Tineo y Valdés. Sus direcciones figuran en el anuncio de licitación de la limpieza de los parques del occidente de Asturias [2]: el parque de Cangas del Narcea está en el pueblo de Tebongo; el de Somiedo, en la Plaza del Mercado de Pola de Somiedo; el de Tineo, en la calle El Pascón de Tineo; el de Valdés, en la Avenida Argentina de Luarca. Para ellos tomamos el punto del propio pueblo en OpenStreetMap y anotamos en la tabla que es el punto del pueblo, no del edificio. No hemos medido a qué distancia está el punto del pueblo del propio parque: pueden ser cientos de metros. Para el cálculo del tiempo por carretera es poco, pero lo tenemos presente.
 
 Oviedo y Gijón tienen sus propios servicios municipales de bomberos, que no forman parte del SEPA. Los dos parques están en OpenStreetMap [3]. La web municipal de Gijón dice: «Abierto 24 horas», con la dirección Ctra. Carbonera (As-246), 96, y da las coordenadas 43.515687, -5.679437 [13]. La web municipal de Oviedo da la dirección, Edificio de Seguridad Ciudadana, C/ Camino de Rubín, 39, pero no el horario de guardia [14]. Por eso en Gijón ponemos `24 h`, y en Oviedo, `unknown`: que el servicio de una gran ciudad tenga guardia las 24 horas es muy probable, pero no tenemos fuente. Para Lena estos dos parques no hacen falta, pero para el cálculo de todos los municipios de Asturias habrá que cerrar el hueco de Oviedo.
 
@@ -136,7 +136,7 @@ Oviedo y Gijón tienen sus propios servicios municipales de bomberos, que no for
 |---|---|
 | `name` | el nombre del parque, como en la web del servicio |
 | `service` | el servicio: `SEPA`, `Oviedo` o `Gijón` |
-| `hours` | el horario de guardia: `24 h`, un intervalo como `11:20-22:00` o `unknown` |
+| `hours` | el horario de guardia: `24 h`, una franja horaria como `11:20-22:00` o `unknown` |
 | `lon`, `lat` | la longitud y la latitud del punto, en grados, EPSG:4326 |
 | `location` | `station`, el punto del edificio del parque; `village`, el punto del pueblo donde está el parque |
 | `location_source` | de dónde sale el punto: un objeto de OpenStreetMap, por ejemplo `OSM way/266118324` |
@@ -152,7 +152,7 @@ Un número como `way/266118324` es la dirección de un objeto en OpenStreetMap: 
 | 2 | barra de direcciones del navegador | leer el final de la dirección | `#map=19/43.237773/-5.778956`: la escala del mapa y la latitud y longitud del centro del objeto encontrado |
 | 3 | lista de resultados | hacer clic en la fila `Fire Station …` | a la izquierda, el título `Way: Parque de Bomberos de Mieres (266118324)`: el tipo de objeto y su número |
 
-La latitud y la longitud de la barra de direcciones son el centro del objeto encontrado. En Mieres son 43.237773 y -5.778956; nuestro punto, 43.237776 y -5.778977, el centro del contorno del edificio calculado a partir de la descarga, difiere en menos de dos metros. Para el tiempo por carretera, esa diferencia no significa nada. En la tabla la longitud va primero (columna `lon`) y la latitud después (`lat`), mientras que en la dirección del navegador es al revés: primero la latitud. Es un error frecuente, así que al anotar una fila comprobamos que la longitud en Asturias es negativa, de unos -5…-7, y la latitud, de unos 43.
+La latitud y la longitud de la barra de direcciones son el centro del objeto encontrado: en Mieres, 43.237773 y -5.778956. Esas son las que se pueden anotar en una tabla propia. En nuestra tabla, Mieres tiene 43.237776 y -5.778977: es el centro del contorno del mismo edificio según los datos del extracto [3]. La diferencia es de 0,000003° en latitud y de 0,000021° en longitud. Un grado de latitud son unos 111 km, y un grado de longitud, a la latitud de Asturias, unos 81 km, así que los puntos se separan unos 0,3 m y 1,7 m: menos de dos metros. Para el tiempo por carretera, esa diferencia no significa nada. En la tabla la longitud va primero (columna `lon`) y la latitud después (`lat`), mientras que en la dirección del navegador es al revés: primero la latitud. Es un error frecuente, así que al anotar una fila comprobamos que la longitud en Asturias es negativa, de unos -5…-7, y la latitud, de unos 43.
 
 ```{figure} ../images/ch08-01-osm-search.png
 :alt: La web openstreetmap.org después de hacer clic en el resultado de búsqueda `Parque de Bomberos de Mieres`: a la izquierda, el título `Way: Parque de Bomberos de Mieres (266118324)` y las etiquetas del objeto (`amenity`, `fire_station`); a la derecha, el edificio del parque resaltado en el mapa
@@ -171,16 +171,16 @@ Creamos el archivo en VS Code:
 
 | N.º | Dónde | Qué hacer | Qué debe pasar |
 |---|---|---|---|
-| 1 | VS Code, menú **File** | **Open Folder…** → carpeta del proyecto `linereach_lena` → **Open** | a la izquierda, en el Explorer, la carpeta `linereach_lena` con las carpetas `data`, `output` y `scripts` |
+| 1 | VS Code, menú **File** | **Open Folder…** → carpeta de trabajo `linereach_lena` → **Open** | a la izquierda, en el Explorer, la carpeta `linereach_lena` con las carpetas `data`, `output` y `scripts` |
 | 2 | Explorer | clic derecho en la carpeta `data` → **New File…**, escribir el nombre `fire_stations.csv`, **Enter** | en la carpeta `data` ha aparecido el archivo `fire_stations.csv`, y a la derecha se ha abierto su pestaña vacía |
-| 3 | pestaña `fire_stations.csv` | pegar el texto de la tabla de abajo (**Cmd+V**) o escribir sus propias filas | 22 líneas: la cabecera y 21 parques |
+| 3 | pestaña `fire_stations.csv` | pegar el texto de la tabla de abajo (**Cmd+V** en macOS, **Ctrl+V** en Windows y Linux) o escribir sus propias filas | 22 líneas: la cabecera y 21 parques |
 | 4 | VS Code | guardar: **Cmd+S** en macOS, **Ctrl+S** en Windows y Linux | en la pestaña no queda el punto blanco de los cambios sin guardar |
 
 ```{figure} ../images/ch08-01-stations-csv.png
-:alt: VS Code: a la izquierda, el Explorer con la carpeta del proyecto `linereach_lena`; a la derecha, la pestaña `fire_stations.csv` con la ruta `data > fire_stations.csv` y las primeras líneas de la tabla
+:alt: VS Code: a la izquierda, el Explorer con la carpeta de trabajo `linereach_lena`; a la derecha, la pestaña `fire_stations.csv` con la ruta `data > fire_stations.csv` y las primeras líneas de la tabla
 :width: 80%
 
-VS Code: a la izquierda, el Explorer con la carpeta del proyecto `linereach_lena`; a la derecha, la pestaña `fire_stations.csv` con la ruta `data > fire_stations.csv` y las primeras líneas de la tabla.
+VS Code: a la izquierda, el Explorer con la carpeta de trabajo `linereach_lena`; a la derecha, la pestaña `fire_stations.csv` con la ruta `data > fire_stations.csv` y las primeras líneas de la tabla.
 ```
 
 El texto de la tabla:
@@ -335,7 +335,7 @@ round(QgsGeometry.fromPointXY(to_utm.transform(gijon.geometry().asPoint())).dist
 40
 ```
 
-40 metros: el punto de la web municipal está dentro del recinto del mismo parque, solo que no en el centro del edificio. Desmontamos lo nuevo:
+40 metros: el punto de la web municipal está dentro del recinto del mismo parque, solo que no en el centro del edificio. Repasamos lo nuevo:
 
 - `QgsCoordinateTransform(…, QgsCoordinateReferenceSystem("EPSG:25830"), project)`: la transformación de los grados de la capa de parques a los metros de EPSG:25830;
 - `next(station for station in … if …)`: el primer parque que cumple la condición; aquí, el único parque con el nombre `Gijón`;
@@ -363,7 +363,7 @@ Mapa de QGIS con la capa `fire_stations` sobre el límite `boundary` y la zona `
 
 ## Pieza 2. Qué parques cuentan para Lena
 
-**La regla del servicio.** Un incendio en Lena lo apaga el servicio responsable de Lena. El SEPA atiende 76 de los 78 municipios de Asturias, todos salvo Oviedo y Gijón, que tienen sus propios servicios [7, 8]. Así que para Lena solo cuentan los parques del SEPA, aunque un parque de otro servicio esté más cerca. La misma regla está escrita en los supuestos de LineReach: los parques se toman solo del servicio responsable del municipio [4]. En el código no aparecen las palabras «Lena» ni «SEPA»: el servicio es un valor de la tabla, y qué servicio es responsable de un municipio lo decide el usuario.
+**La regla del servicio.** Un incendio en Lena lo apaga el servicio responsable de Lena. El SEPA atiende 76 de los 78 municipios de Asturias, todos salvo Oviedo y Gijón, que tienen sus propios servicios [7, 8]. Así que para Lena solo cuentan los parques del SEPA, aunque un parque de otro servicio esté más cerca. La misma regla figura en los supuestos de LineReach, en el A6: los parques se toman solo del servicio responsable del municipio [4]. En nuestro archivo de supuestos esas palabras todavía no están: las añadimos al final de la lección. En el código de la herramienta no aparecen las palabras «Lena» ni «SEPA»: el servicio es un valor de la tabla, y qué servicio es responsable de un municipio lo decide el usuario; en el cálculo, esa decisión será una sola línea de ajuste.
 
 **La regla del margen.** El parque más cercano puede estar fuera del límite del municipio, y la carretera más rápida también puede ir por fuera. Por eso los parques y las carreteras se toman con un margen alrededor del municipio, de 20 km por defecto [4]. La zona `zone_20km` es el límite de Lena ampliado 20 km. Un parque que está a 20 km como mucho del límite de Lena cae dentro de esta zona.
 
@@ -387,7 +387,7 @@ to_utm = QgsCoordinateTransform(stations.crs(), boundary.crs(), project)
 km = {station["name"]: round(lena.distance(QgsGeometry.fromPointXY(to_utm.transform(station.geometry().asPoint()))) / 1000, 1) for station in stations.getFeatures()}
 ```
 
-La línea es larga; la desmontamos de dentro hacia fuera:
+La línea es larga; la vemos por partes, de dentro hacia fuera:
 
 - `station.geometry().asPoint()` es el punto del parque, en longitud y latitud;
 - `to_utm.transform(…)`, ese mismo punto en los metros de EPSG:25830;
@@ -406,10 +406,14 @@ Qué parques están a 20 km de Lena como mucho, de cualquier servicio:
 {'Mieres': 5.0, 'Proaza': 13.3, 'San Martín del Rey Aurelio': 16.2, 'Oviedo': 18.7}
 ```
 
-Cuatro parques. El parque de Oviedo también está a menos de 20 km, pero no es del SEPA. Ahora, con la regla del servicio:
+Cuatro parques. El parque de Oviedo también está a menos de 20 km, pero no es del SEPA. Ahora, con la regla del servicio. El servicio responsable lo guardamos en una variable: es la línea que el usuario cambia para otro municipio.
 
 ```python
-[station["name"] for station in stations.getFeatures() if station["service"] == "SEPA" and km[station["name"]] <= 20]
+service = "SEPA"
+```
+
+```python
+[station["name"] for station in stations.getFeatures() if station["service"] == service and km[station["name"]] <= 20]
 ```
 
 ```
@@ -421,7 +425,7 @@ Para Lena cuentan tres parques del SEPA: Mieres, Proaza y San Martín del Rey Au
 Esta distancia es en línea recta. Por carretera siempre es más, así que un parque que está a 22 km en línea recta puede resultar más cercano por carretera que uno a 18 km en línea recta, si lleva a él una carretera rápida. El margen sirve justo para ese caso. Qué parques del SEPA están entre 20 y 30 km:
 
 ```python
-[station["name"] for station in stations.getFeatures() if station["service"] == "SEPA" and 20 < km[station["name"]] <= 30]
+[station["name"] for station in stations.getFeatures() if station["service"] == service and 20 < km[station["name"]] <= 30]
 ```
 
 ```
@@ -458,7 +462,7 @@ living_street,20,urban street with pedestrian priority,none: our choice
 service,20,access road,none: our choice
 ```
 
-Dieciséis clases. `road_class` es el valor de la etiqueta `highway` en OpenStreetMap; `speed_kmh`, la velocidad; `legal_type`, a qué tipo de vía de las normas de circulación corresponde; `source`, el artículo del reglamento o «nuestra elección». Las velocidades son los límites para camiones: el vehículo principal de bomberos, la autobomba, es un camión según las normas [4].
+Dieciséis clases. `road_class` es el valor de la etiqueta `highway` en OpenStreetMap; `speed_kmh`, la velocidad; `legal_type`, a qué tipo de vía de las normas de circulación corresponde; `source`, el artículo del reglamento o «nuestra elección». Las velocidades son los límites para camiones del Reglamento General de Circulación, artículos 48 y 50 [16]: el vehículo principal de bomberos, la autobomba, es un camión según las normas [4].
 
 **La función `read_speeds`.** Está hecha igual que `read_bands`: lee el archivo línea a línea, comprueba cada línea y se detiene con un mensaje comprensible si una línea incumple las reglas. Devuelve un diccionario: clase de carretera → velocidad.
 
@@ -537,7 +541,7 @@ Guardamos el archivo.
 | `enumerate(reader, start=2)` | el número de línea en el archivo: la primera línea es la cabecera, y los datos empiezan en la segunda |
 | `to_number(row["speed_kmh"], where)` | función del núcleo: texto → número, `None` si está vacío, un error comprensible si «no es un número» |
 | `road_class in speeds` | la clase ya ha aparecido: dos líneas con la misma clase son un error, porque si no, no se sabría qué velocidad es la buena |
-| `speed is None or speed <= 0` | la velocidad es obligatoria y mayor que cero: no se puede dividir entre cero para el tiempo |
+| `speed is None or speed <= 0` | la velocidad es obligatoria y mayor que cero: una longitud no se puede dividir entre una velocidad cero |
 | `row["source"].strip() == ""` | cada velocidad tiene que tener su fuente |
 
 La última comprobación es nuestra regla del trabajo científico escrita en el código: una línea sin fuente no entra en el cálculo; el archivo, directamente, no se lee.
@@ -565,7 +569,7 @@ Las respuestas esperadas, según la regla, calculadas a mano. En el archivo de v
 
 En la segunda prueba, el diccionario de velocidades es pequeño y está escrito en la propia prueba. Así la prueba comprueba solo la regla `road_speed` y no el contenido del archivo: si mañana cambia una velocidad en el archivo, esta prueba no debe fallar.
 
-Guardamos y lanzamos las pruebas en el terminal de VS Code, desde la carpeta `linereach`:
+Guardamos y lanzamos las pruebas en el terminal de VS Code, desde la carpeta `linereach`, con la misma orden de siempre. El Python es el que viene dentro de QGIS; en nuestro macOS es `/Applications/QGIS-final-4_4_0.app/Contents/MacOS/python`, y con su QGIS la ruta será otra:
 
 ```bash
 "/Applications/QGIS-final-4_4_0.app/Contents/MacOS/python" -m unittest discover -s tests -v
@@ -701,7 +705,7 @@ Como antes, 1,8 minutos, solo que ahora la velocidad sale del archivo.
 
 ## Pieza 4. La capa de carreteras
 
-**Qué necesitamos de las carreteras.** Para cada tramo de carretera alrededor de Lena: la clase, la velocidad y el tiempo de recorrido en minutos. Las carreteras las tomamos de la misma descarga de OpenStreetMap de la que tomamos las líneas eléctricas: la capa `lines` del archivo `asturias-latest.osm.pbf`. En ella están todos los objetos lineales de Asturias: carreteras, sendas, ríos, líneas. Lo que distingue una carretera es la etiqueta `highway`, que tiene su propio campo.
+**Qué necesitamos de las carreteras.** Para cada tramo de carretera alrededor de Lena: la clase, la velocidad y el tiempo de recorrido en minutos. Las carreteras las tomamos del mismo extracto de OpenStreetMap del que tomamos las líneas eléctricas: la capa `lines` del archivo `asturias-latest.osm.pbf`. En ella están todos los objetos lineales de Asturias: carreteras, sendas, ríos, líneas. Lo que distingue una carretera es la etiqueta `highway`, que tiene su propio campo.
 
 Los pasos del script son los mismos que los del script de líneas de OpenStreetMap: seleccionamos por expresión, pasamos a EPSG:25830, recortamos por la zona, sacamos las etiquetas del campo `other_tags` y guardamos. Lo nuevo son tres cosas. No seleccionamos por un solo valor, sino por todas las clases del archivo de velocidades. Sacamos dos etiquetas: `maxspeed` para la velocidad y `oneway` para el sentido único. El sentido de circulación hará falta cuando se construya el camino por las carreteras; hoy solo lo anotamos. Y calculamos la velocidad y los minutos de cada tramo con las reglas del núcleo.
 
@@ -837,17 +841,19 @@ else:
     print(f"added to the project: roads, {saved_layer.featureCount()} features, {saved_layer.crs().authid()}")
 ```
 
-Guardamos. Desmontamos lo que no había en el script de líneas:
+Guardamos. Repasamos lo que no había en el script de líneas:
 
 | Línea | Qué hace |
 |---|---|
 | `", ".join(f"'{road_class}'" for road_class in speeds)` | une varios textos en uno: `", ".join(…)` pone entre ellos una coma y un espacio; `for road_class in speeds` recorre las claves del diccionario de velocidades, y `f"'{road_class}'"` pone cada una entre comillas simples; el resultado es `'motorway', 'motorway_link', …` |
 | `f'"highway" IN ({classes})'` | expresión de QGIS: el valor del campo `highway` es uno de los enumerados; así se seleccionan solo las carreteras que tienen velocidad |
 | `hstore_to_map("other_tags")['oneway']` | la etiqueta de sentido único del campo `other_tags`, del mismo modo que la etiqueta `voltage` de las líneas |
+| `for name, field_type, length, precision in new_fields:` con `"FORMULA": "NULL"` | dos campos vacíos, `speed_kmh` y `minutes`, con un solo bucle, como en el script de distancias: `NULL` es «nada», y los valores los escribimos más abajo con una sola llamada a `changeAttributeValues`; `"FIELD_PRECISION"` es el número de decimales |
+| `for name, _, _, _ in new_fields` | de cada cuarteto solo hace falta el nombre del campo; `_` es el nombre para un valor que no necesitamos |
 | `core.road_speed(feature["highway"], feature["maxspeed"], speeds)` | la velocidad del tramo según la regla del núcleo: la clase o la señal, la más estricta |
 | `core.segment_minutes(length_km, speed)` | los minutos del tramo: longitud / velocidad × 60 |
 | `f["speed_kmh"] < speeds[f["highway"]]` | los tramos en los que la señal ha bajado la velocidad respecto al límite de la clase |
-| `f["oneway"] in ("yes", "-1")` | los tramos de sentido único: `yes`, en el sentido de la línea; `-1`, en contra [11] |
+| `f["oneway"] in ("yes", "-1")` | los tramos con la etiqueta explícita de sentido único: `yes`, en el sentido de la línea; `-1`, en contra [11] |
 | `sum(f["minutes"] …) / 60` | el tiempo que costaría recorrer cada tramo una vez, en horas: una medida tosca del tamaño de la red |
 
 Las clases de la selección salen del archivo de velocidades. Si se añade una clase al archivo, el script la tomará por sí solo; si se quita, sus carreteras quedarán fuera. En el código no hay una lista aparte de clases: la regla, otra vez, está en un solo sitio.
@@ -856,7 +862,7 @@ La comprobación «cada tramo tiene velocidad» no puede fallar si todo está bi
 
 ## Lo ejecutamos
 
-Abrimos el script en el editor de la consola de Python y pulsamos **Run Script**. La descarga de toda Asturias es grande, así que el cálculo tarda bastante más que en los scripts anteriores.
+Abrimos el script en el editor de la consola de Python y pulsamos **Run Script**. El extracto de toda Asturias es grande, así que el cálculo tarda bastante más que en los scripts anteriores.
 
 ```
 speeds: 16 road classes from road_speeds.csv
@@ -869,7 +875,9 @@ saved: roads.gpkg, layer roads
 added to the project: roads, 22197 features, EPSG:25830
 ```
 
-En toda Asturias hay 99 040 líneas de carretera de esas 16 clases. En la zona de 20 km alrededor de Lena, 22 197 tramos, con una longitud total de 5574,3 km. En 1592 tramos la señal `maxspeed` es más estricta que el límite de la clase, y la velocidad se ha tomado de la señal. De sentido único hay 4615 tramos, 535,7 km. Recorrer cada tramo una vez llevaría 138,9 horas.
+En toda Asturias hay 99 040 líneas de carretera de esas 16 clases. En la zona de 20 km alrededor de Lena, 22 197 tramos, con una longitud total de 5574,3 km. En 1592 tramos la señal `maxspeed` es más estricta que el límite de la clase, y la velocidad se ha tomado de la señal. Con la etiqueta explícita de sentido único hay 4615 tramos, 535,7 km. Recorrer cada tramo una vez llevaría 138,9 horas.
+
+La palabra «explícita» importa. Según la wiki de OpenStreetMap, una autopista o autovía (`highway=motorway`) y una glorieta (`junction=roundabout`) son de sentido único por definición, y en ellas la etiqueta `oneway` es opcional [11]. Si un tramo así no lleva la etiqueta, no entra en la cuenta de 4615 y, cuando se construya el camino por las carreteras, contará como de doble sentido. No cambiamos el código por ello; lo anotamos tal cual: un sentido permitido de más solo puede acortar el camino, así que el tiempo solo puede salir menor que el real, y el límite inferior del tiempo se mantiene.
 
 ```{figure} ../images/ch08-01-roads-map.png
 :alt: Mapa de QGIS: la capa `roads` sobre `boundary` y `zone_20km`, a la escala de toda la zona; a la izquierda, en Layers, se ven `roads`, `fire_stations`, `zone_20km` y `boundary`
@@ -904,7 +912,7 @@ for road in roads.getFeatures():
 
 ```
 
-Después de la segunda línea del bucle, en la consola, hay que pulsar **Enter** otra vez, en la línea vacía: así la consola entiende que el bucle ha terminado.
+Después de la última línea del bucle, en la consola, pulsamos **Enter** otra vez, en la línea vacía: así la consola entiende que el bucle ha terminado.
 
 ```python
 sorted(((round(length, 1), road_class) for road_class, length in by_class.items()), reverse=True)[:5]
@@ -934,7 +942,7 @@ sorted({road["maxspeed"] for road in roads.getFeatures() if road["maxspeed"]})
 ['10', '100', '120', '15', '20', '25', '30', '40', '5', '50', '60', '70', '80', '90']
 ```
 
-Unas llaves sin dos puntos son un **conjunto**: como una lista, pero con cada valor una sola vez. Así vemos qué valores de la etiqueta aparecen, en lugar de repetir cada uno miles de veces. `sorted` convierte el conjunto en una lista ordenada. En la zona alrededor de Lena, todas las señales son números. Aquí no hay señales de texto como `ES:urban`, pero en otro sitio puede haberlas, y la regla `road_speed` está preparada para ello. Aquí se ordena como texto, por eso `'100'` va antes que `'15'`: el texto se compara por la primera cifra.
+Unas llaves sin dos puntos son un conjunto, que ya conocemos: como una lista, pero con cada valor una sola vez. Así vemos qué valores de la etiqueta aparecen, en lugar de repetir cada uno miles de veces. `sorted` convierte el conjunto en una lista ordenada. En la zona alrededor de Lena, todas las señales son números. Aquí no hay señales de texto como `ES:urban`, pero en otro sitio puede haberlas, y la regla `road_speed` está preparada para ello. Aquí se ordena como texto, por eso `'100'` va antes que `'15'`: el texto se compara carácter a carácter, de izquierda a derecha. El primer carácter es el mismo en los dos, `1`; decide el segundo, y `0` va antes que `5`.
 
 ```python
 sorted({road["oneway"] for road in roads.getFeatures() if road["oneway"]})
@@ -982,6 +990,50 @@ round(segment.geometry().length() / 1000 / segment["speed_kmh"] * 60, 2)
 
 Coincide. Guardamos el proyecto: **Cmd+S** en macOS, **Ctrl+S** en Windows y Linux. La capa de parques se guardará en el proyecto como un enlace a la tabla de parques.
 
+## Anotamos la tabla de parques en el registro de datos
+
+La tabla de parques son datos nuestros y, como los descargados, necesita su anotación en el registro: qué es, de dónde sale y con qué condiciones. La licencia prometimos elegirla cuando la tabla existiera. La ha decidido la fuente de los puntos: los puntos salen de OpenStreetMap, y la condición ya está escrita en el registro, en D2: una base de datos hecha con esos datos y entregada a otros se ofrece con la licencia ODbL.
+
+Abrimos en VS Code la carpeta de la herramienta `linereach`, archivo `docs/DATA.md`. En la primera tabla, «Sources», sustituimos la fila D6:
+
+```markdown
+| D6 | Fire stations | stations, operating hours and responsible service | our own table, compiled from the list of stations published by SEPA (Servicio de Emergencias del Principado de Asturias) and from the municipal fire services of Oviedo and Gijón; the source and the date it was read are written in each row; the points are taken from OpenStreetMap | ours; as the points come from OpenStreetMap, the table is offered under ODbL 1.0 |
+```
+
+En el apartado «Conditions», después de la línea D2, añadimos:
+
+```markdown
+- **D6.** Our table; its points come from OpenStreetMap, so the table is given under the ODbL 1.0 with the attribution of D2. A row whose hours are `unknown` is not counted as a station staffed 24 h.
+```
+
+Y en la tabla «Downloads» sustituimos la línea `| D6 | not yet | | | |`:
+
+```markdown
+| D6 | `data/fire_stations.csv` in the workspace, 21 rows: the 19 stations of SEPA and the stations of the municipal services of Oviedo and Gijón | operating hours of SEPA read on 2026-12-13 from 112asturias.es (one page per station); Gijón read on 2026-12-26 from gijon.es ("Abierto 24 horas"); Oviedo: oviedo.es gives the address and no hours, written `unknown` | <date> | points from the Geofabrik extract of D2 (data up to 2026-12-13): the building of the station where OpenStreetMap has it (centre of its outline), otherwise the place node of the village whose address is given in TED notice 585083-2021 (Cangas del Narcea, Somiedo, Tineo, Valdés; column `location` = `village`); every point checked against the OpenStreetMap object named in its row; the point of Gijón lies 40 m from the coordinates on gijon.es |
+```
+
+En lugar de `<date>` escribimos el día en que se reunió la tabla. En una tabla propia se escriben sus servicios, sus fechas y sus fuentes. Arriba del archivo subimos el número de versión y ponemos la fecha.
+
+## Actualizamos el supuesto A6
+
+Las dos reglas de la segunda pieza son supuestos del cálculo, y su sitio es el archivo de supuestos. Abrimos `docs/ASSUMPTIONS.md`, apartado A6. Al final del primer párrafo, después de la frase `In a storm the real time is longer and some roads are closed.`, añadimos dos frases:
+
+```markdown
+Only fire stations of the service responsible for the municipality are used; in Asturias these are the stations of SEPA and the municipal services of Oviedo and Gijón. Roads and stations are taken within 20 km; the result is recalculated with 30 km, and if any time changes the margin is widened.
+```
+
+La primera frase es la regla del servicio: solo se usan los parques del servicio responsable del municipio; en Asturias, los del SEPA y los de los servicios municipales de Oviedo y Gijón. La segunda es la regla del margen: las carreteras y los parques se toman a 20 km como mucho, el resultado se vuelve a calcular con 30 km y, si cambia algún tiempo, el margen se amplía. Para otra región, en lugar de los servicios de Asturias se escriben los propios. Las palabras `no one-way rules yet` de ese párrafo se quedan por ahora: la etiqueta `oneway` solo la hemos anotado, y el camino por las carreteras todavía no se ha construido. Arriba del archivo subimos el número de versión y ponemos la fecha.
+
+Guardamos los dos documentos y anotamos el trabajo de la lección en el historial. En el terminal de VS Code, en la carpeta de la herramienta `linereach`, primero `git status` y `git diff`, y después:
+
+```
+git add linereach_core.py tests/test_core.py docs/ASSUMPTIONS.md docs/DATA.md
+git commit -m "Road speeds read from the settings file; road_speed rule and two tests"
+git push
+```
+
+La tabla de parques y el script de carreteras están en la carpeta de trabajo `linereach_lena`, no en la carpeta de la herramienta, así que no entran en esta anotación.
+
 ## Dato curioso
 
 En Asturias no siempre hubo quince parques con guardia las 24 horas. El 1 de marzo de 2013 pasaron a la guardia de 24 horas siete parques: Pravia, Barres (Castropol), Tineo, Grado, Proaza, Villaviciosa y Piloña; desde entonces, de los 19 parques, 15 trabajan las 24 horas [12]. Entre esos siete está Proaza, uno de los tres parques que hoy cuentan para Lena. Nuestra tabla, reunida con las páginas de los parques en diciembre de 2026, da los mismos 15 y 4 [1]. Para el tiempo de llegada esto significa que, de noche, alrededor de los cuatro parques con guardia de día el parque más cercano es otro, y el tiempo hasta las casas de esa zona es mayor.
@@ -994,7 +1046,7 @@ En Asturias no siempre hubo quince parques con guardia las 24 horas. El 1 de mar
 
 **Un «no lo sabemos» honesto.** `unknown` en el horario de Oviedo es mejor que la suposición `24 h`. La suposición se escondería en el cálculo, mientras que `unknown` el código lo ve y no puede calcularlo en silencio.
 
-**El lugar de la decisión son los datos, no el código.** Qué servicio es responsable de un municipio está escrito como un valor de la tabla, no como la palabra «SEPA» en el código. Para otra región cambia la tabla, y el código es el mismo.
+**El lugar de la decisión son los datos y los ajustes, no el código del cálculo.** El servicio de cada parque lo guarda la tabla, y qué servicio es responsable del municipio es una sola línea de ajuste, `service = "SEPA"`. Para otra región cambian la tabla y esa línea, y el cálculo es el mismo.
 
 **La prueba de una regla, con su propio diccionario pequeño.** En `test_road_speed`, las velocidades están escritas en la propia prueba. Así la prueba comprueba la regla, no el archivo de ajustes, y no fallará si alguien cambia una velocidad en el archivo.
 
@@ -1006,17 +1058,15 @@ En Asturias no siempre hubo quince parques con guardia las 24 horas. El 1 de mar
 | URL de un archivo, `Path.as_uri()` | la dirección de un archivo en la forma `file:///…`, como una dirección en el navegador |
 | `QgsGeometry.fromPointXY(punto)` | una geometría hecha a partir de un punto: la geometría tiene `distance` y otras medidas |
 | `QgsPointXY(x, y)` | un punto a partir de dos números: X y después Y; en grados, la longitud y después la latitud |
-| conjunto, `{… for …}` | un grupo de valores en el que cada uno aparece una sola vez |
-| `", ".join(textos)` | unir varios textos en uno, poniendo `", "` entre ellos |
 | servicio responsable | el servicio responsable de un municipio; en el cálculo entran solo sus parques |
 | margen de 20 km | los parques y las carreteras se toman con este margen alrededor del municipio |
 | `read_speeds` | función del núcleo: lee y comprueba el archivo de velocidades, clase → km/h |
 | `road_speed` | función del núcleo: la velocidad de un tramo, la menor entre la de la clase y la señal numérica `maxspeed` |
 | etiqueta `maxspeed` | la señal de limitación de velocidad de una carretera en OpenStreetMap, en km/h o con un valor de texto |
-| etiqueta `oneway` | el sentido único en OpenStreetMap: `yes`, `-1`, `no`, `reversible` |
+| etiqueta `oneway` | el sentido único en OpenStreetMap: `yes`, `-1`, `no`, `reversible`; en autopistas, autovías y glorietas se sobreentiende aunque falte la etiqueta |
 | `texto.isdigit()` | `True` si todos los caracteres del texto son cifras |
 | `hasattr(objeto, "nombre")` | si el objeto tiene ese nombre |
-| `max(…, key=…)`, `lambda` | el elemento mayor según el valor que calcula una pequeña función sin nombre |
+| `max(…, key=…)` | el elemento mayor según el valor que calcula la función de `key` |
 
 ## Si algo falla
 
@@ -1024,19 +1074,19 @@ En Asturias no siempre hubo quince parques con guardia las 24 horas. El 1 de mar
 
 **Los nombres de parques con tilde aparecen como `AvilÃ©s`**: el archivo no está guardado en UTF-8. En VS Code, la codificación se ve en la barra de estado de la parte inferior de la ventana; clic en ella → **Save with Encoding** → **UTF-8**.
 
-**`AttributeError: module 'linereach_core' has no attribute 'read_speeds'`**: QGIS recuerda el núcleo cargado antes de los cambios. Reinicie QGIS. O bien el núcleo no está guardado en la carpeta de la herramienta `linereach`.
+**`AttributeError: module 'linereach_core' has no attribute 'read_speeds'`**: QGIS recuerda el núcleo cargado antes de los cambios. Reiniciamos QGIS. O bien el núcleo no está guardado en la carpeta de la herramienta `linereach`.
 
-**`AttributeError: module 'linereach_core' has no attribute 'road_speeds_kmh'`**: algún script sigue tomando la velocidad del diccionario. Busque la línea con la palabra `road_speeds_kmh` y sustitúyala por la lectura del archivo de velocidades, como en `check_core.py`.
+**`AttributeError: module 'linereach_core' has no attribute 'road_speeds_kmh'`**: algún script sigue tomando la velocidad del diccionario. Buscamos la línea con la palabra `road_speeds_kmh` y la sustituimos por la lectura del archivo de velocidades, como en `check_core.py`.
 
-**`ValueError: road_speeds.csv, line 5: source is empty`**: en una línea del archivo de velocidades falta la fuente. No es un error del código: el archivo no ha superado la comprobación. Añada la fuente.
+**`ValueError: road_speeds.csv, line 5: source is empty`**: en una línea del archivo de velocidades falta la fuente. No es un error del código: el archivo no ha superado la comprobación. Añadimos la fuente.
 
-**Se ha ejecutado el script de carreteras por segunda vez, y la capa del proyecto es la antigua.** La capa `roads` del archivo `roads.gpkg` se sustituye por la nueva, pero la capa ya añadida al proyecto el script no la toca y escribe `the project already has the layer roads: nothing to add`. Para ver el resultado nuevo, quite la capa `roads` del proyecto (clic derecho → **Remove Layer…**) y vuelva a ejecutar el script.
+**Se ha ejecutado el script de carreteras por segunda vez, y la capa del proyecto es la antigua.** La capa `roads` del archivo `roads.gpkg` se sustituye por la nueva, pero la capa ya añadida al proyecto el script no la toca y escribe `the project already has the layer roads: nothing to add`. Para ver el resultado nuevo, quitamos la capa `roads` del proyecto (clic derecho → **Remove Layer…**) y volvemos a ejecutar el script.
 
-## Tus datos
+## Sus datos
 
 **Su región.** Reúna la tabla de parques de su territorio con las mismas columnas, en VS Code, igual que nosotros: la lista de parques y el horario, de la web del servicio; el punto, buscando en openstreetmap.org; la fuente, en cada fila. Si un parque no está en OpenStreetMap, tome el punto del pueblo y escriba `village`. Coteje al menos un punto con una fuente independiente, como cotejamos el de Gijón.
 
-**Su servicio.** Si su municipio lo atiende otro servicio, seleccione los parques por su valor en la columna `service`. Calcule qué parques están a 20 km como mucho y cuáles entre 20 y 30 km.
+**Su servicio.** Si su municipio lo atiende otro servicio, escriba su nombre en la variable `service`: los parques se seleccionarán por ese valor de la columna `service`. Calcule qué parques están a 20 km como mucho y cuáles entre 20 y 30 km.
 
 **Sus velocidades.** Si tiene otras normas de circulación, cambie las velocidades y las fuentes en el archivo de velocidades y lance las pruebas: `test_speeds_file` comprueba el número de líneas y la velocidad de `residential`; ajústela a su archivo.
 
@@ -1065,35 +1115,84 @@ Dos sitios para una misma regla acabarán divergiendo: se corrige el archivo, se
 1. ¿Cuántos tramos de carretera de clase `track` hay en la capa de carreteras, y cuántos minutos suman entre todos?
 
 :::{dropdown} Respuesta
-En la consola: `len([road for road in roads.getFeatures() if road["highway"] == "track"])` y `round(sum(road["minutes"] for road in roads.getFeatures() if road["highway"] == "track"), 1)`. Las respuestas: 4170 tramos y 4384,8 minutos. Lo comprobamos a mano: la longitud de la clase es de 2189,0 km, y a 30 km/h eso son 2189,0 / 30 × 60 = 4378 minutos. En la capa hay 6,8 minutos más: en algunas pistas de tierra la señal `maxspeed` es más estricta que 30, y allí la velocidad es menor. La suma no puede ser menor que 4378: la regla `road_speed` solo baja la velocidad.
+```python
+len([road for road in roads.getFeatures() if road["highway"] == "track"])
+```
+
+```
+4170
+```
+
+```python
+round(sum(road["minutes"] for road in roads.getFeatures() if road["highway"] == "track"), 1)
+```
+
+```
+4384.8
+```
+
+4170 tramos y 4384,8 minutos. Lo comprobamos a mano: la longitud de la clase es de 2189,0 km, y a 30 km/h eso son 2189,0 / 30 × 60 = 4378 minutos. En la capa hay 6,8 minutos más: en algunas pistas de tierra la señal `maxspeed` es más estricta que 30, y allí la velocidad es menor. La suma no puede ser menor que 4378: la regla `road_speed` solo baja la velocidad.
 :::
 
-2. ¿En qué intervalo de distancia quedará un edificio a 50,0 m justos de una línea? Responda según la regla y compruébelo con la función del núcleo.
+2. En una pista de tierra, `track`, de 3 km hay una señal de `20`. ¿Qué velocidad tomará `road_speed` y cuántos minutos se tarda en el tramo? Responda según la regla y compruébelo con las funciones del núcleo.
 
 :::{dropdown} Respuesta
-El límite inferior pertenece al intervalo: 50,0 m es el comienzo del cuarto intervalo. En la consola: `core.band_for_distance(50.0, core.read_bands(tool_folder / "config" / "distance_bands.csv"))` → `4`.
+El límite de la clase `track` es de 30 km/h, y la señal de 20 es más estricta: tomamos 20 km/h. El tiempo: 3 km / 20 km/h × 60 = 9 minutos. Sin señal serían 3 / 30 × 60 = 6 minutos.
+
+```python
+core.road_speed("track", "20", speeds)
+```
+
+```
+20.0
+```
+
+```python
+core.segment_minutes(3.0, core.road_speed("track", "20", speeds))
+```
+
+```
+9.0
+```
+
+Si la consola responde `NameError`, es que no recuerda `core` o `speeds`: repita las celdas de la tercera pieza, desde `tool_folder = …` hasta `speeds = …`.
 :::
 
-3. ¿Qué clase de tensión tiene la etiqueta de OpenStreetMap `"20000;45000"`? Primero según la regla, después con la función del núcleo.
+3. De noche solo sale un parque con guardia las 24 horas. ¿Cuántos parques del SEPA pueden salir de noche? Calcúlelo primero con las respuestas de la lección y compruébelo después con código sobre la capa de parques.
 
 :::{dropdown} Respuesta
-Dos circuitos, de 20 y 45 kV; tomamos el mayor, 45 kV, que está por debajo de 100 kV: clase `"01"`. En la consola: `core.class_of_tag("20000;45000")` → `'01'`.
+El SEPA tiene 19 parques, y cuatro de ellos solo tienen guardia de día y de tarde: Caso, Grandas de Salime, Ibias y Somiedo. Quedan 19 − 4 = 15.
+
+```python
+stations = project.mapLayersByName("fire_stations")[0]
+```
+
+```python
+sum(1 for station in stations.getFeatures() if station["service"] == "SEPA" and station["hours"] == "24 h")
+```
+
+```
+15
+```
+
+Los mismos 15. El parque de Oviedo, con su `unknown`, tampoco entraría en esta cuenta sin la condición del servicio: `unknown` no es `24 h`.
 :::
 
 ## Notas y fuentes
 
 1. 112 Asturias, parques de bomberos del SEPA: la lista y las páginas de 19 parques, horario de guardia («Su horario de atención es…»); consultadas el 13.12.2026. <https://www.112asturias.es/parques-bomberos>
 2. TED, anuncio 585083-2021: Servicio de limpieza de las instalaciones de la Zona Occidente; direcciones de los parques de Valdés, Castropol, Grandas de Salime, Cangas del Narcea, Tineo, Somiedo, Ibias y otros. <https://ted.europa.eu/en/notice/585083-2021/pdf>
-3. OpenStreetMap, descarga de Geofabrik para Asturias `asturias-latest.osm.pbf`, datos hasta el 13.12.2026 (© OpenStreetMap contributors, ODbL). <https://download.geofabrik.de/europe/spain/asturias.html>
-4. LineReach, descripción de la herramienta `docs/SPEC.md`, apartado 3 (datos de entrada, margen de 20 km), y supuestos `docs/ASSUMPTIONS.md`, A6 (servicio responsable, recálculo con 30 km) y A7 (velocidades: límites para camiones, RGC, artículos 48 y 50). <https://github.com/ElviraGD-lab/linereach>
+3. OpenStreetMap, extracto de Geofabrik para Asturias `asturias-latest.osm.pbf`, datos hasta el 13.12.2026 (© OpenStreetMap contributors, ODbL). <https://download.geofabrik.de/europe/spain/asturias.html>
+4. LineReach, pliego de condiciones `docs/SPEC.md`, versión 0.8, apartado 3 (datos de entrada, margen de 20 km), y supuestos `docs/ASSUMPTIONS.md`, versión 0.8, A6 (servicio responsable, recálculo con 30 km) y A7 (velocidades: límites para camiones, RGC, artículos 48 y 50). <https://github.com/ElviraGD-lab/linereach>
 5. PyQGIS Developer Cookbook, Loading Layers: capa a partir de una tabla de texto, proveedor `delimitedtext`, dirección `file://…` con los ajustes `delimiter`, `xField`, `yField`; el ajuste `crs` lo comprobamos ejecutándolo. <https://docs.qgis.org/latest/en/docs/pyqgis_developer_cookbook/loadlayer.html>
 6. Python 3.12, módulo `pathlib`: `Path.as_uri()`. <https://docs.python.org/3.12/library/pathlib.html>
 7. Área de Bomberos del SEPA, «La organización en la lucha contra los incendios forestales en Asturias», Revista Foresta, 2018, n.º 71, p. 32: consorcio del Principado y 76 municipios, salvo Oviedo y Gijón, que tienen sus propios servicios. <https://www.forestales.net/revistas/articulos/287/completo/la_organizacion_en_la_lucha_contra_los_incendios_f.pdf>
 8. elDiario.es, 13.04.2023, «Los Bomberos de Asturias retoman sus protestas…»: Bomberos de Asturias atiende 76 municipios; Oviedo y Gijón tienen sus propios servicios. <https://www.eldiario.es/1_9a5cf4>
 9. OpenStreetMap Wiki, Key:maxspeed: valor en km/h por defecto, valores de texto como `ES:urban` y `none`. <https://wiki.openstreetmap.org/wiki/Key:maxspeed>
 10. Python 3.12, tipo `str`: `str.isdigit()`, `str.strip()`. <https://docs.python.org/3.12/library/stdtypes.html#str.isdigit>
-11. OpenStreetMap Wiki, Key:oneway: valores `yes`, `no`, `-1` (en contra del sentido de la línea), `reversible`. <https://wiki.openstreetmap.org/wiki/Key:oneway>
+11. OpenStreetMap Wiki, Key:oneway: valores `yes`, `no`, `-1` (en contra del sentido de la línea), `reversible`; en `highway=motorway` y `junction=roundabout` el sentido único se sobreentiende por definición, y la etiqueta es opcional. <https://wiki.openstreetmap.org/wiki/Key:oneway>
 12. Asturias Mundial, 28.02.2013, «Quince parques de bomberos de Asturias amplían la guardia a 24 horas»: desde el viernes 1 de marzo, siete parques pasan a la guardia de 24 horas; en total, 15 de 19 con guardia de 24 horas. <https://www.asturiasmundial.com/noticia/39387/quince-parques-bomberos-asturias-amplian-guardia-24-horas/>
 13. Ayuntamiento de Gijón, Directorio, «Bomberos»: «Abierto 24 horas», Ctra. Carbonera (As-246), 96, coordenadas 43.515687, -5.679437; consultado el 26.12.2026. <https://www.gijon.es/es/directorio/parque-de-bomberos>
 14. Ayuntamiento de Oviedo, «Bomberos»: Edificio de Seguridad Ciudadana, C/ Camino de Rubín, 39; la página no da el horario de guardia; consultado el 26.12.2026. <https://www.oviedo.es/vive/seguridad-ciudadana/bomberos>
-15. Las respuestas las obtuvimos el 26.12.2026: la consola y los scripts, en QGIS 4.4.0 (macOS); las pruebas, con Python 3.12.11 de QGIS 4.4.0 en el terminal de VS Code; la búsqueda en openstreetmap.org, el 26.12.2026.
+15. Las respuestas las obtuvimos el 26.12.2026: la consola y los scripts, en QGIS 4.4.0 (macOS); las pruebas, con Python 3.12.11 de QGIS 4.4.0 en el terminal de VS Code; la búsqueda en openstreetmap.org, el 26.12.2026. Las celdas añadidas después se ejecutaron allí mismo el 27.12.2026.
+16. Real Decreto 1428/2003, Reglamento General de Circulación, texto consolidado: artículos 48 (velocidades máximas fuera de poblado, 48.1.a y 48.1.f) y 50 (vías urbanas y travesías). BOE-A-2003-23514. <https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514> (consultado el 06.12.2026).

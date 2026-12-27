@@ -4,7 +4,7 @@ title: "En OpenStreetMap la tensión está escrita como texto"
 
 ## Dónde lo dejamos
 
-En la carpeta `scripts` de la carpeta de trabajo `linereach_lena` está el archivo `linereach_core.py`, el comienzo del núcleo de LineReach, la parte de la herramienta donde viven las reglas que no necesitan mapa. El archivo está dividido en tres pasos: «Tomamos los datos», «Calculamos», «Comprobamos el resultado». Ahora calcula, según la norma ITC-LAT 07, el margen desde el conductor extremo para las líneas de 20, 220 y 400 kV e imprime `5.0`, `5.0` y `6.1`. La afirmación del pliego de condiciones está comprobada: según la norma, la línea más potente se diferencia de la de 220 kV en solo 1,1 metros.
+En la carpeta `scripts` de la carpeta de trabajo `linereach_lena` está el archivo `linereach_core.py`, el comienzo del núcleo de LineReach, la parte de la herramienta donde viven las reglas que no necesitan mapa. El archivo está dividido en tres pasos: «Tomamos los datos», «Calculamos», «Comprobamos el resultado». Ahora calcula, según la norma ITC-LAT 07, el margen desde el conductor extremo para las líneas de 20, 220 y 400 kV e imprime los tres márgenes, `5.0`, `5.0` y `6.1`, y después la diferencia entre las líneas de 400 y 220 kV: primero tal como la guarda Python y luego redondeada a `1.1`. La afirmación del supuesto A1 está comprobada: según la norma, la línea más potente se diferencia de la de 220 kV en solo 1,1 metros.
 
 Todo lo que sabe el archivo lo hemos escrito en él a mano: las cifras de la tabla de la norma. Pero a la herramienta las líneas le llegarán de datos abiertos, y la primera fuente es el mapa de OpenStreetMap. Allí, en cada línea, la tensión está anotada en la etiqueta `voltage`, y no como número, sino como texto.
 
@@ -149,7 +149,7 @@ int("30000") + 1
 30001
 ```
 
-`int` solo sabe convertir un texto que, entero, parezca un número entero: cifras, con espacios admitidos en los extremos. Probamos a darle toda la etiqueta:
+`int` solo sabe convertir un texto que en su totalidad parezca un número entero: cifras, con espacios admitidos en los extremos. Probamos a darle toda la etiqueta:
 
 ```python
 int("30000;12000")
@@ -262,7 +262,7 @@ IndexError: list index out of range
 
 «Índice fuera del rango de la lista»: tiene dos elementos, con los índices 0 y 1.
 
-Necesitamos el primer trozo, `voltage_parts[0]`. Según la regla de OpenStreetMap, la tensión mayor se escribe primero [2], y la mayor es la que usa la norma para calcular el margen y la que determina a qué red pertenece la línea.
+Necesitamos el primer trozo, `voltage_parts[0]`. Según la regla de OpenStreetMap, primero se escribe la mayor de las tensiones [2]. Esa es la que tomamos como tensión de la línea: en la tabla de la norma, Del crece con la tensión [7], así que el circuito de mayor tensión exige también más distancia en el aire.
 
 ## Montamos la cadena
 
@@ -312,7 +312,7 @@ Queda mostrar el resultado de forma que se pueda leer: con unidades y con la eti
 TypeError: can only concatenate str (not "float") to str
 ```
 
-Se podría convertir primero el número en texto con la función `str` (su nombre también coincide con el del tipo) y después concatenar. Pero cuando en una línea hay varios valores, esa escritura se vuelve ilegible enseguida. Para esto Python tiene la **f-string** [6]: delante de las comillas se pone la letra `f`, y dentro del texto, entre llaves, los nombres cuyos valores hay que sustituir:
+Se podría convertir primero el número en texto con la función `str` (su nombre también coincide con el del tipo) y después concatenar. Pero cuando en una línea hay varios valores, esa escritura se vuelve ilegible enseguida. Para esto Python tiene la **f-string** [6]: delante de las comillas se pone la letra `f`, y dentro del texto, entre llaves, los nombres cuyos valores hay que insertar:
 
 ```python
 print(f"voltage tag {voltage_tag} -> {voltage_kv} kV")
@@ -322,13 +322,13 @@ print(f"voltage tag {voltage_tag} -> {voltage_kv} kV")
 voltage tag 30000;12000 -> 30.0 kV
 ```
 
-La letra `f` significa formatted, «con formato». Python recorre el texto y sustituye cada hueco `{…}` por el valor de lo que hay entre las llaves, convertido en texto. Todo lo demás queda tal como está escrito. Según nuestra regla principal, una f-string también es una expresión que se reduce a un solo valor, un texto. `print` recibe ese texto y lo imprime.
+La letra `f` significa formatted, «con formato». Python recorre el texto y sustituye cada hueco `{…}` por el valor de lo que hay entre las llaves, convertido en texto. Todo lo demás queda tal como está escrito. Según nuestra regla principal, una f-string también se reduce a un solo valor, un texto. `print` recibe ese texto y lo imprime.
 
 ## Al archivo
 
 Añadimos lo nuevo a `linereach_core.py`, cada línea en su paso.
 
-**Tomamos los datos.** La etiqueta de la línea es texto entre comillas. Al lado, un comentario: de dónde sale y qué línea es. En la cabecera del archivo añadimos en qué unidades va la tensión en OSM y de quién son los datos: la licencia de OpenStreetMap exige citarlo.
+**Tomamos los datos.** La etiqueta de la línea es texto entre comillas. Al lado, un comentario: de dónde sale y qué línea es. En la cabecera del archivo añadimos en qué unidades va la tensión en OSM y de quién son los datos: la licencia de OpenStreetMap exige la atribución.
 
 ```python
 voltage_tag = "30000;12000"  # OSM way 1071447457, Lena: two circuits on one line
@@ -434,7 +434,7 @@ La etiqueta `30000;12000` parece rara hasta que se miran las etiquetas vecinas d
 | index (índice) | número entre corchetes después de la lista; se cuenta desde 0: «a cuántos pasos del principio» |
 | f-string (f-string) | texto con `f` delante de las comillas; en el lugar de `{name}` se pone el valor |
 | way (vía de OSM) | polilínea de OpenStreetMap con número y etiquetas |
-| tag (etiqueta) | par «clave = valor» de un objeto de OSM: `voltage = 30000;12000` |
+| tag (etiqueta) | par «clave = valor» de un elemento de OSM: `voltage = 30000;12000` |
 
 ## Si algo falla
 
@@ -484,7 +484,7 @@ SyntaxError: unterminated string literal (detected at line 1)
 SyntaxError: unterminated f-string literal (detected at line 1)
 ```
 
-**Comillas olvidadas alrededor de la etiqueta**: un error silencioso y, por eso, peligroso. La línea `voltage_tag = 30000;12000` no da ningún mensaje, porque en Python el punto y coma separa dos órdenes en una misma línea. Python ejecuta `voltage_tag = 30000`, después simplemente calcula `12000` y lo descarta. Con el nombre queda guardado el número 30 000, y la segunda tensión se pierde sin avisar. Si la etiqueta la tomamos de los datos y no la escribimos a mano, no hay peligro, pero al teclearla a mano las comillas son obligatorias.
+**Comillas olvidadas alrededor de la etiqueta**: un error silencioso y, por eso, peligroso. La línea `voltage_tag = 30000;12000` no da ningún mensaje, porque en Python el punto y coma separa dos órdenes en una misma línea. En un archivo, Python ejecuta `voltage_tag = 30000`, después simplemente calcula `12000` y lo descarta. Con el nombre queda guardado el número 30 000, y la segunda tensión se pierde sin avisar. Si la etiqueta la tomamos de los datos y no la escribimos a mano, no hay peligro, pero al teclearla a mano las comillas son obligatorias.
 
 **Separador equivocado.** `voltage_tag.split(",")` tampoco da error:
 
@@ -494,16 +494,16 @@ SyntaxError: unterminated f-string literal (detected at line 1)
 
 En la etiqueta no hay ninguna coma, así que no hay nada que cortar, y la lista tiene un solo trozo: la etiqueta entera. El error saldrá más tarde, en `int`. Si después de `split` la lista tiene un elemento y esperábamos dos, revisamos el separador.
 
-## Tus datos
+## Sus datos
 
-Buscamos en <https://www.openstreetmap.org> una línea de nuestro municipio: acercamos el mapa a una línea eléctrica, activamos la capa de datos (el icono de capas a la derecha, **Map Data**) y hacemos clic en la línea. El número de la way aparece en el título, a la izquierda, y la etiqueta `voltage`, en la tabla **Tags**. Escribimos esa etiqueta en `voltage_tag` de nuestro archivo y lo ejecutamos. Con una sola tensión, la lista tendrá un único trozo, y `[0]` lo tomará. Con dos, la primera será la mayor, si el mapeador respetó la regla. Si la línea no tiene etiqueta `voltage`, no hay nada que descomponer: esas líneas se quedarán sin tensión en la herramienta.
+Busque en <https://www.openstreetmap.org> una línea de su municipio: acerque el mapa a una línea eléctrica, active la capa de datos (el icono de capas a la derecha, **Map Data**) y haga clic en la línea. El número de la way aparece en el título, a la izquierda, y la etiqueta `voltage`, en la tabla **Tags**. Escriba esa etiqueta en `voltage_tag` de su archivo y ejecútelo. Con una sola tensión, la lista tendrá un único trozo, y `[0]` lo tomará. Con dos, la primera será la mayor, si el mapeador respetó la regla. Si la línea no tiene etiqueta `voltage`, no hay nada que descomponer: esas líneas se quedarán sin tensión en la herramienta.
 
 ## Tres preguntas para pensar
 
 1. ¿Por qué `int("30000")` funciona e `int("30000;12000")` da un error, si en los dos casos le pasamos texto?
 
 :::{dropdown} Respuesta
-`int` solo convierte en número entero un texto que, entero, parezca un número entero. En `"30000"` solo hay cifras. En `"30000;12000"` hay un punto y coma, que no es una cifra, e `int` no sabe qué hacer con él: si son dos números o uno con un error. Por eso primero cortamos el texto en trozos con `split` y a `int` le damos un solo trozo.
+`int` solo convierte en número entero un texto que en su totalidad parezca un número entero. En `"30000"` solo hay cifras. En `"30000;12000"` hay un punto y coma, que no es una cifra, e `int` no sabe qué hacer con él: si son dos números o uno con un error. Por eso primero cortamos el texto en trozos con `split` y a `int` le damos un solo trozo.
 :::
 
 2. Después de `voltage_tag.split(";")`, con el nombre `voltage_tag` sigue estando `'30000;12000'`. ¿Por qué, y qué significa esto para nuestro código?
@@ -520,35 +520,64 @@ El índice de una lista no significa «el que hace tal número», sino «a cuán
 
 ## Tres ejercicios
 
-1. La línea 190088587 de Lena tiene la etiqueta `voltage = 132000`. Obtener su tensión en kilovoltios con el mismo código e imprimir la línea `voltage tag 132000 -> 132.0 kV`.
+1. La línea 190088587 de Lena tiene la etiqueta `voltage = 132000`. Obtenga su tensión en kilovoltios con el mismo código e imprima la línea `voltage tag 132000 -> 132.0 kV`.
 
 :::{dropdown} Respuesta
-Solo cambian los datos; el cálculo sigue igual:
+Solo cambian los datos; el cálculo sigue igual. En la consola, línea a línea:
 
 ```python
 voltage_tag = "132000"  # OSM way 190088587, Lena
+```
+
+```python
 voltage_parts = voltage_tag.split(";")
+```
+
+```python
 voltage_kv = int(voltage_parts[0]) / 1000
+```
+
+```python
 print(voltage_parts)
-print(f"voltage tag {voltage_tag} -> {voltage_kv} kV")
 ```
 
 ```
 ['132000']
+```
+
+```python
+print(f"voltage tag {voltage_tag} -> {voltage_kv} kV")
+```
+
+```
 voltage tag 132000 -> 132.0 kV
 ```
 
 En la etiqueta no hay punto y coma, así que `split` devuelve una lista de un solo trozo: el texto entero. `[0]` lo toma. La misma cadena funciona con una tensión y con dos, y esa es su principal virtud.
 :::
 
-2. Para la línea de 30 kV de esta lección, calcular el margen desde el conductor extremo según la norma. Según la tabla 1 de la norma, en una red de 30 kV la tensión más elevada es Us = 36 kV, y según la tabla 15, para 36 kV, Del = 0,35 m [7].
+2. Para la línea de 30 kV de esta lección, calcule el margen desde el conductor extremo según la norma. Según la tabla 1 de la norma, en una red de 30 kV la tensión más elevada es Us = 36 kV, y según la tabla 15, para 36 kV, Del = 0,35 m [7].
 
 :::{dropdown} Respuesta
+En la consola, línea a línea:
+
 ```python
 d_add = 3.3
+```
+
+```python
 strip_min = 5.0
+```
+
+```python
 d_el_30kv = 0.35  # 30 kV line: Us = 36 kV
+```
+
+```python
 strip_30kv = max(d_add + d_el_30kv, strip_min)
+```
+
+```python
 print(strip_30kv)
 ```
 
@@ -559,7 +588,7 @@ print(strip_30kv)
 3,3 + 0,35 = 3,65, que es menos de cinco, y `max` devuelve el argumento mayor, `5.0`. El mínimo está escrito con punto para que la respuesta sea decimal, como todas las distancias.
 :::
 
-3. Sin ejecutar el código, decir qué tipo devuelve cada una de estas tres líneas y después comprobarlo en la consola: `type("400000")`, `type(400000)`, `type(400000 / 1000)`.
+3. Sin ejecutar el código, diga qué tipo devuelve cada una de estas tres líneas y después compruébelo en la consola: `type("400000")`, `type(400000)`, `type(400000 / 1000)`.
 
 :::{dropdown} Respuesta
 ```python
@@ -597,4 +626,4 @@ Entre comillas, texto: `str`. Cifras sin punto, número entero: `int`. La divisi
 4. Python Software Foundation, «The Python Tutorial», 3.1.3 Lists. <https://docs.python.org/3/tutorial/introduction.html#lists>
 5. Python Software Foundation, «Built-in Functions» (`int`, `str`) y «Built-in Types», `str.split`. <https://docs.python.org/3/library/functions.html> ; <https://docs.python.org/3/library/stdtypes.html#str.split>
 6. Python Software Foundation, «The Python Tutorial», 7.1.1 Formatted String Literals. <https://docs.python.org/3/tutorial/inputoutput.html#formatted-string-literals>
-7. Real Decreto 223/2008, ITC-LAT 07: apdo. 1.2, tabla 1; apdo. 5.2, tabla 15 (para el ejercicio 2). <https://www.boe.es/eli/es/rd/2008/02/15/223/con> ; cotejado con el texto de la norma en la «Guía Técnica de Aplicación ITC-LAT 07», ed. 2, 2019, págs. 2–3 y 49.
+7. Real Decreto 223/2008, ITC-LAT 07: apdo. 1.2, tabla 1; apdo. 5.2, tabla 15 (Del crece con la tensión; cifras para el ejercicio 2). <https://www.boe.es/eli/es/rd/2008/02/15/223/con> ; cotejado con el texto de la norma en la «Guía Técnica de Aplicación ITC-LAT 07», ed. 2, 2019, págs. 2–3 y 49.

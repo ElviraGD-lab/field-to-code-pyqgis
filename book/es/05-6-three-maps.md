@@ -6,7 +6,7 @@ title: "Tres mapas, seis direcciones"
 
 En el archivo de líneas hay tres mapas del mismo terreno, Lena y la zona de 1 km a su alrededor: la BTN (57 líneas, 221,8 km), OpenStreetMap (132 líneas, 231,0 km) y el mapa regional de IDEAS 1:5000 (381 líneas, 252,5 km). Dos de ellos, la BTN y OpenStreetMap, ya los hemos comparado. Cada línea de un mapa la marcamos con puntos cada 5 metros, para cada punto buscamos con el índice espacial la distancia a la línea más cercana del otro mapa, y contamos la proporción de puntos a menos de 5 y de 10 metros. Salió así: en el 83,0 % de la longitud de las líneas de la BTN hay una línea de OpenStreetMap a no más de 5 metros, y en el 86,9 %, a no más de 10; en sentido contrario, el 80,2 % y el 84,4 %.
 
-El mapa de IDEAS todavía no lo hemos comparado con nada. Hoy comparamos los tres mapas entre sí, cada uno con cada uno, y escribimos esa comparación en un script, para que la herramienta pueda repetirla para cualquier municipio.
+El mapa de IDEAS todavía no lo hemos comparado con nada. Hoy comparamos los tres mapas entre sí, cada uno con los otros dos, y escribimos esa comparación en un script, para que la herramienta pueda repetirla para cualquier municipio.
 
 Los archivos y las capas de la lección:
 
@@ -15,11 +15,11 @@ Los archivos y las capas de la lección:
 | `linereach_lena.qgz` | **proyecto de QGIS** | el archivo del proyecto en la carpeta de trabajo `linereach_lena` |
 | `output/lines.gpkg` | **archivo de líneas** | archivo de resultados: las líneas de la zona, una capa por fuente |
 | capas `lines_btn`, `lines_osm`, `lines_ideas` | **capa de líneas BTN**, **capa de líneas OSM**, **capa de líneas IDEAS** | las líneas de los tres mapas en la zona de 1 km |
-| `scripts/05_06_compare_lines.py` | **script de comparación de mapas** | script nuevo: compara los tres mapas, cada uno con cada uno |
+| `scripts/05_06_compare_lines.py` | **script de comparación de mapas** | script nuevo: compara los tres mapas, cada uno con los otros dos |
 
 ## Preparación: tres capas
 
-Abrimos el proyecto `linereach_lena.qgz` y la consola de Python (**Plugins → Python Console**) (las respuestas de esta lección son las nuestras [5]):
+Abrimos el proyecto `linereach_lena.qgz` y la consola de Python (**Plugins → Python Console**) (las respuestas de esta lección son las nuestras [4]):
 
 ```python
 [layer.name() for layer in QgsProject.instance().mapLayers().values()]
@@ -71,7 +71,7 @@ Las tres están en EPSG:25830, en metros. IDEAS tiene el triple de líneas que O
 
 ## Qué queremos saber
 
-Hasta qué punto coinciden los tres mapas entre sí, cada uno con cada uno.
+Hasta qué punto coinciden los tres mapas entre sí, cada uno con los otros dos.
 
 ¿Por qué no basta una sola cifra por pareja de mapas? Porque la pregunta «hay cerca una línea del otro mapa» no es simétrica. Tomemos dos mapas, A y B. Si A tiene una línea que B no tiene, en la dirección «de A a B» sus puntos se quedarán sin pareja, y en la dirección «de B a A» sencillamente no aparecerá: B no tiene puntos donde no tiene líneas. Por eso cada pareja la calculamos en los dos sentidos.
 
@@ -164,7 +164,7 @@ for name in layers:
     points[name] = processing.run("native:pointsalonglines", {"INPUT": layers[name], "DISTANCE": 5, "OUTPUT": "memory:"})["OUTPUT"]
 ```
 
-Después de la última línea pulsamos Enter en una línea vacía. El bucle llama tres veces a la herramienta, para `"BTN"`, `"OSM"` e `"IDEAS"`, y cada vez guarda la capa de puntos en el diccionario `points` con el mismo nombre.
+Después de la última línea pulsamos **Enter** otra vez, en una línea vacía. El bucle llama tres veces a la herramienta, para `"BTN"`, `"OSM"` e `"IDEAS"`, y cada vez guarda la capa de puntos en el diccionario `points` con el mismo nombre.
 
 Cuántos puntos tiene cada mapa:
 
@@ -341,9 +341,9 @@ IDEAS -> BTN   within 5 m 68.1%   within 10 m 72.6%
 IDEAS -> OSM   within 5 m 64.8%   within 10 m 70.9%
 ```
 
-Dos escrituras nuevas dentro de la f-string:
+Dos notaciones nuevas dentro de la f-string:
 
-| Escritura | Qué hace |
+| Notación | Qué hace |
 |---|---|
 | `{key:14}` | el texto ocupa 14 caracteres, y lo que falta se rellena con espacios; así las columnas quedan alineadas |
 | `{...:.1%}` | el número se imprime como porcentaje con una cifra decimal: 0,8688 → `86.9%` |
@@ -381,9 +381,11 @@ Qué se ve:
 
 - **Los que mejor coinciden son la BTN y OpenStreetMap**: el 84–87 % a 10 metros o menos, en los dos sentidos.
 - **IDEAS coincide peor con los demás, y de forma asimétrica.** De la BTN a IDEAS, el 82,0 %, y de IDEAS a la BTN, solo el 72,6 %. Así que IDEAS tiene muchas líneas que no están en la BTN: 69,5 km. Y líneas de la BTN que no están en IDEAS hay menos: 40,0 km.
-- **Por qué es así no se puede decir con estas cifras.** La tabla solo dice dónde no coinciden los mapas, no quién tiene razón. El mapa de IDEAS está dibujado con el vuelo de 2003, y los otros dos son ediciones de 2026: una línea construida después de 2003 solo está en los mapas nuevos, y una desmontada desde entonces puede seguir solo en IDEAS. Además, en los supuestos de la herramienta anotamos que IDEAS no conoce la tensión y puede incluir líneas de pueblo sobre postes [4]. Cuál de las causas actúa se comprueba en la ortofoto, con una muestra de los sitios donde los mapas no coinciden.
+- **Por qué es así no se puede decir con estas cifras.** La tabla solo dice dónde no coinciden los mapas, no quién tiene razón. El mapa de IDEAS está dibujado con el vuelo de 2003, y los otros dos son ediciones de 2026: una línea construida después de 2003 solo está en los mapas nuevos, y una desmontada desde entonces puede seguir solo en IDEAS. Además, los mapas recogen partes distintas de la red: IDEAS no conoce la tensión y puede incluir líneas de pueblo sobre postes; así está anotado en los supuestos de la herramienta, en el repositorio de LineReach [3]. Cuál de las causas actúa se comprueba en la ortofoto, con una muestra de los sitios donde los mapas no coinciden.
 
-Son cifras exploratorias de Lena: según el plan del LineReach study, no cuentan como prueba [3].
+Y una salvedad sobre la propia tabla: el borde de la zona. Los tres mapas están recortados por la misma zona de 1 km. Una línea que va justo por el borde puede quedar dentro de la zona en un mapa y unos metros fuera en otro. Entonces sus puntos se quedan sin pareja aunque la línea esté en los dos mapas, y por eso las proporciones de la tabla pueden estar subestimadas. Cuánto, no lo hemos estimado para Lena; cómo estimarlo se explica más abajo, en el apartado sobre los datos propios.
+
+Son cifras exploratorias de Lena: según el plan del LineReach study, no cuentan como prueba [1].
 
 **En pocas palabras:** dos bucles anidados dan seis direcciones; la misma función calcula las distancias de cada una; la coincidencia no es simétrica, así que cada pareja se calcula en los dos sentidos.
 
@@ -405,7 +407,7 @@ Las 44 396 distancias coinciden.
 
 | Herramienta | Qué hace | Campos |
 |---|---|---|
-| `native:buffer` | una franja de la anchura indicada alrededor de las líneas | `DISTANCE`: 10 m; `SEGMENTS`: 30, cuántos segmentos por cuarto de círculo en los redondeos; `DISSOLVE`: `True`, fundirlo todo en una sola franja |
+| `native:buffer` | una franja de la anchura indicada alrededor de las líneas | `DISTANCE`: 10 m; `SEGMENTS`: 30, cuántos segmentos por cuarto de circunferencia en los redondeos; `DISSOLVE`: `True`, fundirlo todo en una sola franja |
 | `native:clip` | deja de las líneas solo las partes dentro de la franja | `INPUT`: qué cortamos; `OVERLAY`: con qué cortamos |
 
 ```python
@@ -518,7 +520,7 @@ print("share of the length of the first map that has a line of the second map ne
 for key in results:
     shares = [share_within(results[key], limit) for limit in tolerances_m]
     far_km = len([d for d in results[key] if d > max(tolerances_m)]) * step_m / 1000
-    print(f"  {key:14} within 5 m {shares[0]:.1%}   within 10 m {shares[1]:.1%}   beyond 10 m {far_km:.1f} km")
+    print(f"  {key:14} within {tolerances_m[0]} m {shares[0]:.1%}   within {tolerances_m[1]} m {shares[1]:.1%}   beyond {max(tolerances_m)} m {far_km:.1f} km")
 ```
 
 Lo nuevo respecto a la consola, línea a línea:
@@ -535,6 +537,7 @@ Lo nuevo respecto a la consola, línea a línea:
 | `if len(results[key]) != points[name].featureCount():` | no hay tantas distancias como puntos: algo ha ido mal, nos detenemos |
 | `shares = [share_within(results[key], limit) for limit in tolerances_m]` | las proporciones para cada tolerancia de la lista: `[proporción a 5 m, proporción a 10 m]` |
 | `max(tolerances_m)` | la mayor tolerancia, 10 m: más allá de ella, «sin pareja» |
+| `within {tolerances_m[0]} m`, `beyond {max(tolerances_m)} m` en la línea de impresión | los rótulos salen de la misma lista de tolerancias que las proporciones: si cambiamos la tolerancia arriba, cambia también el rótulo |
 
 ## Lo ejecutamos
 
@@ -557,7 +560,7 @@ Las mismas cifras que en la consola. El script no guarda nada en un archivo: res
 
 ## Dato curioso
 
-Los tres mapas de Lena están dibujados en momentos distintos. IDEAS 1:5000, con el vuelo de 2003 [6]; la BTN, con la edición de junio de 2026; OpenStreetMap, con datos hasta el 13 de diciembre de 2026. Entre el vuelo de IDEAS y las ediciones de los otros dos mapas hay 23 años: en ese tiempo una línea se puede construir, trasladar, soterrar o desmontar del todo. Por eso, que los mapas no coincidan no siempre es un error de uno de ellos. A veces son simplemente fechas distintas, y los dos mapas tienen razón, cada uno en su fecha.
+Los tres mapas de Lena están dibujados en momentos distintos. IDEAS 1:5000, con el vuelo de 2003 [5]; la BTN, con la edición de junio de 2026; OpenStreetMap, con datos hasta el 13 de diciembre de 2026. Entre el vuelo de IDEAS y las ediciones de los otros dos mapas hay 23 años: en ese tiempo una línea se puede construir, trasladar, soterrar o desmontar del todo. Por eso, que los mapas no coincidan no siempre es un error de uno de ellos. A veces son simplemente fechas distintas, y los dos mapas tienen razón, cada uno en su fecha.
 
 ## Secretos del programador
 
@@ -567,7 +570,7 @@ Los tres mapas de Lena están dibujados en momentos distintos. IDEAS 1:5000, con
 
 **Después de generalizar, primero la respuesta antigua.** La función general tiene que repetir primero lo que ya se calculó con otro código: 83,0 % y 86,9 %. Solo después se puede confiar en sus cifras nuevas.
 
-**Los ajustes, arriba del script.** El paso, las tolerancias, el sistema de referencia de coordenadas y los nombres de las capas están al principio. Para probar una tolerancia de 25 metros no hay que buscarla en el código.
+**Los ajustes, arriba del script.** El paso, las tolerancias, el sistema de referencia de coordenadas y los nombres de las capas están al principio. Para probar una tolerancia de 25 metros no hay que buscarla en el código: cambiamos el número en la lista `tolerances_m`, y los rótulos de las líneas de impresión cambian con él.
 
 ## Términos nuevos
 
@@ -601,13 +604,13 @@ len(wrong)
 
 **El script se detiene: `ValueError: the project has no layer lines_ideas: run the script that makes it first`.** En el proyecto falta una de las tres capas. Ejecutamos el script que la hace (para IDEAS hace falta internet), guardamos el proyecto y volvemos a ejecutar el script de comparación de mapas.
 
-**Después de `def` o de `for`, la consola muestra `...` y no pasa nada.** La consola espera el final del bloque. Pulsamos Enter en una línea vacía.
+**Después de `def` o de `for`, la consola muestra `...` y no pasa nada.** La consola espera el final del bloque. Pulsamos **Enter** en una línea vacía.
 
-## Tus datos
+## Sus datos
 
 El script de comparación de mapas no sabe que se trata de Lena: toma las tres capas de líneas del proyecto. Si sus tres capas se han hecho para su municipio con los mismos scripts, el script de comparación funciona sin cambios.
 
-Con sus datos, conviene comprobar **el borde de la zona**. Los tres mapas están recortados por la misma zona de 1 km. Una línea que va justo por el borde de la zona puede quedar dentro en un mapa y unos metros fuera en otro, y sus puntos se quedarán sin pareja aunque la línea esté en los dos mapas. Para ver cuánto se pierde así, recorte el segundo mapa con una zona 10 metros más ancha (un buffer de 10 m alrededor de la zona) y compare las proporciones. Si casi no han cambiado, el borde de la zona no influye en su resultado.
+Con sus datos, compruebe **el borde de la zona**. Los tres mapas están recortados por la misma zona de 1 km. Una línea que va justo por el borde de la zona puede quedar dentro en un mapa y unos metros fuera en otro, y sus puntos se quedarán sin pareja aunque la línea esté en los dos mapas. Para ver cuánto se pierde así, recorte el segundo mapa con una zona 10 metros más ancha (un buffer de 10 m alrededor de la zona) y compare las proporciones. Si casi no han cambiado, el borde de la zona no influye en su resultado.
 
 ## Tres preguntas para pensar
 
@@ -631,7 +634,7 @@ No. Es la proporción de longitud en la que dos mapas dibujan la línea en el mi
 
 ## Tres ejercicios
 
-1. Imprimir, para las seis direcciones, la proporción a 25 metros o menos.
+1. Imprima, para las seis direcciones, la proporción a 25 metros o menos.
 
 :::{dropdown} Respuesta
 ```python
@@ -651,7 +654,7 @@ IDEAS -> OSM   within 25 m 76.6%
 Entre 10 y 25 metros, la proporción sube otros 2,2–6,6 puntos porcentuales: parte de las líneas está dibujada en los dos mapas con un desplazamiento de más de 10 metros.
 :::
 
-2. Calcular la mediana de las distancias (el valor del medio cuando se ordenan de menor a mayor) para las direcciones BTN → IDEAS, OSM → IDEAS y BTN → OSM. Pista: `sorted` y el número del medio, `len(lista) // 2`; el signo `//` hace la división entera.
+2. Calcule la mediana de las distancias (el valor del medio cuando se ordenan de menor a mayor) para las direcciones BTN → IDEAS, OSM → IDEAS y BTN → OSM. Pista: `sorted` y el número del medio, `len(lista) // 2`; el signo `//` hace la división entera.
 
 :::{dropdown} Respuesta
 ```python
@@ -665,7 +668,7 @@ sorted(results["BTN -> IDEAS"])[len(results["BTN -> IDEAS"]) // 2], sorted(resul
 1,4, 2,0 y 1,2 metros. En la mitad de los puntos, la línea del otro mapa está a menos de dos metros: donde los mapas coinciden, coinciden muy bien.
 :::
 
-3. Contar con un diccionario cuántas líneas de IDEAS hay de cada valor del campo `TIPO`.
+3. Cuente con un diccionario cuántas líneas de IDEAS hay de cada valor del campo `TIPO`.
 
 :::{dropdown} Respuesta
 ```python
@@ -691,9 +694,8 @@ Un solo valor para las 381 líneas: IDEAS no tiene clase de tensión, así que n
 
 ## Notas y fuentes
 
-1. LineReach study, registro en OSF: plan de análisis, apartado 8.3 (puntos cada 5 m, tolerancias de 5 y 10 m, en los dos sentidos). <https://doi.org/10.17605/OSF.IO/2CF6X>
+1. LineReach study, registro en OSF (lleva fecha de 7 de diciembre de 2026), plan de análisis, apartado 8.3 (puntos cada 5 m, tolerancias de 5 y 10 m, en los dos sentidos); apartado 10: Lena, municipio exploratorio; Cabrales, municipio de comprobación. <https://doi.org/10.17605/OSF.IO/2CF6X>
 2. QGIS User Guide 4.4, Processing algorithms: Points along geometry (Vector geometry), Buffer (Vector geometry), Clip (Vector overlay). <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectorgeometry.html> ; <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectoroverlay.html> (consultado el 17.12.2026).
-3. LineReach study, registro en OSF, plan de análisis, apartado 10: Lena, municipio exploratorio; Cabrales, municipio de comprobación. <https://doi.org/10.17605/OSF.IO/2CF6X>
-4. LineReach, supuestos de la herramienta, A4 «Not every mapped line is overhead». <https://github.com/ElviraGD-lab/linereach/blob/main/docs/ASSUMPTIONS.md>
-5. Las respuestas del código las obtuvimos el 17.12.2026 en QGIS 4.4.0 (macOS) con las capas del archivo de líneas: la BTN de la edición del 26.06.2026, la descarga de OpenStreetMap con datos hasta el 13.12.2026 y las líneas de IDEAS 1:5000 (vuelo de 2003), leídas del servicio el 14.12.2026.
-6. IDEAS, servicio «Servicios e Instalaciones», capa 6 «Líneas eléctricas»: descripción, año del vuelo 2003. <https://sig.asturias.es/servicios/rest/services/ServiciosInstalaciones/MapServer/6> (consultado el 14.12.2026).
+3. LineReach, supuestos de la herramienta en el repositorio de LineReach, A4 «Not every mapped line is overhead». <https://github.com/ElviraGD-lab/linereach/blob/main/docs/ASSUMPTIONS.md>
+4. Las respuestas del código las obtuvimos el 17.12.2026 en QGIS 4.4.0 (macOS) con las capas del archivo de líneas: la BTN de la edición del 26.06.2026, el extracto de OpenStreetMap con datos hasta el 13.12.2026 y las líneas de IDEAS 1:5000 (vuelo de 2003), leídas del servicio el 14.12.2026.
+5. IDEAS, servicio «Servicios e Instalaciones», capa 6 «Líneas eléctricas»: descripción, año del vuelo 2003. <https://sig.asturias.es/servicios/rest/services/ServiciosInstalaciones/MapServer/6> (consultado el 14.12.2026).

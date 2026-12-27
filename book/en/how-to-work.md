@@ -10,7 +10,7 @@ You can simply read the book, but it gives the most if you walk alongside us and
 
 ## What you can learn here
 
-First of all, the foundation of the Python language: numbers and text, lists and dictionaries, conditions and loops, functions, errors, files, modules and classes. You need no programming experience for this; everything starts from the first line. The other books of the series that contain code rest on this foundation too, so here we go through it without hurry and in detail.
+First of all, the foundation of the Python language: numbers and text, lists and dictionaries, conditions and loops, functions, errors, files, modules and classes. You need no programming experience for this; everything starts from the first line. Everything else in the book rests on this foundation, so here we go through it without hurry and in detail.
 
 Then, how QGIS is built on the inside. Everything you are used to doing with the mouse – opening a layer, looking at the table, building a buffer, styling a map – can be done with a command. What matters most here is not memorising commands but understanding what parts the program is made of, how to find the command you need and how to read its description. Then anything you forget can always be found again.
 
@@ -84,7 +84,7 @@ The code of the lessons is released under the Apache 2.0 licence: you can use it
 
 The book is written as the work goes on, so there will be errors in it, and we very much want to know about them.
 
-You can report an error in the book's repository by opening an issue. It helps us if you write four things: on which page and in which language; what exactly is wrong – a phrase, a number or a line of code; what it should be, if you know; and, if code does not run, the code itself, the full text of the error from the Python Console, your operating system and your QGIS version (**Help → About**).
+You can report an error in the book's repository by opening an issue. It helps us if you write four things: on which page and in which language; what exactly is wrong – a phrase, a number or a line of code; what it should be, if you know; and, if code does not run, the code itself, the full text of the error from the Python Console, your operating system and your QGIS version. The version is shown in the **About** window: **Help → About** on Windows and Linux, **QGIS → About QGIS** on macOS. The most exact way to name it is the answer of `Qgis.version()` in the Python Console.
 
 We accept corrections through an issue, not through a pull request. The reason is simple: the pages in the three languages must stay the same. The Russian text is the original, and every correction is made in all three languages at once; if only one page is corrected, they drift apart.
 
@@ -95,7 +95,8 @@ You can write questions and ideas there too.
 1. The book's repository and the reference files of the lessons: <https://github.com/ElviraGD-lab/field-to-code-pyqgis>
 2. Report an error: <https://github.com/ElviraGD-lab/field-to-code-pyqgis/issues/new>
 3. The LineReach tool repository: <https://github.com/ElviraGD-lab/linereach>
-4. QGIS, download page: <https://qgis.org/download/>
-5. Apache 2.0 licence: <https://www.apache.org/licenses/LICENSE-2.0>
-6. CC BY 4.0 licence: <https://creativecommons.org/licenses/by/4.0/>
+4. QGIS, download page: <https://qgis.org/download/> (accessed 27.12.2026).
+5. Apache 2.0 licence: <https://www.apache.org/licenses/LICENSE-2.0> (accessed 27.12.2026).
+6. CC BY 4.0 licence: <https://creativecommons.org/licenses/by/4.0/> (accessed 27.12.2026).
 7. GPL licence, version 2 or later (GPL-2.0-or-later), the text on the SPDX page: <https://spdx.org/licenses/GPL-2.0-or-later.html> (accessed 15.12.2026).
+8. QGIS User Guide, "QGIS GUI", the sections on the **Help** menu and on the **QGIS** menu of macOS: the **About** item. <https://docs.qgis.org/4.4/en/docs/user_manual/introduction/qgis_gui.html> (accessed 27.12.2026).

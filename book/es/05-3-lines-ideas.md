@@ -4,7 +4,7 @@ title: "El tercer mapa: las líneas de IDEAS"
 
 ## Dónde lo dejamos
 
-En el archivo de líneas hay dos capas: las líneas de la BTN (57 objetos, 221,8 km) y las líneas de OpenStreetMap (132 objetos, 231,0 km). Los dos mapas son actuales. Hay además un tercero, regional: el mapa topográfico de Asturias a escala 1:5000. Es más antiguo, pero más detallado. La herramienta calcula con dos mapas, y el tercero lo necesita LineReach study: en su plan se comparan tres. Allí mismo está la condición: el tercer mapa se toma solo si su licencia lo permite.
+En el archivo de líneas hay dos capas: las líneas de la BTN (57 objetos, 221,8 km) y las líneas de OpenStreetMap (132 objetos, 231,0 km). Los dos mapas son actuales. Hay además un tercero, regional: el mapa topográfico de Asturias a escala 1:5000. Es más antiguo, pero más detallado. La herramienta calcula con dos mapas, y el tercero lo necesita LineReach study: en su plan se comparan tres. Allí mismo está la condición: el tercer mapa se toma solo si su licencia lo permite [7].
 
 Los archivos y las capas de la lección. Dos nombres son nuevos, y así los llamaremos hasta el final del libro:
 
@@ -18,7 +18,7 @@ Los archivos y las capas de la lección. Dos nombres son nuevos, y así los llam
 
 ## Preparación: el proyecto e internet
 
-Abrimos el proyecto `linereach_lena.qgz` y la consola de Python (**Plugins → Python Console**) (las respuestas de esta lección son las nuestras [6]):
+Abrimos el proyecto `linereach_lena.qgz` y la consola de Python (**Plugins → Python Console**). Las respuestas de esta lección son las nuestras [6]. Preguntamos qué capas hay en el proyecto:
 
 ```python
 [layer.name() for layer in QgsProject.instance().mapLayers().values()]
@@ -57,25 +57,31 @@ La comprobación de la lección:
 
 ### Primero, la licencia
 
-En el registro de datos esta fuente todavía no está: la anotaremos hoy, cuando confirmemos la licencia de la propia capa. La confirmación la buscamos en el dueño, en la descripción del servicio.
+En el registro de datos esta fuente todavía no está: la anotaremos hoy, cuando confirmemos la licencia de la propia capa. La confirmación la buscamos en la fuente: en la descripción del servicio.
 
 Abrimos en el navegador la página de la capa: <https://sig.asturias.es/servicios/rest/services/ServiciosInstalaciones/MapServer/6> [1]. En ella hay tres líneas que nos hacen falta:
 
 | Línea de la página | Qué pone | Qué significa para nosotros |
 |---|---|---|
 | **Description** | líneas eléctricas del Mapa Topográfico de Asturias 1:5.000, Fecha vuelo 2003 | el mapa se hizo con un vuelo de 2003 |
-| **Copyright Text** | Servicio de Cartografía del Principado de Asturias | el dueño de los datos |
+| **Copyright Text** | Servicio de Cartografía del Principado de Asturias | el titular de los datos |
 | **MaxRecordCount** | 1000 | esta cifra la recordamos: nos hará falta |
 
-La licencia la da el servicio en su descripción general: en ella figura «CC BY 4.0 Principado de Asturias» [2]. Es la misma licencia que la de los límites municipales: se puede usar, y la atribución es obligatoria. Las condiciones de IDEAS piden citar la fuente con las palabras «Origen de los datos: Administración del Principado de Asturias», con un enlace a su sitio web, e indicar la fecha de la última actualización de los datos [3]. La licencia, el nombre de la capa y el año del vuelo los añadimos nosotros. Para nuestra capa:
+La licencia la da el servicio en su descripción general, el catálogo del servicio: es su respuesta a la petición `GetCapabilities`. Lo abrimos en el navegador:
+
+```
+https://sig.asturias.es/servicios/services/ServiciosInstalaciones/MapServer/WFSServer?service=WFS&request=GetCapabilities&version=2.0.0
+```
+
+La respuesta es larga. Buscamos en ella, con la búsqueda en la página (**Cmd+F** en macOS, **Ctrl+F** en Windows y Linux), la palabra `AccessConstraints`: así se llama en el catálogo la línea con las condiciones de acceso a los datos. En ella figura «CC BY 4.0 Principado de Asturias» [2]. Si el navegador muestra la respuesta como texto seguido, sin palabras entre los signos `<` y `>`, buscamos las propias palabras «CC BY 4.0». Es la misma licencia que la de los límites municipales: se puede usar, y la atribución es obligatoria. Las condiciones de IDEAS piden citar la fuente con las palabras «Origen de los datos: Administración del Principado de Asturias», con un enlace a su sitio web, e indicar la fecha de la última actualización de los datos [3]. La licencia, el nombre de la capa y el año del vuelo los añadimos nosotros. Para nuestra capa:
 
 ```
 Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Líneas eléctricas, Mapa Topográfico de Asturias 1:5.000, vuelo 2003)
 ```
 
-El servicio no da una fecha de última actualización para esta capa: en su descripción solo está el año del vuelo, 2003 [1]. Ese es el que escribimos. La condición se cumple: tomamos la capa. Las cifras de esta lección se obtuvieron del servicio el 14.12.2026. El servicio está vivo: si actualizan sus datos, sus cifras pueden ser otras, y no será un error del código.
+El servicio no da una fecha de última actualización para esta capa: en su descripción solo está el año del vuelo, 2003 [1]. Ese es el que escribimos. La condición se cumple: tomamos la capa. Las cifras de esta lección se obtuvieron del servicio el 14.12.2026. El servicio está vivo: si actualizan sus datos, las cifras que obtengamos pueden ser otras, y no será un error del código.
 
-Las atribuciones de los mapas y las tablas de esta lección remiten al titular de los datos: Administración del Principado de Asturias, <https://www.asturias.es/>; OpenStreetMap, <https://www.openstreetmap.org/copyright>.
+Las atribuciones de los mapas y las tablas de esta lección remiten a los titulares de los datos: Instituto Geográfico Nacional, <https://www.ign.es/>; Administración del Principado de Asturias, <https://www.asturias.es/>; OpenStreetMap, <https://www.openstreetmap.org/copyright>.
 
 ## La idea de la lección: pedirlo todo o pedir lo nuestro
 
@@ -142,7 +148,7 @@ first.attributes()
 [1, 90310, 'Línea eléctrica', 39.31554403]
 ```
 
-Hay cuatro campos: el número, un código, el tipo en palabras y la longitud. No hay tensión. Este mapa sabe dónde está una línea, pero no qué línea es.
+Hay cuatro campos: el número, un código, el tipo en palabras y la longitud. No hay tensión. Este mapa sabe dónde está una línea, pero no cómo es.
 
 ## Pieza 2. El primer intento
 
@@ -190,9 +196,9 @@ len(received), ideas.featureCount()
 (1000, 11138)
 ```
 
-Han llegado exactamente mil de once mil. Es la misma cifra de la página de la capa, `MaxRecordCount`: el servicio no entrega más de 1000 objetos por petición. Los demás no los ha entregado. En su respuesta el servicio escribe las dos cifras: cuántos objetos cumplen la petición (11 138) y cuántos ha entregado (1000); de ahí sabe la capa sus 11 138. Pero QGIS no nos ha mostrado esa diferencia: ni un error ni un aviso.
+Han llegado exactamente mil de once mil. Es la misma cifra de la página de la capa, `MaxRecordCount`: el servicio no entrega más de 1000 objetos por petición. Los demás no los ha entregado. En su respuesta el servicio escribe las dos cifras: cuántos objetos cumplen la petición, `numberMatched` (11 138), y cuántos ha entregado, `numberReturned` (1000) [8]; de ahí sabe la capa sus 11 138. Pero QGIS no nos ha mostrado esa diferencia: ni un error ni un aviso.
 
-Por tanto, el primer intento no recortó por la zona el mapa, sino sus mil primeras líneas por número. Los 200,4 km son la longitud de las líneas de la zona que tuvieron la suerte de caer entre las mil primeras.
+Por tanto, el primer intento no recortó por la zona el mapa entero, sino solo sus mil primeras líneas, por orden de número. Los 200,4 km son la longitud de las líneas de la zona que tuvieron la suerte de caer entre las mil primeras.
 
 **En pocas palabras:** el número de objetos de una capa y el número de objetos que han llegado son números distintos. Los cotejamos siempre que los datos vienen de un servicio.
 
@@ -222,7 +228,7 @@ zone.extent().toString(0)
 '257859,4759479 : 282170,4788313'
 ```
 
-Dos esquinas del rectángulo, en metros. Ahora, la petición. `QgsFeatureRequest` ya lo usamos con una expresión; también tiene la selección por rectángulo, `setFilterRect` [5]:
+Dos esquinas del rectángulo, en metros: la inferior izquierda y la superior derecha. El método `toString(0)` muestra el rectángulo como texto; el 0 significa «sin decimales». Ahora, la petición. `QgsFeatureRequest` ya lo usamos con una expresión; también tiene la selección por rectángulo, `setFilterRect` [5]:
 
 ```python
 in_rectangle = list(ideas.getFeatures(QgsFeatureRequest().setFilterRect(zone.extent())))
@@ -267,7 +273,7 @@ sum(feature.geometry().length() for feature in lines_ideas.getFeatures()) / 1000
 
 El primer intento perdió 52,1 km, la quinta parte de la longitud, y no dio ninguna señal.
 
-Comprobamos el recorte con una cuenta. El rectángulo es más ancho que la zona, así que no todas las 609 líneas tocan la zona. El método de la geometría `intersects` responde si dos geometrías tienen puntos en común:
+Comprobamos el recorte con una cuenta. El rectángulo es más ancho que la zona, así que no todas las 609 líneas tienen puntos en común con ella. El método de la geometría `intersects` responde si dos geometrías tienen puntos en común:
 
 ```python
 zone_geometry = next(zone.getFeatures()).geometry()
@@ -281,7 +287,7 @@ len([feature for feature in in_rectangle if feature.geometry().intersects(zone_g
 381
 ```
 
-De las 609 líneas del rectángulo, 381 tocan la zona. Los mismos objetos que ha dado el recorte.
+De las 609 líneas del rectángulo, 381 tienen puntos en común con la zona. El mismo número de objetos que ha dado el recorte.
 
 ## Pieza 5. Qué ha salido
 
@@ -331,9 +337,9 @@ El mapa más antiguo es el que tiene más líneas. Por qué, no se puede decir s
 
 Lo reunimos todo en el script de líneas IDEAS. Qué tiene de nuevo respecto a la consola:
 
-- **El límite del servicio, escrito como configuración**: `service_limit = 1000`, con un comentario de dónde sale.
+- **El límite del servicio, escrito como configuración**: `service_limit = 1000`, con un comentario que dice qué es esa cifra. La tomamos de la página de la capa, de la línea **MaxRecordCount**.
 - **El propio script comprueba que la respuesta está completa.** Si en el rectángulo hay 1000 objetos o más, se detiene: la respuesta del servicio podría estar cortada.
-- **El recorte se coteja con una cuenta:** el número de objetos después del recorte es igual al número de líneas del rectángulo que tocan la zona.
+- **El recorte se coteja con una cuenta:** el número de objetos después del recorte es igual al número de líneas del rectángulo que tienen puntos en común con la zona.
 
 Abrimos en el editor de la consola un archivo nuevo (**New Editor**), escribimos el texto y lo guardamos en `scripts` con el nombre `05_03_lines_ideas.py`. Es el **script de líneas IDEAS**, y así lo llamaremos hasta el final del libro.
 
@@ -427,7 +433,7 @@ Las líneas que no se leen a la primera:
 | `QgsFeatureRequest().setFilterRect(zone.extent())` | la petición: solo los objetos del rectángulo que rodea la zona |
 | `if len(in_rectangle) >= service_limit:` | ¿ha llegado tanto como lo máximo que entrega el servicio? Entonces la respuesta podría estar cortada |
 | `feature.geometry().intersects(zone_geometry)` | si la línea tiene puntos en común con la zona |
-| `lines_ideas.featureCount() != touching` | el recorte no ha dado tantos objetos como líneas tocan la zona |
+| `lines_ideas.featureCount() != touching` | el recorte no ha dado tantos objetos como líneas tienen puntos en común con la zona |
 
 ## Lo ejecutamos
 
@@ -487,6 +493,8 @@ https://sig.asturias.es/servicios/rest/services/ServiciosInstalaciones/MapServer
 ```python
 lines_file = Path(QgsProject.instance().homePath()) / "output" / "lines.gpkg"
 ```
+
+El bucle se termina en la consola como siempre: después de la última línea pulsamos **Enter** otra vez, en una línea vacía.
 
 ```python
 for name in ["lines_btn", "lines_osm", "lines_ideas"]:
@@ -567,7 +575,7 @@ El límite de mil objetos no es un fallo del servicio, sino su protección: sin 
 
 **Un resultado verosímil no es un resultado correcto.** Los 200,4 km parecían razonables. El error no lo encontró la intuición, sino el cotejo de dos números.
 
-**La licencia se lee en el dueño.** No en un artículo ajeno ni de memoria, sino en la descripción del propio servicio, y anotamos cuándo la leímos.
+**La licencia se lee en la fuente.** No en un artículo ajeno ni de memoria, sino en la descripción del propio servicio, y anotamos cuándo la leímos.
 
 ## Términos nuevos
 
@@ -580,6 +588,8 @@ El límite de mil objetos no es un fallo del servicio, sino su protección: sin 
 | `restrictToRequestBBOX` | parte de la dirección de una capa WFS: pedir al servicio solo el rectángulo que hace falta |
 | `setFilterRect` | la selección por rectángulo en una petición `QgsFeatureRequest` |
 | `intersects` | método de la geometría: si tiene puntos en común con otra geometría |
+| `AccessConstraints` | la línea del catálogo del servicio (`GetCapabilities`) con las condiciones de acceso a los datos |
+| `numberMatched`, `numberReturned` | dos cifras de la respuesta de un servicio WFS: cuántos objetos cumplen la petición y cuántos se han entregado |
 
 ## Si algo falla
 
@@ -593,9 +603,9 @@ El límite de mil objetos no es un fallo del servicio, sino su protección: sin 
 
 **En la tabla de atributos, las letras con tilde salen como símbolos raros.** Es la forma de mostrarlas, no los datos. Lo comprobamos con código: `first["TIPO"]` tiene que responder `'Línea eléctrica'`.
 
-## Tus datos
+## Sus datos
 
-Esta capa solo existe en Asturias. En otra región de España buscamos el servicio de datos geográficos de nuestra región: muchas tienen un mapa topográfico 1:5000 o 1:10 000 con líneas. Antes de tomar la capa, leemos en el dueño tres cosas: la licencia, el año de los datos y el límite de objetos por petición. Después cotejamos cuántos objetos se han prometido y cuántos han llegado. Si no hay un mapa regional propio, la herramienta funciona también con dos fuentes.
+Esta capa solo existe en Asturias. En otra región de España, busque el servicio de datos geográficos de su región: muchas tienen un mapa topográfico 1:5000 o 1:10 000 con líneas. Antes de tomar la capa, lea en la fuente tres cosas: la licencia, el año de los datos y el límite de objetos por petición. Después coteje cuántos objetos se han prometido y cuántos han llegado. Si no hay un mapa regional propio, la herramienta funciona también con dos fuentes.
 
 ## Tres preguntas para pensar
 
@@ -641,9 +651,13 @@ round(sum(feature.geometry().intersection(boundary_geometry).length() for featur
 226,4 km. En la BTN, dentro del límite había 202,5 km, y en OpenStreetMap, 205,1 km.
 :::
 
-2. ¿Cuántas líneas de la capa `lines_ideas` miden más de 5 kilómetros? Compararlo con OpenStreetMap, donde había 10.
+2. ¿Cuántas líneas de la capa `lines_ideas` miden más de 5 kilómetros? Compárelo con OpenStreetMap, donde había 10.
 
 :::{dropdown} Respuesta
+```python
+saved = QgsProject.instance().mapLayersByName("lines_ideas")[0]
+```
+
 ```python
 len([feature for feature in saved.getFeatures() if feature.geometry().length() > 5000])
 ```
@@ -655,7 +669,7 @@ len([feature for feature in saved.getFeatures() if feature.geometry().length() >
 Cinco de 381. Hay tres veces más líneas que en OpenStreetMap, y la mitad de líneas largas: el mapa 1:5000 corta las líneas en trozos más pequeños.
 :::
 
-3. El primer intento dio 200,4 km, y la respuesta correcta es 252,5 km. ¿Qué parte de la longitud obtuvo el primer intento? Imprimirlo con una f-string, sin decimales.
+3. El primer intento dio 200,4 km, y la respuesta correcta es 252,5 km. ¿Qué parte de la longitud obtuvo el primer intento? Imprímalo con una f-string, sin decimales.
 
 :::{dropdown} Respuesta
 ```python
@@ -672,8 +686,10 @@ Cuatro quintas partes. La quinta parte de las líneas desapareció sin un solo m
 ## Notas y fuentes
 
 1. IDEAS, servicio «Servicios e Instalaciones», capa 6 «Líneas eléctricas»: la descripción, el año del vuelo, `MaxRecordCount`. <https://sig.asturias.es/servicios/rest/services/ServiciosInstalaciones/MapServer/6> (consultado el 14.12.2026).
-2. IDEAS, descripción del servicio WFS «Servicios e Instalaciones» (GetCapabilities): la fuente de los datos, MTA05; las condiciones de acceso, «CC BY 4.0 Principado de Asturias». <https://sig.asturias.es/servicios/services/ServiciosInstalaciones/MapServer/WFSServer?service=WFS&request=GetCapabilities&version=2.0.0> (consultado el 14.12.2026).
+2. IDEAS, descripción del servicio WFS «Servicios e Instalaciones» (GetCapabilities): la fuente de los datos, MTA05; las condiciones de acceso, línea `AccessConstraints`: «CC BY 4.0 Principado de Asturias». <https://sig.asturias.es/servicios/services/ServiciosInstalaciones/MapServer/WFSServer?service=WFS&request=GetCapabilities&version=2.0.0> (consultado el 14.12.2026).
 3. IDEAS, «Licencias y términos de uso»: CC BY 4.0, las palabras «Origen de los datos: Administración del Principado de Asturias» y la fecha de la última actualización. <https://ideas.asturias.es/licencias-terminos-uso> (consultado el 14.12.2026).
 4. QGIS User Guide 4.4, «Working with OGC / ISO protocols», WFS: el ajuste «Only request features overlapping the view extent». <https://docs.qgis.org/4.4/en/docs/user_manual/working_with_ogc/ogc_client_support.html> (consultado el 14.12.2026).
 5. QGIS Python API 4.4, clase `QgsFeatureRequest` (`setFilterRect`). <https://qgis.org/pyqgis/4.4/core/QgsFeatureRequest.html> (consultado el 14.12.2026).
 6. Las respuestas del código y del servicio las obtuvimos el 14.12.2026 en QGIS 4.4.0 (Python 3.12.11, macOS).
+7. LineReach study, registro en OSF (lleva fecha de 7 de diciembre de 2026), plan de análisis, apartado 11, condición «IDEAS licence». <https://doi.org/10.17605/OSF.IO/2CF6X>
+8. Open Geospatial Consortium, «OGC Web Feature Service 2.0 Interface Standard – With Corrigendum» (OGC 09-025r2), apartados 7.7.4.2 y 7.7.4.3: `numberMatched` y `numberReturned`. <https://docs.ogc.org/is/09-025r2/09-025r2.html> (consultado el 27.12.2026).

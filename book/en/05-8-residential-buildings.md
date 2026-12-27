@@ -59,7 +59,7 @@ cadastre archive (ZIP)          layer of buildings              residential buil
 
 The new code belongs to the QGIS layer: it works with a layer, its fields and its geometry. The core does not change today.
 
-The check of the lesson: the number of residential buildings in the saved layer and their number of dwellings match what was counted over all buildings, and the sum of dwellings over all uses equals the number of dwellings in the whole file.
+The check of the lesson: the number of residential buildings in the saved layer and their number of dwellings match what was counted over all buildings, and the buildings, added up over all uses, give the number of buildings in the whole file.
 
 ## Data for this lesson
 
@@ -167,7 +167,7 @@ Three GML files. GML is XML for geographic data: every feature is written as tex
 | Part | What it means |
 |---|---|
 | `A` | the file type of the download service |
-| `ES.SDGC` | Spain, Subdirección General de Catastro |
+| `ES.SDGC` | Spain (ES) and the cadastre: SDGC is Spanish Directorate General for Cadastre, the English name of the Dirección General del Catastro in the description of its INSPIRE datasets [11] |
 | `BU` | Buildings, the INSPIRE theme "buildings" |
 | `33033` | the municipality code |
 | `building` / `buildingpart` / `otherconstruction` | what the file holds |
@@ -180,7 +180,7 @@ The ZIP has a fourth file too, `A.ES.SDGC.BU.MD.33033.xml`, with the description
 
 ## Building block 2. The buildings layer
 
-We open the buildings file as a layer. The path is the same, with `/vsizip/`, only after the ZIP we add the name of the file inside it:
+We open the `building` file from the cadastre archive as a layer. The path is the same, with `/vsizip/`, only after the ZIP we add the name of the file inside it:
 
 ```python
 buildings = QgsVectorLayer(f"/vsizip/{cadastre_file}/A.ES.SDGC.BU.33033.building.gml", "buildings", "ogr")
@@ -234,7 +234,7 @@ first["currentUse"], first["numberOfDwellings"], first["conditionOfConstruction"
 ('1_residential', 2, 'functional')
 ```
 
-A residential building with two dwellings, in good condition (`functional`). The number of dwellings arrived as a number, not as text: we can count with it straight away.
+A residential building with two dwellings, in working condition (`functional`). The number of dwellings arrived as a number, not as text: we can count with it straight away.
 
 **In short:** 5,155 buildings in EPSG:25830; we need the fields `localId`, `currentUse` and `numberOfDwellings`.
 
@@ -248,7 +248,7 @@ We count with a dictionary: the key is the field value, and the dictionary value
 buildings_by_use = {}
 ```
 
-Then we go through all the buildings. It is one cell of three lines:
+Then we go through all the buildings. It is one cell of three lines; after the last line we press **Enter** once more, on an empty line:
 
 ```python
 for feature in buildings.getFeatures():
@@ -385,7 +385,7 @@ len([f for f in buildings.getFeatures() if f["currentUse"] == "1_residential" an
 137
 ```
 
-137 buildings. Why the cadastre recorded them this way cannot be seen from the data, and we will not guess. What to do with them we decided in advance, before the download, in the plan of the LineReach study: such a building stays in the residential buildings layer, contributes zero dwellings, and the number of such buildings is given in the report [5]. A building without dwellings does not affect the distance to the line, but removing it silently would hide information about the data.
+137 buildings. Why the cadastre recorded them this way cannot be seen from the data, and we will not guess. What to do with them we decided in advance, before the download, in the plan of the LineReach study: such a building stays in the residential buildings layer, contributes zero dwellings, and the number of such buildings is given in the report [5]. A building without dwellings does not affect the number of dwellings near the lines, but removing it silently would hide information about the data.
 
 **The dwellings field empty.** Are there buildings where the number of dwellings is not recorded at all, that is, `None`?
 
@@ -466,7 +466,7 @@ Three of the four buildings cross the boundary line or lie a few metres outside 
 
 Now the decision. We could keep only the buildings strictly inside our boundary. But then these four buildings, with five dwellings, would disappear. And not only from Lena: the cadastre distributes each municipality in a separate archive, and they are not in the neighbour's archive. In a calculation for all of Asturias they would end up nowhere. So we take the buildings as the cadastre has divided them between municipalities: in the Lena archive, the buildings of Lena. Each building goes into exactly one municipality, none is lost and none is counted twice. The boundary is used to take the lines and to check the buildings: the script will print how many residential buildings are not inside it.
 
-This is an assumption. We will record it in the assumptions document as A8.
+This is an assumption. We will record it in the assumptions document under the next free number, A8: the numbers A1 to A7 are already taken.
 
 **In short:** 4 residential buildings with 5 dwellings are not inside the IDEAS boundary; three of them sit right at the boundary line, and one is 148 m outside; we take the buildings by the cadastre archive and show how many are outside the boundary.
 
@@ -494,7 +494,7 @@ geometry_types
 
 For 4,777 buildings the outline is a single polygon (Polygon). For 378 it is several polygons in one feature (MultiPolygon): the building is one, but on the plan it has several outlines. Such a building cannot be split into parts, because its dwellings would be counted several times.
 
-The layer, for its part, declares itself a layer of simple polygons. In a GeoPackage file a layer has one geometry type for all its features. If multipart outlines are written there, GDAL warns that the GeoPackage standard does not allow it. So before saving we make every outline multipart: the tool `native:promotetomulti` turns a Polygon into a MultiPolygon with a single part and changes nothing in those that are already multipart [8]. The number of features and their shape stay the same.
+In a GeoPackage file a layer has one geometry type for all its features, and we have two. If multipart outlines are written into a layer of simple polygons, GDAL warns that the GeoPackage standard does not allow it. So before saving we make every outline multipart: the tool `native:promotetomulti` turns a Polygon into a MultiPolygon with a single part and changes nothing in those that are already multipart [8]. The number of features and their shape stay the same.
 
 **In short:** 378 buildings are multipart (MultiPolygon); before saving we make every outline multipart, without splitting any building.
 
@@ -503,7 +503,7 @@ The layer, for its part, declares itself a layer of simple polygons. In a GeoPac
 We put everything together in the buildings script. What is new compared with the console:
 
 - **Selection by the rule with a Processing tool**, `native:extractbyexpression`. The expression is our rule itself: `"currentUse" = '1_residential'`.
-- **Reprojection to EPSG:25830, always.** The Lena buildings are already in EPSG:25830, and this step will change nothing. But the cadastre delivers the westernmost municipalities in another UTM zone, EPSG:25829. The script has to work for any municipality, so it brings the buildings into the calculation's coordinate reference system by itself.
+- **Reprojection to EPSG:25830, always.** The Lena buildings are already in EPSG:25830, and this step will change nothing. But the cadastre distributes each municipality in the UTM projection of its own zone [12], and the reference systems of the dataset include not only EPSG:25830 but also EPSG:25829: that is zone 29, the next one to the west of ours [11]. The script has to work for any municipality, so it brings the buildings into the calculation's coordinate reference system by itself.
 - **Only the fields we need.** The tool `native:retainfields` keeps the listed fields and removes the rest [8]. Of the 26 cadastre fields, three will remain in the residential buildings layer. The layer becomes our result, not a copy of the cadastre file.
 - **The lesson's figures are printed on every run:** residential buildings and dwellings, buildings without dwellings, dwellings the rule loses and buildings outside the boundary.
 - **The checks of the result, in the script itself:** every building is counted, the selection and the count give the same number of buildings and dwellings, and the coordinate reference system is the right one.
@@ -624,15 +624,15 @@ What is new in the script, line by line:
 | `municipality_code = "33033"` | the municipality code is written once; the ZIP name and the name of the file inside it are built from it |
 | `residential_rule = "\"currentUse\" = '1_residential'"` | our rule as a QGIS expression. The field name goes in double quotes and the value in single quotes. The outer quotes of the Python string are double too, so the double quotes inside are written as `\"`: the backslash tells Python that the string does not end there |
 | `kept_fields = [...]` | the three fields that will remain in the layer; the same list is checked on input |
-| `f"/vsizip/{cadastre_file}/{gml_name}"` | the buildings file inside the cadastre archive, without unpacking |
+| `f"/vsizip/{cadastre_file}/{gml_name}"` | the `building` file inside the cadastre archive, without unpacking |
 | `for field in kept_fields: ... if field not in ...` | if the file lacks a required field, the script stops and names the field |
 | `"native:extractbyexpression"` | selects the features for which the expression is true: the residential buildings |
-| `"native:reprojectlayer"` | brings the layer to EPSG:25830; for Lena it changes nothing, for western Asturias it converts from EPSG:25829 |
+| `"native:reprojectlayer"` | brings the layer to EPSG:25830; for Lena it changes nothing, and the buildings of a municipality in zone 29 it converts from EPSG:25829 |
 | `"native:promotetomulti"` | makes every outline multipart, MultiPolygon, without splitting anything |
 | `"native:retainfields"`, `"FIELDS": kept_fields` | keeps only three fields in the layer |
 | `dwellings_by_use[use] = ... + feature["numberOfDwellings"]` | a single loop counts the buildings and the dwellings of each use |
 | `not_inside = [...]` | the residential buildings that the boundary does not contain entirely |
-| the three `if ... != ...: raise ValueError` | the selection and the count must agree: in the number of all buildings, of residential buildings and of dwellings |
+| the four `if ... != ...: raise ValueError` | the first three: the selection and the count must agree in the number of all buildings, of residential buildings and of dwellings; the fourth checks the coordinate reference system of the result |
 | `"OVERWRITE": False` | if the buildings file already exists, the layer is replaced inside it, and the file is not deleted |
 
 ## Running it
@@ -729,10 +729,10 @@ hashlib.sha256(cadastre_file.read_bytes()).hexdigest()
 In VS Code we open the tool folder `linereach`, file `docs/DATA.md`. In the "Downloads" table we replace row D4; instead of `<date>` we write the day of the download:
 
 ```markdown
-| D4 | Catastro INSPIRE download service, ATOM feed of province 33: file `A.ES.SDGC.BU.33033.zip`, layer `building` | release of 21 August 2026 | <date> | 5,155 buildings, of which 4,183 residential, EPSG:25830; SHA-256 `dbe62c85a8263a498dbbb9633997303392096f203767df4f2f5676b3fd4239ae`; opened inside the ZIP, never unpacked; kept in `data/` of the workspace, not in this folder |
+| D4 | Catastro INSPIRE download service, ATOM feed of territorial office 33 (Oviedo): file `A.ES.SDGC.BU.33033.zip`, layer `building` | release of 21 August 2026 | <date> | 5,155 buildings, of which 4,183 residential, EPSG:25830; SHA-256 `dbe62c85a8263a498dbbb9633997303392096f203767df4f2f5676b3fd4239ae`; opened inside the ZIP, never unpacked; kept in `data/` of the workspace, not in this folder |
 ```
 
-In the "Attribution" section, in row D4, we replace `<date>` with `2026-08-21`. At the top of the file we raise the version number and put the date.
+In the "Attribution" section, in row D4, we replace `<date>` with `2026-08-21`. At the top of the file we update the version line: `Version 0.6` and the date.
 
 Now the file `docs/ASSUMPTIONS.md`. At the end we add the new assumption:
 
@@ -748,7 +748,7 @@ The description of the boundary layer (IDEAS, Unidades Administrativas, layer Co
 **Check.** The number of residential buildings not inside the boundary, printed by the buildings script and stated in the run report.
 ```
 
-At the top of the file we raise the version number and put the date.
+At the top of the file we update the version line: `Version 0.4` and the date.
 
 We record the changes in the history. In the VS Code terminal:
 
@@ -826,9 +826,9 @@ Three lines of the script's printout are worth a look.
 
 **Buildings outside the boundary.** How many residential buildings are not inside your boundary and how far from it they are. Distances of a few metres are explained by the accuracy of the boundary lines; a few hundred metres are not. Open those buildings on the orthophoto and see where they are.
 
-**The coordinate reference system.** If your municipality is in the western part of Asturias or in Galicia, the first line of the script will show EPSG:25829. The script will bring the buildings to EPSG:25830 by itself. If your region publishes official data in another coordinate reference system, change `target_crs` in all the scripts at once.
+**The coordinate reference system.** It is in the first line the script prints. If your municipality lies in UTM zone 29, like western Asturias and Galicia, that line may show EPSG:25829 [11, 12]. The script will bring the buildings to EPSG:25830 by itself. If your region publishes official data in another coordinate reference system, change `target_crs` in all the scripts at once.
 
-In the Basque Country and Navarre the cadastre is run by those territories themselves, and the buildings will come from their services, with their own field names. Then the rule's expression and the `kept_fields` list change too.
+In the Basque Country and Navarre the cadastre is run by those territories themselves [11, 12], and the buildings will come from their services, with their own field names. Then the rule's expression and the `kept_fields` list change too.
 
 ## Three questions to think about
 
@@ -906,13 +906,15 @@ round(boundary_geometry.area() / 1_000_000, 1)
 
 ## Notes and sources
 
-1. Dirección General del Catastro, "Servicios INSPIRE de Cartografía Catastral": Buildings (BU) ATOM, download of complete datasets for each municipality, updated twice a year. <https://www.catastro.hacienda.gob.es/webinspire/index.html> ; feed for province 33: <https://www.catastro.hacienda.gob.es/INSPIRE/buildings/33/ES.SDGC.bu.atom_33.xml> (accessed 18.12.2026; entry "33033-LENA buildings", updated 2026-08-21).
+1. Dirección General del Catastro, "Servicios INSPIRE de Cartografía Catastral": Buildings (BU) ATOM, download of complete datasets for each municipality, updated twice a year. <https://www.catastro.hacienda.gob.es/webinspire/index.html> ; feed of office 33 (Oviedo): <https://www.catastro.hacienda.gob.es/INSPIRE/buildings/33/ES.SDGC.bu.atom_33.xml> (accessed 18.12.2026; entry "33033-LENA buildings", updated 2026-08-21).
 2. Dirección General del Catastro, "Licencia de acceso y uso de los servicios y conjuntos de datos INSPIRE de la Dirección General del Catastro", version 1.0, July 2016. <https://www.catastro.hacienda.gob.es/webinspire/documentos/Licencia.pdf>
 3. GDAL documentation, "GDAL Virtual File Systems": `/vsizip/`. <https://gdal.org/en/stable/user/virtual_file_systems.html> (accessed 18.12.2026).
 4. P. Gómez, A. Velasco, J. M. Olivares, F. Serrano (Dirección General del Catastro), "Conjunto de datos de edificios (BU) en la Dirección General del Catastro", JIIDE 2017: the values of the `currentUse` field. <https://www.idee.es/resources/presentaciones/JIIDE17/Apresentacoes_JIIDE2017_Conjunto_datos_edificios_BU_en_la_Direccion_General_del_Catastro_Pablo_Gomez_Dominguez.pdf>
-5. LineReach study, OSF registration: analysis plan, section 11 (buildings: residential use; a residential building without dwellings stays and contributes zero). <https://doi.org/10.17605/OSF.IO/2CF6X>
+5. LineReach study, OSF registration (the record is dated 7 December 2026): analysis plan, section 11 (buildings: residential use; a residential building without dwellings stays and contributes zero). <https://doi.org/10.17605/OSF.IO/2CF6X>
 6. Code answers obtained by us on 18.12.2026 in QGIS 4.4.0 (macOS) with the Lena cadastre archive, release of 21.08.2026, and the boundaries file.
 7. Gobierno del Principado de Asturias, SITPA-IDEAS, service "UnidadesAdministrativas", layer "Concejos", layer description (Copyright Text: Instituto Geográfico Nacional). <https://sig.asturias.es/servicios/rest/services/UnidadesAdministrativas/MapServer/layers> (accessed 18.12.2026).
 8. QGIS User Guide 4.4, Processing algorithms, Vector geometry: Promote to multipart; Vector table: Retain fields. <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectorgeometry.html> ; <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectortable.html> (accessed 18.12.2026).
 9. QGIS Python API 4.4, `QgsVectorLayer.aggregate`. <https://qgis.org/pyqgis/4.4/core/QgsVectorLayer.html> (accessed 18.12.2026).
 10. Dirección General del Catastro, ATOM feeds of buildings (BU): territorial office 33 (Oviedo), field `rights` ("…as long as that the D. G. of the Cadastre (Ministry of Finance) is mentioned as author and owner of the information"), entries `33033-LENA` and `33900-OVIEDO`; general feed with all offices. <https://www.catastro.hacienda.gob.es/INSPIRE/buildings/33/ES.SDGC.bu.atom_33.xml> ; <https://www.catastro.hacienda.gob.es/INSPIRE/buildings/ES.SDGC.BU.atom.xml> (accessed 20.12.2026).
+11. Catálogo Oficial de Datos y Servicios INSPIRE (CODSI), record ES_SDGC_BU "Buildings of DG Cadastre. Spain", description written by the Dirección General del Catastro: the name "Spanish Directorate General for Cadastre (SDGC)"; the reference systems of the dataset, among them EPSG:25829, EPSG:25830 and EPSG:25831; the dataset covers the territory the Dirección General del Catastro is responsible for, that is, all of Spain except the Basque Country and Navarre. <https://www.idee.es/csw-codsi-idee/srv/api/records/ES_SDGC_BU> (accessed 27.12.2026).
+12. F. Goerlich (Ivie, Instituto Valenciano de Investigaciones Económicas), "Catastro INSPIRE", 12.02.2026: the cadastre files are distributed in the UTM projection of the zone each municipality is assigned to; Navarre and the provinces of the Basque Country have their own cadastres. <https://www.uv.es/goerlich/Ivie/CatastroINSPIRE.html> (accessed 27.12.2026).

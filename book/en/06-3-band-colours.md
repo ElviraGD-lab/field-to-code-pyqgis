@@ -25,7 +25,7 @@ Files and layers of the lesson. Two names are new, and that is what we will call
 
 LineReach answers the question: which residential buildings stand close to overhead power lines, and how far away help is. The first version of the tool, 0.1, answers the first half of the question: who lives near the lines. For it we already have the three maps of lines and their comparison, the residential buildings of the cadastre, the parishes, the distance from each building to the line, the band of each building and the table by parish.
 
-What remains is to show the result and check it. Today, the band colours on the map. After that, the layout: a map with a legend, source attributions and a scale bar, which can be saved as a PDF and handed over. Then the check of the distances on the orthophoto: does what the tool calculated match what can be seen in the image? After that version 0.1 is ready.
+What remains is to show the result and check it. Today, the band colours on the map. After that, the print layout: a map with a legend, source attributions and a scale bar, which can be saved as a PDF and handed over. Then the check of the distances on the orthophoto: does what the tool calculated match what can be seen in the image? After that version 0.1 is ready.
 
 Who needs such a map? The fire service, 112, the distribution company and the municipality, that is, those who will act. The points layer is a view of result 1, the layer with every building, and it stays with whoever runs the tool [1]: every house can be seen in it. For open publication, in the book and on the website, we give such a map only at a small scale: the whole municipality or most of it. At that scale a house is a coloured dot a millimetre across, and no single house can be recognised from it.
 
@@ -139,7 +139,7 @@ round(boundary.extent().width()), round(boundary.extent().height())
 (22321, 26841)
 ```
 
-Lena is 22 kilometres from west to east and almost 27 from north to south. An A4 sheet is 297 millimetres long. To fit 26,841 metres on it, they have to be laid into about 270 millimetres: one millimetre of map is about a hundred metres of ground, a scale of about 1:100,000. A house 10 by 10 metres at that scale is a tenth of a millimetre; it cannot be seen, whatever its colour. But a point whose size is set in millimetres on the map can be seen at any scale. So on the overview map we show every building as a point.
+Lena is 22 kilometres from west to east and almost 27 from north to south. An A4 sheet is 297 millimetres long. To fit 26,841 metres on it, they have to be laid into about 270 millimetres: one millimetre of map is about a hundred metres of ground, a scale of about 1:100,000. Across the width it comes out smaller still: the sheet is 210 millimetres wide, about 190 of them are left for the map, and 22,321 metres fit into them at a scale of about 1:120,000. A house 10 by 10 metres at that scale is about a tenth of a millimetre; it cannot be seen, whatever its colour. But a point whose size is set in millimetres on the map can be seen at any scale. So on the overview map we show every building as a point.
 
 The first thing that comes to mind is the centre of the building. Processing has `native:centroids` for this, in the **Processing Toolbox** panel **Centroids** [2]. It makes a points layer: for each feature, a point at the centroid of its geometry, with the same fields.
 
@@ -293,7 +293,7 @@ Now the five categories in a loop. First an empty list:
 categories = []
 ```
 
-And a loop over the bands from the bands file, one console entry of three lines, followed by an empty line:
+And a loop over the bands from the bands file, one console entry of three lines; after the last line we press **Enter** once more, on the empty line:
 
 ```python
 for band in bands:
@@ -349,7 +349,7 @@ renderer.classAttribute(), len(renderer.categories())
 ('band', 5)
 ```
 
-The renderer looks at the field `band`, and there are five categories. How will it find the category for a feature? The method `categoryIndexForValue` answers with the position of the category in the list for a given value:
+The renderer looks at the field `band`, and there are five categories: `classAttribute()` answers with the name of the field by which the renderer divides the features, `categories()` with the list of its categories. How will it find the category for a feature? The method `categoryIndexForValue` answers with the position of the category in the list for a given value:
 
 ```python
 renderer.categoryIndexForValue(2), renderer.categoryIndexForValue(7)
@@ -359,7 +359,7 @@ renderer.categoryIndexForValue(2), renderer.categoryIndexForValue(7)
 (1, -1)
 ```
 
-For the value 2, category number 1: counting in the list starts from zero, so the first category is number 0 and the second is number 1. For the value 7 there is no category, and the answer is -1: the renderer will not draw a feature with that value at all. So there must be exactly as many categories as values in the field, and the script will check this.
+For the value 2, category number 1: counting in the list starts from zero, so the first category is number 0 and the second is number 1. For the value 7 there is no category, and the answer is -1: the renderer will not draw a feature with that value at all. So every value in the field must have its own category. We build the categories from the bands in the bands file, and the script will check that a colour is set for each of them.
 
 A renderer is set on a layer with the method `setRenderer`. The script will do this: it saves the points layer to the buildings file and sets the renderer on the saved layer.
 
@@ -371,7 +371,7 @@ We gather everything into the colours script. What is new in it compared with th
 
 - **The colours and the dot size are in the data section**, with the source of the colours in the comment at the top.
 - **Input check:** colours are set for exactly the bands that are in the bands file. If a sixth band appears in the file, the script stops and says so, instead of drawing some of the houses invisible.
-- **Full category labels** with the band limits: `1: 0-10 m, under or beside the conductors`; the last band has no upper limit, and its label is different: `5: 100 m and more, beyond 100 m`.
+- **Full category labels** with the band limits: `1: 0-10 m, under or beside the conductors`; the last band has no upper limit, and its label is different: `5: 100 m and more, beyond 100 m`. The label is made of two parts: the limits, which the script takes from the numbers in the bands file, and the words from the `label` column of the same file. For the last band the two parts say the same thing; we leave it so, so that all five labels are built alike.
 - **Result check:** as many points as buildings, and every point lies on its building.
 - **The points layer goes into the buildings file** (`"OVERWRITE": False` adds the layer without touching the others), is added to the project, and the renderer is set on the saved layer. `renderer.clone()` is a copy of the renderer for this layer. `triggerRepaint()` asks QGIS to redraw the layer.
 - **A second run** does not add a second layer, but sets the colours again: this is handy if we have changed the colours at the start of the script.
@@ -502,7 +502,7 @@ saved: buildings.gpkg, layer buildings_points
 added to the project: buildings_points, 4183 features, EPSG:25830
 ```
 
-There are as many points in each band as there are buildings in it. We save the project (**Project → Save**): the renderer is stored in the project file, and next time the project opens the layer will have the same colours. On a second run of the script the second-to-last line will be `the project already has the layer buildings_points: colours set again`.
+There are as many points in each band as there are buildings in it. We save the project (**Project → Save**): the renderer is stored in the project file, and next time the project opens the layer will have the same colours. On a second run of the script the last line will be `the project already has the layer buildings_points: colours set again`.
 
 So that the points are not hidden under other layers, we drag the layer `buildings_points` to the top of the list in the **Layers** panel: QGIS draws layers from the bottom up, and the top layer ends up above the rest. To see the whole municipality, we right-click the layer `boundary` and choose **Zoom to Layer(s)**.
 
@@ -587,7 +587,7 @@ The municipality of Lena in the QGIS project, at a scale of about 1:70,000: resi
 
 ## Did you know
 
-The ColorBrewer colour schemes were made by the cartographer Cynthia Brewer of Pennsylvania State University. In 2003 she and Mark Harrower described them in a cartographic journal: the schemes are chosen so that neighbouring colours on a map can be told apart by eye, and so that the order of the colours reads as the order of the values [5]. There are three kinds of scheme: sequential, for values from small to large, like our bands; diverging, when the middle matters and the departures from it in both directions; and qualitative, for categories with no order, such as the BTN, OpenStreetMap and IDEAS line maps. On the website each scheme is marked as suitable or not for printing and for people with colour vision deficiency [4]. These schemes are also in QGIS itself, among the colour ramps: the class `QgsColorBrewerColorRamp` [3]. We ask it for the five-colour YlOrRd scheme:
+The ColorBrewer colour schemes were made by the cartographer Cynthia Brewer of Penn State (USA). In 2003 she and Mark Harrower described them in a cartographic journal: the schemes are chosen so that neighbouring colours on a map can be told apart by eye, and so that the order of the colours reads as the order of the values [5]. There are three kinds of scheme: sequential, for values from small to large, like our bands; diverging, when the middle matters and the departures from it in both directions; and qualitative, for categories with no order, such as the BTN, OpenStreetMap and IDEAS line maps. On the website each scheme is marked as suitable or not for printing and for people with colour vision deficiency [4]. These schemes are also in QGIS itself, among the colour ramps: the class `QgsColorBrewerColorRamp` [3]. We ask it for the five-colour YlOrRd scheme:
 
 ```python
 ramp = QgsColorBrewerColorRamp("YlOrRd", 5)
@@ -641,7 +641,7 @@ saved.renderer().categories()[saved.renderer().categoryIndexForValue(3)].symbol(
 '#000000'
 ```
 
-The copy of the list disappeared before we asked for the colour. We put the list into a variable and take from it:
+The copy of the list disappeared before we asked for the colour. There is no need to repeat this line: the symbol belonged to a copy that no longer exists, and the answer in that case is not defined; we got black, but QGIS may just as well close with an error. We put the list into a variable and take from it:
 
 ```python
 saved_categories = saved.renderer().categories()
@@ -674,7 +674,7 @@ The colours script works for any municipality that has a bands layer. On other d
 1. Why do we show buildings as points, not outlines, on the overview map of the municipality?
 
 :::{dropdown} Answer
-At the scale at which the whole municipality is visible, about 1:100,000, a house 10 by 10 metres is a tenth of a millimetre and cannot be seen in any colour. The size of a point is set in millimetres of map, and it can be seen at any scale.
+At the scale at which the whole municipality is visible, about 1:100,000 to 1:120,000, a house 10 by 10 metres is about a tenth of a millimetre and cannot be seen in any colour. The size of a point is set in millimetres of map, and it can be seen at any scale.
 :::
 
 2. Why is `native:pointonsurface` better than `native:centroids` for our points?

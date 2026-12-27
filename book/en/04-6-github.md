@@ -86,7 +86,7 @@ Then building block by building block: the account, the empty repository, the li
 
 We open <https://github.com> in the browser and create an account: **Sign up**. A free one is enough.
 
-Straight away, one setting, about the email address. Every one of our commits records an address, and after a push it will be on GitHub. So as not to show a personal mailbox, GitHub provides a service address. We click our picture at the top right, then **Settings**, in the side menu **Emails**, and turn on **Keep my email addresses private** [3]. GitHub shows the service address in the same place. (from the documentation; on our computer this had been set up earlier)
+Straight away, one setting, about the email address. Every one of our commits records an address, and after a push it will be on GitHub. So as not to show a personal mailbox, GitHub provides a service address. We click our picture at the top right, then **Settings**, in the side menu **Emails**, and turn on **Keep my email addresses private** [3]. GitHub shows the service address in the same place.
 
 We write this address into the git settings. What stands in the quotes below is a pattern, not a ready value: `name@users.noreply.github.com` is replaced by the service address that GitHub showed us on the **Emails** page. First we ask what is recorded now: `git config --global user.email`. If it is already the service address, we skip the command. If it is another address, which the other repositories need, we leave the general record alone: in the tool folder we run the same command without `--global`, and the service address will apply only in this repository.
 
@@ -94,7 +94,9 @@ We write this address into the git settings. What stands in the quotes below is 
 git config --global user.email "name@users.noreply.github.com"
 ```
 
-The new address will go into the next commits. The two commits already made keep the old one: a commit cannot be corrected without changing its number.
+The new address will go into the next commits. The two commits already made keep the old one: a commit cannot be corrected without changing its number. So the aim is only partly reached: after the push, these two commits will carry the old address to GitHub. While the repository is private, only we can see them; this is worth remembering before it is made public.
+
+The same **Emails** page has a neighbouring setting, **Block command line pushes that expose my email**. When it is on, GitHub looks at the most recent commit on every push and refuses the push if that commit carries the address we have hidden in the account [9]. Our most recent commit was made with the old address, so for the first push this setting has to be off: if it is on, we turn it off. It can be turned on later, once the most recent commit carries the service address.
 
 ## Building block 2. An empty repository on GitHub
 
@@ -121,7 +123,7 @@ We touch nothing else and press **Create repository**.
 
 **Why the repository is empty.** If GitHub itself puts a README there, a commit appears on the server that we do not have. The histories diverge, and the first push fails [1].
 
-**Why private.** In a public repository anyone can see all the files and the whole history. An open tool needs a licence file: without it ordinary copyright applies, and nobody may copy or distribute the code [8]. The licence is named in the specification (GPL-2.0-or-later), but the file `LICENSE` is not in the repository yet, so for now it is private. It can be made public later, in the settings.
+**Why private.** In a public repository anyone can see all the files and the whole history. An open tool needs a licence file: without it ordinary copyright applies, and nobody may copy or distribute the code [8]. The licence of the tool has been chosen: GPL version 2 or later (GPL-2.0-or-later). But the file `LICENSE` is not in the repository yet, so for now it is private. It can be made public later, in the settings.
 
 After the repository is created, GitHub shows a page with its address [1]. We need the address that starts with `https://` and ends in `.git`:
 
@@ -199,7 +201,7 @@ git push -u origin main
 
 It reads: send the branch `main` to `origin` and remember this link.
 
-The first time, VS Code asks us to sign in to GitHub: a browser opens, we confirm the sign-in and return to VS Code [4]. (from the documentation; on our computer we had signed in earlier, and the window did not appear)
+The first time, VS Code asks us to sign in to GitHub: a browser opens, we confirm the sign-in and return to VS Code [4]. If a sign-in was already made on this computer, the window does not appear: that is how it was for us [6].
 
 ```
 Enumerating objects: 15, done.
@@ -397,12 +399,7 @@ The working cycle has gained a fifth step:
 - Below the list, GitHub shows the tool description as a formatted page, with the table and the new **Status** section.
 - At the right, above the list of files, stands the number of commits, for us `3 Commits`. We click it and compare the numbers with the answer of `git log --oneline`: the same three, in the same order.
 
-```{figure} ../images/ch04-06-repository-page.png
-:alt: The page of the public repository of the LineReach tool on GitHub, which holds more files and commits than today's: the list of files, above it on the right the number of commits, next to the repository name the mark Public
-:width: 80%
-
-The page of the public repository of the LineReach tool on GitHub, which holds more files and commits than today's: the list of files, above it on the right the number of commits, next to the repository name the mark **Public**.
-```
+Ours today has five rows in the list and `3 Commits`, and next to the repository name stands the mark **Private**.
 
 **An empty push.** If there is nothing to send, git says so:
 
@@ -458,10 +455,10 @@ error: remote origin already exists.
 **The branch is not called `main`:**
 
 ```
-error: src refspec master does not match any
+error: src refspec main does not match any
 ```
 
-We named a branch that we do not have. The name of our branch is in the first line of `git status`.
+The command of the lesson pushes the branch `main`, and we have no branch of that name: ours is called something else, for example `master`. The name of our branch is in the first line of `git status`, after the words `On branch`. That is the name we put into the command instead of `main`, for example `git push -u origin master`. From here on, the answers of git will show that name where the lesson shows `main` and `origin/main`.
 
 **A typo in the address, or no access:**
 
@@ -474,11 +471,13 @@ We compare the address in `git remote -v` with the address on the repository pag
 
 **GitHub refused the first push** – a message with the word `rejected`. This happens if the repository on GitHub was not created empty: it already has a commit that we do not [2]. The simplest thing is to create a new empty repository and record its address.
 
-**No sign-in window appeared, and the terminal asks for a user name and password.** The account password does not work here [7]. We close the prompt with **Ctrl+C** and repeat `git push` in the VS Code terminal. (from the documentation, not tested on our computer)
+**GitHub refused the push and warns that it would expose a personal email address.** The setting **Block command line pushes that expose my email** is on, on the **Emails** page, and the most recent commit was made with the address we have hidden in the account [9]. We turn it off, repeat the push and turn it on again once the most recent commit carries the service address.
+
+**No sign-in window appeared, and the terminal asks for a user name and password.** The account password does not work here [7]. We close the prompt with **Ctrl+C** (on macOS this is also the **Control** key, not **Cmd**) and push not with the command but from VS Code itself: in the **Source Control** panel we open the **More Actions** menu (the button with three dots) and choose **Push**. VS Code asks us to sign in to GitHub through the browser, and if the branch is not yet linked to a branch on GitHub, it first offers to publish it: we agree [4]. If this does not help either, there remains the way for the terminal: what is entered at the password prompt is not the password but a personal access token; how to create one is described in the GitHub documentation [7].
 
 ## Your data
 
-We set up a repository on GitHub for any folder of our own that is already under git. Before the first push we go through the list from `git ls-files` and ask of each file: can it be shown? Data obtained on request, passwords and keys never go into a repository, not even a private one. Our workspace `linereach_lena` is not pushed to GitHub.
+Set up a repository on GitHub for any folder of your own that is already under git. Before the first push, go through the list from `git ls-files` and ask of each file: can it be shown? Data obtained on request, passwords and keys never go into a repository, not even a private one. Our workspace `linereach_lena` is not pushed to GitHub.
 
 ## Three questions to think about
 
@@ -536,6 +535,8 @@ def minutes(distance_km: float, speed_kmh: float) -> float:
     return distance_km / speed_kmh * 60
 ```
 
+The definition of the function takes two lines: after the second we press **Enter** once more, on an empty line.
+
 ```python
 minutes(20, 50)
 ```
@@ -544,7 +545,7 @@ minutes(20, 50)
 24.0
 ```
 
-Length divided by speed gives hours, and multiplying by 60 gives minutes.
+Distance divided by speed gives hours, and multiplying by 60 gives minutes.
 :::
 
 3. In the Python console in QGIS: there is a dictionary `commits = {"66d5680": 8, "53e3c98": 1, "092d5ad": 1}` – the commit number and the number of files changed. Count how many commits changed exactly one file.
@@ -570,8 +571,9 @@ sum([files == 1 for files in commits.values()])
 1. GitHub Docs, "Adding locally hosted code to GitHub": a new repository without a README, licence or `.gitignore`; `git remote add origin`, `git remote -v`, `git push -u origin main`. <https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github> (accessed 13.12.2026).
 2. Pro Git, "Git Basics — Working with Remotes". <https://git-scm.com/book/en/v2/Git-Basics-Working-with-Remotes> (accessed 13.12.2026).
 3. GitHub Docs, "Setting your commit email address". <https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-personal-account-on-github/managing-email-preferences/setting-your-commit-email-address> (accessed 13.12.2026).
-4. Visual Studio Code, "Working with GitHub in VS Code". <https://code.visualstudio.com/docs/sourcecontrol/github> (accessed 13.12.2026).
+4. Visual Studio Code, "Working with GitHub in VS Code": signing in to GitHub through the browser; "Working with repositories and remotes": **More Actions** → **Push** in the **Source Control** panel, publishing a branch that has no link yet. <https://code.visualstudio.com/docs/sourcecontrol/github> (accessed 13.12.2026); <https://code.visualstudio.com/docs/sourcecontrol/repos-remotes> (accessed 27.12.2026).
 5. Pro Git, "Getting Started — About Version Control". <https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control> (accessed 13.12.2026).
-6. The git commands and answers were obtained by us on 13.12.2026: git 2.50.1 (Apple Git-155), macOS, VS Code 1.139.1. In the line `To …` the address of our repository is replaced by the general form of the address.
-7. GitHub Docs, "About remote repositories": when working with an HTTPS address, what is entered at the password prompt is not the account password but a personal access token. <https://docs.github.com/en/get-started/git-basics/about-remote-repositories> (accessed 14.12.2026).
+6. The git commands and answers were obtained by us on 13.12.2026: git 2.50.1 (Apple Git-155), macOS, VS Code 1.139.1. In the line `To …` the address of our repository is replaced by the general form of the address. Our GitHub account and the sign-in from VS Code had been set up earlier, so the steps for a new account (the **Emails** page, the first sign-in from VS Code, the prompt for a user name and password in the terminal) are described from the documentation [3], [4], [7], [9], and we have not walked through them on a new account.
+7. GitHub Docs, "About remote repositories": when working with an HTTPS address, what is entered at the password prompt is not the account password but a personal access token; "Managing your personal access tokens": how to create one. <https://docs.github.com/en/get-started/git-basics/about-remote-repositories> (accessed 14.12.2026); <https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens> (accessed 27.12.2026).
 8. GitHub Docs, "Licensing a repository": without a licence ordinary copyright applies, and nobody may copy or distribute the code or make derivative works from it. <https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository> (accessed 14.12.2026).
+9. GitHub Docs, "Blocking command line pushes that expose your personal email address": with the setting on, GitHub checks the most recent commit on every push and refuses the push if the author address in it is a private address of the account. <https://docs.github.com/en/account-and-profile/how-tos/email-preferences/blocking-command-line-pushes-that-expose-your-personal-email-address> (accessed 27.12.2026).

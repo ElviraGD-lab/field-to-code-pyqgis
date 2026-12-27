@@ -6,7 +6,7 @@ title: "The result of the distance check: completeness of the line maps"
 
 From the 4183 residential buildings of Lena we chose 100 at random, with a seed recorded in advance: 20 from each distance band. We found each of the 100 buildings on the PNOA orthophoto and, blind, without seeing the calculated distance, marked the nearest line on metal towers. The result is in the sample layer `check_sample` of the file `output/checks.gpkg`. Each building there has two fields: `seen_note`, the outcome of the check, one of five, and `seen_distance_m`, the measured distance in metres.
 
-During the check we departed from the rule: we marked only lines on metal towers, because a wooden pole in a village cannot be told apart from a lamp post on the image. The deviation is recorded, with the date and the reason, in the tool's check rules `CHECKS.md` and in the study's registration log on OSF.
+During the check we departed from the rule: we marked only lines on metal towers, because a wooden pole in a village cannot be told apart from a lamp post on the image. The deviation is recorded, with the date and the reason, in the tool's check rules `CHECKS.md`; we also recorded it in the registration log of the LineReach study, `docs/OSF-LOG.md` [2].
 
 Today we compare what was measured with what was calculated and answer three questions: does the tool calculate correctly, do the line maps match what can be seen on the photo, and if not, what is missing from the maps.
 
@@ -25,9 +25,9 @@ Files and layers of the lesson. There are two new names, the check result script
 
 ## Where we are in the project
 
-LineReach answers the question: which residential buildings stand close to overhead power lines, and how far away help is. Version 0.1 of the tool answers the first half: the distance from each residential building to the nearest line, and the band of that distance. Before the version is released, its numbers are checked against an independent source, as promised in `CHECKS.md` and in the registration of the LineReach study on OSF, section 9 [1, 2].
+LineReach answers the question: which residential buildings stand close to overhead power lines, and how far away help is. Version 0.1 of the tool answers the first half: the distance from each residential building to the nearest line, and the band of that distance. Before the version is called finished, its numbers are checked against an independent source, as promised in `CHECKS.md` and in the registration of the LineReach study on OSF, section 9 [1, 2].
 
-The distance check goes in three steps. The sample has been drawn. The manual check of the 100 buildings on the orthophoto has been done. Today is the third step, the count. Its result is the study's first number for the paper, whatever it turns out to be. Lena is the exploratory municipality, so the result is exploratory. Today's result concerns not only the check but the design of the tool: it will show what data the tool lacks and what it must be able to take in. Next come the line completeness map and the release of version 0.1.
+The distance check goes in three steps. The sample has been drawn. The manual check of the 100 buildings on the orthophoto has been done. Today is the third step, the count. Its result is the study's first number for the paper, whatever it turns out to be. Lena is the exploratory municipality, so the result is exploratory. Today's result concerns not only the check but the design of the tool: it will show what data the tool lacks and what it must be able to take in. Next comes the line completeness map; with it version 0.1 will be ready.
 
 ## Preparation: the project and the core
 
@@ -45,7 +45,7 @@ sorted(layer.name() for layer in project.mapLayers().values())
 ['boundary', 'buildings_bands', 'buildings_distance', 'buildings_points', 'check_sample', 'lines_btn', 'lines_ideas', 'lines_osm', 'municipalities', 'parishes', 'pnoa', 'pnoa_sample', 'residential_buildings', 'zone_1km', 'zone_20km']
 ```
 
-`sorted` gives the names in alphabetical order. We need five layers: `check_sample`, `buildings_bands` and the three lines layers. The layer `pnoa_sample` is the image saved to disk last time; we do not need it today.
+`sorted` gives the names in alphabetical order. We need five layers: `check_sample`, `buildings_bands` and the three lines layers. The layer `pnoa_sample` is only in our project: it holds the squares of the orthophoto around the buildings of the sample, which we saved to disk so as not to wait for the service on every move of the map. Anyone who looked at the image directly from the service does not have this layer; we do not need it today.
 
 We bring in the tool's core: we add the folder `scripts` to the list of folders where Python looks for modules, and load the module `linereach_core`:
 
@@ -93,7 +93,7 @@ confirmed: the measured band equals the reference band
 output/check_distances.csv: totals only, and how complete each map is
 ```
 
-The diagram reads like this. At the top left is the sample layer: each building has a measured distance, and from it comes a measured band. Below is what we compare it with: the band calculated by the tool; the band from the distance to the nearest BTN line; the same separately for OpenStreetMap and for IDEAS. The arrows meet on the right: building by building, we set the measured band next to each of these. A building is **confirmed** if the bands are the same. Below comes the count: how many are confirmed, a precision interval for that share, and the comparison with the threshold of 90 out of 100. At the bottom is the result table: only the totals, and on how many maps the line seen on the photo is missing.
+The diagram reads like this. At the top left is the sample layer: each building has a measured distance, and from it comes a measured band. Below is what we compare it with: the band calculated by the tool; the band from the distance to the nearest BTN line; the same separately for OpenStreetMap and for IDEAS. The arrows meet on the right: building by building, we set the measured band next to each of these. A building is **confirmed** if the bands are the same. Below comes the count: how many are confirmed, a confidence interval for that share, and the comparison with the threshold of 90 out of 100. At the bottom is the result table: only the totals, and on how many maps the line seen on the photo is missing.
 
 Step by step:
 
@@ -102,7 +102,7 @@ Step by step:
 3. **The count and its precision.** How many are confirmed, and what "70 out of 100" means for a sample of 100.
 4. **What is missing from the maps.** The result by band, the completeness of each map, and the lines that the photo and the maps count differently.
 
-The new skill of the lesson is counting a share of matches and a precision interval for it. The result code belongs to the QGIS layer, the interval formula to the core.
+The new skill of the lesson is counting a share of matches and a confidence interval for it. The result code belongs to the QGIS layer; the interval formula is plain Python, but for now it lives in the check result script, not in the core.
 
 The check of the lesson: the distance to BTN calculated today matches the distance the tool recorded for the buildings whose nearest line is from BTN. This way we separate the tool's calculation from the data it receives.
 
@@ -118,13 +118,31 @@ On the orthophoto we marked only lines on metal towers. The tool, however, calcu
 
 In assessing the accuracy of maps this is a general rule: a map is compared with a reference made to the same definition. The criteria by which the reference assigns an answer are called the **response design**, and it must match what the map depicts [3, 4]. Besides, the reference itself can be wrong, and this has to be said together with the result [5].
 
-So before joining what was measured to what was calculated, we wrote this rule in `CHECKS.md` and published it:
+So before joining what was measured to what was calculated, we write the comparison rule in `CHECKS.md` and publish it. It has five points:
 
 - **the main comparison** is with the band of the distance to the nearest BTN line. Of the three maps, BTN is the closest to what we marked: it has lines on supports and no village street networks;
 - **the second comparison**, also for the report, is with the band calculated by the tool, as originally written;
 - **each map separately**, BTN, OpenStreetMap, IDEAS, as a description, with no threshold;
 - **possible gaps in the maps**: buildings whose line on the orthophoto turned out to be in a closer band than the nearest line of all three maps;
 - the threshold is unchanged: fewer than 90 confirmed out of 100 is a failure; a building without a measurement is not confirmed.
+
+We open `CHECKS.md` of the tool folder and, at the end of the section `## Changes to these rules`, we add three entries:
+
+```
+- **23 December 2026.** Distances: how the measured distances are compared with the computed ones, fixed and published before the two are joined. Main comparison: the measured distance of each building is set against the distance from the building to the nearest BTN line of any voltage class, computed by the tool in the same way as the other distances; a building is confirmed when both fall in the same band of `config/distance_bands.csv`. Reason: the check recorded only lines on metal pylons (entry above), and of the three line maps BTN is the closest to that scope: it maps lines on towers or poles and holds no low-voltage street networks. Accuracy assessment compares a map with a reference made under the same definition (Olofsson et al. 2014, Remote Sensing of Environment 148:42-57; Stehman and Foody 2019, Remote Sensing of Environment 231:111199). Second comparison, also reported: against the distance computed from all three maps, as the rule of 22 December 2026 states. Unchanged: `no_line_100m` counts as 100 m, a building with no measurement is not confirmed, and fewer than 90 of 100 confirmed is a failure. A building whose measured line falls in a nearer band than the nearest line of all three maps is reported as a possible gap in the maps. The reference is itself imperfect (lines identified by eye on 0.25 m imagery, by one person; Foody 2024, Geomatics 4:81-90); this is stated wherever the result is reported.
+- **23 December 2026.** Correction of the entry above, before any measured distance was joined with a computed one. The second comparison is against the band the tool computed, from the distance to the nearest line of BTN or OpenStreetMap: the tool reads these two maps, and the IDEAS lines are a source of the study only (data register). "All three maps" was wrong there. The rule on possible gaps keeps all three maps: a building is reported as a possible gap when its measured line falls in a nearer band than the nearest line of BTN, OpenStreetMap and IDEAS.
+- **23 December 2026.** Distances: the measured distances are also compared with each line map on its own (BTN, OpenStreetMap, IDEAS), in the same way as the main comparison, and reported as a description with no threshold. Fixed before the join.
+```
+
+The second entry is a correction of the first. In the first, the second comparison is named inexactly, "all three maps", although the tool reads two maps, BTN and OpenStreetMap. We do not rewrite a rule once it is written: the correction goes in a separate dated entry, also before the data are joined. The third entry adds the comparison with each map on its own. We save the file and publish the rule, before the first comparison:
+
+```
+git add CHECKS.md
+git commit -m "Distance check: how measured and computed distances are compared, fixed before they are joined"
+git push
+```
+
+The date of the commit on GitHub is the evidence that the comparison rule existed before we joined the data.
 
 Why so strictly "before"? If we first look at the result and then choose what to compare with, we will without meaning to choose the comparison with more matches. A rule written down in advance closes that door. Deviations from a plan happen in any work; they are acceptable if they are described openly and with a reason [8].
 
@@ -212,7 +230,7 @@ maps = {name: project.mapLayersByName("lines_" + name)[0] for name in ["btn", "o
 index = {name: QgsSpatialIndex(layer.getFeatures(), flags=flags) for name, layer in maps.items()}
 ```
 
-The function `nearest_distance` returns the distance from a building to the nearest line of one map. The index suggests the nearest line by its rectangle, and `distance` calculates the exact distance to the wall. If the index returned several lines at equal distance, `min` takes the smaller. One console entry of three lines, followed by an empty line:
+The function `nearest_distance` returns the distance from a building to the nearest line of one map. The index stores the lines themselves, so it finds the nearest one by the real line, not by its box; `distance` calculates the distance from that line to the wall. If the index returned several lines at equal distance, `min` takes the smaller. This is one console entry of three lines; after the last line we press **Enter** once more, on the empty line:
 
 ```python
 def nearest_distance(name, geometry):
@@ -220,7 +238,7 @@ def nearest_distance(name, geometry):
     return min(index[name].geometry(line_id).distance(geometry) for line_id in ids)
 ```
 
-Now for each building and each map. `map_distance` is a dictionary of dictionaries: `map_distance["btn"][building number]` is the distance to BTN:
+Now for each building and each map. `map_distance` is a dictionary of dictionaries: `map_distance["btn"][building reference]` is the distance to BTN:
 
 ```python
 map_distance = {name: {} for name in maps}
@@ -240,7 +258,7 @@ for building in sample.getFeatures():
 [100, 100, 100]
 ```
 
-**The tool's calculation is correct.** For the buildings whose nearest line is from BTN, the tool has already recorded the distance to BTN in the bands layer. Today's number must match it:
+**The tool's calculation is correct.** For the buildings whose nearest line is from BTN, the tool has already recorded the distance to BTN in the bands layer. Today's number must match it. In the dictionary `tool` the value is a pair, the distance and the source; in the second console entry, in `for local_id, (distance, source) in tool.items()`, the brackets unpack that pair straight into two names:
 
 ```python
 tool = {b["localId"]: (b["distance_m"], b["line_source"]) for b in project.mapLayersByName("buildings_bands")[0].getFeatures() if b["localId"] in measured}
@@ -300,14 +318,14 @@ confirmed_tool
 
 **74 out of 100.** The threshold is 90. Both comparisons are below it.
 
-**How precisely we know this share.** 70 out of 100 is what one sample gave. Another random sample would have given, say, 66 or 75. A precision interval says within which limits the true share most probably lies. The familiar school formula, the share plus or minus 1.96 standard errors, behaves badly for shares and small samples: its interval covers the true share noticeably less often than the promised 95% [7]. For such cases the **Wilson interval** is recommended [6, 7]. The formula is longer, but each part of it is simple:
+**How precisely we know this share.** 70 out of 100 is what one sample gave. Another random sample would have given, say, 66 or 75. A **confidence interval** says within which limits the true share most probably lies. The familiar school formula, the share plus or minus 1.96 standard errors (the standard error measures how much the share changes from one random sample to another), behaves badly for shares and small samples: its interval covers the true share noticeably less often than the promised 95% [7]. For such cases the **Wilson interval** is recommended [6, 7]. The formula is longer, but each part of it is simple:
 
 - `share` is the share in the sample, `successes / n`;
 - `z` is 1.96, the number for 95%;
 - `centre` is the middle of the interval: the share, shifted slightly towards 0.5 (near the edges, around 0 and 1, the spread is smaller, and the formula takes this into account);
 - `half` is the half-width of the interval.
 
-`math.sqrt` is the square root; the module `math` is already loaded in the console. The function returns the lower and upper limits, rounded to three places. One console entry of five lines, followed by an empty line:
+`math.sqrt` is the square root; the module `math` is already loaded in the console. The function returns the lower and upper limits, rounded to three places. This is one console entry of five lines; after the last line we press **Enter** once more, on the empty line:
 
 ```python
 def wilson(successes, n, z=1.96):
@@ -343,7 +361,7 @@ wilson(90, 100)
 (0.826, 0.945)
 ```
 
-From 83% to 95%: about 6 percentage points either way. That is exactly what is written in the checks file as the reason for taking 100 buildings. Our upper limits, 78% and 82%, are below 90%: even allowing for the randomness of the sample, the true share of confirmed buildings is most probably below the threshold.
+From 83% to 95%: about 12 percentage points wide, on average 6 either way; the interval is not symmetric: it is wider below 90% than above. That is exactly what is written in the checks file as the reason for taking 100 buildings. Our upper limits, 78% and 82%, are below 90%: even allowing for the randomness of the sample, the true share of confirmed buildings is most probably below the threshold.
 
 **The result by the rule: the distance check failed.** "Failed" does not mean that the tool calculates wrongly: we have checked the calculation. What exactly did not match is the next building block.
 
@@ -412,7 +430,7 @@ sorted(Counter(info[local_id] for local_id in measured if seen_band[local_id] > 
 [(('BTN', '01'), 5), (('OSM', '01'), 7), (('OSM', 'no tag'), 7)]
 ```
 
-19 buildings in all. For all of them the nearest line on the map is of class 01 (below 100 kV) or has no voltage given. These are medium-voltage lines, which usually run on concrete or wooden poles. We did not mark them on the photo: we marked only metal towers. The map is not wrong here: the photo and the map simply count different lines.
+19 buildings in all. For all of them the nearest line on the map is of class 01 (below 100 kV) or has no voltage given; none is of the higher classes. These are probably lines on concrete or wooden poles: we did not mark those on the photo, we marked only metal towers. If so, the map is not wrong here: the photo and the map simply count different lines. The type of support is not recorded in the bands layer, which is why we say "probably".
 
 **Each map separately:**
 
@@ -428,9 +446,9 @@ osm 56
 ideas 63
 ```
 
-No map agrees with the photo even three times out of four. The numbers differ because each map has its own set of lines: in one place lines on metal towers are missing, in another there are lines on poles that we did not mark.
+No map agrees with the photo even three times out of four. The numbers differ because each map has its own set of lines: in one place lines on metal towers are missing, in another there are lines that we did not mark on the photo.
 
-**In short:** the calculation is correct; the data differ. For 47 buildings out of 100 the line on metal towers seen on the photo is missing from at least one map, and for 3 from all of them; for 19 the map has a line on poles that the photo did not count.
+**In short:** the calculation is correct; the data differ. For 47 buildings out of 100 the line on metal towers seen on the photo is missing from at least one map, and for 3 from all of them; for 19 the map has a closer line of class 01 or with no voltage given that the photo did not mark, probably on poles.
 
 ## Into the script file
 
@@ -593,6 +611,9 @@ Lines that were not in the console:
 | `f"{label:40} {ok:3} …"` | `:40` and `:3` are field widths in characters, so that the columns line up |
 | `writer.writerow([label, ok, n, *wilson(ok, n)])` | `*` unpacks the pair of limits into two separate values of the row |
 | `open(result_file, "w", …)` | `"w"` means writing the file afresh: the result is calculated from the same data and comes out the same |
+| `outcomes = {"measured", …}`, `not in outcomes` | the set of the five allowed outcomes; `not in` means "the value is not in it" |
+| `label.startswith("sampled band")` | `True` if the string starts with these words: this way we take the five rows by band out of all the rows of the result |
+| `csv.writer(f)`, `writer.writerow(list)` | writes the table as lists of values: one `writerow` is one line of the file; we have no dictionaries, so `DictWriter` is not needed |
 
 ## Running it
 
@@ -630,25 +651,25 @@ We open the result table in any text editor: 16 lines, the first is the header. 
 
 1. **The line maps are incomplete.** For 47 buildings out of 100 the line on metal towers that can be seen on the photo is missing from at least one of the three maps, and for 3 from all of them. The lines that are drawn lie, on the whole, where they should: for 86.9% of the length of the BTN lines an OpenStreetMap line lies within 10 m [10]. But not all the lines are drawn.
 2. **Lines do not run one at a time.** Near houses several lines often run in parallel and cross, and the map and the photo can show different lines of one corridor.
-3. **The photo and the maps count different lines.** For 19 buildings the map has a medium-voltage line on poles, which we deliberately did not mark on the photo.
+3. **The photo and the maps count different lines.** For 19 buildings the map has a closer line of class 01 or with no voltage given, probably on poles, which we deliberately did not mark on the photo.
 
 Lena is the exploratory municipality, so this is an exploratory result.
 
-**What follows for the tool.** The quality of the LineReach result depends on the completeness of the line maps, not on the calculation. The open maps, BTN, OpenStreetMap and IDEAS, are incomplete. Complete data on the lines are held by those who own them: the companies that operate the electricity networks. Services such as 112 or the fire service can obtain such data through their own agreements. So the tool must be able to take a lines layer supplied by the user, for example from a network operator, instead of the open maps or together with them. Then the same correct calculation will rest on complete data. We add this requirement to the tool description and build it into the Processing algorithm and the plugin: the lines layer becomes a run parameter.
+**What follows for the tool.** The quality of the LineReach result depends on the completeness of the line maps, not on the calculation. The open maps, BTN, OpenStreetMap and IDEAS, are incomplete. Complete data on the lines are held by those who own them: the companies that operate the electricity networks. So the tool must be able to take a lines layer supplied by the user, for example one received from a network operator, instead of the open maps or together with them. Then the same correct calculation will rest on complete data. We will write this requirement into the specification, `docs/SPEC.md`, together with version 0.1, and build it into the Processing algorithm and the plugin: the lines layer becomes a run parameter.
 
-We do not hide the result or adjust it. It goes into the OSF registration log, into the tool description and into the paper, together with the rule by which it was obtained and the deviation we made along the way.
+We do not hide the result or adjust it. It goes into the specification, into the paper and into the study's registration log, `docs/OSF-LOG.md`, together with the rule by which it was obtained and the deviation we made along the way. We keep the log for the registered LineReach study, and it is in the LineReach repository [2]; anyone repeating the work on their own data without a registered study does not need to keep one.
 
 ## Did you know
 
 Edwin Bidwell Wilson proposed his interval in 1927, in a four-page paper [6]. Yet textbooks went on for a long time giving the simple formula "the share plus or minus 1.96 standard errors". In 2001 Brown, Cai and DasGupta showed that this formula behaves erratically: for some shares and sample sizes its "95 per cent" interval covers the true share much less often, and the textbook advice on when it can be trusted is unreliable [7]. For small samples they recommended the Wilson interval.
 
-What makes it better can be seen in the extreme case. If all 20 out of 20 were confirmed, the simple formula gives an interval of zero width: "exactly 100%, no uncertainty". For Wilson, 20 out of 20 gives a lower limit of 0.839: twenty buildings cannot prove that errors never happen. That is exactly our fourth interval.
+What makes it better can be seen in the extreme case. If all 20 out of 20 were confirmed, the simple formula gives an interval of zero width: "exactly 100%, no uncertainty". For Wilson, 20 out of 20 gives a lower limit of 0.839: twenty buildings cannot prove that errors never happen. That is exactly our fourth distance band: 20 out of 20.
 
 ## Programmer's secrets
 
 **The rule before the data.** The most reliable protection against fitting is to write down and publish what we compare with before we see the result. The date of publication confirms it.
 
-**One function, many comparisons.** `confirmed(reference)` counts the same thing for five different references. If each comparison had its own loop, sooner or later one of them would get a typo, and the numbers would stop being comparable.
+**One function, many comparisons.** `confirmed(reference)` counts the same thing in five comparisons. If each comparison had its own loop, sooner or later one of them would get a typo, and the numbers would stop being comparable.
 
 **Rounding is not an error, but it has to be recognised.** A difference of half a centimetre between two calculations of the same distance is the two decimal places of the field `distance_m`. Before looking for an error, we look at how precisely the number is stored.
 
@@ -660,7 +681,8 @@ What makes it better can be seen in the extreme case. If all 20 out of 20 were c
 |---|---|
 | confirmed building | a building whose band on the orthophoto is the same as the band of the reference |
 | response design | the rule by which the reference assigns an answer; it must match what the map depicts |
-| precision interval, Wilson interval | the limits within which the true share most probably lies; for shares and small samples, the Wilson formula |
+| confidence interval, Wilson interval | the limits within which the true share most probably lies; for shares and small samples, the Wilson formula |
+| standard error | a measure of how much the share changes from one random sample to another |
 | `math.sqrt(x)` | square root |
 | `sum(1 for … if …)` | how many elements meet the condition |
 | completeness of the line map | whether the map has all the lines that stand on the ground |
@@ -697,7 +719,7 @@ Otherwise we could have looked at the result and chosen the comparison with more
 2. By the rule, the check failed. Does this mean that the tool calculates wrongly?
 
 :::{dropdown} Answer
-No. The distance to BTN, calculated again, matched the tool's calculation to the centimetre. It is the data that differ: for 47 buildings out of 100 the line that can be seen on the photo is missing from at least one of the three maps, and for 3 from all of them; and for 19 the map has a line on poles that the photo did not count. So the tool must be able to take more complete line data, for example from a network operator.
+No. The distance to BTN, calculated again, matched the tool's calculation to the centimetre. It is the data that differ: for 47 buildings out of 100 the line that can be seen on the photo is missing from at least one of the three maps, and for 3 from all of them; and for 19 the map has a closer line that the photo did not mark, probably on poles. So the tool must be able to take more complete line data, for example from a network operator.
 :::
 
 3. Why do we use the Wilson interval for the share of confirmed buildings, and not "the share plus or minus 1.96 standard errors"?
@@ -722,11 +744,11 @@ wilson(11, 20)
 From 34% to 74%: with 20 buildings the interval is very wide.
 :::
 
-2. By how many percentage points did the main comparison fall short of the threshold?
+2. By how many percentage points did the main comparison fall short of the threshold? After the script has run, the name `confirmed` in the console belongs to its function; the script keeps the number confirmed in the main comparison in `main_ok`.
 
 :::{dropdown} Answer
 ```python
-100 * confirmed / len(measured) - 90
+100 * main_ok / len(measured) - 90
 ```
 
 ```
@@ -753,12 +775,12 @@ sum(b["numberOfDwellings"] for b in project.mapLayersByName("buildings_bands")[0
 ## Notes and sources
 
 1. LineReach, check rules `CHECKS.md`: the entries of 22 and 23 December 2026 (the sample, how the check went, the comparison rule and the amendment to it). <https://github.com/ElviraGD-lab/linereach/blob/main/CHECKS.md>
-2. LineReach study, registration on OSF: section 9 (checks), section 10 (Lena is the exploratory municipality); registration log `docs/OSF-LOG.md`. <https://doi.org/10.17605/OSF.IO/2CF6X>
+2. LineReach study, registration on OSF (the record is dated 7 December 2026): section 9 (checks), section 10 (Lena is the exploratory municipality). <https://doi.org/10.17605/OSF.IO/2CF6X> ; registration log `docs/OSF-LOG.md` in the LineReach repository: <https://github.com/ElviraGD-lab/linereach/blob/main/docs/OSF-LOG.md>
 3. P. Olofsson, G. M. Foody, M. Herold, S. V. Stehman, C. E. Woodcock, M. A. Wulder, "Good practices for estimating area and assessing accuracy of land change", Remote Sensing of Environment, 148, 2014, pp. 42–57. <https://doi.org/10.1016/j.rse.2014.02.015>
 4. S. V. Stehman, G. M. Foody, "Key issues in rigorous accuracy assessment of land cover products", Remote Sensing of Environment, 231, 2019, 111199. <https://doi.org/10.1016/j.rse.2019.05.018>
 5. G. M. Foody, "Ground Truth in Classification Accuracy Assessment: Myth and Reality", Geomatics, 4, 2024, pp. 81–90. <https://doi.org/10.3390/geomatics4010005>
 6. E. B. Wilson, "Probable Inference, the Law of Succession, and Statistical Inference", Journal of the American Statistical Association, 22 (158), 1927, pp. 209–212. <https://doi.org/10.1080/01621459.1927.10502953>
 7. L. D. Brown, T. T. Cai, A. DasGupta, "Interval Estimation for a Binomial Proportion", Statistical Science, 16 (2), 2001, pp. 101–133. <https://doi.org/10.1214/ss/1009213286>
 8. E. C. Willroth, O. E. Atherton, "Best Laid Plans: A Guide to Reporting Preregistration Deviations", Advances in Methods and Practices in Psychological Science, 7 (1), 2024. <https://doi.org/10.1177/25152459231213802>
-9. The code answers were obtained by us on 23.12.2026 in QGIS 4.4.0 (macOS) on the sample layer (measurements on the PNOA orthophoto, 22–23.12.2026), the bands layer (cadastre, release of 21.08.2026; BTN lines, release of 26.06.2026; OpenStreetMap lines, data up to 13.12.2026) and the IDEAS 1:5000 lines (flight of 2003).
+9. The code answers were obtained by us on 23.12.2026 in QGIS 4.4.0 (macOS) on the sample layer (measurements on the PNOA orthophoto, 22–23.12.2026), the bands layer (cadastre, release of 21.08.2026; BTN lines, release of 26.06.2026; OpenStreetMap lines, data up to 13.12.2026) and the IDEAS 1:5000 lines (flight of 2003). The cells added later were run on 27.12.2026 in Python 3.13: they are plain Python, and their answers do not depend on the version.
 10. LineReach, assumptions `docs/ASSUMPTIONS.md`, A3: agreement of the BTN and OpenStreetMap lines in Lena (83.0% and 86.9% of the BTN length within 5 and 10 m of OpenStreetMap). <https://github.com/ElviraGD-lab/linereach/blob/main/docs/ASSUMPTIONS.md>

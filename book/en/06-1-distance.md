@@ -37,7 +37,7 @@ We open the project `linereach_lena.qgz` and the Python console (**Plugins → P
 ['boundary', 'lines_btn', 'lines_ideas', 'lines_osm', 'municipalities', 'parishes', 'residential_buildings', 'zone_1km', 'zone_20km']
 ```
 
-The order of the names may differ. We need `residential_buildings`, `lines_btn` and `lines_osm`. If one is missing, we run the script that makes it and save the project.
+The order of the names may differ. We need `residential_buildings`, `lines_btn` and `lines_osm`. If one is missing, we open the script that makes it in the editor, press **Run Script** and save the project. For `residential_buildings` it is the buildings script `scripts/05_08_buildings.py`, for `lines_btn` the BTN lines script `scripts/05_01_lines_btn.py`, for `lines_osm` the OSM lines script `scripts/05_02_lines_osm.py`.
 
 We take the three layers by name:
 
@@ -135,7 +135,7 @@ The geometry method `distance` answers with the smallest distance between two ge
      +-------------+
 ```
 
-To compare, we need the nearest line. We find it with a spatial index. This is a catalogue of boxes, the bounding boxes around the lines: with it the nearest line is found without going through all the lines one after another. With the flag `FlagStoreFeatureGeometries` the index also stores the lines themselves, so it measures the distance to the real line, not to its box. We build the index separately for each map.
+To compare the distance from the wall and from the centre on a real house, we need the line nearest to it. We find it with a spatial index. This is a catalogue of boxes, the bounding boxes around the lines: with it the nearest line is found without going through all the lines one after another. With the flag `FlagStoreFeatureGeometries` the index also stores the lines themselves, so it measures the distance to the real line, not to its box. We build the index separately for each map.
 
 We put the flag into a variable so as not to repeat the long name:
 
@@ -223,7 +223,7 @@ According to BTN, the line nearest to the house is 400 kV, 63 metres away. Accor
 
 ## Building block 2. The nearest line in one function
 
-For every building and every map the same thing repeats: ask the index, take the geometry, measure. We put this into a function. Sometimes the index answers not with one number but with several: this happens when two lines are at the same distance from the building. So we measure to each and take the smallest.
+For every building and every map the same thing repeats: ask the index, take the geometry, measure. We put this into a function. Sometimes the index answers not with one number but with several: this happens when two lines are at the same distance from the building. So we measure to each and take the smallest. The function is one cell of three lines; after the last line we press **Enter** once more, on an empty line.
 
 ```python
 def nearest_line(index, geometry):
@@ -257,7 +257,7 @@ The same numbers we got step by step.
 
 For a BTN line we take the class straight from the field `tensi_0710`. For an OpenStreetMap line the field `voltage` holds text in volts, for example `"13200"` or `"30000;12000"`, or there may be nothing at all. The core knows how to turn the text into a BTN class code: `parse_voltage` gives kilovolts (the highest of the circuit voltages), `voltage_class` gives the class code, or `None` if BTN has no class for that voltage.
 
-We connect the core. We show the console the `scripts` folder and import the module:
+We bring in the core. We show the console the `scripts` folder and import the module:
 
 ```python
 sys.path.append(QgsProject.instance().homePath() + "/scripts")
@@ -267,7 +267,7 @@ sys.path.append(QgsProject.instance().homePath() + "/scripts")
 import linereach_core as core
 ```
 
-A function that, for any voltage text, answers with the class code or with words saying why there is no class:
+Now the function `class_of_tag`: for any voltage text it answers with the class code or with words saying why there is no class. It is the same function we wrote when we compared the maps by voltage class. The console remembers a function only until QGIS is closed, so in a new session we type it in again, as one cell:
 
 ```python
 def class_of_tag(voltage_tag):
@@ -614,7 +614,7 @@ What is new in the script, line by line:
 | `[... .indexOf(name) for name, _, _, _ in new_fields]` | the numbers of the three fields; `_` is a name for a value we do not need |
 | `distance_m, source, voltage = results[...]` | the triple is unpacked into three names |
 | `changes[feature.id()] = {positions[0]: ..., positions[1]: ..., positions[2]: ...}` | every building gets three values in three fields |
-| `row = by_class.setdefault(code, [0, 0])` | the totals row of the class; if it does not exist yet, the dictionary creates it with the value `[0, 0]` |
+| `row = by_class.setdefault(feature["voltage_class"], [0, 0])` | the totals row of the class; if it does not exist yet, the dictionary creates it with the value `[0, 0]` |
 | `row[0] += 1`, `row[1] += ...` | add the building and its dwellings: `+=` means "add to what is there" |
 
 ## Running it
@@ -638,9 +638,9 @@ added to the project: buildings_distance, 4183 features, EPSG:25830
 
 We save the project (**Project → Save**). On the second run the last line will be `the project already has the layer buildings_distance: nothing to add`.
 
-How to read these numbers. These are exploratory numbers for Lena: under the plan of the LineReach study they do not count as evidence. For 2,244 buildings the nearest line comes from the BTN map, for 1,939 from the OpenStreetMap map: both maps are needed. For most houses the nearest line is a distribution line, class `01`, below 100 kV: that is as it should be, since these are the lines that reach houses. For 321 buildings the nearest line is an OpenStreetMap line without a voltage tag, and its class is unknown.
+How to read these numbers. These are exploratory numbers for Lena: under the plan of the LineReach study they do not count as evidence [6]. For 2,244 buildings the nearest line comes from the BTN map, for 1,939 from the OpenStreetMap map: both maps are needed. For most houses the nearest line is a distribution line, class `01`, below 100 kV: that is as it should be, since these are the lines that reach houses. For 321 buildings the nearest line is an OpenStreetMap line without a voltage tag, and its class is unknown.
 
-The class is not recorded for decoration. We measure to the line's axis, and the conductors hang on both sides of it. On 220 and 400 kV lines the outermost conductor may hang several metres from the axis, farther than the root mean square error of the BTN map, 3 metres; this is how assumption A2 records it, and we do not yet have a documented source for crossarm widths. So for such houses the real distance to the conductor is smaller than ours (assumption A2 [1]). Until there is a correction for the width of the crossarm, we show the totals by class, and they show how many houses this affects: classes `03` and `04` together have 796 buildings.
+The class is not recorded for decoration. We measure to the line's axis, and the conductors hang on both sides of it. On 220 and 400 kV lines the outermost conductor may hang several metres from the axis. That is more than the root mean square error of the BTN map, 3 metres [4]. This is how assumption A2 records it [1]; we do not yet have a documented source for crossarm widths. So for such houses the real distance to the conductor is smaller than ours. Until there is a correction for the width of the crossarm, we show the totals by class, and they show how many houses this affects: classes `03` and `04` together have 796 buildings.
 
 ## Checking the result a second way
 
@@ -700,7 +700,7 @@ for f in nearest_btn.getFeatures():
 [2]
 ```
 
-One building appears twice: two BTN lines are at the same distance from it, and the tool returned both. Our function takes one in that case, and the distance is the same.
+One building appears twice: the tool returned two BTN lines for it. Our function takes one. Whether its two rows hold the same distance the next check will show: it goes through all the rows.
 
 Now the distances themselves. We calculate the distance to BTN for every building with our function, into a dictionary keyed by cadastral reference:
 
@@ -718,7 +718,7 @@ max(abs(f["distance"] - ours_btn[f["localId"]]) for f in nearest_btn.getFeatures
 4.552873633656418e-10
 ```
 
-`4.55e-10` is 0.000 000 000 455 metres. `abs` removes the sign of the difference, `max` takes the largest. The difference is in the last digits of the decimal number; the distances are the same.
+`4.55e-10` is 0.000 000 000 455 metres. `abs` removes the sign of the difference, `max` takes the largest. The difference is in the last digits of the decimal number; the distances are the same. The comparison went through all 4,184 rows, so through both rows of the building that appears twice as well. Both match our distance, and so each other: two BTN lines are at the same distance from this building, and the tool returned both.
 
 The same for OpenStreetMap:
 
@@ -738,7 +738,7 @@ nearest_osm.featureCount(), max(abs(f["distance"] - ours_osm[f["localId"]]) for 
 (4212, 4.6497916628140956e-10)
 ```
 
-4,212 features, 29 extra rows: OpenStreetMap has more equidistant lines. And the distances are again the same.
+4,212 features, 29 extra rows: OpenStreetMap has more buildings for which the tool returned more than one line. And the distances are again the same in every row, so here too the extra rows are lines at the same distance from the building.
 
 And finally: does what is written in the distances layer match the smaller of the two?
 
@@ -790,9 +790,9 @@ The field `distance_m` holds centimetres, and the QGIS tool calculated the dista
 
 **The written distance differs from the calculated one in the last digits.** The field `distance_m` holds two digits after the decimal point. The value is rounded to the centimetre when written; the difference is up to half a centimetre.
 
-**`ValueError: the project has no layer lines_osm: run the script that makes it first`**: one of the three layers is missing from the project. We run the script that makes it, save the project and run the distance script again.
+**`ValueError: the project has no layer lines_osm: run the script that makes it first`**: one of the three layers is missing from the project. We run the script that makes it (the buildings script, the BTN lines script or the OSM lines script), save the project and run the distance script again.
 
-**`NameError: name 'core' is not defined`** when calling `class_of_tag` in the console. The two cells that connect the core have not been run: `sys.path.append(...)` and `import linereach_core as core`.
+**`NameError: name 'core' is not defined`** when calling `class_of_tag` in the console. The two cells that bring in the core have not been run: `sys.path.append(...)` and `import linereach_core as core`.
 
 ## Your data
 
@@ -842,7 +842,7 @@ sum(f["numberOfDwellings"] for f in saved.getFeatures() if f["distance_m"] == 0)
 The 11 buildings have 69 dwellings. This is an exploratory number for Lena, and all these houses are places to check on the orthophoto.
 :::
 
-2. Which voltage class will an OpenStreetMap line with the tag `voltage` = `"30000;12000"` fall into? The core is connected.
+2. Which voltage class will an OpenStreetMap line with the tag `voltage` = `"30000;12000"` fall into? The core has already been brought in.
 
 :::{dropdown} Answer
 ```python
@@ -881,3 +881,4 @@ The name is in capital letters, as the service writes it; `returnCountOnly=true`
 3. QGIS User Guide 4.4, Processing algorithms, Vector general: Join attributes by nearest. <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectorgeneral.html#join-attributes-by-nearest> (accessed 19.12.2026).
 4. Instituto Geográfico Nacional, "Base Topográfica Nacional (BTN)… Especificaciones": positional accuracy, voltage classes 0710 L. <https://www.ign.es/resources/docs/IGNCnig/BTN/ESPBTN.pdf> (accessed 13.12.2026).
 5. Code answers obtained by us on 19.12.2026 in QGIS 4.4.0 (macOS) on the residential buildings layer (cadastre, release of 21.08.2026), the BTN lines layer (release of 26.06.2026) and the OSM lines layer (data up to 13.12.2026).
+6. LineReach study, registration on OSF (the record is dated 7 December 2026), analysis plan, section 10: Lena is the exploratory municipality, Cabrales the confirmatory one. <https://doi.org/10.17605/OSF.IO/2CF6X>

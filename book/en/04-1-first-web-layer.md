@@ -17,7 +17,7 @@ The files and layers of the lesson. Two of them are new, and that is what we wil
 
 ## Preparation: the project is open, the internet is on
 
-We open the QGIS project `linereach_lena.qgz` and the Python console (**Plugins → Python Console**). We check that the console knows the project:
+We open the QGIS project `linereach_lena.qgz` and the Python console (**Plugins → Python Console**). We check that the console knows the project (the code answers in this lesson are ours [1]):
 
 ```python
 QgsProject.instance().homePath()
@@ -50,7 +50,7 @@ Then building block by building block: the departments of the warehouse, the cat
 
 ## Building block 1. The departments of the warehouse: the PyQGIS modules
 
-The PyQGIS classes are kept in several modules [4]. The QGIS console imported them all at start-up, so it knows their names. We ask the classes which module they come from. We print the answer with `print`: that way it is always visible, both in the console and in the editor after **Run Script**. We type each line separately in the bottom line of the console, `>>>`, and press **Enter**.
+The PyQGIS classes are kept in several modules [4]. The QGIS console imported them all at start-up, so it knows their names. We ask the classes which module they come from. We print the answer with `print`: that way it is always visible, both in the console and in the editor after **Run Script**. We type each line separately in the bottom line of the console, `>>>`, and press **Enter**. Two of the classes also have a line `from … import …` before them. In the console it changes nothing, because the class is already imported, and the console answers nothing to it. We write it to show which module the class is imported from in a file that works without the console.
 
 ```python
 print(QgsVectorLayer.__module__)
@@ -351,11 +351,11 @@ About 222 by 99 kilometres. This is the frame the service declares for the layer
 
 Unidades Administrativas, the IDEAS WFS service, Principado de Asturias. Licence CC BY 4.0: it can be used for any purpose, with attribution of the source [6]. The attribution under a map or table: "Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN)".
 
-The attributions on the maps and tables of this lesson lead to the holder of the data: Administración del Principado de Asturias, <https://www.asturias.es/>.
+The holder of the data is the Administración del Principado de Asturias, <https://www.asturias.es/>.
 
 ## Did you know
 
-The service from which we took the layer today is part of the spatial data infrastructure of Asturias, IDEAS. Services like this are run to common standards by public agencies all over Europe, so the same code with another `url` and `typename` will take a layer from another service. "Your data" shows how to find one's own.
+The service from which we took the layer today is part of the spatial data infrastructure of Asturias, IDEAS. Services like this are run to common standards by public agencies all over Europe, so the same code with another `url` and `typename` will take a layer from another service. "Your data" shows how to find the service of another region.
 
 ## Programmer's secrets
 
@@ -399,7 +399,7 @@ The service from which we took the layer today is part of the spatial data infra
 
 ## Your data
 
-Another region of Spain needs its own service. The national catalogue of services is the IDEE geoportal (https://www.idee.es): it has WFS services for every region. We find the administrative units service of our region, open its catalogue (`GetCapabilities`), find the municipalities layer and change `url` and `typename` in the script. If the service does not deliver EPSG:25830, we write `srsname` as it is in the catalogue, and the transformation into our system we will do later, in code. And we always look at the service's licence before the first run.
+Another region of Spain needs its own service. The national catalogue of services is the IDEE geoportal (https://www.idee.es): it has WFS services for every region. Find the administrative units service of your region, open its catalogue (`GetCapabilities`), find the municipalities layer and change `url` and `typename` in the script. If the service does not deliver EPSG:25830, write `srsname` as it is in the catalogue; the transformation into our system we will do later, in code. And always look at the service's licence before the first run.
 
 ## Three questions to think about
 
@@ -423,7 +423,7 @@ The address of the layer is saved, and QGIS takes the features from the service 
 
 ## Three exercises
 
-1. The service also delivers the layer `UnidadesAdministrativas:Asturias`. We create it in the console under the name `region` and find out: did it load, how many features, which fields, which geometry type.
+1. The service also delivers the layer `UnidadesAdministrativas:Asturias`. Create it in the console under the name `region` and find out: did it load, how many features, which fields, which geometry type.
 
 :::{dropdown} Answer
 ```python
@@ -457,7 +457,7 @@ QgsWkbTypes.displayString(region.wkbType())
 One feature: the whole of Asturias. The fields here are written in small letters, while the municipalities have them in capitals: each layer of the service has its own habits, so we always look at field names rather than guess them. If the console does not know `url`, we first type the line `url = ...` from building block 4.
 :::
 
-2. The address of a layer is always built by one scheme. We make a class-form `ServiceLayer` for it with `@dataclass`: the columns `url`, `typename` and `crs` with the default value `"EPSG:25830"`, and a method `uri()` that returns the finished address string. We check that a layer made from it gives 78 features.
+2. The address of a layer is always built by one scheme. Make a class-form `ServiceLayer` for it with `@dataclass`: the columns `url`, `typename` and `crs` with the default value `"EPSG:25830"`, and a method `uri()` that returns the finished address string. Check that a layer made from it gives 78 features.
 
 :::{dropdown} Answer
 ```python
@@ -470,7 +470,6 @@ class ServiceLayer:
     url: str
     typename: str
     crs: str = "EPSG:25830"
-
     def uri(self) -> str:
         return f"url='{self.url}' typename='{self.typename}' srsname='{self.crs}' version='2.0.0'"
 ```
@@ -495,10 +494,10 @@ QgsVectorLayer(concejos.uri(), "municipalities", "WFS").featureCount()
 78
 ```
 
-The column with a default value stands last. It is the same with functions: parameters with a default value come after the required ones.
+We paste the block from `@dataclass` to the line with `return` into the console in one piece and then press **Enter** once more, on an empty line. The column with a default value stands last. It is the same with functions: parameters with a default value come after the required ones.
 :::
 
-3. With a dictionary and a loop: for three layers of the service (`region` – `Asturias`, `municipalities` – `Concejos`, `localities` – `Localidades`) we print one line per layer: did it load, how many features, the geometry type. The class `ServiceLayer` from the previous exercise should already be in the console.
+3. With a dictionary and a loop: for three layers of the service (`region` – `Asturias`, `municipalities` – `Concejos`, `localities` – `Localidades`) print one line per layer: did it load, how many features, the geometry type. The class `ServiceLayer` from the previous exercise should already be in the console.
 
 :::{dropdown} Answer
 ```python
@@ -517,7 +516,7 @@ municipalities True 78 MultiPolygon
 localities True 6663 Point
 ```
 
-The service delivers the localities as points, 6,663 of them. The loop added nothing to the project: the layers were created only in the console.
+After the last line of the loop we press **Enter** once more, on an empty line. The service delivers the localities as points, 6,663 of them. The loop added nothing to the project: the layers were created only in the console.
 :::
 
 ## Notes and sources

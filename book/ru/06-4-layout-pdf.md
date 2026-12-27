@@ -92,14 +92,14 @@ output/lena_bands.pdf
 
 ## Данные урока
 
-Новых данных нет: на листе — слой точек (кадастр, выпуск 21.08.2026), слои линий (BTN, выпуск 26.06.2026; OpenStreetMap, данные до 13.12.2026; IDEAS, карта 1:5000, съёмка 2003 года) и слой границы, все в EPSG:25830. Подписи:
+Новых данных нет: на листе — слой точек (кадастр, выпуск 21.08.2026), слои линий (BTN, выпуск 26.06.2026; OpenStreetMap, данные до 13.12.2026; IDEAS, карта 1:5000, съёмка 2003 года) и слой границы (служба IDEAS, Unidades Administrativas), все в EPSG:25830. Подписи:
 
 ```
 Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21
 Obra derivada de BTN 2026 CC-BY 4.0 ign.es
 © OpenStreetMap contributors, https://www.openstreetmap.org/copyright
 Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Líneas eléctricas, Mapa Topográfico de Asturias 1:5.000, vuelo 2003)
-límites municipales: Instituto Geográfico Nacional (IGN)
+Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN)
 ```
 
 Именно эти строки должны будут стоять на листе, прежде чем PDF можно будет кому-то отдать.
@@ -134,7 +134,7 @@ page.pageSize().width(), page.pageSize().height(), page.pageSize().units()
 (297.0, 210.0, <LayoutUnit.Millimeters: 0>)
 ```
 
-297 на 210 миллиметров — это лист A4, положенный горизонтально: ширина больше высоты. Единицы — миллиметры: в макете всё меряется в миллиметрах бумаги, а не в метрах местности.
+297 на 210 миллиметров — это лист A4, положенный горизонтально: ширина больше высоты. Единицы — миллиметры: в макете всё мерится в миллиметрах бумаги, а не в метрах местности.
 
 Горизонтальный лист нам не подходит. Посмотрим, почему. Возьмём слой границы и спросим его охват — прямоугольник, в который граница вписана, — ширину и высоту в метрах:
 
@@ -204,7 +204,7 @@ map_item.attemptMove(QgsLayoutPoint(10, 10))
 map_item.attemptResize(QgsLayoutSize(190, 277))
 ```
 
-В именах методов стоит слово attempt — «попытка»: передвинуть и изменить размер. Попытка, потому что у некоторых предметов есть свои ограничения на положение и размер, и макет может их подправить. У карты таких ограничений нет. Проверим, что вышло:
+В именах методов стоит слово attempt — «попытка»: передвинуть и изменить размер. Попытка, потому что у некоторых предметов есть свои ограничения на положение и размер, и макет может подправить то и другое. У карты таких ограничений нет. Проверим, что вышло. `positionWithUnits()` отвечает положением предмета на листе, `sizeWithUnits()` — его размером, оба в единицах листа, у нас в миллиметрах:
 
 ```python
 map_item.positionWithUnits().x(), map_item.positionWithUnits().y(), map_item.sizeWithUnits().width(), map_item.sizeWithUnits().height()
@@ -347,7 +347,8 @@ pdf_file.exists(), pdf_file.stat().st_size // 1024
 # A draft: legend, scale bar and data attributions are not on the sheet yet, so the PDF is not handed out.
 # Data: Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21;
 # Obra derivada de BTN 2026 CC-BY 4.0 ign.es; © OpenStreetMap contributors, openstreetmap.org/copyright;
-# Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (líneas eléctricas, MTA 1:5.000, vuelo 2003)
+# Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Líneas eléctricas, Mapa Topográfico de Asturias 1:5.000, vuelo 2003);
+# Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN)
 
 from pathlib import Path
 
@@ -425,8 +426,8 @@ print(f"saved: {pdf_file.name}, {pdf_file.stat().st_size // 1024} KB")
 | `if old_layout:` | условие выполняется, когда макет нашёлся; `None` условие не пропускает |
 | `manager.removeLayout(old_layout)` | убирает старый макет из проекта, чтобы на его место встал новый |
 | `page_width_mm - 2 * margin_mm` | ширина карты: лист без двух полей, слева и справа |
-| `boundary.extent().width() / (map_width_mm / 1000)` | масштаб, при котором муниципалитет ровно входит в карту по ширине: метры местности делим на метры бумаги (миллиметры, делённые на 1000) |
-| `max(..., ...)` | из двух масштабов — по ширине и по высоте — берём больший: при нём муниципалитет помещается в обе стороны |
+| `boundary.extent().width() / (map_width_mm / 1000)` | знаменатель масштаба, при котором муниципалитет ровно входит в карту по ширине: метры местности делим на метры бумаги (миллиметры, делённые на 1000) |
+| `max(..., ...)` | из двух знаменателей — по ширине и по высоте — берём больший: при нём муниципалитет помещается в обе стороны |
 | `abs(map_item.scale() - expected_scale) > 1` | `abs` — величина числа без знака; если масштабы расходятся больше чем на единицу, скрипт останавливается |
 | `{map_item.scale():.0f}` | масштаб в f-строке без знаков после запятой |
 | `result != QgsLayoutExporter.Success` | если переводчик ответил не `Success`, файла нет, и скрипт останавливается |
@@ -470,7 +471,17 @@ round(boundary.extent().width() / 0.190), round(boundary.extent().height() / 0.2
 
 Один макет, наш: старый, из консоли, скрипт убрал, и двух одинаковых нет.
 
-**Размер страницы — в самом PDF.** Внутри файла PDF размер каждой страницы записан в строке `/MediaBox [...]`: четыре числа, левый нижний и правый верхний углы страницы [5]. Прочитаем файл как байты и найдём эти строки. `re.findall` ищет в тексте все места, подходящие под образец: здесь — всё, что стоит в квадратных скобках после `/MediaBox`. Буква `b` перед кавычками значит, что образец тоже из байтов, как и файл.
+**Размер страницы — в самом PDF.** Внутри файла PDF размер каждой страницы записан в строке `/MediaBox [...]`: четыре числа, левый нижний и правый верхний углы страницы [5]. Прочитаем файл как байты и найдём эти строки. `read_bytes()` читает весь файл как байты. Искать будем модулем `re`: это модуль Python для поиска в тексте по образцу (regular expression, регулярное выражение) [8]. Консоль QGIS 4.4 подключает его сама при запуске, как `sys` и `Path`, поэтому `import` здесь не нужен. Если консоль всё же ответит `NameError: name 're' is not defined`, выполняем `import re` и повторяем строку. `re.findall(образец, текст)` ищет в тексте все места, подходящие под образец, и отвечает их списком. Наш образец — всё, что стоит в квадратных скобках после `/MediaBox`. Он читается по частям:
+
+| Часть образца | Что значит |
+|---|---|
+| `/MediaBox` и пробел | эти знаки, как есть |
+| `\[` | открывающая квадратная скобка; обратная косая черта перед ней значит «сама скобка», потому что без черты квадратные скобки в образце — служебные знаки |
+| `(` и `)` | в ответ попадает только то, что стоит между круглыми скобками |
+| `[^\]]*` | любые знаки, кроме закрывающей квадратной скобки, сколько угодно подряд |
+| `\]` | закрывающая квадратная скобка |
+
+Перед кавычками образца стоят две буквы. `b` значит, что образец тоже из байтов, как и файл. `r` (raw, «как есть») просит Python не трогать обратные косые черты в образце и передать их модулю `re` без изменений.
 
 ```python
 pdf_file = Path(QgsProject.instance().homePath()) / "output" / "lena_bands.pdf"
@@ -484,7 +495,7 @@ re.findall(rb"/MediaBox \[([^\]]*)\]", pdf_file.read_bytes())
 [b'0 0 595.000000 842.000000', b' 0 0 595 842 ']
 ```
 
-Страница от точки 0, 0 до точки 595, 842. Это не миллиметры: в PDF длины меряются в пунктах, а пункт — 1/72 дюйма [5]. В дюйме 25,4 миллиметра, поэтому пункты в миллиметры переводят так: делят на 72 и умножают на 25,4.
+Страница от точки 0, 0 до точки 595, 842. В ответе две записи, хотя страница одна; размер в них один и тот же, только числа записаны по-разному. Дело в том, что файл написан в два приёма. Сначала QGIS вывел в PDF лист. Потом он дописал в конец файла сведения о том, какому месту на земле соответствует карта, а вместе с ними новую копию описания страницы [3]. В PDF так принято: изменения дописываются в конец файла, старое не стирается, и программа, которая открывает файл, берёт последнюю запись [5]. Числа эти — не миллиметры: в PDF длины мерятся в пунктах, а пункт — 1/72 дюйма [5]. В дюйме 25,4 миллиметра, поэтому пункты в миллиметры переводят так: делят на 72 и умножают на 25,4.
 
 ```python
 round(595 / 72 * 25.4), round(842 / 72 * 25.4)
@@ -496,13 +507,13 @@ round(595 / 72 * 25.4), round(842 / 72 * 25.4)
 
 210 на 297 миллиметров — вертикальный A4, тот лист, который мы задали.
 
-**Глазами.** Откроем `output/lena_bands.pdf` (в Finder двойной щелчок; на Windows и Linux — в любой программе для PDF). Вертикальный лист, вокруг карты белые поля, граница Lena занимает карту по ширине, сверху и снизу видна полоса за границей. Точки зданий лежат поверх линий, граница — подложкой. Цвета линий и границы такие, какие у этих слоёв в проекте; знаки для них мы зададим вместе с легендой. Тот же лист в QGIS: **Project → Layouts → LineReach bands**.
+**Глазами.** Откроем `output/lena_bands.pdf` (двойной щелчок по файлу в Finder на macOS, в Проводнике на Windows или в диспетчере файлов на Linux). Вертикальный лист, вокруг карты белые поля, граница Lena занимает карту по ширине, сверху и снизу видна полоса за границей. Точки зданий лежат поверх линий, граница — подложкой. Цвета линий и границы такие, какие у этих слоёв в проекте; знаки для них мы зададим вместе с легендой. Тот же лист в QGIS: **Project → Layouts → LineReach bands**.
 
 ```{figure} ../images/ch06-04-draft-pdf.png
-:alt: Черновой PDF карты интервалов: вертикальный лист A4, муниципалитет Lena по ширине карты, жилые здания — точки в цветах интервалов, три слоя линий и граница муниципалитета; легенды, масштабной линейки и подписей источников на листе ещё нет. Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21; Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Líneas eléctricas, Mapa Topográfico de Asturias 1:5.000, vuelo 2003); Obra derivada de BTN 2026 CC-BY 4.0 ign.es; © OpenStreetMap contributors; límites municipales: Instituto Geográfico Nacional (IGN)
+:alt: Черновой PDF карты интервалов: вертикальный лист A4, муниципалитет Lena по ширине карты, жилые здания — точки в цветах интервалов, три слоя линий и граница муниципалитета; легенды, масштабной линейки и подписей источников на листе ещё нет. Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21; Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Líneas eléctricas, Mapa Topográfico de Asturias 1:5.000, vuelo 2003); Obra derivada de BTN 2026 CC-BY 4.0 ign.es; © OpenStreetMap contributors; Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN)
 :width: 80%
 
-Черновой PDF карты интервалов: вертикальный лист A4, муниципалитет Lena по ширине карты, жилые здания — точки в цветах интервалов, три слоя линий и граница муниципалитета; легенды, масштабной линейки и подписей источников на листе ещё нет. Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21; Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Líneas eléctricas, Mapa Topográfico de Asturias 1:5.000, vuelo 2003); Obra derivada de BTN 2026 CC-BY 4.0 ign.es; © OpenStreetMap contributors; límites municipales: Instituto Geográfico Nacional (IGN).
+Черновой PDF карты интервалов: вертикальный лист A4, муниципалитет Lena по ширине карты, жилые здания — точки в цветах интервалов, три слоя линий и граница муниципалитета; легенды, масштабной линейки и подписей источников на листе ещё нет. Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21; Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Líneas eléctricas, Mapa Topográfico de Asturias 1:5.000, vuelo 2003); Obra derivada de BTN 2026 CC-BY 4.0 ign.es; © OpenStreetMap contributors; Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN).
 ```
 
 ## Это интересно
@@ -562,6 +573,7 @@ round(595 / 72 * 25.4), round(842 / 72 * 25.4)
 | `QgsLayoutExporter(макет)` | переводит макет в файл |
 | `exportToPdf(путь, настройки)` | сохраняет макет в PDF; ответ `Success` значит, что файл записан |
 | пункт (point) | единица длины в PDF: 1/72 дюйма |
+| образец поиска (regular expression), `re.findall(образец, текст)` | запись того, что искать в тексте; `re.findall` отвечает списком всех мест, которые под неё подходят |
 
 ## Возможные ошибки
 
@@ -621,7 +633,17 @@ test_map.sizeWithUnits().width(), test_map.sizeWithUnits().height()
 
 Скрипт макета работает для любого муниципалитета, у которого есть слой точек, слои линий и слой границы. На своих данных посмотрите на три вещи.
 
-**Вертикальный или горизонтальный лист.** Посчитайте масштаб для обоих положений листа, как в разделе «Проверяем результат вторым способом»: для каждого — два деления, по ширине и по высоте, и из двух ответов больший. Какой лист даёт меньший знаменатель, тот и берите: на нём карта крупнее. Для Lena вертикальный лист даёт 1:117 480. Если муниципалитет вытянут с запада на восток, выиграет горизонтальный, и тогда в разделе данных скрипта ширина и высота листа меняются местами.
+**Вертикальный или горизонтальный лист.** Посчитайте масштаб для обоих положений листа, как в разделе «Проверяем результат вторым способом»: для каждого — два деления, по ширине и по высоте, и из двух ответов больший. Какой лист даёт меньший знаменатель, тот и берите: на нём карта крупнее. Для Lena вертикальный лист даёт 1:117 480. На горизонтальном карта была бы 277 миллиметров в ширину и 190 в высоту:
+
+```python
+round(max(boundary.extent().width() / 0.277, boundary.extent().height() / 0.190))
+```
+
+```
+141270
+```
+
+1:141 270, в 1,2 раза мельче: для Lena вертикальный лист лучше. Если муниципалитет вытянут с запада на восток, выиграет горизонтальный, и тогда в разделе данных скрипта ширина и высота листа меняются местами.
 
 **Сколько местности за границей.** Посмотрите на `map_item.extent()` после `zoomToExtent`: насколько он больше охвата границы и с каких сторон. Большие полосы значат, что форма листа плохо подходит к форме муниципалитета.
 
@@ -701,8 +723,9 @@ sum(f["numberOfDwellings"] for f in points.getFeatures() if f["band"] == 1)
 
 1. LineReach, задание `docs/SPEC.md`: раздел 5 (результат 1), раздел 7 (слой с каждым зданием остаётся у пользователя). <https://github.com/ElviraGD-lab/linereach/blob/main/docs/SPEC.md>
 2. QGIS User Guide 4.4, Laying out the maps. <https://docs.qgis.org/4.4/en/docs/user_manual/print_composer/index.html> (открыто 21.12.2026).
-3. QGIS Python API 4.4: `QgsPrintLayout` <https://qgis.org/pyqgis/4.4/core/QgsPrintLayout.html> ; `QgsLayoutItemMap` <https://qgis.org/pyqgis/4.4/core/QgsLayoutItemMap.html> ; `QgsLayoutSize` <https://qgis.org/pyqgis/4.4/core/QgsLayoutSize.html> ; `QgsLayoutPoint` <https://qgis.org/pyqgis/4.4/core/QgsLayoutPoint.html> ; `QgsLayoutExporter` <https://qgis.org/pyqgis/4.4/core/QgsLayoutExporter.html> ; `QgsLayoutManager` <https://qgis.org/pyqgis/4.4/core/QgsLayoutManager.html> (открыто 21.12.2026).
+3. QGIS Python API 4.4: `QgsPrintLayout` <https://qgis.org/pyqgis/4.4/core/QgsPrintLayout.html> ; `QgsLayoutItemMap` <https://qgis.org/pyqgis/4.4/core/QgsLayoutItemMap.html> ; `QgsLayoutSize` <https://qgis.org/pyqgis/4.4/core/QgsLayoutSize.html> ; `QgsLayoutPoint` <https://qgis.org/pyqgis/4.4/core/QgsLayoutPoint.html> ; `QgsLayoutExporter` <https://qgis.org/pyqgis/4.4/core/QgsLayoutExporter.html> ; `QgsLayoutManager` <https://qgis.org/pyqgis/4.4/core/QgsLayoutManager.html> (открыто 21.12.2026). Настройка `appendGeoreference` в `QgsLayoutExporter.PdfExportSettings` включена по умолчанию: исходный код QGIS 4.4, `src/core/layout/qgslayoutexporter.h`. <https://github.com/qgis/QGIS/blob/release-4_4/src/core/layout/qgslayoutexporter.h> (открыто 27.12.2026).
 4. ISO 216:2007, Writing paper and certain classes of printed matter — Trimmed sizes — A and B series, and indication of machine direction. <https://www.iso.org/standard/36631.html>
-5. ISO 32000-1:2008, Document management — Portable document format — Part 1: PDF 1.7, раздел 8.3.2.3 (единица длины по умолчанию — 1/72 дюйма) и словарь страницы с `MediaBox`; свободная копия Adobe. <https://opensource.adobe.com/dc-acrobat-sdk-docs/pdfstandards/PDF32000_2008.pdf>
-6. Ответы кода получены у нас 21.12.2026 в QGIS 4.4.0 (macOS) на слое точек (кадастр, выпуск 21.08.2026; линии BTN, выпуск 26.06.2026; линии OpenStreetMap, данные до 13.12.2026).
+5. ISO 32000-1:2008, Document management — Portable document format — Part 1: PDF 1.7, раздел 8.3.2.3 (единица длины по умолчанию — 1/72 дюйма), словарь страницы с `MediaBox` и раздел 7.5.6 «Incremental Updates» (изменения дописываются в конец файла); свободная копия Adobe. <https://opensource.adobe.com/dc-acrobat-sdk-docs/pdfstandards/PDF32000_2008.pdf>
+6. Ответы кода получены у нас 21.12.2026 в QGIS 4.4.0 (macOS) на слое точек (кадастр, выпуск 21.08.2026; линии BTN, выпуск 26.06.2026; линии OpenStreetMap, данные до 13.12.2026). Ячейки, добавленные позже, выполнены 27.12.2026 в Python 3.13: это чистый Python, и их ответы от версии не зависят.
 7. M. Kuhn, International standard paper sizes: отношение сторон корень из двух, площадь A0 — один квадратный метр. <https://www.cl.cam.ac.uk/~mgk25/iso-paper.html> (открыто 21.12.2026).
+8. Python Software Foundation, The Python Standard Library, «re — Regular expression operations», `re.findall`. <https://docs.python.org/3/library/re.html> (открыто 27.12.2026).

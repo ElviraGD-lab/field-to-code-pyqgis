@@ -86,15 +86,17 @@ Seguimos por piezas: la cuenta, el repositorio vacío, el enlace, el primer env�
 
 Abrimos en el navegador <https://github.com> y creamos una cuenta: **Sign up**. Basta con la gratuita.
 
-Enseguida, un ajuste sobre la dirección de correo. En cada uno de nuestros commits está anotada una dirección, y después del envío estará en GitHub. Para no mostrar el correo personal, GitHub da una dirección de servicio. Pulsamos en nuestra imagen, arriba a la derecha, después en **Settings**, en el menú lateral en **Emails**, y activamos **Keep my email addresses private** [3]. La dirección de servicio GitHub la muestra en esa misma página. (según la documentación; nosotros ya lo teníamos configurado de antes)
+Enseguida, un ajuste sobre la dirección de correo. En cada uno de nuestros commits está anotada una dirección, y después del envío estará en GitHub. Para no mostrar el correo personal, GitHub da una dirección de servicio. Pulsamos en nuestra imagen, arriba a la derecha, después en **Settings**, en el menú lateral en **Emails**, y activamos **Keep my email addresses private** [3]. La dirección de servicio GitHub la muestra en esa misma página.
 
-Esa dirección la anotamos en la configuración de git. Lo que va entre comillas más abajo es un modelo, no un valor listo: `name@users.noreply.github.com` se cambia por la dirección de servicio que GitHub nos ha mostrado en la página **Emails**. Primero preguntamos qué hay anotado ahora: `git config --global user.email`. Si ya es la dirección de servicio, saltamos la orden. Si es otra dirección, que necesitan los demás repositorios, no tocamos la anotación general: en la carpeta de la herramienta ejecutamos la misma orden sin `--global`, y la dirección de servicio valdrá solo en este repositorio.
+Esa dirección la anotamos en la configuración de git. Lo que va entre comillas más abajo es un modelo, no un valor listo: `name@users.noreply.github.com` se cambia por la dirección de servicio que GitHub nos ha mostrado en la página **Emails**. Primero preguntamos qué hay anotado ahora: `git config --global user.email`. Si ya es la dirección de servicio, saltamos la orden. Si es otra dirección que necesitan los demás repositorios, no tocamos la anotación general: en la carpeta de la herramienta ejecutamos la misma orden sin `--global`, y la dirección de servicio valdrá solo en este repositorio.
 
 ```bash
 git config --global user.email "name@users.noreply.github.com"
 ```
 
-La dirección nueva entrará en los commits siguientes. En los dos que ya están hechos quedará la anterior: un commit no se puede corregir sin cambiar su número.
+La dirección nueva entrará en los commits siguientes. En los dos que ya están hechos quedará la anterior: un commit no se puede corregir sin cambiar su número. Así que el objetivo no se cumple del todo: después del envío, esos dos commits llevarán a GitHub la dirección anterior. Mientras el repositorio sea privado, solo los vemos nosotros; conviene recordarlo antes de hacerlo público.
+
+En la misma página **Emails** hay un ajuste vecino, **Block command line pushes that expose my email**. Cuando está activado, GitHub mira en cada envío el último commit y no acepta el envío si lleva la dirección que hemos ocultado en la cuenta [9]. Nuestro último commit está hecho con la dirección anterior, así que durante el primer envío este ajuste tiene que estar desactivado: si está activado, lo desactivamos. Se puede activar más adelante, cuando el último commit lleve ya la dirección de servicio.
 
 ## Pieza 2. Un repositorio vacío en GitHub
 
@@ -121,7 +123,7 @@ Lo demás no lo tocamos, y pulsamos **Create repository**.
 
 **Por qué el repositorio está vacío.** Si GitHub pone en él por su cuenta un README, en el servidor aparecerá un commit que nosotros no tenemos. Los historiales se separarán, y el primer envío no saldrá adelante [1].
 
-**Por qué es privado.** En un repositorio público, cualquiera ve todos los archivos y todo el historial. Una herramienta abierta necesita un archivo de licencia: sin él se aplica el derecho de autor ordinario, y nadie puede copiar ni distribuir el código [8]. La licencia está nombrada en la especificación (GPL-2.0-or-later), pero el archivo `LICENSE` todavía no está en el repositorio, así que por ahora es privado. Se puede hacer público más adelante, en la configuración.
+**Por qué es privado.** En un repositorio público, cualquiera ve todos los archivos y todo el historial. Una herramienta abierta necesita un archivo de licencia: sin él se aplica el derecho de autor ordinario, y nadie puede copiar ni distribuir el código [8]. La licencia de la herramienta ya está elegida: GPL versión 2 o posterior (GPL-2.0-or-later). Pero el archivo `LICENSE` todavía no está en el repositorio, así que por ahora es privado. Se puede hacer público más adelante, en la configuración.
 
 Después de crearlo, GitHub muestra una página con la dirección del repositorio [1]. Nos hace falta la dirección que empieza por `https://` y termina en `.git`:
 
@@ -199,7 +201,7 @@ git push -u origin main
 
 Se lee así: envía a `origin` la rama `main` y recuerda este enlace.
 
-La primera vez, VS Code pedirá iniciar sesión en GitHub: se abrirá el navegador, confirmamos el inicio de sesión y volvemos a VS Code [4]. (según la documentación; nosotros ya habíamos iniciado sesión antes, y la ventana no apareció)
+La primera vez, VS Code pedirá iniciar sesión en GitHub: se abrirá el navegador, confirmamos el inicio de sesión y volvemos a VS Code [4]. Si en este ordenador ya se había iniciado sesión, la ventana no aparece: así nos pasó a nosotros [6].
 
 ```
 Enumerating objects: 15, done.
@@ -213,7 +215,7 @@ To https://github.com/<name>/linereach.git
 branch 'main' set up to track 'origin/main'.
 ```
 
-Leemos las tres últimas líneas; lo demás es la cuenta de los datos empaquetados:
+Leemos las tres últimas líneas; lo demás es el recuento de los datos empaquetados:
 
 | Línea | Qué significa |
 |---|---|
@@ -385,7 +387,7 @@ Al ciclo de trabajo se le ha añadido un quinto paso:
 |---|---|---|
 | 1 | `git status` | ¿qué ha cambiado? |
 | 2 | `git diff` | ¿en qué líneas? |
-| 3 | `git add <file>` | ¿qué entrará en la entrada? |
+| 3 | `git add <file>` | ¿qué irá en la entrada? |
 | 4 | `git commit -m "…"` | anotarlo, con una explicación |
 | 5 | `git push` | enviarlo a GitHub |
 
@@ -397,12 +399,7 @@ Al ciclo de trabajo se le ha añadido un quinto paso:
 - Debajo de la lista, GitHub muestra la descripción de la herramienta como una página con formato, con la tabla y el apartado nuevo **Status**.
 - A la derecha, encima de la lista de archivos, figura el número de commits; en nuestro caso, `3 Commits`. Lo pulsamos y cotejamos los números con la respuesta de `git log --oneline`: los mismos tres, en el mismo orden.
 
-```{figure} ../images/ch04-06-repository-page.png
-:alt: Página del repositorio público de la herramienta LineReach en GitHub, con más archivos y commits que el de hoy: la lista de archivos, encima de ella a la derecha el número de commits, y junto al nombre del repositorio la marca Public
-:width: 80%
-
-Página del repositorio público de la herramienta LineReach en GitHub, con más archivos y commits que el de hoy: la lista de archivos, encima de ella a la derecha el número de commits, y junto al nombre del repositorio la marca **Public**.
-```
+En el nuestro, hoy, la lista tiene cinco filas y `3 Commits`, y junto al nombre del repositorio figura la marca **Private**.
 
 **Un envío vacío.** Si no hay nada que enviar, git lo dice tal cual:
 
@@ -458,10 +455,10 @@ error: remote origin already exists.
 **La rama no se llama `main`:**
 
 ```
-error: src refspec master does not match any
+error: src refspec main does not match any
 ```
 
-Hemos nombrado una rama que no tenemos. El nombre de nuestra rama está en la primera línea de `git status`.
+La orden de la lección envía la rama `main`, y nosotros no tenemos ninguna rama con ese nombre: se llama de otra forma, por ejemplo `master`. El nombre de nuestra rama está en la primera línea de `git status`, después de las palabras `On branch`. Ese es el que ponemos en la orden en lugar de `main`, por ejemplo `git push -u origin master`. En las respuestas de git, a partir de aquí, ese nombre aparecerá donde la lección muestra `main` y `origin/main`.
 
 **Una errata en la dirección, o sin acceso:**
 
@@ -474,11 +471,13 @@ Cotejamos la dirección de `git remote -v` con la de la página del repositorio.
 
 **GitHub ha rechazado el primer envío**: un mensaje con la palabra `rejected`. Pasa si el repositorio de GitHub no se creó vacío: ya tiene un commit que nosotros no tenemos [2]. Lo más sencillo es crear un repositorio nuevo vacío y anotar su dirección.
 
-**No ha aparecido la ventana de inicio de sesión, y el terminal pide nombre y contraseña.** La contraseña de la cuenta aquí no sirve [7]. Cerramos la petición con **Ctrl+C** y repetimos `git push` en el terminal de VS Code. (según la documentación; no lo hemos comprobado en nuestro ordenador)
+**GitHub no ha aceptado el envío y avisa de que dejaría a la vista la dirección de correo personal.** En la página **Emails** está activado el ajuste **Block command line pushes that expose my email**, y el último commit está hecho con la dirección que hemos ocultado en la cuenta [9]. Lo desactivamos, repetimos el envío y lo volvemos a activar cuando el último commit lleve ya la dirección de servicio.
 
-## Tus datos
+**No ha aparecido la ventana de inicio de sesión, y el terminal pide nombre y contraseña.** La contraseña de la cuenta aquí no sirve [7]. Cerramos la petición con **Ctrl+C** (en macOS también es la tecla **Control**, no **Cmd**) y no enviamos con la orden, sino desde el propio VS Code: en el panel **Source Control** abrimos el menú **More Actions** (el botón de los tres puntos) y elegimos **Push**. VS Code pedirá iniciar sesión en GitHub en el navegador y, si la rama todavía no está enlazada con la de GitHub, antes propondrá publicarla: aceptamos [4]. Si tampoco así funciona, queda la vía del terminal: cuando se pide la contraseña no se escribe la contraseña, sino un personal access token; cómo crearlo está en la documentación de GitHub [7].
 
-Creamos un repositorio en GitHub para cualquier carpeta nuestra que ya esté bajo git. Antes del primer envío, recorremos la lista de `git ls-files` y nos preguntamos por cada archivo: ¿se puede mostrar? Los datos obtenidos por solicitud, las contraseñas y las claves no van nunca a un repositorio, ni siquiera a uno privado. Nuestra carpeta de trabajo `linereach_lena` no se envía a GitHub.
+## Sus datos
+
+Cree un repositorio en GitHub para cualquier carpeta suya que ya esté bajo git. Antes del primer envío, recorra la lista de `git ls-files` y pregúntese por cada archivo: ¿se puede mostrar? Los datos obtenidos por solicitud, las contraseñas y las claves no van nunca a un repositorio, ni siquiera a uno privado. Nuestra carpeta de trabajo `linereach_lena` no se envía a GitHub.
 
 ## Tres preguntas para pensar
 
@@ -502,10 +501,10 @@ Vacío, para que en el servidor no aparezca un commit que nosotros no tenemos: e
 
 ## Tres ejercicios
 
-1. Añadir al archivo de exclusiones `.gitignore` la línea `*.pyc`, hacer un commit y enviarlo. Antes del envío, mirar qué dice `git status`.
+1. Añada al archivo de exclusiones `.gitignore` la línea `*.pyc`, haga un commit y envíelo. Antes del envío, mire qué dice `git status`.
 
 :::{dropdown} Respuesta
-Después de corregirlo y guardarlo:
+Después de editarlo y guardarlo:
 
 ```bash
 git add .gitignore
@@ -528,13 +527,15 @@ git push
 Después del envío, `git status` vuelve a escribir `Your branch is up to date with 'origin/main'.` El asterisco del patrón `*.pyc` significa «cualquier nombre»: git no tendrá en cuenta los archivos con la extensión `.pyc`, que Python crea junto a los módulos.
 :::
 
-2. En la consola de Python de QGIS: escribir una función `minutes(distance_km, speed_kmh)` que devuelva el tiempo de viaje en minutos, y calcular 20 km a 50 km/h.
+2. En la consola de Python de QGIS: escriba una función `minutes(distance_km, speed_kmh)` que devuelva el tiempo de viaje en minutos, y calcule 20 km a 50 km/h.
 
 :::{dropdown} Respuesta
 ```python
 def minutes(distance_km: float, speed_kmh: float) -> float:
     return distance_km / speed_kmh * 60
 ```
+
+La definición de la función ocupa dos líneas: después de la segunda pulsamos **Enter** otra vez, en una línea vacía.
 
 ```python
 minutes(20, 50)
@@ -544,10 +545,10 @@ minutes(20, 50)
 24.0
 ```
 
-La longitud dividida entre la velocidad da horas, y multiplicada por 60, minutos.
+La distancia dividida entre la velocidad da horas; al multiplicar por 60, minutos.
 :::
 
-3. En la consola de Python de QGIS: tenemos el diccionario `commits = {"66d5680": 8, "53e3c98": 1, "092d5ad": 1}`, con el número del commit y el número de archivos cambiados. Contar cuántos commits han cambiado exactamente un archivo.
+3. En la consola de Python de QGIS: tenemos el diccionario `commits = {"66d5680": 8, "53e3c98": 1, "092d5ad": 1}`, con el número del commit y el número de archivos cambiados. Cuente cuántos commits han cambiado exactamente un archivo.
 
 :::{dropdown} Respuesta
 ```python
@@ -570,8 +571,9 @@ sum([files == 1 for files in commits.values()])
 1. GitHub Docs, «Adding locally hosted code to GitHub»: un repositorio nuevo sin README, licencia ni `.gitignore`; `git remote add origin`, `git remote -v`, `git push -u origin main`. <https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github> (consultado el 13.12.2026).
 2. Pro Git, «Git Basics — Working with Remotes». <https://git-scm.com/book/en/v2/Git-Basics-Working-with-Remotes> (consultado el 13.12.2026).
 3. GitHub Docs, «Setting your commit email address». <https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-personal-account-on-github/managing-email-preferences/setting-your-commit-email-address> (consultado el 13.12.2026).
-4. Visual Studio Code, «Working with GitHub in VS Code». <https://code.visualstudio.com/docs/sourcecontrol/github> (consultado el 13.12.2026).
+4. Visual Studio Code, «Working with GitHub in VS Code»: el inicio de sesión en GitHub en el navegador; «Working with repositories and remotes»: **More Actions** → **Push** en el panel **Source Control**, la publicación de una rama sin enlace. <https://code.visualstudio.com/docs/sourcecontrol/github> (consultado el 13.12.2026); <https://code.visualstudio.com/docs/sourcecontrol/repos-remotes> (consultado el 27.12.2026).
 5. Pro Git, «Getting Started — About Version Control». <https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control> (consultado el 13.12.2026).
-6. Las órdenes y las respuestas de git las obtuvimos el 13.12.2026: git 2.50.1 (Apple Git-155), macOS, VS Code 1.139.1. En la línea `To …`, en lugar de la dirección de nuestro repositorio, se ha escrito la forma general de la dirección.
-7. GitHub Docs, «About remote repositories»: al trabajar con una dirección HTTPS, cuando se pide la contraseña no se escribe la contraseña de la cuenta, sino un personal access token. <https://docs.github.com/en/get-started/git-basics/about-remote-repositories> (consultado el 14.12.2026).
+6. Las órdenes y las respuestas de git las obtuvimos el 13.12.2026: git 2.50.1 (Apple Git-155), macOS, VS Code 1.139.1. En la línea `To …`, en lugar de la dirección de nuestro repositorio, se ha escrito la forma general de la dirección. La cuenta de GitHub y el inicio de sesión desde VS Code los teníamos configurados de antes; por eso los pasos de una cuenta nueva (la página **Emails**, el primer inicio de sesión desde VS Code, la petición de nombre y contraseña en el terminal) están descritos según la documentación [3], [4], [7], [9], y no los hemos recorrido con una cuenta nueva.
+7. GitHub Docs, «About remote repositories»: al trabajar con una dirección HTTPS, cuando se pide la contraseña no se escribe la contraseña de la cuenta, sino un personal access token; «Managing your personal access tokens»: cómo crearlo. <https://docs.github.com/en/get-started/git-basics/about-remote-repositories> (consultado el 14.12.2026); <https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens> (consultado el 27.12.2026).
 8. GitHub Docs, «Licensing a repository»: sin licencia se aplica el derecho de autor ordinario, y nadie puede copiar ni distribuir el código, ni hacer obras derivadas. <https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository> (consultado el 14.12.2026).
+9. GitHub Docs, «Blocking command line pushes that expose your personal email address»: con el ajuste activado, GitHub comprueba en cada envío el último commit y no acepta el envío si la dirección de su autor es una dirección oculta de la cuenta. <https://docs.github.com/en/account-and-profile/how-tos/email-preferences/blocking-command-line-pushes-that-expose-your-personal-email-address> (consultado el 27.12.2026).

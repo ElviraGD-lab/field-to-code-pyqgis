@@ -9,11 +9,11 @@ Cada edificio residencial de Lena tiene ya su distancia a la línea más cercana
 En el pliego de condiciones de la herramienta están escritos los resultados que entrega. Dos de ellos son resultados de la primera versión [1]:
 
 - **el resultado 1**: los edificios residenciales con su distancia, su intervalo de distancia y su número de viviendas (el tiempo de llegada se añadirá más adelante);
-- **el resultado 3**: una tabla por partes del municipio, en nuestro caso por parroquias.
+- **el resultado 3**: una tabla por partes del municipio, en nuestro caso por parroquias. En el pliego tiene dos formas, GeoPackage y CSV; por ahora es un archivo CSV, y la capa GeoPackage con los mismos totales llegará más adelante.
 
 La distancia ya la tienen los edificios. Faltan dos cosas. La primera es el intervalo: en el pliego, las casas no se reparten por metros, sino en cinco intervalos de distancia, porque el error de posición de la línea en el mapa es de metros. La segunda es la propia tabla, y además una que se pueda publicar. La capa con cada casa se queda en manos de quien ejecuta la herramienta; hacia fuera solo salen totales por territorios, y los totales que corresponden a menos de cinco edificios residenciales no se muestran [1, 2].
 
-Hoy damos a cada edificio su intervalo, montamos la tabla «parroquia × intervalo» y suprimimos en ella las cifras de forma que no se puedan ni leer ni calcular.
+Hoy damos a cada edificio su intervalo, montamos la tabla «parroquia × intervalo» y suprimimos en ella las cifras de forma que no se puedan ni leer ni obtener restando del total de una fila o de una columna.
 
 Los archivos y las capas de la lección. Tres nombres son nuevos, y así los llamaremos hasta el final del libro:
 
@@ -60,7 +60,7 @@ El esquema se lee así. De la herramienta salen dos ramas.
 
 La rama de la izquierda es la capa de intervalos, el resultado 1. En ella está cada edificio residencial: dónde está, cuántas viviendas tiene, a cuántos metros está de la línea, en qué intervalo de distancia, de qué mapa es la línea más cercana y de qué clase de tensión. En ella no se suprime nada. Esta capa se queda en manos de quien ejecuta la herramienta: los bomberos y el 112, la distribuidora, el municipio. Son quienes van a actuar, y les hace falta cada casa. En el pliego de condiciones de la herramienta está escrito así: los bomberos y el 112 trabajan a nivel de edificio, y la distribuidora, a nivel de tramo de línea [1].
 
-La rama de la derecha es la tabla por parroquias, el resultado 3. Es lo que sale hacia fuera: al libro, a la web, al artículo, a las tablas abiertas, es decir, a cualquiera. Aquí, las cifras que corresponden a menos de cinco edificios residenciales no se muestran.
+La rama de la derecha es la tabla por parroquias, el resultado 3. Es lo que sale hacia fuera: al libro, a la web, al artículo, a las tablas abiertas, es decir, a cualquiera. Aquí, las cifras que corresponden a menos de cinco edificios residenciales no se muestran. En el pliego, el destinatario del resultado 3 es el municipio: es a él a quien le hacen falta los totales por partes del territorio [1]. Pero una tabla con las cifras pequeñas suprimidas sirve también para publicarla en abierto, y por eso en el esquema su destinatario es más amplio.
 
 ¿Por qué no se puede entregar todo hacia fuera? Hay tres razones.
 
@@ -70,7 +70,7 @@ La segunda es el compromiso del estudio. En el plan, registrado antes de cualqui
 
 La tercera es la seguridad de la red. Un mapa abierto y detallado de «aquí hay casas bajo las líneas» no solo les sirve a los equipos de emergencia. Por eso, en el mismo plan está escrito que el estudio no elabora una clasificación de los elementos de la red según su vulnerabilidad [2].
 
-Al público le queda lo principal: la escala, cuántas viviendas de Lena están junto a las líneas y en qué parroquias hay muchas. Las direcciones el público no las ve. Las direcciones las ven quienes van a actuar.
+Al público le queda lo principal, la magnitud del problema: cuántas viviendas de Lena están junto a las líneas y en qué parroquias hay muchas. Las direcciones el público no las ve. Las direcciones las ven quienes van a actuar.
 
 ## Preparación: dos capas y el núcleo
 
@@ -126,7 +126,7 @@ parishes.fields().names()
 
 `localId` es la referencia catastral del edificio; `distance_m`, la distancia; `numberOfDwellings`, las viviendas. En las parroquias, `code` es el código de la parroquia; `topo_ofi`, su nombre oficial; `count` y `sum`, los edificios residenciales y las viviendas de la parroquia.
 
-Conectamos el núcleo. Le mostramos a la consola la carpeta `scripts` e importamos el módulo:
+Importamos el núcleo: le mostramos a la consola la carpeta `scripts` y cargamos el módulo:
 
 ```python
 sys.path.append(QgsProject.instance().homePath() + "/scripts")
@@ -170,7 +170,7 @@ Paso a paso:
 5. **Qué cifras no se pueden publicar.** Las pequeñas, y las que se calculan restando de los totales abiertos.
 6. **La regla, al núcleo.** Una función nueva del núcleo decide qué celdas suprimir.
 
-La habilidad nueva de la lección es una tabla para publicar en la que las cifras pequeñas están suprimidas de forma que no se puedan reconstruir con lo que se publica al lado. La regla de qué celdas suprimir es un cálculo sin mapa, así que va al núcleo. La capa de QGIS hace aquello para lo que hace falta un mapa: encuentra la parroquia de cada edificio.
+La habilidad nueva de la lección es una tabla para publicar en la que las cifras pequeñas están suprimidas de forma que no se puedan obtener restando del total de su fila o de su columna. La regla de qué celdas suprimir es un cálculo sin mapa, así que va al núcleo. La capa de QGIS hace aquello para lo que hace falta un mapa: encuentra la parroquia de cada edificio.
 
 La comprobación de la lección: otra herramienta de QGIS, `native:statisticsbycategories`, cuenta a su manera los edificios y las viviendas por intervalos, y las sumas por parroquias se cotejan con los totales de la capa de parroquias.
 
@@ -340,7 +340,7 @@ len([f for f in with_parish.getFeatures() if f["code"] is None])
 2
 ```
 
-Dos. Son los dos edificios residenciales del catastro de Lena que están fuera del límite del municipio: fuera del límite no hay parroquias de Lena. No los perdemos: los contamos en una fila aparte de la tabla, «fuera de toda parroquia».
+Dos. Son los dos edificios residenciales del catastro de Lena que están fuera del límite del municipio: fuera del límite no hay parroquias de Lena. No los perdemos: los contamos en una fila aparte de la tabla, «fuera de toda parroquia». El número de edificios de esta fila, dos, sí lo decimos: sin él, los edificios de la tabla no cuadrarían con los de la capa. En cambio, sus viviendas no aparecerán en la tabla: la fila corresponde a menos de cinco edificios residenciales, y la regla del pliego vale para ella igual que para cualquier celda.
 
 **En pocas palabras:** `native:joinattributesbylocation` con `METHOD: 2` da a cada edificio exactamente una parroquia; los 2 edificios de fuera del límite se quedan sin parroquia y van en una fila aparte.
 
@@ -373,7 +373,7 @@ Un diccionario vacío:
 cells = {}
 ```
 
-Y el bucle por los edificios con parroquia. Es una sola celda de la consola, de cuatro líneas; después de la última, una línea vacía (**Enter** otra vez):
+Y el bucle por los edificios con parroquia. Es una sola celda de la consola, de cuatro líneas; después de la última, pulsamos **Enter** otra vez, en la línea vacía:
 
 ```python
 for f in with_parish.getFeatures():
@@ -517,7 +517,7 @@ parish        [ ? ]   shown   shown   shown   shown       shown
                 |   total - shown cells = the hidden cell
 ```
 
-La salida: en una fila así, suprimir otra celda. Entonces la resta da la suma de las dos celdas suprimidas, y por separado no se pueden conocer. Tomamos la más pequeña de las celdas mostradas de la fila: es la que menos información cuesta. Pero la nueva celda suprimida está también en su columna, y allí puede quedar exactamente una celda suprimida. Por eso repetimos la comprobación en todas las filas y columnas, hasta que no quede ni una fila ni una columna con una única celda suprimida.
+La salida: en una fila así, suprimir otra celda. Entonces la resta del total de la fila da solo la suma de las dos celdas suprimidas, no cada una de ellas. Tomamos la más pequeña de las celdas mostradas de la fila: es la que menos información cuesta. Pero la nueva celda suprimida está también en su columna, y allí puede quedar exactamente una celda suprimida. Por eso repetimos la comprobación en todas las filas y columnas, hasta que no quede ni una fila ni una columna con una única celda suprimida.
 
 **En pocas palabras:** suprimimos cada celda con menos de cinco edificios, también las vacías; y mientras en una fila o una columna quede exactamente una celda suprimida, se puede calcular con el total abierto, y hay que suprimir otra.
 
@@ -663,7 +663,7 @@ len([key for key in hidden if cells.get(key, [0, 0])[0] < 5])
 43
 ```
 
-43, las mismas 24 pequeñas y 19 vacías. Otras 12 celdas se han suprimido en el segundo paso, para que lo suprimido no se pueda calcular.
+43, las mismas 24 pequeñas y 19 vacías. Otras 12 celdas se han suprimido en el segundo paso, para que lo suprimido no se pueda obtener restando del total de una fila o de una columna.
 
 ¿Qué ha pasado con Cabezón?
 
@@ -998,7 +998,7 @@ import csv
 table_file = Path(QgsProject.instance().homePath()) / "output" / "table_by_parish.csv"
 ```
 
-`csv.DictReader` lee las filas del archivo como diccionarios, con las claves tomadas de los nombres de la primera fila. Una sola celda de la consola, de dos líneas, y después una línea vacía:
+`csv.DictReader` lee las filas del archivo como diccionarios, con las claves tomadas de los nombres de la primera fila. Una sola celda de la consola, de dos líneas; después de la última, pulsamos **Enter** otra vez, en la línea vacía:
 
 ```python
 with open(table_file, encoding="utf-8", newline="") as f:
@@ -1025,7 +1025,7 @@ len([r for r in rows if r["hidden"] == "yes"])
 55
 ```
 
-Como en la consola. ¿Qué parroquias se muestran en el intervalo 1, junto a las mismas líneas?
+Como en la consola. ¿Qué parroquias se muestran en el intervalo 1, justo al lado de las líneas?
 
 ```python
 [r["parish"] for r in rows if r["band"] == "1" and r["hidden"] == "no"]
@@ -1035,7 +1035,7 @@ Como en la consola. ¿Qué parroquias se muestran en el intervalo 1, junto a las
 ['CAMPUMANES', 'POLA, LA']
 ```
 
-Solo dos, Campumanes y La Pola. En las demás parroquias, junto a las líneas hay menos de cinco edificios residenciales o ninguno, o la celda se ha tenido que suprimir en el segundo paso.
+Solo dos, Campumanes y La Pola. En las demás parroquias, justo al lado de las líneas hay menos de cinco edificios residenciales o ninguno.
 
 Las filas de La Pola:
 
@@ -1057,7 +1057,7 @@ Y Cabezón:
 [('1', '', '', 'yes'), ('2', '', '', 'yes'), ('3', '9', '9', 'no'), ('4', '27', '26', 'no'), ('5', '', '', 'yes')]
 ```
 
-Tres celdas de Cabezón están vacías. Con el total de la parroquia, 57 viviendas, la resta da ahora solo la suma de las tres celdas suprimidas, y por separado no se pueden conocer. En el intervalo 4 hay menos viviendas que edificios: una parte de los edificios residenciales del catastro no tiene viviendas.
+Tres celdas de Cabezón están vacías. Con el total de la parroquia, 57 viviendas, la resta da ahora solo la suma de las tres celdas suprimidas, no cada una de ellas. En el intervalo 4 hay menos viviendas que edificios: una parte de los edificios residenciales del catastro no tiene viviendas.
 
 **Las sumas de las parroquias, frente a la capa de parroquias.** Para cada parroquia sumamos las viviendas de sus cinco celdas y las comparamos con el total `sum` de la capa de parroquias; en la lista entrarán las parroquias en las que no coincidan:
 
@@ -1082,7 +1082,7 @@ parish_code,parish,band,band_label,buildings,dwellings,hidden
 
 ## Anotamos la regla en el pliego de condiciones
 
-El segundo paso de la regla es algo nuevo en la herramienta, y hay que anotarlo en el pliego: el pliego es la única descripción de lo que hace la herramienta. Abrimos en VS Code la carpeta de la herramienta `linereach`, el archivo `docs/SPEC.md`, apartado `7. Privacy`. Después de la frase que hay allí, añadimos:
+El segundo paso de la regla es algo nuevo en la herramienta, y hay que anotarlo en el pliego: el pliego es la única descripción de lo que hace la herramienta. Abrimos en VS Code la carpeta de la herramienta `linereach`, el archivo `docs/SPEC.md`, apartado `7. Privacy`. Después del texto que hay allí, añadimos:
 
 ```markdown
 If a table is published together with its totals, more cells are hidden: while a row or a column has exactly one hidden cell, the shown cell with the fewest buildings in it is hidden too, so that no hidden number can be found by subtraction.
@@ -1090,10 +1090,10 @@ If a table is published together with its totals, more cells are hidden: while a
 
 Arriba del archivo subimos el número de versión y ponemos la fecha.
 
-La regla afecta también al estudio: en su plan está escrito que no se publica ningún valor de una celda o de una parte del municipio que corresponda a menos de cinco edificios [2]. Eso sigue en vigor, y el segundo paso solo hace la regla más estricta. Precisiones así se anotan en el diario de registro del estudio, con la fecha del día en que se hacen:
+La regla afecta también al estudio: en su plan está escrito que no se publica ningún valor de una celda o de una parte del municipio que corresponda a menos de cinco edificios [2]. Eso sigue en vigor, y el segundo paso solo hace la regla más estricta. Precisiones así se anotan en el diario de registro del estudio, el archivo `docs/OSF-LOG.md` del repositorio de LineReach [7], con la fecha del día en que se hacen. Ese diario lo llevamos nosotros, para el LineReach study registrado; quien repita el trabajo con sus datos sin un estudio registrado no necesita llevarlo. Nuestra anotación:
 
 ```markdown
-- <date>. NOTE (privacy, section 15). Tables by sub-area are published together with their totals, so besides the cells with fewer than 5 residential buildings, more cells are hidden: while a row or a column has exactly one hidden cell, the shown cell with the fewest buildings in it is hidden too, so that no hidden number can be found by subtraction. The registered rule holds; this makes it stricter. To be stated in the update of the registration.
+- 20 December 2026. NOTE (privacy, section 15). Tables by sub-area are published together with their totals, so besides the cells with fewer than 5 residential buildings, more cells are hidden: while a row or a column has exactly one hidden cell, the shown cell with the fewest buildings in it is hidden too, so that no hidden number can be found by subtraction. The registered rule holds; this makes it stricter. To be stated in the update of the registration.
 ```
 
 Anotamos el cambio del pliego en el historial. En el terminal de VS Code:
@@ -1120,9 +1120,9 @@ git push
 
 ## Dato curioso
 
-Los servicios de estadística suprimen las cifras pequeñas de las tablas exactamente igual, y los pasos se llaman como los nuestros. Suprimir las celdas peligrosas es la supresión primaria (primary suppression). Suprimir celdas adicionales, para que las peligrosas no se puedan calcular con los totales, es la supresión secundaria (secondary suppression). Los servicios estadísticos europeos han reunido estos métodos en un manual común [5]. Allí se explica para qué sirve el segundo paso: se suprimen celdas adicionales para que las peligrosas no se puedan obtener restando de los totales publicados. Nuestros totales de parroquias e intervalos son abiertos, así que nos hace falta.
+Los servicios de estadística suprimen las cifras pequeñas de las tablas con el mismo esquema, en dos pasos, y los pasos se llaman como los nuestros. Suprimir las celdas peligrosas es la supresión primaria (primary suppression). Suprimir celdas adicionales, para que las peligrosas no se puedan calcular con los totales, es la supresión secundaria (secondary suppression). Los servicios estadísticos europeos han reunido estos métodos en un manual común [5]. Allí se explica para qué sirve el segundo paso: se suprimen celdas adicionales para que las peligrosas no se puedan obtener restando de los totales publicados. Nuestros totales de parroquias e intervalos son abiertos, así que nos hace falta.
 
-Nuestro segundo paso es la variante más sencilla: mira cada fila y cada columna por separado. Los servicios que tienen tablas mayores y más complejas usan programas que eligen las celdas adicionales de forma que se pierda la menor información posible. Para una tabla de 25 × 5, la regla sencilla basta, y su comprobación está en el propio script: ni en una fila ni en una columna queda una única celda suprimida.
+Nuestro segundo paso es la variante más sencilla: mira cada fila y cada columna por separado. Por eso promete justo eso y nada más: una cifra suprimida no se puede obtener restando del total de una sola fila o de una sola columna. Lo comprueba el propio script: ni en una fila ni en una columna queda una única celda suprimida. Frente a un cálculo con varios totales a la vez, sumando y restando totales de filas y de columnas, esta regla no da garantía. Tampoco cubre un caso sencillo: si la resta da cero como suma de las celdas suprimidas de una fila, está claro que todas están vacías. Los servicios de estadística usan para esto programas, por ejemplo τ-ARGUS, que eligen las celdas adicionales teniendo en cuenta todos los totales de la tabla a la vez y procurando perder la menor información posible [5]. El mismo manual describe cómo se comprueba una tabla ya protegida: para cada celda suprimida se calcula, con todos los totales, entre qué límites está su valor. Esa comprobación completa no está en nuestro script; una tabla que vaya a publicar un organismo o una empresa conviene pasarla por un programa así.
 
 ## Secretos del programador
 
@@ -1157,9 +1157,9 @@ Nuestro segundo paso es la variante más sencilla: mira cada fila y cada columna
 
 **`ValueError: the project has no layer buildings_distance: run the script that makes it first`**: en el proyecto no está la capa de distancias. Ejecutamos el script de distancias, guardamos el proyecto y volvemos a ejecutar el script de la tabla. Lo mismo para la capa de parroquias y el script de parroquias.
 
-## Tus datos
+## Sus datos
 
-El script de la tabla funciona para cualquier municipio que tenga la capa de distancias y una capa de partes del municipio con los campos `code` y `topo_ofi`. Con sus datos, merece la pena mirar tres cosas.
+El script de la tabla funciona para cualquier municipio que tenga la capa de distancias y una capa de partes del municipio llamada `parishes`, con los campos `code` y `topo_ofi`. Con sus datos, merece la pena mirar tres cosas.
 
 **Cuántas celdas se suprimen.** Si se suprime la mayor parte de la tabla, las partes del municipio son demasiado pequeñas para cinco intervalos. Entonces es mejor dar la tabla por esas partes con menos intervalos y dejar los detalles finos a la capa de edificios, que usted ya tiene.
 
@@ -1175,7 +1175,7 @@ len(core.cells_to_hide(cells, codes, [1, 2, 3, 4, 5], 10))
 
 Con un umbral de 10 se suprimen 62 celdas de 125, siete más que con un umbral de 5.
 
-**Otras partes del municipio.** En lugar de parroquias puede haber secciones censales o distritos. Al script solo le hacen falta dos campos, el código y el nombre; si se llaman de otra forma, cambian los nombres en `JOIN_FIELDS` y en la línea `parish_rows`.
+**Otras partes del municipio.** En lugar de parroquias puede haber secciones censales o distritos. El script busca en el proyecto una capa llamada `parishes` y toma de ella dos campos: el código, `code`, y el nombre, `topo_ofi`. Si los nombres son otros, en el script cambian en cinco sitios: el nombre de la capa, en la lista de la comprobación de la entrada `["buildings_distance", "parishes"]` y en la línea `parishes = layers["parishes"]`; los nombres de los campos, en `JOIN_FIELDS`, en `feature["code"]` dentro del bucle de las celdas y en la línea `parish_rows`.
 
 ## Tres preguntas para pensar
 
@@ -1199,7 +1199,7 @@ El umbral se refiere al número de edificios, y en la celda hay dos cifras. En u
 
 ## Tres ejercicios
 
-1. Contar con el diccionario de celdas cuántas viviendas de toda Lena hay a menos de 25 metros de una línea, es decir, en los intervalos 1 y 2.
+1. Cuente con el diccionario de celdas cuántas viviendas de toda Lena hay a menos de 25 metros de una línea, es decir, en los intervalos 1 y 2.
 
 :::{dropdown} Respuesta
 ```python
@@ -1237,7 +1237,7 @@ len([f for f in saved.getFeatures() if f["band"] == 1 and f["line_source"] == "O
 28 y 25, en total 53. En las casas más cercanas a las líneas, la línea más cercana la dan casi a partes iguales los dos mapas. Sin el mapa de OpenStreetMap, esas 28 casas habrían recibido la distancia a la línea BTN más cercana, que en su caso es mayor.
 :::
 
-3. El núcleo está conectado. ¿A qué clase de tensión de la BTN pertenece una línea de OpenStreetMap con la etiqueta `voltage` = `"132000"`?
+3. El núcleo está importado. ¿A qué clase de tensión de la BTN pertenece una línea de OpenStreetMap con la etiqueta `voltage` = `"132000"`?
 
 :::{dropdown} Respuesta
 ```python
@@ -1254,8 +1254,9 @@ core.voltage_class(core.parse_voltage("132000"))
 ## Notas y fuentes
 
 1. LineReach, pliego de condiciones `docs/SPEC.md`: apartado 4 (intervalos de distancia, regla de los límites), apartado 5 (resultados 1 y 3), apartado 7 (las cifras pequeñas no se publican). <https://github.com/ElviraGD-lab/linereach/blob/main/docs/SPEC.md>
-2. LineReach study, registro en OSF: «Open power-line data and dwellings near overhead lines in Asturias: study protocol and analysis plan», apartado 15: «no value is shown for a cell or sub-area with fewer than 5 buildings». <https://doi.org/10.17605/OSF.IO/2CF6X>
+2. LineReach study, registro en OSF (lleva fecha de 7 de diciembre de 2026): «Open power-line data and dwellings near overhead lines in Asturias: study protocol and analysis plan», apartado 15: «no value is shown for a cell or sub-area with fewer than 5 buildings». <https://doi.org/10.17605/OSF.IO/2CF6X>
 3. QGIS User Guide 4.4, Processing algorithms: Vector general, Join attributes by location. <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectorgeneral.html#join-attributes-by-location> ; Vector analysis, Statistics by categories. <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectoranalysis.html#statistics-by-categories> (consultado el 20.12.2026).
 4. Python Software Foundation, The Python Language Reference, «The while statement». <https://docs.python.org/3/reference/compound_stmts.html#the-while-statement> ; The Python Tutorial, «Tuples and Sequences». <https://docs.python.org/3/tutorial/datastructures.html#tuples-and-sequences> ; «csv — CSV File Reading and Writing», `csv.DictWriter`. <https://docs.python.org/3/library/csv.html#csv.DictWriter> (consultado el 20.12.2026).
-5. A. Hundepool, J. Domingo-Ferrer, L. Franconi, S. Giessing, R. Lenz, J. Naylor, E. Schulte Nordholt, G. Seri, P.-P. de Wolf, R. Tent, A. Młodak, J. Gussenbauer, K. Wilak, *Handbook on Statistical Disclosure Control*, segunda edición, 2026, capítulo 5 «Frequency tables»: supresión primaria y secundaria. <https://sdctools.github.io/HandbookSDC/05-frequency-tables.html> (consultado el 20.12.2026).
+5. A. Hundepool, J. Domingo-Ferrer, L. Franconi, S. Giessing, R. Lenz, J. Naylor, E. Schulte Nordholt, G. Seri, P.-P. de Wolf, R. Tent, A. Młodak, J. Gussenbauer, K. Wilak, *Handbook on Statistical Disclosure Control*, segunda edición, 2026 (en la portada: «2026, June»). Capítulo 5 «Frequency tables», apartado 5.3 «Methods»: supresión primaria y secundaria, en breve. <https://sdctools.github.io/HandbookSDC/05-frequency-tables.html> ; capítulo 4 «Magnitude tabular data», apartados 4.2.2 «Secondary tabular data protection methods» y 4.3 «The τ-ARGUS Implementation of Cell Suppression»: la supresión secundaria en detalle, los límites entre los que se puede calcular una celda suprimida y el programa τ-ARGUS. <https://sdctools.github.io/HandbookSDC/04-magnitude-tabular-data.html> (consultado el 27.12.2026).
 6. Las respuestas del código las obtuvimos el 20.12.2026 en QGIS 4.4.0 (macOS) con la capa de distancias (catastro, edición del 21.08.2026; líneas BTN, edición del 26.06.2026; líneas de OpenStreetMap, datos hasta el 13.12.2026) y la capa de parroquias (servicio de IDEAS, consulta del 19.12.2026).
+7. LineReach, diario de registro del estudio `docs/OSF-LOG.md`, anotación «20 December 2026. NOTE (privacy, section 15)». <https://github.com/ElviraGD-lab/linereach/blob/main/docs/OSF-LOG.md>

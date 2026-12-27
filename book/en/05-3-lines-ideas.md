@@ -4,7 +4,7 @@ title: "The third map: IDEAS lines"
 
 ## Where we left off
 
-The lines file holds two layers: the BTN lines (57 features, 221.8 km) and the OpenStreetMap lines (132 features, 231.0 km). Both maps are recent. There is also a third one, a regional map: the topographic map of Asturias at 1:5000. It is older, but more detailed. The tool calculates with two maps, and the third is needed by the LineReach study: its plan compares three. The plan also sets a condition: the third map is taken only if its licence allows it.
+The lines file holds two layers: the BTN lines (57 features, 221.8 km) and the OpenStreetMap lines (132 features, 231.0 km). Both maps are recent. There is also a third one, a regional map: the topographic map of Asturias at 1:5000. It is older, but more detailed. The tool calculates with two maps, and the third is needed by the LineReach study: its plan compares three. The plan also sets a condition: the third map is taken only if its licence allows it [7].
 
 The files and layers of the lesson. Two names are new, and that is what we will call them until the end of the book:
 
@@ -18,7 +18,7 @@ The files and layers of the lesson. Two names are new, and that is what we will 
 
 ## Preparation: the project and the internet
 
-We open the project `linereach_lena.qgz` and the Python console (**Plugins → Python Console**) (the answers in this lesson are ours [6]):
+We open the project `linereach_lena.qgz` and the Python console (**Plugins → Python Console**). The answers in this lesson are ours [6]. We ask which layers the project has:
 
 ```python
 [layer.name() for layer in QgsProject.instance().mapLayers().values()]
@@ -57,17 +57,23 @@ The check of the lesson:
 
 ### First, the licence
 
-This source is not in the data register yet: we will enter it today, once the licence is confirmed for the layer itself. We look for the confirmation with the owner, in the description of the service.
+This source is not in the data register yet: we will enter it today, once the licence is confirmed for the layer itself. We look for the confirmation at the source: in the description of the service.
 
 We open the page of the layer in the browser: <https://sig.asturias.es/servicios/rest/services/ServiciosInstalaciones/MapServer/6> [1]. It has three lines we need:
 
 | Line on the page | What it says | What it means for us |
 |---|---|---|
 | **Description** | power lines from the Mapa Topográfico de Asturias 1:5.000, Fecha vuelo 2003 | the map was made from the aerial survey of 2003 |
-| **Copyright Text** | Servicio de Cartografía del Principado de Asturias | the owner of the data |
+| **Copyright Text** | Servicio de Cartografía del Principado de Asturias | the holder of the data |
 | **MaxRecordCount** | 1000 | we remember this number: it will be needed |
 
-The service names its licence in its general description: it says "CC BY 4.0 Principado de Asturias" [2]. This is the same licence as for the municipal boundaries: use is allowed, attribution is required. The IDEAS conditions ask for the source to be named with the words "Origen de los datos: Administración del Principado de Asturias", with a link to its website, and for the date of the last update of the data to be given [3]. The licence, the name of the layer and the year of the survey we add ourselves. For our layer:
+The service names its licence in its general description, the service catalogue: this is its answer to the request `GetCapabilities`. We open it in the browser:
+
+```
+https://sig.asturias.es/servicios/services/ServiciosInstalaciones/MapServer/WFSServer?service=WFS&request=GetCapabilities&version=2.0.0
+```
+
+The answer is long. We search it with the browser's page search (**Cmd+F** on macOS, **Ctrl+F** on Windows and Linux) for the word `AccessConstraints`: that is what the catalogue calls the line with the conditions of access to the data. It says "CC BY 4.0 Principado de Asturias" [2]. If the browser shows the answer as running text, without words in angle brackets, we search for the words "CC BY 4.0" themselves. This is the same licence as for the municipal boundaries: use is allowed, attribution is required. The IDEAS conditions ask for the source to be named with the words "Origen de los datos: Administración del Principado de Asturias", with a link to its website, and for the date of the last update of the data to be given [3]. The licence, the name of the layer and the year of the survey we add ourselves. For our layer:
 
 ```
 Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Líneas eléctricas, Mapa Topográfico de Asturias 1:5.000, vuelo 2003)
@@ -75,7 +81,7 @@ Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Lín
 
 The service gives no date of last update for this layer: its description holds only the year of the aerial survey, 2003 [1]. That is the one we write. The condition is met; we take the layer. The numbers in this lesson were obtained from the service on 14.12.2026. The service is live: if its data are updated, your numbers may differ, and that is not an error in the code.
 
-The attributions on the maps and tables of this lesson lead to the holder of the data: Administración del Principado de Asturias, <https://www.asturias.es/>; OpenStreetMap, <https://www.openstreetmap.org/copyright>.
+The attributions on the maps and tables of this lesson lead to the holders of the data: Instituto Geográfico Nacional, <https://www.ign.es/>; Administración del Principado de Asturias, <https://www.asturias.es/>; OpenStreetMap, <https://www.openstreetmap.org/copyright>.
 
 ## The picture of the lesson: ask for everything, or ask for our own part
 
@@ -190,9 +196,9 @@ len(received), ideas.featureCount()
 (1000, 11138)
 ```
 
-Exactly one thousand arrived, out of eleven thousand. This is that very number from the page of the layer, `MaxRecordCount`: the service gives no more than 1000 features per request. The rest it did not hand over. In its answer the service writes both numbers: how many features match (11,138) and how many it returned (1000); that is where the layer knows its 11,138 from. But QGIS did not show us this difference: neither an error nor a warning.
+Exactly one thousand arrived, out of eleven thousand. This is the very number from the page of the layer, `MaxRecordCount`: the service gives no more than 1000 features per request. The rest it did not hand over. In its answer the service writes both numbers: how many features match, `numberMatched` (11,138), and how many it returned, `numberReturned` (1000) [8]; that is where the layer knows its 11,138 from. But QGIS did not show us this difference: neither an error nor a warning.
 
-So the first attempt clipped by the zone not the map but its first thousand lines by number. 200.4 km is the length of those lines of the zone that happened to fall into the first thousand.
+So the first attempt clipped by the zone not the whole map but only its first thousand lines, in order of their numbers. 200.4 km is the length of those lines of the zone that happened to fall into the first thousand.
 
 **In short:** the number of features in a layer and the number of features that arrived are different numbers. We always compare them when the data come from a service.
 
@@ -222,7 +228,7 @@ zone.extent().toString(0)
 '257859,4759479 : 282170,4788313'
 ```
 
-Two corners of the rectangle, in metres. Now the query. We have already used `QgsFeatureRequest` with an expression; it also has a selection by rectangle, `setFilterRect` [5]:
+Two corners of the rectangle, in metres: the lower left and the upper right. The method `toString(0)` shows the rectangle as text; 0 means no decimal places. Now the query. We have already used `QgsFeatureRequest` with an expression; it also has a selection by rectangle, `setFilterRect` [5]:
 
 ```python
 in_rectangle = list(ideas.getFeatures(QgsFeatureRequest().setFilterRect(zone.extent())))
@@ -267,7 +273,7 @@ sum(feature.geometry().length() for feature in lines_ideas.getFeatures()) / 1000
 
 The first attempt lost 52.1 km, a fifth of the length, and gave no sign of it.
 
-We check the clipping by counting. The rectangle is wider than the zone, so not all of the 609 lines touch the zone. The geometry method `intersects` answers whether two geometries have points in common:
+We check the clipping by counting. The rectangle is wider than the zone, so not all of the 609 lines have points in common with it. The geometry method `intersects` answers whether two geometries have points in common:
 
 ```python
 zone_geometry = next(zone.getFeatures()).geometry()
@@ -281,7 +287,7 @@ len([feature for feature in in_rectangle if feature.geometry().intersects(zone_g
 381
 ```
 
-Of the 609 lines of the rectangle, 381 touch the zone. The clip gave the same number of features.
+Of the 609 lines of the rectangle, 381 have points in common with the zone. The clip gave the same number of features.
 
 ## Building block 5. What we got
 
@@ -331,9 +337,9 @@ The oldest map has the most lines. Why, the sums alone cannot say: lines may hav
 
 We put everything together in the IDEAS lines script. What is new in it compared with the console:
 
-- **The limit of the service is written as a setting**, `service_limit = 1000`, with a comment on where it comes from.
+- **The limit of the service is written as a setting**, `service_limit = 1000`, with a comment saying what this number is. We take it from the page of the layer, from the line **MaxRecordCount**.
 - **The script itself checks that the answer is complete.** If the rectangle holds 1000 features or more, it stops: the answer of the service may have been cut.
-- **The clipping is checked against a count:** the number of features after clipping equals the number of lines of the rectangle that touch the zone.
+- **The clipping is checked against a count:** the number of features after clipping equals the number of lines of the rectangle that have points in common with the zone.
 
 We open a new file in the console editor (**New Editor**), type in the text and save it in `scripts` under the name `05_03_lines_ideas.py`. This is the **IDEAS lines script**, and that is what we will call it until the end of the book.
 
@@ -427,7 +433,7 @@ The lines that do not read at once:
 | `QgsFeatureRequest().setFilterRect(zone.extent())` | a query: only the features in the rectangle around the zone |
 | `if len(in_rectangle) >= service_limit:` | did as many arrive as the service gives at most? Then the answer may have been cut |
 | `feature.geometry().intersects(zone_geometry)` | does the line have points in common with the zone? |
-| `lines_ideas.featureCount() != touching` | the clip gave a different number of features from the number of lines touching the zone |
+| `lines_ideas.featureCount() != touching` | the clip gave a different number of features from the number of lines that have points in common with the zone |
 
 ## Running it
 
@@ -487,6 +493,8 @@ https://sig.asturias.es/servicios/rest/services/ServiciosInstalaciones/MapServer
 ```python
 lines_file = Path(QgsProject.instance().homePath()) / "output" / "lines.gpkg"
 ```
+
+A loop in the console ends as usual: after the last line we press **Enter** once more, on an empty line.
 
 ```python
 for name in ["lines_btn", "lines_osm", "lines_ideas"]:
@@ -567,7 +575,7 @@ The limit of a thousand features is not a fault of the service but its protectio
 
 **A plausible result is not a correct one.** 200.4 km looked reasonable. The error was found not by intuition but by comparing two numbers.
 
-**We read the licence from the owner.** Not in someone else's article and not from memory, but in the description of the service itself, and we record when we read it.
+**We read the licence at the source.** Not in someone else's article and not from memory, but in the description of the service itself, and we record when we read it.
 
 ## New terms
 
@@ -580,6 +588,8 @@ The limit of a thousand features is not a fault of the service but its protectio
 | `restrictToRequestBBOX` | a part of the address of a WFS layer: ask the service only for the rectangle needed |
 | `setFilterRect` | a selection by rectangle in a `QgsFeatureRequest` query |
 | `intersects` | a method of a geometry: whether it has points in common with another geometry |
+| `AccessConstraints` | the line in the service catalogue (`GetCapabilities`) with the conditions of access to the data |
+| `numberMatched`, `numberReturned` | two numbers in the answer of a WFS service: how many features match the request and how many were returned |
 
 ## If something goes wrong
 
@@ -595,7 +605,7 @@ The limit of a thousand features is not a fault of the service but its protectio
 
 ## Your data
 
-This layer exists only in Asturias. In another region of Spain we look for the geodata service of that region: many have a topographic map at 1:5000 or 1:10,000 with lines. Before taking a layer, we read three things from its owner: the licence, the year of the data and the limit of features per request. Then we compare how many features were promised and how many arrived. If there is no regional map, the tool also works with two sources.
+This layer exists only in Asturias. In another region of Spain, look for the geodata service of that region: many have a topographic map at 1:5000 or 1:10,000 with lines. Before taking a layer, read three things at the source: the licence, the year of the data and the limit of features per request. Then compare how many features were promised and how many arrived. If there is no regional map, the tool also works with two sources.
 
 ## Three questions to think about
 
@@ -645,6 +655,10 @@ round(sum(feature.geometry().intersection(boundary_geometry).length() for featur
 
 :::{dropdown} Answer
 ```python
+saved = QgsProject.instance().mapLayersByName("lines_ideas")[0]
+```
+
+```python
 len([feature for feature in saved.getFeatures() if feature.geometry().length() > 5000])
 ```
 
@@ -672,8 +686,10 @@ Four fifths. A fifth of the lines vanished without a single message.
 ## Notes and sources
 
 1. IDEAS, the service "Servicios e Instalaciones", layer 6 "Líneas eléctricas": description, year of the survey, `MaxRecordCount`. <https://sig.asturias.es/servicios/rest/services/ServiciosInstalaciones/MapServer/6> (accessed 14.12.2026).
-2. IDEAS, description of the WFS service "Servicios e Instalaciones" (GetCapabilities): data source MTA05, access conditions "CC BY 4.0 Principado de Asturias". <https://sig.asturias.es/servicios/services/ServiciosInstalaciones/MapServer/WFSServer?service=WFS&request=GetCapabilities&version=2.0.0> (accessed 14.12.2026).
+2. IDEAS, description of the WFS service "Servicios e Instalaciones" (GetCapabilities): data source MTA05; access conditions, the line `AccessConstraints`: "CC BY 4.0 Principado de Asturias". <https://sig.asturias.es/servicios/services/ServiciosInstalaciones/MapServer/WFSServer?service=WFS&request=GetCapabilities&version=2.0.0> (accessed 14.12.2026).
 3. IDEAS, "Licencias y términos de uso": CC BY 4.0, the words "Origen de los datos: Administración del Principado de Asturias" and the date of the last update. <https://ideas.asturias.es/licencias-terminos-uso> (accessed 14.12.2026).
 4. QGIS User Guide 4.4, "Working with OGC / ISO protocols", WFS: the setting "Only request features overlapping the view extent". <https://docs.qgis.org/4.4/en/docs/user_manual/working_with_ogc/ogc_client_support.html> (accessed 14.12.2026).
 5. QGIS Python API 4.4, class `QgsFeatureRequest` (`setFilterRect`). <https://qgis.org/pyqgis/4.4/core/QgsFeatureRequest.html> (accessed 14.12.2026).
 6. The answers of the code and of the service were obtained by us on 14.12.2026 in QGIS 4.4.0 (Python 3.12.11, macOS).
+7. LineReach study, registration on OSF (the record is dated 7 December 2026), analysis plan, section 11, the condition "IDEAS licence". <https://doi.org/10.17605/OSF.IO/2CF6X>
+8. Open Geospatial Consortium, "OGC Web Feature Service 2.0 Interface Standard – With Corrigendum" (OGC 09-025r2), clauses 7.7.4.2 and 7.7.4.3: `numberMatched` and `numberReturned`. <https://docs.ogc.org/is/09-025r2/09-025r2.html> (accessed 27.12.2026).

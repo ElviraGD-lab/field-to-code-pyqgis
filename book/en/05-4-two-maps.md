@@ -154,7 +154,9 @@ distance from a place on BTN to the nearest line of OSM:
 
 We note that whatever falls within 5 metres also falls within 10. So the number for 10 metres is never smaller than the number for 5.
 
-Both tolerances were written into the plan of the LineReach study [1], and both come from the accuracy of BTN, not from the numbers. This matters: if a tolerance is chosen after seeing the result, it is easy to choose the one that makes the result look better.
+Both tolerances were written into the plan of the LineReach study [1], and both come from the accuracy of BTN; they were not fitted to the result. This matters: if a tolerance is fitted while looking at the result, it is easy to choose the one that makes the result look better.
+
+We also say what this does not settle. When the plan was registered, we already knew the shares of agreement at these two tolerances from a trial run on Lena. This is recorded in the registration log of the LineReach study [6]: that is our name for the file `docs/OSF-LOG.md` in the LineReach repository, where we enter, by date, the deviations from the registered plan, the decisions and the notes on it. We keep this log for our own registered study; whoever repeats the work on their own data does not need one. For this reason too, the comparison of the maps on Lena is exploratory.
 
 **In short:** for us "nearby" means "no more than 5 metres" and "no more than 10 metres". We calculate for both.
 
@@ -484,7 +486,7 @@ We start an empty list for the answers. Its name says what it holds: the distanc
 nearest_m = []
 ```
 
-Now the loop. It holds exactly what we did for one point, only for each point in turn. There are three lines; after the last we press Enter on an empty line.
+Now the loop. It holds exactly what we did for one point, only for each point in turn. There are three lines; after the last we press **Enter** once more, on an empty line.
 
 ```python
 for point in all_points:
@@ -773,7 +775,7 @@ The strip is built by the tool `native:buffer`, the same one we used to build th
 |---|---|
 | `INPUT` | the OpenStreetMap lines layer |
 | `DISTANCE` | 10: the width of the strip to each side, in metres |
-| `SEGMENTS` | 30: how many segments to draw the rounded ends with |
+| `SEGMENTS` | 30: how many segments are used to draw a quarter circle at the rounded ends |
 | `DISSOLVE` | new: `True` merges the strips of all 132 lines into one common feature |
 | `OUTPUT` | `"memory:"` |
 
@@ -931,11 +933,11 @@ The strip method was not invented by us. In 1997 Michael Goodchild and Gary Hunt
 
 **A long calculation is done once and kept in a list.** The distances took a minute to calculate. Questions to the finished list (5 metres, 10, 25, 100) are answered instantly.
 
-**Different things, different names.** We named `first_point` and `last_point` separately from `point`, over which the loop runs. After the loop, the loop's name holds the last object, and it is very easy to take it by accident instead of the one needed.
+**Different things, different names.** We named `first_point` and `last_point` separately from `point`, over which the loop runs. After the loop, the name `point` holds the last point, and it is very easy to take it by accident instead of the one needed.
 
 **The question "both ways".** The share of A that has B nearby and the share of B that has A nearby are different numbers.
 
-**A tolerance is chosen before the calculation.** And where it comes from is recorded.
+**A tolerance is taken from the source, not from the result.** And where it comes from is recorded.
 
 **A number is checked by a method built differently.** The loop over points and the clip by the strip share not a single line of code, yet their answer is the same.
 
@@ -950,6 +952,7 @@ The strip method was not invented by us. In 1997 Michael Goodchild and Gary Hunt
 | `sorted` | the numbers of a list in ascending order |
 | `DISSOLVE` | a field of the tool `native:buffer`: merge the result into one feature |
 | strip around the line (buffer) | all the places no further than a given distance from the line |
+| registration log (`docs/OSF-LOG.md`) | a file in the LineReach repository where we enter, by date, the deviations from the registered plan of the LineReach study, the decisions and the notes on it |
 
 ## If something goes wrong
 
@@ -957,7 +960,7 @@ The strip method was not invented by us. In 1997 Michael Goodchild and Gary Hunt
 
 **The console takes a long time to answer after the loop.** This is normal: six million distances take from half a minute to a minute. We wait for the `>>>` prompt.
 
-**After the loop the console shows `...`, and nothing happens.** The console is waiting for the end of the loop. We press Enter on an empty line.
+**After the loop the console shows `...`, and nothing happens.** The console is waiting for the end of the loop. We press **Enter** on an empty line.
 
 **`nearest_m` holds twice as many numbers as there are points.** The loop was run a second time, and the list was not started again before it. We run `nearest_m = []` and repeat the loop.
 
@@ -969,7 +972,7 @@ The strip method was not invented by us. In 1997 Michael Goodchild and Gary Hunt
 
 ## Your data
 
-Nothing we have done depends on Lena: we need two lines layers in one coordinate reference system in metres. For another area we look at three things. How much the shares differ in the two directions: a large difference means one map is noticeably more complete than the other. How the share grows from 5 metres to 10 and on to 25: if it hardly grows, the maps disagree not by a shift but by omissions. And how many kilometres each map alone knows: that is the price of giving up the second map.
+Nothing we have done depends on Lena: we need two lines layers in one coordinate reference system in metres. For your own area, look at three things. How much the shares differ in the two directions: a large difference means one map is noticeably more complete than the other. How the share grows from 5 metres to 10 and on to 25: if it hardly grows, the maps disagree not by a shift but by omissions. And how many kilometres each map alone knows: that is the price of giving up the second map.
 
 ## Three questions to think about
 
@@ -1057,8 +1060,9 @@ print(f"{within_10 / len(nearest_m) * 100:.1f} %")
 
 ## Notes and sources
 
-1. LineReach study, registration on OSF, analysis plan, section 8.3 "Source agreement (RQ1)": points every 5 m, tolerances of 5 and 10 m, in both directions; section 10: Lena is the exploratory municipality, Cabrales the confirmation case. <https://doi.org/10.17605/OSF.IO/2CF6X>
+1. LineReach study, registration on OSF (the record is dated 7 December 2026), analysis plan, section 8.3 "Source agreement (RQ1)": points every 5 m, tolerances of 5 and 10 m, in both directions; section 10: Lena is the exploratory municipality, Cabrales the test municipality. <https://doi.org/10.17605/OSF.IO/2CF6X>
 2. QGIS User Guide 4.4, Processing algorithms: Points along geometry, Buffer; Clip. <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectorgeometry.html> ; <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectoroverlay.html> (accessed 15.12.2026).
 3. Instituto Geográfico Nacional, "Base Topográfica Nacional (BTN). Puntos de interés de la Base Topográfica Nacional (BTN-POI). Especificaciones": section 4.1, positional accuracy of clearly identifiable points, pp. 4–5. <https://www.ign.es/resources/docs/IGNCnig/BTN/ESPBTN.pdf>
 4. M. F. Goodchild, G. J. Hunter, "A simple positional accuracy measure for linear features", International Journal of Geographical Information Science, 11(3), 1997, pp. 299–306. <https://doi.org/10.1080/136588197242419>
 5. The answers of the code were obtained by us on 15.12.2026 in QGIS 4.4.0 (Python 3.12.11, macOS), on the layers of the lines file: BTN of the release of 26.06.2026 and the OpenStreetMap extract with data up to 13.12.2026.
+6. LineReach study, registration log `docs/OSF-LOG.md` in the LineReach repository, entry of 16 December 2026 "prior knowledge, addition to section 10": the shares of agreement of BTN and OpenStreetMap at the tolerances of 5 and 10 m were known from a trial run when the tolerances were written into the registration. <https://github.com/ElviraGD-lab/linereach/blob/main/docs/OSF-LOG.md>

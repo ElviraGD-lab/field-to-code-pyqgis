@@ -59,7 +59,7 @@ cadastre archive (ZIP)          layer of buildings              residential buil
 
 Новый код относится к слою QGIS: он работает со слоем, полями и геометрией. Ядро сегодня не меняется.
 
-Проверка урока: число жилых зданий в сохранённом слое и число жилищ в нём совпадают с тем, что посчитано по всем зданиям, а сумма жилищ по всем видам использования равна числу жилищ во всём файле.
+Проверка урока: число жилых зданий в сохранённом слое и число жилищ в нём совпадают с тем, что посчитано по всем зданиям, а здания, сложенные по всем видам использования, дают число зданий во всём файле.
 
 ## Данные урока
 
@@ -167,7 +167,7 @@ A.ES.SDGC.BU.33033.otherconstruction.gml
 | Часть | Что значит |
 |---|---|
 | `A` | вид файла службы скачивания |
-| `ES.SDGC` | España, Subdirección General de Catastro |
+| `ES.SDGC` | España (ES) и кадастр: SDGC — Spanish Directorate General for Cadastre, так Dirección General del Catastro названа по-английски в описании её наборов INSPIRE [11] |
 | `BU` | Buildings, тема INSPIRE «здания» |
 | `33033` | код муниципалитета |
 | `building` / `buildingpart` / `otherconstruction` | что в файле |
@@ -180,7 +180,7 @@ A.ES.SDGC.BU.33033.otherconstruction.gml
 
 ## Кирпичик 2. Слой зданий
 
-Откроем файл зданий как слой. Путь — тот же `/vsizip/`, только после архива добавляем имя файла внутри него:
+Откроем как слой файл `building` из архива кадастра. Путь — тот же `/vsizip/`, только после архива добавляем имя файла внутри него:
 
 ```python
 buildings = QgsVectorLayer(f"/vsizip/{cadastre_file}/A.ES.SDGC.BU.33033.building.gml", "buildings", "ogr")
@@ -248,7 +248,7 @@ first["currentUse"], first["numberOfDwellings"], first["conditionOfConstruction"
 buildings_by_use = {}
 ```
 
-Потом проходим все здания. Это одна ячейка из трёх строк:
+Потом проходим все здания. Это одна ячейка из трёх строк; после последней строки нажимаем **Enter** ещё раз, на пустой строке:
 
 ```python
 for feature in buildings.getFeatures():
@@ -385,7 +385,7 @@ len([f for f in buildings.getFeatures() if f["currentUse"] == "1_residential" an
 137
 ```
 
-137 зданий. Почему кадастр записал их так, по данным не видно, и гадать мы не будем. Как с ними поступать, мы решили заранее, ещё до скачивания, в плане LineReach study: такое здание остаётся в слое жилых зданий, даёт ноль жилищ, а число таких зданий называется в отчёте [5]. Здание без жилищ на расстояние до линии не влияет, но выбросить его молча значило бы спрятать сведения о данных.
+137 зданий. Почему кадастр записал их так, по данным не видно, и гадать мы не будем. Как с ними поступать, мы решили заранее, ещё до скачивания, в плане LineReach study: такое здание остаётся в слое жилых зданий, даёт ноль жилищ, а число таких зданий называется в отчёте [5]. Здание без жилищ на число жилищ у линий не влияет, но выбросить его молча значило бы спрятать сведения о данных.
 
 **Пустое поле жилищ.** Есть ли здания, у которых число жилищ не записано совсем, то есть `None`?
 
@@ -466,7 +466,7 @@ for f in not_inside:
 
 Теперь решение. Можно было бы оставить только здания строго внутри нашей границы. Но тогда эти четыре здания с пятью жилищами пропали бы. Причём не только из Lena: кадастр раздаёт каждый муниципалитет отдельным файлом, и в файле соседа их нет. При расчёте всей Asturias они не попали бы никуда. Поэтому здания мы берём так, как их распределил по муниципалитетам кадастр: в файле Lena — здания Lena. Каждое здание попадает ровно в один муниципалитет, ни одно не теряется и ни одно не считается дважды. Граница нужна, чтобы взять линии, и как проверка зданий: сколько жилых зданий не лежит внутри неё, скрипт будет печатать.
 
-Это допущение. Мы запишем его в документ допущений как A8.
+Это допущение. Мы запишем его в документ допущений под следующим свободным номером, A8: номера с A1 по A7 в документе уже заняты.
 
 **Коротко:** 4 жилых здания с 5 жилищами не лежат внутри границы IDEAS; три из них — у самой линии границы, одно — в 148 м за ней; здания берём по файлу кадастра, а их число за границей показываем.
 
@@ -494,7 +494,7 @@ geometry_types
 
 У 4777 зданий контур — один многоугольник (Polygon). У 378 — несколько многоугольников в одном объекте (MultiPolygon): здание одно, а контуров на плане несколько. Делить такое здание на части нельзя, иначе его жилища посчитаются несколько раз.
 
-Сам слой при этом объявляет себя слоем простых многоугольников. В файле GeoPackage у слоя один вид геометрии на все объекты. Если записать туда составные контуры, GDAL предупреждает, что так делать не положено по стандарту GeoPackage. Поэтому перед сохранением сделаем все контуры составными: инструмент `native:promotetomulti` превращает Polygon в MultiPolygon из одной части и ничего не меняет у тех, что уже составные [8]. Число объектов и их форма остаются прежними.
+В файле GeoPackage у слоя один вид геометрии на все объекты, а у нас их два. Если записать составные контуры в слой простых многоугольников, GDAL предупреждает, что так делать не положено по стандарту GeoPackage. Поэтому перед сохранением сделаем все контуры составными: инструмент `native:promotetomulti` превращает Polygon в MultiPolygon из одной части и ничего не меняет у тех, что уже составные [8]. Число объектов и их форма остаются прежними.
 
 **Коротко:** 378 зданий составные (MultiPolygon); перед сохранением все контуры делаем составными, не деля здания.
 
@@ -503,7 +503,7 @@ geometry_types
 Соберём всё в скрипт зданий. Что в нём нового по сравнению с консолью:
 
 - **Отбор по правилу — инструментом Processing** `native:extractbyexpression`. Выражение то же, что в нашем правиле: `"currentUse" = '1_residential'`.
-- **Перепроецирование в EPSG:25830 — всегда.** Здания Lena уже в EPSG:25830, и этот шаг ничего не изменит. Но кадастр отдаёт муниципалитеты западнее в другой зоне UTM, EPSG:25829. Скрипт должен работать для любого муниципалитета, поэтому приводит здания к системе координат расчёта сам.
+- **Перепроецирование в EPSG:25830 — всегда.** Здания Lena уже в EPSG:25830, и этот шаг ничего не изменит. Но кадастр раздаёт каждый муниципалитет в проекции UTM его зоны [12], и среди систем координат набора есть не только EPSG:25830, но и EPSG:25829: это зона 29, соседняя с нашей с запада [11]. Скрипт должен работать для любого муниципалитета, поэтому приводит здания к системе координат расчёта сам.
 - **Только нужные поля.** Инструмент `native:retainfields` оставляет перечисленные поля и убирает остальные [8]. Из 26 полей кадастра в слое жилых зданий останутся три. Сам слой становится нашим результатом, а не копией файла кадастра.
 - **Числа урока печатаются при каждом запуске:** жилые здания и жилища, здания без жилищ, жилища, которые теряет правило, и здания за границей.
 - **Проверки результата в самом скрипте:** все здания посчитаны, отбор и подсчёт дают одно и то же число зданий и жилищ, система координат та.
@@ -624,15 +624,15 @@ else:
 | `municipality_code = "33033"` | код муниципалитета записан один раз; из него собираются имя архива и имя файла внутри него |
 | `residential_rule = "\"currentUse\" = '1_residential'"` | наше правило как выражение QGIS. Имя поля стоит в двойных кавычках, значение — в одинарных. Внешние кавычки строки Python тоже двойные, поэтому двойные кавычки внутри записаны как `\"`: обратная косая черта говорит Python, что строка здесь не кончается |
 | `kept_fields = [...]` | три поля, которые останутся в слое; тот же список проверяется на входе |
-| `f"/vsizip/{cadastre_file}/{gml_name}"` | файл зданий внутри архива кадастра, без распаковки |
+| `f"/vsizip/{cadastre_file}/{gml_name}"` | файл `building` внутри архива кадастра, без распаковки |
 | `for field in kept_fields: ... if field not in ...` | если в файле нет нужного поля, скрипт останавливается и называет поле |
 | `"native:extractbyexpression"` | отбирает объекты, для которых выражение верно: жилые здания |
-| `"native:reprojectlayer"` | приводит слой к EPSG:25830; для Lena ничего не меняет, для запада Asturias переводит из EPSG:25829 |
+| `"native:reprojectlayer"` | приводит слой к EPSG:25830; для Lena ничего не меняет, а здания муниципалитета из зоны 29 переводит из EPSG:25829 |
 | `"native:promotetomulti"` | делает каждый контур составным, MultiPolygon, ничего не деля |
 | `"native:retainfields"`, `"FIELDS": kept_fields` | оставляет в слое только три поля |
 | `dwellings_by_use[use] = ... + feature["numberOfDwellings"]` | в одном цикле считаются и здания, и жилища каждого использования |
 | `not_inside = [...]` | жилые здания, которые граница не содержит целиком |
-| три `if ... != ...: raise ValueError` | отбор и подсчёт обязаны совпасть: по числу всех зданий, жилых зданий и жилищ |
+| четыре `if ... != ...: raise ValueError` | первые три: отбор и подсчёт обязаны совпасть по числу всех зданий, жилых зданий и жилищ; четвёртая проверяет систему координат результата |
 | `"OVERWRITE": False` | если файл зданий уже есть, слой в нём заменяется, а сам файл не удаляется |
 
 ## Запускаем
@@ -729,10 +729,10 @@ hashlib.sha256(cadastre_file.read_bytes()).hexdigest()
 Откроем в VS Code папку инструмента `linereach`, файл `docs/DATA.md`. В таблице «Downloads» заменим строку D4, вместо `<date>` пишем день скачивания:
 
 ```markdown
-| D4 | Catastro INSPIRE download service, ATOM feed of province 33: file `A.ES.SDGC.BU.33033.zip`, layer `building` | release of 21 August 2026 | <date> | 5,155 buildings, of which 4,183 residential, EPSG:25830; SHA-256 `dbe62c85a8263a498dbbb9633997303392096f203767df4f2f5676b3fd4239ae`; opened inside the ZIP, never unpacked; kept in `data/` of the workspace, not in this folder |
+| D4 | Catastro INSPIRE download service, ATOM feed of territorial office 33 (Oviedo): file `A.ES.SDGC.BU.33033.zip`, layer `building` | release of 21 August 2026 | <date> | 5,155 buildings, of which 4,183 residential, EPSG:25830; SHA-256 `dbe62c85a8263a498dbbb9633997303392096f203767df4f2f5676b3fd4239ae`; opened inside the ZIP, never unpacked; kept in `data/` of the workspace, not in this folder |
 ```
 
-В разделе «Attribution» в строке D4 заменим `<date>` на `2026-08-21`. Наверху файла поднимем номер версии и поставим дату.
+В разделе «Attribution» в строке D4 заменим `<date>` на `2026-08-21`. Наверху файла обновим строку версии: `Version 0.6` и дата.
 
 Теперь файл `docs/ASSUMPTIONS.md`. В конец добавим новое допущение:
 
@@ -748,7 +748,7 @@ The description of the boundary layer (IDEAS, Unidades Administrativas, layer Co
 **Check.** The number of residential buildings not inside the boundary, printed by the buildings script and stated in the run report.
 ```
 
-Наверху файла поднимем номер версии и поставим дату.
+Наверху файла обновим строку версии: `Version 0.4` и дата.
 
 Записываем изменения в историю. В терминале VS Code:
 
@@ -818,7 +818,7 @@ git push
 
 ## Проверьте на своих данных
 
-Для другого муниципалитета Испании в скрипте зданий меняется одна строка, `municipality_code`. Число в адресе ленты — номер территориального офиса кадастра, а не всегда провинции. В Asturias офисов два: 33 (Oviedo) и 52 (Gijón: Carreño, Colunga, Gijón, Gozón и Villaviciosa). Все офисы перечислены в общей ленте <https://www.catastro.hacienda.gob.es/INSPIRE/buildings/ES.SDGC.BU.atom.xml>. В ленте своего офиса ищем муниципалитет по названию и берём код из ленты: у кадастра он не всегда равен коду INE. Смотрим дату выпуска и скачиваем архив в `data`.
+Для другого муниципалитета Испании в скрипте зданий меняется одна строка, `municipality_code`. Число в адресе ленты — номер территориального офиса кадастра, а не всегда провинции. В Asturias офисов два: 33 (Oviedo) и 52 (Gijón: Carreño, Colunga, Gijón, Gozón и Villaviciosa). Все офисы перечислены в общей ленте <https://www.catastro.hacienda.gob.es/INSPIRE/buildings/ES.SDGC.BU.atom.xml>. В ленте своего офиса найдите муниципалитет по названию и возьмите код из ленты: у кадастра он не всегда равен коду INE. Посмотрите дату выпуска и скачайте архив в `data`.
 
 Посмотрите на три строки, которые печатает скрипт.
 
@@ -826,9 +826,9 @@ git push
 
 **Здания за границей.** Сколько жилых зданий не лежит внутри вашей границы и на каком расстоянии от неё они стоят. Расстояния в несколько метров объясняет точность линий границы, а сотни метров — уже нет. Такие здания стоит открыть на ортофото и посмотреть, где они.
 
-**Система координат.** Если ваш муниципалитет в западной части Asturias или в Galicia, в первой строке скрипта будет EPSG:25829. Скрипт приведёт здания к EPSG:25830 сам. Если ваш регион публикует официальные данные в другой системе координат, поменяйте `target_crs` во всех скриптах сразу.
+**Система координат.** Она стоит в первой строке, которую печатает скрипт. Если ваш муниципалитет лежит в зоне UTM 29, как запад Asturias и Galicia, там может стоять EPSG:25829 [11, 12]. Скрипт приведёт здания к EPSG:25830 сам. Если ваш регион публикует официальные данные в другой системе координат, поменяйте `target_crs` во всех скриптах сразу.
 
-В País Vasco и Navarra кадастр ведут сами эти территории, и здания придут из их служб, со своими именами полей. Тогда меняются и выражение правила, и список `kept_fields`.
+В País Vasco и Navarra кадастр ведут сами эти территории [11, 12], и здания придут из их служб, со своими именами полей. Тогда меняются и выражение правила, и список `kept_fields`.
 
 ## Три вопроса
 
@@ -906,13 +906,15 @@ round(boundary_geometry.area() / 1_000_000, 1)
 
 ## Источники
 
-1. Dirección General del Catastro, «Servicios INSPIRE de Cartografía Catastral»: ATOM de Edificios (BU), скачивание полными наборами по муниципалитетам, обновление два раза в год. <https://www.catastro.hacienda.gob.es/webinspire/index.html> ; лента провинции 33: <https://www.catastro.hacienda.gob.es/INSPIRE/buildings/33/ES.SDGC.bu.atom_33.xml> (открыто 18.12.2026; запись «33033-LENA buildings», updated 2026-08-21).
+1. Dirección General del Catastro, «Servicios INSPIRE de Cartografía Catastral»: ATOM de Edificios (BU), скачивание полными наборами по муниципалитетам, обновление два раза в год. <https://www.catastro.hacienda.gob.es/webinspire/index.html> ; лента офиса 33 (Oviedo): <https://www.catastro.hacienda.gob.es/INSPIRE/buildings/33/ES.SDGC.bu.atom_33.xml> (открыто 18.12.2026; запись «33033-LENA buildings», updated 2026-08-21).
 2. Dirección General del Catastro, «Licencia de acceso y uso de los servicios y conjuntos de datos INSPIRE de la Dirección General del Catastro», версия 1.0, июль 2016. <https://www.catastro.hacienda.gob.es/webinspire/documentos/Licencia.pdf>
 3. GDAL documentation, «GDAL Virtual File Systems»: `/vsizip/`. <https://gdal.org/en/stable/user/virtual_file_systems.html> (открыто 18.12.2026).
 4. P. Gómez, A. Velasco, J. M. Olivares, F. Serrano (Dirección General del Catastro), «Conjunto de datos de edificios (BU) en la Dirección General del Catastro», JIIDE 2017: значения поля `currentUse`. <https://www.idee.es/resources/presentaciones/JIIDE17/Apresentacoes_JIIDE2017_Conjunto_datos_edificios_BU_en_la_Direccion_General_del_Catastro_Pablo_Gomez_Dominguez.pdf>
-5. LineReach study, регистрация на OSF: план анализа, раздел 11 (здания: жилое использование; жилое здание без жилищ остаётся и даёт ноль). <https://doi.org/10.17605/OSF.IO/2CF6X>
+5. LineReach study, регистрация на OSF (запись датирована 7 декабря 2026 года): план анализа, раздел 11 (здания: жилое использование; жилое здание без жилищ остаётся и даёт ноль). <https://doi.org/10.17605/OSF.IO/2CF6X>
 6. Ответы кода получены у нас 18.12.2026 в QGIS 4.4.0 (macOS) на архиве кадастра Lena выпуска 21.08.2026 и на файле границ.
 7. Gobierno del Principado de Asturias, SITPA-IDEAS, служба «UnidadesAdministrativas», слой «Concejos», описание слоя (Copyright Text: Instituto Geográfico Nacional). <https://sig.asturias.es/servicios/rest/services/UnidadesAdministrativas/MapServer/layers> (открыто 18.12.2026).
 8. QGIS User Guide 4.4, Processing algorithms, Vector geometry: Promote to multipart; Vector table: Retain fields. <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectorgeometry.html> ; <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectortable.html> (открыто 18.12.2026).
 9. QGIS Python API 4.4, `QgsVectorLayer.aggregate`. <https://qgis.org/pyqgis/4.4/core/QgsVectorLayer.html> (открыто 18.12.2026).
 10. Dirección General del Catastro, ленты ATOM зданий (BU): территориальный офис 33 (Oviedo), поле `rights` («…as long as that the D. G. of the Cadastre (Ministry of Finance) is mentioned as author and owner of the information»), записи `33033-LENA` и `33900-OVIEDO`; общая лента со всеми офисами. <https://www.catastro.hacienda.gob.es/INSPIRE/buildings/33/ES.SDGC.bu.atom_33.xml> ; <https://www.catastro.hacienda.gob.es/INSPIRE/buildings/ES.SDGC.BU.atom.xml> (открыто 20.12.2026).
+11. Catálogo Oficial de Datos y Servicios INSPIRE (CODSI), запись ES_SDGC_BU «Buildings of DG Cadastre. Spain», автор описания — Dirección General del Catastro: название «Spanish Directorate General for Cadastre (SDGC)»; системы координат набора, среди них EPSG:25829, EPSG:25830 и EPSG:25831; набор покрывает территорию, за которую отвечает Dirección General del Catastro, то есть всю Испанию, кроме País Vasco и Navarra. <https://www.idee.es/csw-codsi-idee/srv/api/records/ES_SDGC_BU> (открыто 27.12.2026).
+12. F. Goerlich (Ivie, Instituto Valenciano de Investigaciones Económicas), «Catastro INSPIRE», 12.02.2026: файлы кадастра раздаются в проекции UTM той зоны, к которой отнесён муниципалитет; в Navarra и в провинциях País Vasco кадастр свой. <https://www.uv.es/goerlich/Ivie/CatastroINSPIRE.html> (открыто 27.12.2026).

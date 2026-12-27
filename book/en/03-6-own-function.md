@@ -62,7 +62,7 @@ The last row of the table is about why we can be trusted. The tool promises to s
 
 ## Building block 1. `def` and `return`: the form and the "answer" box
 
-We type the examples of the building blocks in the console, **Plugins → Python Console**. Defining a function takes several lines. After the first line the console waits for the continuation. We type the body shifted by four spaces, and after the last line we press Enter once more on an empty line: that is how the console knows the definition is finished. Lines that deliberately give an error we do not move into the file.
+We type the examples of the building blocks in the console, **Plugins → Python Console**. Defining a function takes several lines. After the first line the console waits for the continuation. We type the body shifted by four spaces, and after the last line we press **Enter** once more, on an empty line: that is how the console knows the definition is finished. Lines that deliberately give an error we do not move into the file.
 
 We start with the simplest function of the core, the margin from the regulation:
 
@@ -76,7 +76,7 @@ We go through it line by line:
 - The colon at the end of the first line and the shift on the following ones, as with `if` and `for`: everything shifted is the body of the function.
 - `return` means "give back": the value after it is the function's answer.
 
-An important point: the definition by itself calculates nothing. It only prints a blank form. What calculates is a **call**: the name of the function and, in brackets, the number for the "given" box.
+An important point: the definition by itself calculates nothing. It only prepares a blank form. What calculates is a **call**: the name of the function and, in brackets, the number for the "given" box.
 
 ```python
 strip_width(0.22)
@@ -169,7 +169,7 @@ strip_width(2.80, strip_min=7.0)
 7.0
 ```
 
-A call with the name of the box is called a **keyword argument**. In the call `strip_width(2.80)` the number 2.80 goes into the first box by its place. That is a **positional argument**.
+A number written in with the name of its box is a **keyword argument**. We have met one already: `reverse=True` in `sorted`. In the call `strip_width(2.80)` the number 2.80 goes into the first box by its place. That is a **positional argument**.
 
 Two rules that are most often got wrong:
 
@@ -262,13 +262,14 @@ The notation `-> int | None` reads like this: "the function gives back a band nu
 
 Why a dash rather than zero? Zero would look like a real answer: "band 0" or "0 minutes". It is easy to add it to other numbers and not notice the error. `None` does not add up with numbers: the error surfaces at once, as we saw in the first building block.
 
-Such labels appear in the file three more times:
+Such labels appear in the file four more times:
 
 | Where | Label | What it means |
 |---|---|---|
 | answer of `segment_minutes` | `-> float \| None` | minutes, or a dash if there is no speed |
 | parameter of `segment_minutes` | `speed_kmh: float \| None` | even **on input** a dash may arrive: no speed is set for this road class |
 | parameter of `count_by_band` | `bands: list[int \| None]` | a list holding band numbers and, possibly, dashes |
+| answer of `count_by_band` | `-> dict[int \| None, int]` | a dictionary: the key is a band number or a dash (a building with no band), the value the number of buildings |
 
 The description is read by the built-in function `help`:
 
@@ -358,6 +359,8 @@ These are the answers worked out **by hand** from the rule "the lower boundary b
 
 Between functions we leave two empty lines. This is what the Python style guide, PEP 8, recommends [7]: the eye sees at once where one form ends and the next begins.
 
+In the full file the first line of the functions has things the building blocks did not show. A box can carry a type hint and a default value at once: `d_add: float = 3.3` reads "the box `d_add`, a fractional number, 3.3 by default". The hint `str` on `parse_voltage` means "text", and `-> float` means "the answer is a fractional number". And the description of three functions takes several lines: the first says what the function gives back, after an empty line comes the detail, and the triple quotation marks open and close once each.
+
 **Calculate.** The middle of the file has become short: each line is a call of a form.
 
 ```python
@@ -383,6 +386,8 @@ segment_min = segment_minutes(segment_km, speed_kmh)
 ```
 
 We note the loop. The function prints nothing itself and simply answers `None` for a negative distance. The message "check the measurement" is printed by whoever called it. This is the division from the first building block: the function calculates, and the calling code decides what to tell a person.
+
+The loop now has fewer lines, and that is worth saying too. The counter `near_count = near_count + 1` is gone: the nearby buildings are counted by the short form, the list comprehension with `sum`. Before, it served as a check on the counter and was called `near_count_short`; now its answer is `near_count` itself. And the two messages, "is negative" and "fits no band", have merged into one: for the function both are the same answer, `None`, so the loop prints one common message, "fits no band: check the measurement and the band boundaries".
 
 **Check the result.** We print the same as before, and one new line, the comparison with the answers worked out by hand:
 
@@ -544,7 +549,9 @@ print(f"{near_count} of {len(bands)} buildings are closer than 25 m")
 print(band_counts)
 for band_number in range(1, 6):
     print(f"band {band_number} ({band_labels[band_number]}): {band_counts.get(band_number, 0)}")
-print(f"{sum(band_counts.values())} buildings in all bands, {len(distances_m)} distances")
+in_bands_count = sum([band_counts.get(band_number, 0) for band_number in range(1, 6)])
+no_band_count = band_counts.get(None, 0)
+print(f"{in_bands_count} buildings in all bands, {no_band_count} without a band, {len(distances_m)} distances")
 
 if segment_min is None:
     print(f"road class {road_class} has no speed in the settings")
@@ -558,7 +565,7 @@ The first stands **at the entrance**: `if distance_m < 0: return None`. This is 
 
 The second stands **at the very end**, after all the bands. This is the last safety net: whatever did not fit any band ends up here. How is that possible, if the bands cover everything from zero upwards? In two ways.
 
-- **The distance is not a number.** Python has a special value `nan` (not a number); it appears when a calculation has broken. Any comparison with `nan` answers "no": `nan < 0` – no, `0.0 <= nan < 10.0` – no, and so on for all five bands. Python goes straight through all the checks and reaches the last line.
+- **The distance is not a number.** Python has a special value `nan` (not a number); it appears when a calculation has broken. The comparisons `<`, `<=`, `>`, `>=` and `==` with `nan` answer "no": `nan < 0` – no, `0.0 <= nan < 10.0` – no, and so on for all five bands. Python goes straight through all the checks and reaches the last line.
 - **We made a mistake in the boundaries.** If a gap is left between bands, for example `band2_to_m = 25.0` and `band3_from_m = 30.0`, a building at 27 m will fall nowhere.
 
 That is why the last line has the comment "check the band boundaries". If we ever see "fits no band" for an ordinary distance, the boundaries are where to look. We will check both cases in the console once the file has been run.
@@ -579,7 +586,7 @@ We take one building through the whole assembled file, to see how the forms work
 | `bands.append(band)` | — | the list holds `[1, 2, 2]` |
 | after the loop: `count_by_band(bands)` | the second form counts tally marks over the whole list | `{1: 1, 2: 2, 3: 1, 4: 1, 5: 2}` |
 
-We save it (**Cmd+S** on macOS, **Ctrl+S** on Windows and Linux; on those systems from the documentation, we have not tested it) and run it with the **Run Script** button:
+We save it (**Cmd+S** on macOS, **Ctrl+S** on Windows and Linux; for those two systems this is from the documentation: we have not tested it) and run it with the **Run Script** button:
 
 ```
 7 distances, from 4.2 m to 250.0 m
@@ -601,7 +608,7 @@ band 2 (very close): 2
 band 3 (close): 1
 band 4 (near): 1
 band 5 (beyond 100 m): 2
-7 buildings in all bands, 7 distances
+7 buildings in all bands, 0 without a band, 7 distances
 tertiary road, 2.4 km at 80 km/h -> 1.8 min
 ```
 
@@ -620,7 +627,7 @@ We have rewritten the code without changing the rules. Such work is called **ref
 | counter | `{1: 1, 2: 2, 3: 1, 4: 1, 5: 2}` | the same |
 | time on the stretch | 1.8 min | 1.8 min |
 
-Everything agrees. Only the printing has changed. The three margins are now on one line. And we have removed four lines that were only needed for the explanations of earlier lessons: the difference between the margins for 400 and 220 kV (`1.0999999999999996`) and its rounding (`1.1`), the list of parts of the voltage tag (`['30000', '12000']`) and the second count of nearby buildings (`the same count in one line: 3`). These lines did not change any rule.
+Everything agrees. Only the printing has changed. The three margins are now on one line. And we have removed four lines that were only needed for the explanations, while we were working through these rules: the difference between the margins for 400 and 220 kV (`1.0999999999999996`) and its rounding (`1.1`), the list of parts of the voltage tag (`['30000', '12000']`) and the line of the second count of nearby buildings (`the same count in one line: 3`). These lines did not change any rule.
 
 **The code against the answer worked out by hand.** The line `bands as worked out by hand: True`. This is not the same as "the code agreed with itself": we worked out the list `expected_bands` from the rule in our heads, without running the code. The agreement means that the function does what the specification promises on all seven boundary distances.
 
@@ -634,9 +641,21 @@ distance -3.0 m fits no band: check the measurement and the band boundaries
 distance -3.0 m -> band None
 ```
 
-The function answered `None`, and the message was printed by the loop. We put the lists back as they were.
+The function answered `None`, and the message was printed by the loop. The total check sees this building too. Near the end of the output:
 
-**Two cases of "fits no band".** A file run with the **Run Script** button leaves its names in the console: its function `band_for_distance` and its boundaries are there now. We check both cases from the part about the two `return None`:
+```
+{None: 1, 1: 1, 2: 2, 3: 1, 4: 1, 5: 2}
+band 1 (under or beside the conductors): 1
+band 2 (very close): 2
+band 3 (close): 1
+band 4 (near): 1
+band 5 (beyond 100 m): 2
+7 buildings in all bands, 1 without a band, 8 distances
+```
+
+The bands hold seven buildings of eight, and the eighth is named separately: no band. We put the lists back as they were.
+
+**Two cases of "fits no band".** A file run with the **Run Script** button leaves its names in the console: its function `band_for_distance` and its boundaries are there now. We check both cases from the part about the two `return None`. Just as `int` turns a text into a whole number, `float` turns a text into a fractional one, and the text `"nan"` into that special value "not a number"; this is how it is obtained on purpose, for a check:
 
 ```python
 print(band_for_distance(float("nan")))
@@ -648,6 +667,9 @@ None
 
 ```python
 band3_from_m = 30.0
+```
+
+```python
 print(band_for_distance(27.0))
 ```
 
@@ -659,7 +681,7 @@ We put the boundary back: we type `band3_from_m = 25.0`.
 
 ## Did you know
 
-The word "function" came into programming from mathematics, where a function has exactly one answer for each input. The functions of the LineReach core are built exactly like that: the same input always gives the same answer, and they change nothing around them. Such functions are called pure. They are the easiest to check: it is enough to compare input and answer, as we did with `expected_bands`. The PyQGIS layer cannot always be built like that: loading a layer into a project changes the project. That is why we keep the rules and calculations in a pure core, and the work with the map separately.
+In mathematics a function has exactly one answer for each input. The functions of the LineReach core are built the same way: the same input always gives the same answer, and they change nothing around them. Such functions are called pure; the Python documentation describes them like this: the function has no side effects, and its output depends only on its input [10]. They are the easiest to check: it is enough to compare input and answer, as we did with `expected_bands`. The part of the code that works with QGIS cannot always be built like that: loading a layer into a project changes the project. That is why we keep the rules and calculations in a pure core, and the work with the map separately.
 
 ## Programmer's secrets
 
@@ -693,7 +715,7 @@ The word "function" came into programming from mathematics, where a function has
 | local name | a name inside a function; outside it, it does not exist |
 | docstring | a string in triple quotation marks under `def`; `help` shows it |
 | type hint | a label on a box and on the answer: `distance_m: float`, `-> int \| None`; `dict[int \| None, int]` is a dictionary "band → number of buildings"; Python does not check it |
-| `nan` (not a number) | a special fractional value, "not a number"; any comparison with it answers "no" |
+| `nan` (not a number) | a special fractional value, "not a number"; the comparisons `<`, `<=`, `>`, `>=` and `==` with it answer "no" |
 | refactoring | reworking code without changing its answers |
 | pure function | a function whose answer depends only on its input and which changes nothing around it |
 
@@ -739,7 +761,7 @@ Only the answer after `return` comes out; it is stored under a name at the place
 
 ## Your data
 
-We add to the list `distances_m` distances from our own municipality, measured with the **Measure Line** tool from the wall of a building to the line, and to `expected_bands` the bands we worked out for them by hand from the rule. We run the file. If the line `bands as worked out by hand` shows `False`, we find which building disagreed. The error may be in our working by hand, especially for a building exactly on a boundary. Or it may be in the band boundaries, if we changed them. Both cases are useful: this is what a real check looks like.
+Add to the list `distances_m` distances from buildings in your municipality to a power line, and to `expected_bands` the bands you worked out for them by hand from the rule. While the QGIS project has no layers, a distance can be estimated in the browser, on <https://www.openstreetmap.org>, against the scale bar in the bottom left corner of the map. Run the file. If the line `bands as worked out by hand` shows `False`, find which building disagreed. The error may be in your working by hand, especially for a building exactly on a boundary. Or it may be in the band boundaries, if you changed them. Both cases are useful: this is what a real check looks like.
 
 ## Three questions to think about
 
@@ -774,6 +796,9 @@ def is_near(band: int | None) -> bool:
 
 ```python
 bands = [1, 2, 2, 3, 4, 5, 5]
+```
+
+```python
 sum([is_near(band) for band in bands])
 ```
 
@@ -791,7 +816,27 @@ The type hint `bool` means "the answer is `True` or `False`". The check `band is
 ```
 
 :::{dropdown} Answer
-The header of the file has four columns, `band,from_m,to_m,label`, but here there are three cells. The label has slid into the column `to_m`, the upper boundary of the fifth band has become a text, and no cell is left for the label. The fifth band has no upper boundary, so the cell `to_m` should be empty, that is, two commas in a row: `5,100,,beyond 100 m`.
+The header of the file has four columns, `band,from_m,to_m,label`, but here there are three cells. The label has slid into the column `to_m`, the upper boundary of the fifth band has become a text, and no cell is left for the label. The cells can be counted with the familiar `split`, which cuts the line at the commas:
+
+```python
+"5,100,beyond 100 m".split(",")
+```
+
+```
+['5', '100', 'beyond 100 m']
+```
+
+The fifth band has no upper boundary, so the cell `to_m` should be empty, that is, two commas in a row:
+
+```python
+"5,100,,beyond 100 m".split(",")
+```
+
+```
+['5', '100', '', 'beyond 100 m']
+```
+
+Now there are four pieces, and the third is an empty text, `''`: that is the empty `to_m` cell.
 :::
 
 3. With one list comprehension, without the band function, count how many of the seven test distances are less than 25 metres. Does the answer agree with the answer from `is_near`?
@@ -799,6 +844,9 @@ The header of the file has four columns, `band,from_m,to_m,label`, but here ther
 :::{dropdown} Answer
 ```python
 distances_m = [4.2, 10.0, 24.9, 25.0, 99.99, 100.0, 250.0]
+```
+
+```python
 sum([d < 25 for d in distances_m])
 ```
 
@@ -820,3 +868,4 @@ It agrees: three buildings, at 4.2, 10.0 and 24.9 m. The building exactly at 25 
 7. G. van Rossum, B. Warsaw, A. Coghlan, "PEP 8 — Style Guide for Python Code": blank lines and function names. <https://peps.python.org/pep-0008/>
 8. M. Kuhn, "QGIS macOS builds for 3.44", qgis-psc mailing list, 19.11.2025: the QGIS 3.44 build for macOS has Python 3.12.11. <https://lists.osgeo.org/pipermail/qgis-psc/2025-November/010680.html>
 9. Python Software Foundation, "PEP 257 — Docstring Conventions". <https://peps.python.org/pep-0257/>
+10. A. M. Kuchling, "Functional Programming HOWTO", Python Software Foundation, section Introduction: functions with no side effects, whose output depends only on the input. <https://docs.python.org/3.12/howto/functional.html>

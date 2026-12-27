@@ -6,7 +6,7 @@ title: "El resultado de la comprobación de distancias: la completitud de los ma
 
 De los 4183 edificios residenciales de Lena elegimos 100 al azar, con una semilla anotada de antemano: 20 de cada intervalo de distancia. Cada uno de los 100 edificios lo encontramos en la ortofoto del PNOA y, a ciegas, sin ver la distancia calculada, marcamos la línea más cercana sobre apoyos metálicos. El resultado está en la capa de la muestra `check_sample` del archivo `output/checks.gpkg`. Allí, cada edificio tiene dos campos: `seen_note`, el resultado de la comprobación, uno de cinco, y `seen_distance_m`, la distancia medida en metros.
 
-Durante la comprobación nos desviamos de la regla: solo marcamos las líneas sobre apoyos metálicos, porque un poste de madera en un pueblo no se distingue en la imagen de una farola. La desviación está anotada, con la fecha y el motivo, en las reglas de comprobación de la herramienta, `CHECKS.md`, y en el diario de registro del estudio en OSF.
+Durante la comprobación nos desviamos de la regla: solo marcamos las líneas sobre apoyos metálicos, porque un poste de madera en un pueblo no se distingue en la imagen de una farola. La desviación está anotada, con la fecha y el motivo, en las reglas de comprobación de la herramienta, `CHECKS.md`; nosotros la anotamos también en el diario de registro del LineReach study, `docs/OSF-LOG.md` [2].
 
 Hoy comparamos lo medido con lo calculado y respondemos a tres preguntas: si la herramienta calcula bien, si los mapas de líneas coinciden con lo que se ve en la foto y, si no, qué les falta a los mapas.
 
@@ -25,9 +25,9 @@ Los archivos y las capas de la lección. Hay dos nombres nuevos, el script del r
 
 ## Dónde estamos en el proyecto
 
-LineReach responde a la pregunta de qué casas están cerca de las líneas eléctricas aéreas y cuánto tarda en llegarles la ayuda. La versión 0.1 de la herramienta responde a la primera mitad: la distancia de cada edificio residencial a la línea más cercana y el intervalo de esa distancia. Antes de publicar la versión, sus cifras se comprueban con una fuente independiente, como se prometió en `CHECKS.md` y en el registro del estudio LineReach study en OSF, apartado 9 [1, 2].
+LineReach responde a la pregunta de qué casas están cerca de las líneas eléctricas aéreas y cuánto tarda en llegarles la ayuda. La versión 0.1 de la herramienta responde a la primera mitad: la distancia de cada edificio residencial a la línea más cercana y el intervalo de esa distancia. Antes de dar la versión por terminada, sus cifras se comprueban con una fuente independiente, como se prometió en `CHECKS.md` y en el registro del estudio LineReach study en OSF, apartado 9 [1, 2].
 
-La comprobación de distancias va en tres pasos. La muestra está hecha. La comprobación a mano de los 100 edificios en la ortofoto está hecha. Hoy toca el tercer paso: el recuento. Su resultado es la primera cifra del estudio para el artículo, salga como salga. Lena es el municipio exploratorio, así que el resultado es exploratorio. El resultado de hoy no solo afecta a la comprobación, sino también a cómo está hecha la herramienta: mostrará qué datos le faltan y qué tiene que saber aceptar. Después vendrán el mapa de completitud de las líneas y la publicación de la versión 0.1.
+La comprobación de distancias va en tres pasos. La muestra está hecha. La comprobación a mano de los 100 edificios en la ortofoto está hecha. Hoy toca el tercer paso: el recuento. Su resultado es la primera cifra del estudio para el artículo, salga como salga. Lena es el municipio exploratorio, así que el resultado es exploratorio. El resultado de hoy no solo afecta a la comprobación, sino también a cómo está hecha la herramienta: mostrará qué datos le faltan y qué tiene que saber aceptar. Después vendrá el mapa de completitud de las líneas; con él, la versión 0.1 estará lista.
 
 ## Preparación: el proyecto y el núcleo
 
@@ -45,9 +45,9 @@ sorted(layer.name() for layer in project.mapLayers().values())
 ['boundary', 'buildings_bands', 'buildings_distance', 'buildings_points', 'check_sample', 'lines_btn', 'lines_ideas', 'lines_osm', 'municipalities', 'parishes', 'pnoa', 'pnoa_sample', 'residential_buildings', 'zone_1km', 'zone_20km']
 ```
 
-`sorted` da los nombres por orden alfabético. Nos hacen falta cinco capas: `check_sample`, `buildings_bands` y las tres capas de líneas. La capa `pnoa_sample` es la imagen que guardamos en el disco anteriormente; hoy no hace falta.
+`sorted` da los nombres por orden alfabético. Nos hacen falta cinco capas: `check_sample`, `buildings_bands` y las tres capas de líneas. La capa `pnoa_sample` solo está en nuestro proyecto: son los cuadrados de la ortofoto alrededor de los edificios de la muestra, que guardamos en el disco para no esperar al servicio con cada desplazamiento del mapa. Quien haya mirado la imagen directamente desde el servicio no tiene esta capa; hoy no hace falta.
 
-Conectamos el núcleo de la herramienta: añadimos la carpeta `scripts` a la lista de carpetas donde Python busca los módulos y cargamos el módulo `linereach_core`:
+Importamos el núcleo de la herramienta: añadimos la carpeta `scripts` a la lista de carpetas donde Python busca los módulos y cargamos el módulo `linereach_core`:
 
 ```python
 sys.path.append(project.homePath() + "/scripts")
@@ -102,7 +102,7 @@ Paso a paso:
 3. **El recuento y la precisión.** Cuántos se confirman y qué significa «70 de 100» con una muestra de 100.
 4. **Qué les falta a los mapas.** El resultado por intervalos, la completitud de cada mapa y las líneas que la foto y los mapas cuentan de forma distinta.
 
-La habilidad nueva de la lección es calcular la proporción de coincidencias y su intervalo de confianza. El código del resultado pertenece a la capa de QGIS, y la fórmula del intervalo, al núcleo.
+La habilidad nueva de la lección es calcular la proporción de coincidencias y su intervalo de confianza. El código del resultado pertenece a la capa de QGIS; la fórmula del intervalo es Python puro, pero de momento está en el script del resultado de la comprobación, no en el núcleo.
 
 La comprobación de la lección: la distancia a la BTN calculada hoy coincide con la distancia que la herramienta anotó para los edificios cuya línea más cercana es de la BTN. Así separamos el cálculo de la herramienta de los datos que recibe.
 
@@ -118,13 +118,31 @@ En la ortofoto solo marcamos las líneas sobre apoyos metálicos. La herramienta
 
 En la evaluación de la exactitud de los mapas es una regla general: un mapa se compara con una referencia hecha según la misma definición. Los criterios con los que la referencia asigna una respuesta se llaman **diseño de respuesta** (response design), y tienen que coincidir con lo que representa el mapa [3, 4]. Además, la propia referencia puede equivocarse, y hay que decirlo junto con el resultado [5].
 
-Por eso, antes de unir lo medido con lo calculado, anotamos en `CHECKS.md` y publicamos la regla:
+Por eso, antes de unir lo medido con lo calculado, anotamos en `CHECKS.md` y publicamos la regla de la comparación. Tiene cinco puntos:
 
 - **la comparación principal**, con el intervalo de la distancia a la línea BTN más cercana. De los tres mapas, la BTN es el más cercano a lo que marcamos: tiene las líneas sobre apoyos y no tiene las redes de las calles de los pueblos;
 - **la segunda comparación**, también para el informe, con el intervalo que calculó la herramienta, como estaba escrito desde el principio;
 - **cada mapa por separado**, la BTN, OpenStreetMap e IDEAS, como descripción, sin umbral;
 - **las posibles omisiones de los mapas**: los edificios en los que la línea de la ortofoto ha resultado estar en un intervalo más cercano que la línea más cercana de los tres mapas;
 - el umbral es el mismo: menos de 90 confirmados de 100, la comprobación falla; un edificio sin medición no queda confirmado.
+
+Abrimos `CHECKS.md` de la carpeta de la herramienta y, al final del apartado `## Changes to these rules`, añadimos tres anotaciones:
+
+```
+- **23 December 2026.** Distances: how the measured distances are compared with the computed ones, fixed and published before the two are joined. Main comparison: the measured distance of each building is set against the distance from the building to the nearest BTN line of any voltage class, computed by the tool in the same way as the other distances; a building is confirmed when both fall in the same band of `config/distance_bands.csv`. Reason: the check recorded only lines on metal pylons (entry above), and of the three line maps BTN is the closest to that scope: it maps lines on towers or poles and holds no low-voltage street networks. Accuracy assessment compares a map with a reference made under the same definition (Olofsson et al. 2014, Remote Sensing of Environment 148:42-57; Stehman and Foody 2019, Remote Sensing of Environment 231:111199). Second comparison, also reported: against the distance computed from all three maps, as the rule of 22 December 2026 states. Unchanged: `no_line_100m` counts as 100 m, a building with no measurement is not confirmed, and fewer than 90 of 100 confirmed is a failure. A building whose measured line falls in a nearer band than the nearest line of all three maps is reported as a possible gap in the maps. The reference is itself imperfect (lines identified by eye on 0.25 m imagery, by one person; Foody 2024, Geomatics 4:81-90); this is stated wherever the result is reported.
+- **23 December 2026.** Correction of the entry above, before any measured distance was joined with a computed one. The second comparison is against the band the tool computed, from the distance to the nearest line of BTN or OpenStreetMap: the tool reads these two maps, and the IDEAS lines are a source of the study only (data register). "All three maps" was wrong there. The rule on possible gaps keeps all three maps: a building is reported as a possible gap when its measured line falls in a nearer band than the nearest line of BTN, OpenStreetMap and IDEAS.
+- **23 December 2026.** Distances: the measured distances are also compared with each line map on its own (BTN, OpenStreetMap, IDEAS), in the same way as the main comparison, and reported as a description with no threshold. Fixed before the join.
+```
+
+La segunda anotación es una corrección de la primera. En la primera, la segunda comparación está nombrada de forma inexacta, «all three maps», aunque la herramienta lee dos mapas, la BTN y OpenStreetMap. La regla ya escrita no la reescribimos: la corrección va en una anotación aparte, con su fecha, también antes de unir los datos. La tercera anotación añade la comparación con cada mapa por separado. Guardamos el archivo y publicamos la regla, antes de la primera comparación:
+
+```
+git add CHECKS.md
+git commit -m "Distance check: how measured and computed distances are compared, fixed before they are joined"
+git push
+```
+
+La fecha del commit en GitHub es la prueba de que la regla de la comparación apareció antes de que uniéramos los datos.
 
 ¿Por qué tan estricto el «antes»? Si primero se mira el resultado y después se elige con qué comparar, sin querer se elegirá la comparación con más coincidencias. Una regla anotada de antemano cierra esa posibilidad. Las desviaciones del plan pasan en cualquier trabajo; son admisibles si se describen abiertamente y con su motivo [8].
 
@@ -212,7 +230,7 @@ maps = {name: project.mapLayersByName("lines_" + name)[0] for name in ["btn", "o
 index = {name: QgsSpatialIndex(layer.getFeatures(), flags=flags) for name, layer in maps.items()}
 ```
 
-La función `nearest_distance` devuelve la distancia de un edificio a la línea más cercana de un mapa. El índice indica la línea más cercana por su rectángulo, y la distancia exacta a la pared la calcula `distance`. Si el índice devuelve varias líneas a la misma distancia, `min` toma la menor. Una sola celda de tres líneas; después, una línea vacía:
+La función `nearest_distance` devuelve la distancia de un edificio a la línea más cercana de un mapa. El índice guarda las propias líneas, así que encuentra la más cercana por la línea real, no por su caja; la distancia de esa línea a la pared la calcula `distance`. Si el índice devuelve varias líneas a la misma distancia, `min` toma la menor. Es una sola celda de la consola, de tres líneas; después de la última, pulsamos **Enter** otra vez, en la línea vacía:
 
 ```python
 def nearest_distance(name, geometry):
@@ -240,7 +258,7 @@ for building in sample.getFeatures():
 [100, 100, 100]
 ```
 
-**El cálculo de la herramienta es correcto.** En los edificios cuya línea más cercana es de la BTN, la herramienta ya anotó la distancia a la BTN en la capa de intervalos. La nuestra de hoy tiene que coincidir con ella:
+**El cálculo de la herramienta es correcto.** En los edificios cuya línea más cercana es de la BTN, la herramienta ya anotó la distancia a la BTN en la capa de intervalos. La nuestra de hoy tiene que coincidir con ella. En el diccionario `tool`, el valor es una pareja, la distancia y la fuente; en la segunda celda, en `for local_id, (distance, source) in tool.items()`, los paréntesis reparten esa pareja directamente en dos nombres:
 
 ```python
 tool = {b["localId"]: (b["distance_m"], b["line_source"]) for b in project.mapLayersByName("buildings_bands")[0].getFeatures() if b["localId"] in measured}
@@ -300,14 +318,14 @@ confirmed_tool
 
 **74 de 100.** El umbral es 90. Las dos comparaciones quedan por debajo del umbral.
 
-**Con qué precisión conocemos esta proporción.** 70 de 100 es lo que ha dado una muestra. Otra muestra al azar habría dado, por ejemplo, 66 o 75. El intervalo de confianza dice entre qué límites está, lo más probable, la proporción verdadera. La fórmula habitual del colegio, la proporción más o menos 1,96 errores típicos, se comporta mal con proporciones y muestras pequeñas: su intervalo cubre la proporción verdadera bastante menos veces que el 95 % prometido [7]. Para estos casos se recomienda el **intervalo de Wilson** (Wilson) [6, 7]. La fórmula es más larga, pero cada una de sus partes es sencilla:
+**Con qué precisión conocemos esta proporción.** 70 de 100 es lo que ha dado una muestra. Otra muestra al azar habría dado, por ejemplo, 66 o 75. El **intervalo de confianza** dice entre qué límites está, lo más probable, la proporción verdadera. La fórmula habitual del colegio, la proporción más o menos 1,96 errores típicos (el error típico mide cuánto cambia la proporción de una muestra al azar a otra), se comporta mal con proporciones y muestras pequeñas: su intervalo cubre la proporción verdadera bastante menos veces que el 95 % prometido [7]. Para estos casos se recomienda el **intervalo de Wilson** (Wilson) [6, 7]. La fórmula es más larga, pero cada una de sus partes es sencilla:
 
 - `share`, la proporción en la muestra, `successes / n`;
 - `z`, 1,96, el número para el 95 %;
 - `centre`, el centro del intervalo: la proporción, desplazada ligeramente hacia 0,5 (cerca de los extremos, 0 y 1, la dispersión es menor, y la fórmula lo tiene en cuenta);
 - `half`, la mitad de la anchura del intervalo.
 
-`math.sqrt` es la raíz cuadrada; el módulo `math` ya está importado en la consola. La función devuelve el límite inferior y el superior, redondeados a tres decimales. Una sola celda de cinco líneas; después, una línea vacía:
+`math.sqrt` es la raíz cuadrada; el módulo `math` ya está importado en la consola. La función devuelve el límite inferior y el superior, redondeados a tres decimales. Es una sola celda de la consola, de cinco líneas; después de la última, pulsamos **Enter** otra vez, en la línea vacía:
 
 ```python
 def wilson(successes, n, z=1.96):
@@ -343,7 +361,7 @@ wilson(90, 100)
 (0.826, 0.945)
 ```
 
-Del 83 % al 95 %: unos 6 puntos porcentuales hacia cada lado. Es justo lo que está escrito en el archivo de comprobaciones como motivo para tomar 100 edificios. Nuestros límites superiores, el 78 % y el 82 %, están por debajo del 90 %: incluso teniendo en cuenta el azar de la muestra, la proporción verdadera de confirmados está, lo más probable, por debajo del umbral.
+Del 83 % al 95 %: unos 12 puntos porcentuales de anchura, de media 6 hacia cada lado; el intervalo no es simétrico: por debajo del 90 % es más ancho que por encima. Es justo lo que está escrito en el archivo de comprobaciones como motivo para tomar 100 edificios. Nuestros límites superiores, el 78 % y el 82 %, están por debajo del 90 %: incluso teniendo en cuenta el azar de la muestra, la proporción verdadera de confirmados está, lo más probable, por debajo del umbral.
 
 **El resultado según la regla: la comprobación de distancias no se ha superado.** «No superada» no significa que la herramienta calcule mal: el cálculo lo hemos comprobado. Qué es exactamente lo que no ha coincidido, en la pieza siguiente.
 
@@ -412,7 +430,7 @@ sorted(Counter(info[local_id] for local_id in measured if seen_band[local_id] > 
 [(('BTN', '01'), 5), (('OSM', '01'), 7), (('OSM', 'no tag'), 7)]
 ```
 
-En total, 19 edificios. En todos, la línea más cercana del mapa es de la clase 01 (menos de 100 kV) o no tiene la tensión indicada. Son líneas de media tensión, que suelen ir sobre postes de hormigón o de madera. En la foto no las marcamos: marcamos solo los apoyos metálicos. Aquí el mapa no se equivoca: la foto y el mapa simplemente cuentan líneas distintas.
+En total, 19 edificios. En todos, la línea más cercana del mapa es de la clase 01 (menos de 100 kV) o no tiene la tensión indicada; ninguna es de las clases superiores. Probablemente son líneas sobre postes de hormigón o de madera: esas no las marcamos en la foto, solo marcamos los apoyos metálicos. Si es así, aquí el mapa no se equivoca: la foto y el mapa simplemente cuentan líneas distintas. El tipo de apoyo no está anotado en la capa de intervalos, por eso decimos «probablemente».
 
 **Cada mapa por separado:**
 
@@ -428,9 +446,9 @@ osm 56
 ideas 63
 ```
 
-Ningún mapa coincide con la foto ni siquiera en tres cuartas partes. Las cifras son distintas porque cada mapa tiene su propio conjunto de líneas: en uno faltan líneas sobre apoyos metálicos, en otro hay líneas sobre postes que no marcamos.
+Ningún mapa coincide con la foto ni siquiera en tres cuartas partes. Las cifras son distintas porque cada mapa tiene su propio conjunto de líneas: en uno faltan líneas sobre apoyos metálicos, en otro hay líneas que no marcamos en la foto.
 
-**En pocas palabras:** el cálculo es correcto; lo que difiere son los datos. En 47 edificios de 100, la línea sobre apoyos metálicos que se ve en la foto falta al menos en un mapa, y en 3, en todos; en 19, el mapa tiene una línea sobre postes que la foto no contaba.
+**En pocas palabras:** el cálculo es correcto; lo que difiere son los datos. En 47 edificios de 100, la línea sobre apoyos metálicos que se ve en la foto falta al menos en un mapa, y en 3, en todos; en 19, el mapa tiene una línea más cercana de la clase 01 o sin tensión indicada que la foto no marcó, probablemente sobre postes.
 
 ## Al archivo del script
 
@@ -593,6 +611,9 @@ Líneas que en la consola no estaban:
 | `f"{label:40} {ok:3} …"` | `:40` y `:3` son la anchura del campo en caracteres, para que las columnas queden alineadas |
 | `writer.writerow([label, ok, n, *wilson(ok, n)])` | `*` reparte la pareja de límites en dos valores sueltos de la fila |
 | `open(result_file, "w", …)` | `"w"`, escribir el archivo de nuevo: el resultado se calcula con los mismos datos y sale igual |
+| `outcomes = {"measured", …}`, `not in outcomes` | el conjunto de los cinco resultados admitidos; `not in`, «el valor no está en él» |
+| `label.startswith("sampled band")` | `True` si la cadena empieza por esas palabras: así, de todas las filas del resultado se toman las cinco de los intervalos |
+| `csv.writer(f)`, `writer.writerow(lista)` | escribe la tabla con listas de valores: un `writerow`, una fila del archivo; no tenemos diccionarios, así que `DictWriter` no hace falta |
 
 ## Lo ejecutamos
 
@@ -630,25 +651,25 @@ Abrimos la tabla del resultado en cualquier editor de texto: 16 filas, la primer
 
 1. **Los mapas de líneas están incompletos.** En 47 edificios de 100, la línea sobre apoyos metálicos que se ve en la foto falta al menos en uno de los tres mapas, y en 3, en todos. Las líneas dibujadas están, en conjunto, donde tienen que estar (en el 86,9 % de la longitud de las líneas BTN hay una línea de OpenStreetMap a 10 m o menos [10]), pero no están dibujadas todas las líneas.
 2. **Las líneas no van de una en una.** Junto a las casas pasan a menudo varias líneas en paralelo, que se cruzan, y el mapa y la foto pueden mostrar líneas distintas de un mismo pasillo.
-3. **La foto y los mapas cuentan líneas distintas.** En 19 edificios, el mapa tiene una línea de media tensión sobre postes que en la foto no marcamos a propósito.
+3. **La foto y los mapas cuentan líneas distintas.** En 19 edificios, el mapa tiene una línea más cercana de la clase 01 o sin tensión indicada, probablemente sobre postes, que en la foto no marcamos a propósito.
 
 Lena es el municipio exploratorio, así que este es un resultado exploratorio.
 
-**Qué se sigue de esto para la herramienta.** La calidad del resultado de LineReach depende de la completitud de los mapas de líneas, no del cálculo. Los mapas abiertos, la BTN, OpenStreetMap e IDEAS, están incompletos. Los datos completos de las líneas los tienen sus titulares: las empresas que gestionan las redes eléctricas. Servicios como el 112 o los bomberos pueden recibir esos datos mediante sus propios acuerdos. Por eso, la herramienta tiene que saber aceptar una capa de líneas que dé el usuario, por ejemplo de la distribuidora, en lugar de los mapas abiertos o junto con ellos. Entonces, el mismo cálculo correcto se apoyará en datos completos. Este requisito lo incorporamos a la descripción de la herramienta y lo preparamos en el algoritmo de Processing y en el complemento: la capa de líneas pasa a ser un parámetro de ejecución.
+**Qué se sigue de esto para la herramienta.** La calidad del resultado de LineReach depende de la completitud de los mapas de líneas, no del cálculo. Los mapas abiertos, la BTN, OpenStreetMap e IDEAS, están incompletos. Los datos completos de las líneas los tienen sus titulares: las empresas que gestionan las redes eléctricas. Por eso, la herramienta tiene que saber aceptar una capa de líneas que dé el usuario, por ejemplo recibida de la distribuidora, en lugar de los mapas abiertos o junto con ellos. Entonces, el mismo cálculo correcto se apoyará en datos completos. Este requisito lo anotaremos en el pliego de condiciones, `docs/SPEC.md`, junto con la versión 0.1, y lo prepararemos en el algoritmo de Processing y en el complemento: la capa de líneas pasa a ser un parámetro de ejecución.
 
-El resultado no lo escondemos ni lo ajustamos. Va al diario de registro en OSF, a la descripción de la herramienta y al artículo, junto con la regla con la que se ha obtenido y con la desviación que hicimos por el camino.
+El resultado no lo escondemos ni lo ajustamos. Va al pliego de condiciones, al artículo y al diario de registro del estudio, `docs/OSF-LOG.md`, junto con la regla con la que se ha obtenido y con la desviación que hicimos por el camino. El diario lo llevamos nosotros para el LineReach study registrado, y está en el repositorio de LineReach [2]; quien repita el trabajo con sus datos sin un estudio registrado no necesita llevarlo.
 
 ## Dato curioso
 
 Edwin Bidwell Wilson propuso su intervalo en 1927, en un artículo de cuatro páginas [6]. Y los manuales siguieron dando mucho tiempo la fórmula sencilla «la proporción más o menos 1,96 errores típicos». En 2001, Brown, Cai y DasGupta mostraron que esa fórmula se comporta de forma caótica: con algunas proporciones y tamaños de muestra, su intervalo «del 95 %» cubre la proporción verdadera muchas menos veces, y los consejos de los manuales sobre cuándo fiarse de ella no son fiables [7]. Para muestras pequeñas recomendaron el intervalo de Wilson.
 
-En qué es mejor se ve en un caso extremo. Si se han confirmado los 20 de 20, la fórmula sencilla da un intervalo de anchura cero: «exactamente el 100 %, ninguna incertidumbre». Con Wilson, para 20 de 20 el límite inferior es 0,839: veinte edificios no pueden demostrar que no haya errores nunca. Es justo nuestro cuarto intervalo.
+En qué es mejor se ve en un caso extremo. Si se han confirmado los 20 de 20, la fórmula sencilla da un intervalo de anchura cero: «exactamente el 100 %, ninguna incertidumbre». Con Wilson, para 20 de 20 el límite inferior es 0,839: veinte edificios no pueden demostrar que no haya errores nunca. Es justo nuestro cuarto intervalo de distancia: 20 de 20.
 
 ## Secretos del programador
 
 **La regla, antes que los datos.** La protección más segura contra el ajuste es anotar y publicar con qué se compara antes de ver el resultado. La fecha de la publicación lo confirma.
 
-**Una función, muchas comparaciones.** `confirmed(reference)` calcula lo mismo para cinco referencias distintas. Si cada comparación tuviera su propio bucle, tarde o temprano en uno de ellos aparecería una errata, y las cifras dejarían de ser comparables.
+**Una función, muchas comparaciones.** `confirmed(reference)` calcula lo mismo en cinco comparaciones. Si cada comparación tuviera su propio bucle, tarde o temprano en uno de ellos aparecería una errata, y las cifras dejarían de ser comparables.
 
 **El redondeo no es un error, pero hay que reconocerlo.** La diferencia de medio centímetro entre dos cálculos de una misma distancia son los dos decimales del campo `distance_m`. Antes de buscar un error, miramos con qué precisión se guarda el número.
 
@@ -661,6 +682,7 @@ En qué es mejor se ve en un caso extremo. Si se han confirmado los 20 de 20, la
 | edificio confirmado | un edificio cuyo intervalo en la ortofoto coincide con el intervalo de la referencia |
 | diseño de respuesta (response design) | la regla con la que la referencia asigna una respuesta; tiene que coincidir con lo que representa el mapa |
 | intervalo de confianza, intervalo de Wilson | los límites entre los que está, lo más probable, la proporción verdadera; para proporciones y muestras pequeñas, la fórmula de Wilson |
+| error típico | la medida de cuánto cambia la proporción de una muestra al azar a otra |
 | `math.sqrt(x)` | la raíz cuadrada |
 | `sum(1 for … if …)` | cuántos elementos cumplen la condición |
 | completitud del mapa de líneas | si el mapa tiene todas las líneas que existen sobre el terreno |
@@ -670,15 +692,15 @@ En qué es mejor se ve en un caso extremo. Si se han confirmado los 20 de 20, la
 
 ## Si algo falla
 
-**`TypeError: '<' not supported between instances of 'NoneType' and 'int'`** en la consola: en su capa de la muestra hay edificios sin medición (los resultados `hidden_trees`, `image_quality`, `no_building`), y `band_for_distance` ha recibido `None`. En las celdas de la consola de la lección no hay edificios así; el script del resultado los tiene en cuenta: intervalo `None`, edificio no confirmado.
+**`TypeError: '<' not supported between instances of 'NoneType' and 'int'`** en la consola: en la capa de la muestra hay edificios sin medición (los resultados `hidden_trees`, `image_quality`, `no_building`), y `band_for_distance` ha recibido `None`. En las celdas de la consola de la lección no hay edificios así; el script del resultado los tiene en cuenta: intervalo `None`, edificio no confirmado.
 
-**`ValueError: an outcome outside the list: None`**: en algún edificio no se ha elegido resultado. Vuelva a la tabla de atributos de la capa de la muestra y, en el campo `seen_note`, elija un resultado de la lista.
+**`ValueError: an outcome outside the list: None`**: en algún edificio no se ha elegido resultado. Volvemos a la tabla de atributos de la capa de la muestra y, en el campo `seen_note`, elegimos un resultado de la lista.
 
 **`ValueError: some sampled buildings are not in buildings_bands`**: la capa de intervalos se ha vuelto a calcular después de la muestra, y las referencias de los edificios han cambiado. La muestra y la capa de intervalos tienen que ser del mismo cálculo.
 
 **`KeyError: 'min_correct'`**: en el archivo de comprobaciones no está la línea `distances,min_correct,…`.
 
-## Tus datos
+## Sus datos
 
 **Cuántos edificios sin medición.** Si tiene muchos resultados `hidden_trees` o `image_quality`, según la regla cuentan en contra de la herramienta. Cuéntelos aparte y escríbalo junto al resultado: «no confirmado porque no se ve» no es lo mismo que «no confirmado porque está lejos».
 
@@ -697,7 +719,7 @@ Si no, se podría haber mirado el resultado y haber elegido la comparación con 
 2. La comprobación, según la regla, no se ha superado. ¿Significa esto que la herramienta calcula mal?
 
 :::{dropdown} Respuesta
-No. La distancia a la BTN calculada de nuevo coincide al centímetro con el cálculo de la herramienta. Lo que difiere son los datos: en 47 edificios de 100, la línea que se ve en la foto falta al menos en uno de los tres mapas, y en 3, en todos; y en 19, el mapa tiene una línea sobre postes que la foto no contaba. Por eso, la herramienta tiene que saber aceptar datos de líneas más completos, por ejemplo de la distribuidora.
+No. La distancia a la BTN calculada de nuevo coincide al centímetro con el cálculo de la herramienta. Lo que difiere son los datos: en 47 edificios de 100, la línea que se ve en la foto falta al menos en uno de los tres mapas, y en 3, en todos; y en 19, el mapa tiene una línea más cercana que la foto no marcó, probablemente sobre postes. Por eso, la herramienta tiene que saber aceptar datos de líneas más completos, por ejemplo de la distribuidora.
 :::
 
 3. ¿Por qué para la proporción de confirmados usamos el intervalo de Wilson, y no «la proporción más o menos 1,96 errores típicos»?
@@ -722,11 +744,11 @@ wilson(11, 20)
 Del 34 % al 74 %: con 20 edificios, el intervalo es muy ancho.
 :::
 
-2. ¿Por cuántos puntos porcentuales se ha quedado la comparación principal por debajo del umbral?
+2. ¿Por cuántos puntos porcentuales se ha quedado la comparación principal por debajo del umbral? Después de ejecutar el script, el nombre `confirmed` es en la consola su función; el número de confirmados de la comparación principal lo guarda el script en `main_ok`.
 
 :::{dropdown} Respuesta
 ```python
-100 * confirmed / len(measured) - 90
+100 * main_ok / len(measured) - 90
 ```
 
 ```
@@ -753,12 +775,12 @@ sum(b["numberOfDwellings"] for b in project.mapLayersByName("buildings_bands")[0
 ## Notas y fuentes
 
 1. LineReach, reglas de comprobación `CHECKS.md`: anotaciones del 22 y el 23 de diciembre de 2026 (la muestra, cómo fue la comprobación, la regla de la comparación y su corrección). <https://github.com/ElviraGD-lab/linereach/blob/main/CHECKS.md>
-2. LineReach study, registro en OSF: apartado 9 (comprobaciones), apartado 10 (Lena, municipio exploratorio); diario de registro `docs/OSF-LOG.md`. <https://doi.org/10.17605/OSF.IO/2CF6X>
+2. LineReach study, registro en OSF (lleva fecha de 7 de diciembre de 2026): apartado 9 (comprobaciones), apartado 10 (Lena, municipio exploratorio). <https://doi.org/10.17605/OSF.IO/2CF6X> ; diario de registro `docs/OSF-LOG.md`, en el repositorio de LineReach: <https://github.com/ElviraGD-lab/linereach/blob/main/docs/OSF-LOG.md>
 3. P. Olofsson, G. M. Foody, M. Herold, S. V. Stehman, C. E. Woodcock, M. A. Wulder, «Good practices for estimating area and assessing accuracy of land change», Remote Sensing of Environment, 148, 2014, págs. 42–57. <https://doi.org/10.1016/j.rse.2014.02.015>
 4. S. V. Stehman, G. M. Foody, «Key issues in rigorous accuracy assessment of land cover products», Remote Sensing of Environment, 231, 2019, 111199. <https://doi.org/10.1016/j.rse.2019.05.018>
 5. G. M. Foody, «Ground Truth in Classification Accuracy Assessment: Myth and Reality», Geomatics, 4, 2024, págs. 81–90. <https://doi.org/10.3390/geomatics4010005>
 6. E. B. Wilson, «Probable Inference, the Law of Succession, and Statistical Inference», Journal of the American Statistical Association, 22 (158), 1927, págs. 209–212. <https://doi.org/10.1080/01621459.1927.10502953>
 7. L. D. Brown, T. T. Cai, A. DasGupta, «Interval Estimation for a Binomial Proportion», Statistical Science, 16 (2), 2001, págs. 101–133. <https://doi.org/10.1214/ss/1009213286>
 8. E. C. Willroth, O. E. Atherton, «Best Laid Plans: A Guide to Reporting Preregistration Deviations», Advances in Methods and Practices in Psychological Science, 7 (1), 2024. <https://doi.org/10.1177/25152459231213802>
-9. Las respuestas del código las obtuvimos el 23.12.2026 en QGIS 4.4.0 (macOS) con la capa de la muestra (mediciones en la ortofoto del PNOA del 22 y el 23.12.2026), la capa de intervalos (catastro, edición del 21.08.2026; líneas BTN, edición del 26.06.2026; líneas de OpenStreetMap, datos hasta el 13.12.2026) y las líneas de IDEAS 1:5000 (vuelo de 2003).
+9. Las respuestas del código las obtuvimos el 23.12.2026 en QGIS 4.4.0 (macOS) con la capa de la muestra (mediciones en la ortofoto del PNOA del 22 y el 23.12.2026), la capa de intervalos (catastro, edición del 21.08.2026; líneas BTN, edición del 26.06.2026; líneas de OpenStreetMap, datos hasta el 13.12.2026) y las líneas de IDEAS 1:5000 (vuelo de 2003). Las celdas añadidas después se ejecutaron el 27.12.2026 en Python 3.13: son Python puro y sus respuestas no dependen de la versión.
 10. LineReach, supuestos `docs/ASSUMPTIONS.md`, A3: la coincidencia de las líneas BTN y OpenStreetMap en Lena (el 83,0 % y el 86,9 % de la longitud de la BTN a 5 y 10 m o menos de OpenStreetMap). <https://github.com/ElviraGD-lab/linereach/blob/main/docs/ASSUMPTIONS.md>

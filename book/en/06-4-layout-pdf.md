@@ -92,14 +92,14 @@ The check of the lesson: the scale of the map on the sheet calculated by QGIS ma
 
 ## Data for this lesson
 
-There are no new data: the sheet shows the points layer (cadastre, release of 21.08.2026), the lines layers (BTN, release of 26.06.2026; OpenStreetMap, data up to 13.12.2026; IDEAS, 1:5000 map, survey of 2003) and the boundary layer, all in EPSG:25830. Attributions:
+There are no new data: the sheet shows the points layer (cadastre, release of 21.08.2026), the lines layers (BTN, release of 26.06.2026; OpenStreetMap, data up to 13.12.2026; IDEAS, 1:5000 map, survey of 2003) and the boundary layer (IDEAS service, Unidades Administrativas), all in EPSG:25830. Attributions:
 
 ```
 Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21
 Obra derivada de BTN 2026 CC-BY 4.0 ign.es
 © OpenStreetMap contributors, https://www.openstreetmap.org/copyright
 Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Líneas eléctricas, Mapa Topográfico de Asturias 1:5.000, vuelo 2003)
-límites municipales: Instituto Geográfico Nacional (IGN)
+Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN)
 ```
 
 These are the lines that will have to stand on the sheet before the PDF can be given to anyone.
@@ -204,7 +204,7 @@ How big it is: again `QgsLayoutSize`. The sheet is 210 millimetres wide; if we l
 map_item.attemptResize(QgsLayoutSize(190, 277))
 ```
 
-The method names contain the word "attempt": an attempt to move and to resize. An attempt, because some items have their own limits on position and size, and the print layout may adjust them. A map has no such limits. We check what we got:
+The method names contain the word "attempt": an attempt to move and to resize. An attempt, because some items have their own limits on position and size, and the print layout may adjust both. A map has no such limits. We check what we got. `positionWithUnits()` answers with the position of the item on the sheet, `sizeWithUnits()` with its size, both in the units of the sheet, for us millimetres:
 
 ```python
 map_item.positionWithUnits().x(), map_item.positionWithUnits().y(), map_item.sizeWithUnits().width(), map_item.sizeWithUnits().height()
@@ -347,7 +347,8 @@ We open a new file in the console editor (**New Editor**), type the text and sav
 # A draft: legend, scale bar and data attributions are not on the sheet yet, so the PDF is not handed out.
 # Data: Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21;
 # Obra derivada de BTN 2026 CC-BY 4.0 ign.es; © OpenStreetMap contributors, openstreetmap.org/copyright;
-# Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (líneas eléctricas, MTA 1:5.000, vuelo 2003)
+# Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Líneas eléctricas, Mapa Topográfico de Asturias 1:5.000, vuelo 2003);
+# Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN)
 
 from pathlib import Path
 
@@ -425,8 +426,8 @@ Lines that were not in the console:
 | `if old_layout:` | the condition holds when the print layout was found; `None` does not pass it |
 | `manager.removeLayout(old_layout)` | removes the old print layout from the project, so that the new one can take its place |
 | `page_width_mm - 2 * margin_mm` | the width of the map: the sheet without the two margins, left and right |
-| `boundary.extent().width() / (map_width_mm / 1000)` | the scale at which the municipality fits the map exactly in width: metres of ground divided by metres of paper (millimetres divided by 1000) |
-| `max(..., ...)` | of the two scales, by width and by height, we take the larger: at it the municipality fits both ways |
+| `boundary.extent().width() / (map_width_mm / 1000)` | the scale denominator at which the municipality fits the map exactly in width: metres of ground divided by metres of paper (millimetres divided by 1000) |
+| `max(..., ...)` | of the two denominators, by width and by height, we take the larger: with it the municipality fits both ways |
 | `abs(map_item.scale() - expected_scale) > 1` | `abs` is the size of a number without its sign; if the scales differ by more than one, the script stops |
 | `{map_item.scale():.0f}` | the scale in an f-string with no decimal places |
 | `result != QgsLayoutExporter.Success` | if the exporter did not answer `Success`, there is no file, and the script stops |
@@ -470,7 +471,17 @@ In width the municipality fits at a scale of 1:117,480, in height already at 1:9
 
 One print layout, ours: the script removed the old one from the console, and there are not two with the same name.
 
-**The page size in the PDF itself.** Inside a PDF file the size of each page is recorded in a line `/MediaBox [...]`: four numbers, the lower left and upper right corners of the page [5]. We read the file as bytes and find these lines. `re.findall` finds all the places in a text that match a pattern: here, everything in square brackets after `/MediaBox`. The letter `b` before the quotes means the pattern is also made of bytes, like the file.
+**The page size in the PDF itself.** Inside a PDF file the size of each page is recorded in a line `/MediaBox [...]`: four numbers, the lower left and upper right corners of the page [5]. We read the file as bytes and find these lines. `read_bytes()` reads the whole file as bytes. For the search we use `re`, the Python module for searching a text by a pattern (a regular expression) [8]. The QGIS 4.4 console loads it by itself at start-up, like `sys` and `Path`, so no `import` is needed here. If the console still answers `NameError: name 're' is not defined`, we run `import re` and repeat the line. `re.findall(pattern, text)` finds all the places in a text that match the pattern and answers with a list of them. Our pattern is everything in square brackets after `/MediaBox`. It reads part by part:
+
+| Part of the pattern | What it means |
+|---|---|
+| `/MediaBox` and a space | these characters, as they are |
+| `\[` | an opening square bracket; the backslash before it means "the bracket itself", because without it square brackets have a special role in a pattern |
+| `(` and `)` | only what stands between the round brackets goes into the answer |
+| `[^\]]*` | any characters except a closing square bracket, as many in a row as there are |
+| `\]` | a closing square bracket |
+
+Two letters stand before the quotes of the pattern. `b` means the pattern is also made of bytes, like the file. `r` (raw) tells Python to leave the backslashes in the pattern alone and pass them to the `re` module unchanged.
 
 ```python
 pdf_file = Path(QgsProject.instance().homePath()) / "output" / "lena_bands.pdf"
@@ -484,7 +495,7 @@ re.findall(rb"/MediaBox \[([^\]]*)\]", pdf_file.read_bytes())
 [b'0 0 595.000000 842.000000', b' 0 0 595 842 ']
 ```
 
-The page runs from the point 0, 0 to the point 595, 842. These are not millimetres: in PDF lengths are measured in points, and a point is 1/72 of an inch [5]. An inch is 25.4 millimetres, so points are turned into millimetres like this: divide by 72 and multiply by 25.4.
+The page runs from the point 0, 0 to the point 595, 842. The answer has two entries although there is one page; the size is the same in both, only the numbers are written differently. The reason is that the file was written in two passes. First QGIS put the sheet into the PDF. Then it added to the end of the file the data that say which place on the ground the map corresponds to, and with them a new copy of the description of the page [3]. This is the usual way in PDF: changes are appended to the end of the file, the old content is not erased, and a program that opens the file takes the last entry [5]. These numbers are not millimetres: in PDF lengths are measured in points, and a point is 1/72 of an inch [5]. An inch is 25.4 millimetres, so points are turned into millimetres like this: divide by 72 and multiply by 25.4.
 
 ```python
 round(595 / 72 * 25.4), round(842 / 72 * 25.4)
@@ -496,13 +507,13 @@ round(595 / 72 * 25.4), round(842 / 72 * 25.4)
 
 210 by 297 millimetres: a portrait A4, the sheet we set.
 
-**By eye.** We open `output/lena_bands.pdf` (in Finder, a double click; on Windows and Linux, in any PDF program). A portrait sheet with white margins around the map; the boundary of Lena fills the map in width, and above and below a strip beyond the boundary can be seen. The building points lie above the lines, the boundary underneath. The colours of the lines and the boundary are whatever these layers have in the project; we set symbols for them together with the legend. The same sheet in QGIS: **Project → Layouts → LineReach bands**.
+**By eye.** We open `output/lena_bands.pdf` (a double click on the file in Finder on macOS, in File Explorer on Windows or in the file manager on Linux). A portrait sheet with white margins around the map; the boundary of Lena fills the map in width, and above and below a strip beyond the boundary can be seen. The building points lie above the lines, the boundary underneath. The colours of the lines and the boundary are whatever these layers have in the project; we set symbols for them together with the legend. The same sheet in QGIS: **Project → Layouts → LineReach bands**.
 
 ```{figure} ../images/ch06-04-draft-pdf.png
-:alt: The draft bands map PDF: a portrait A4 sheet, the municipality of Lena across the width of the map, residential buildings as points in the colours of the bands, three lines layers and the municipal boundary; the legend, scale bar and source attributions are not on the sheet yet. Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21; Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Líneas eléctricas, Mapa Topográfico de Asturias 1:5.000, vuelo 2003); Obra derivada de BTN 2026 CC-BY 4.0 ign.es; © OpenStreetMap contributors; límites municipales: Instituto Geográfico Nacional (IGN)
+:alt: The draft bands map PDF: a portrait A4 sheet, the municipality of Lena across the width of the map, residential buildings as points in the colours of the bands, three lines layers and the municipal boundary; the legend, scale bar and source attributions are not on the sheet yet. Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21; Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Líneas eléctricas, Mapa Topográfico de Asturias 1:5.000, vuelo 2003); Obra derivada de BTN 2026 CC-BY 4.0 ign.es; © OpenStreetMap contributors; Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN)
 :width: 80%
 
-The draft bands map PDF: a portrait A4 sheet, the municipality of Lena across the width of the map, residential buildings as points in the colours of the bands, three lines layers and the municipal boundary; the legend, scale bar and source attributions are not on the sheet yet. Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21; Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Líneas eléctricas, Mapa Topográfico de Asturias 1:5.000, vuelo 2003); Obra derivada de BTN 2026 CC-BY 4.0 ign.es; © OpenStreetMap contributors; límites municipales: Instituto Geográfico Nacional (IGN).
+The draft bands map PDF: a portrait A4 sheet, the municipality of Lena across the width of the map, residential buildings as points in the colours of the bands, three lines layers and the municipal boundary; the legend, scale bar and source attributions are not on the sheet yet. Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21; Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Líneas eléctricas, Mapa Topográfico de Asturias 1:5.000, vuelo 2003); Obra derivada de BTN 2026 CC-BY 4.0 ign.es; © OpenStreetMap contributors; Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN).
 ```
 
 ## Did you know
@@ -531,7 +542,7 @@ The largest sheet of the series, A0, is chosen so that its area is one square me
 
 51 square millimetres short of a million, that is, of a square metre. A4 is A0 cut in half four times: a sixteenth of a square metre. That is why paper is sold by the weight of a square metre: a pack of A4 at 80 grams per square metre means 5 grams per sheet.
 
-For us this gives one convenience. A map assembled on A4 can be enlarged to A3 or A2 without distortion: the proportions of the sheet are the same, only the scale changes.
+For us this has one practical advantage. A map assembled on A4 can be enlarged to A3 or A2 without distortion: the proportions of the sheet are the same, only the scale changes.
 
 ## Programmer's secrets
 
@@ -562,6 +573,7 @@ For us this gives one convenience. A map assembled on A4 can be enlarged to A3 o
 | `QgsLayoutExporter(layout)` | turns a print layout into a file |
 | `exportToPdf(path, settings)` | saves a print layout as a PDF; the answer `Success` means the file has been written |
 | point | the unit of length in PDF: 1/72 of an inch |
+| search pattern (regular expression), `re.findall(pattern, text)` | a way of writing what to look for in a text; `re.findall` answers with a list of all the places that match it |
 
 ## If something goes wrong
 
@@ -621,7 +633,17 @@ We asked for a map 277 millimetres high and got 228.5: `setExtent` fitted the he
 
 The layout script works for any municipality that has a points layer, lines layers and a boundary layer. On other data we look at three things.
 
-**Portrait or landscape sheet.** We calculate the scale for both positions of the sheet, as in "Checking the result a second way": for each, two divisions, by width and by height, and the larger of the two answers. Whichever sheet gives the smaller denominator is the one to take: on it the map is larger. For Lena the portrait sheet gives 1:117,480. If the municipality stretches from west to east, landscape wins, and then the width and height of the sheet swap places in the data section of the script.
+**Portrait or landscape sheet.** We calculate the scale for both positions of the sheet, as in "Checking the result a second way": for each, two divisions, by width and by height, and the larger of the two answers. Whichever sheet gives the smaller denominator is the one to take: on it the map is larger. For Lena the portrait sheet gives 1:117,480. On a landscape sheet the map would be 277 millimetres wide and 190 high:
+
+```python
+round(max(boundary.extent().width() / 0.277, boundary.extent().height() / 0.190))
+```
+
+```
+141270
+```
+
+1:141,270, a scale 1.2 times smaller: for Lena the portrait sheet is better. If the municipality stretches from west to east, landscape wins, and then the width and height of the sheet swap places in the data section of the script.
 
 **How much ground beyond the boundary.** We look at `map_item.extent()` after `zoomToExtent`: how much bigger it is than the extent of the boundary, and on which sides. Wide strips mean the shape of the sheet suits the shape of the municipality badly.
 
@@ -701,8 +723,9 @@ sum(f["numberOfDwellings"] for f in points.getFeatures() if f["band"] == 1)
 
 1. LineReach, specification `docs/SPEC.md`: section 5 (result 1), section 7 (the layer with every building stays with the user). <https://github.com/ElviraGD-lab/linereach/blob/main/docs/SPEC.md>
 2. QGIS User Guide 4.4, Laying out the maps. <https://docs.qgis.org/4.4/en/docs/user_manual/print_composer/index.html> (accessed 21.12.2026).
-3. QGIS Python API 4.4: `QgsPrintLayout` <https://qgis.org/pyqgis/4.4/core/QgsPrintLayout.html> ; `QgsLayoutItemMap` <https://qgis.org/pyqgis/4.4/core/QgsLayoutItemMap.html> ; `QgsLayoutSize` <https://qgis.org/pyqgis/4.4/core/QgsLayoutSize.html> ; `QgsLayoutPoint` <https://qgis.org/pyqgis/4.4/core/QgsLayoutPoint.html> ; `QgsLayoutExporter` <https://qgis.org/pyqgis/4.4/core/QgsLayoutExporter.html> ; `QgsLayoutManager` <https://qgis.org/pyqgis/4.4/core/QgsLayoutManager.html> (accessed 21.12.2026).
+3. QGIS Python API 4.4: `QgsPrintLayout` <https://qgis.org/pyqgis/4.4/core/QgsPrintLayout.html> ; `QgsLayoutItemMap` <https://qgis.org/pyqgis/4.4/core/QgsLayoutItemMap.html> ; `QgsLayoutSize` <https://qgis.org/pyqgis/4.4/core/QgsLayoutSize.html> ; `QgsLayoutPoint` <https://qgis.org/pyqgis/4.4/core/QgsLayoutPoint.html> ; `QgsLayoutExporter` <https://qgis.org/pyqgis/4.4/core/QgsLayoutExporter.html> ; `QgsLayoutManager` <https://qgis.org/pyqgis/4.4/core/QgsLayoutManager.html> (accessed 21.12.2026). The setting `appendGeoreference` of `QgsLayoutExporter.PdfExportSettings` is on by default: QGIS 4.4 source code, `src/core/layout/qgslayoutexporter.h`. <https://github.com/qgis/QGIS/blob/release-4_4/src/core/layout/qgslayoutexporter.h> (accessed 27.12.2026).
 4. ISO 216:2007, Writing paper and certain classes of printed matter — Trimmed sizes — A and B series, and indication of machine direction. <https://www.iso.org/standard/36631.html>
-5. ISO 32000-1:2008, Document management — Portable document format — Part 1: PDF 1.7, section 8.3.2.3 (the default unit of length is 1/72 of an inch) and the page dictionary with `MediaBox`; free copy from Adobe. <https://opensource.adobe.com/dc-acrobat-sdk-docs/pdfstandards/PDF32000_2008.pdf>
-6. The code answers were obtained by us on 21.12.2026 in QGIS 4.4.0 (macOS) on the points layer (cadastre, release of 21.08.2026; BTN lines, release of 26.06.2026; OpenStreetMap lines, data up to 13.12.2026).
+5. ISO 32000-1:2008, Document management — Portable document format — Part 1: PDF 1.7, section 8.3.2.3 (the default unit of length is 1/72 of an inch), the page dictionary with `MediaBox`, and section 7.5.6 "Incremental Updates" (changes are appended to the end of the file); free copy from Adobe. <https://opensource.adobe.com/dc-acrobat-sdk-docs/pdfstandards/PDF32000_2008.pdf>
+6. The code answers were obtained by us on 21.12.2026 in QGIS 4.4.0 (macOS) on the points layer (cadastre, release of 21.08.2026; BTN lines, release of 26.06.2026; OpenStreetMap lines, data up to 13.12.2026). The cells added later were run on 27.12.2026 in Python 3.13: they are plain Python, and their answers do not depend on the version.
 7. M. Kuhn, International standard paper sizes: the ratio of the sides is the square root of two, the area of A0 is one square metre. <https://www.cl.cam.ac.uk/~mgk25/iso-paper.html> (accessed 21.12.2026).
+8. Python Software Foundation, The Python Standard Library, "re — Regular expression operations", `re.findall`. <https://docs.python.org/3/library/re.html> (accessed 27.12.2026).

@@ -5,7 +5,8 @@
 # A draft: legend, scale bar and data attributions are not on the sheet yet, so the PDF is not handed out.
 # Data: Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21;
 # Obra derivada de BTN 2026 CC-BY 4.0 ign.es; © OpenStreetMap contributors, openstreetmap.org/copyright;
-# Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (líneas eléctricas, MTA 1:5.000, vuelo 2003)
+# Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Líneas eléctricas, Mapa Topográfico de Asturias 1:5.000, vuelo 2003);
+# Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN)
 
 from pathlib import Path
 

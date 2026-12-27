@@ -4,11 +4,11 @@ title: "Los archivos de configuración"
 
 ## Dónde lo dejamos
 
-En la carpeta de la herramienta `linereach` hay cinco documentos: el pliego de condiciones, el plan de versiones, los supuestos, las reglas de comprobación y el registro de datos. En el pliego de condiciones, en el apartado de entradas, además de las capas de datos se nombran otros dos archivos: `config/distance_bands.csv`, con los límites de los intervalos de distancia, y `config/road_speeds.csv`, con las velocidades en las carreteras. Y en el supuesto A7 prometimos que cada velocidad tendría su fuente. Ninguno de los dos archivos existe todavía.
+En la carpeta de la herramienta `linereach` hay cinco documentos: el pliego de condiciones, el plan de versiones, los supuestos, las reglas de comprobación y el registro de datos. En el pliego de condiciones, en el apartado de entradas, además de las capas de datos se nombran tres archivos de configuración. Dos de ellos toca crearlos ya: `config/distance_bands.csv`, con los límites de los intervalos de distancia, y `config/road_speeds.csv`, con las velocidades en las carreteras. El tercero, la matriz de urgencia `config/urgency_matrix.csv`, lo crearemos cuando tengamos el tiempo de viaje. Y en el supuesto A7 prometimos que cada velocidad tendría su fuente. Ninguno de los dos primeros archivos existe todavía.
 
 ## Qué queremos saber
 
-Hoy aparecerá en la carpeta de la herramienta la carpeta `config` con estos dos archivos. Para ello veremos el formato CSV: cómo escribir en texto sencillo una tabla que entiendan igual una persona, un editor y un programa. Y para las velocidades buscaremos una respuesta que se pueda citar: qué velocidad tomar en cada carretera y por qué. Al final actualizaremos el supuesto A7: ahora sabemos de dónde salen las velocidades y hacia dónde desplazan el tiempo.
+Hoy aparecerá en la carpeta de la herramienta la carpeta `config` con los dos primeros archivos. Para ello veremos el formato CSV: cómo escribir en texto sencillo una tabla que entiendan igual una persona, un editor y un programa. Y para las velocidades buscaremos una respuesta que se pueda citar: qué velocidad tomar en cada carretera y por qué. Al final actualizaremos el supuesto A7: ahora sabemos de dónde salen las velocidades y hacia dónde desplazan el tiempo.
 
 ## Primero corregimos una idea
 
@@ -45,7 +45,7 @@ Se lee igual que se leería en papel. La primera fila son los títulos de las co
 3. **Si el texto de una celda lleva una coma, la celda va entre comillas dobles.** Si no, la coma la partiría en dos. Lo más sencillo es no usar comas en el texto, y en nuestros archivos lo haremos así.
 4. **La parte decimal de un número se separa con un punto, no con una coma.** `2.5`, no `2,5`: la coma ya está ocupada separando celdas.
 
-Recorremos las reglas con un ejemplo. Dos filas que tienen algo mal:
+Recorremos las reglas con un ejemplo. Añadimos a la tabla una cuarta columna, `label`, con una etiqueta breve del intervalo: el encabezado pasa a ser `band,from_m,to_m,label`. Estas son dos filas de esa tabla que tienen algo mal:
 
 | Fila | Qué está mal | Cómo queda bien |
 |---|---|---|
@@ -104,11 +104,13 @@ La ley española divide los límites de velocidad por tipo de vehículo: los tur
 
 ### Segunda pregunta: ¿de dónde tomar la velocidad?
 
-**En pocas palabras:** de los límites de velocidad del Reglamento General de Circulación (RGC); la velocidad real no es mayor que el límite, así que el tiempo calculado con los límites es un límite inferior.
+**En pocas palabras:** de los límites de velocidad del Reglamento General de Circulación (RGC); la velocidad real no es mayor que la permitida, así que el tiempo calculado con esas velocidades máximas es un límite inferior.
 
 Primero corregimos otra idea. Un límite de velocidad no es la velocidad a la que va el vehículo. Es un límite superior: más rápido no se puede; más despacio, sí, y a menudo hace falta. En una carretera de montaña de Lena, un camión irá bastante más despacio que el límite.
 
 Pero precisamente eso hace que el límite nos resulte cómodo. El tiempo de viaje ya habíamos prometido calcularlo como límite inferior (supuesto A6). Si en cada carretera ponemos una velocidad no menor que la real, el tiempo no saldrá mayor que el real. Es decir, será un límite inferior, como prometimos.
+
+Comparamos dos edificios. Al edificio A se llega por la autovía que va hacia Mieres, el municipio vecino de Lena. Las autovías y las autopistas son las vías rápidas con una calzada separada para cada sentido y sin cruces a nivel; las nombramos como lo hace la ley. Al edificio B se llega por una carretera estrecha de montaña.
 
 | Carretera | Velocidad real | Velocidad en el archivo | Tiempo según el archivo |
 |---|---|---|---|
@@ -117,7 +119,7 @@ Pero precisamente eso hace que el límite nos resulte cómodo. El tiempo de viaj
 
 Para el edificio A, el tiempo es casi correcto. Para el edificio B está subestimado, y sabemos hacia qué lado va el error. Un error de sentido conocido, como acordamos, también es conocimiento.
 
-Los propios límites están escritos en el RGC, en el texto consolidado del BOE [1]. Para los camiones fuera de poblado, artículo 48.1.a:
+Los propios límites están escritos en el RGC. Lo leemos en el texto consolidado, es decir, con todas las modificaciones incorporadas, en la web del BOE, el boletín oficial de España [1]. Para los camiones fuera de poblado, artículo 48.1.a:
 
 | Tipo de vía | Límite para camiones |
 |---|---|
@@ -208,7 +210,7 @@ Primero, el formato. Abrimos cada archivo y repasamos las filas con la vista: en
 
 Después, las tres condiciones de los intervalos de la tabla de arriba: empezar en cero, sin huecos, el último abierto por arriba.
 
-Después, el sentido de las velocidades. Recorremos las filas de `road_speeds.csv` y en cada una comprobamos que en la columna `source` hay o un artículo de la ley o las palabras «none: our choice». No debe haber fuentes vacías.
+Después, el contenido del archivo de velocidades. Recorremos las filas de `road_speeds.csv` y en cada una comprobamos que en la columna `source` hay o un artículo de la ley o las palabras «none: our choice». No debe haber fuentes vacías.
 
 Y la última comprobación, con una carretera, a mano. Un tramo `tertiary` de 2,4 km a 80 km/h:
 
@@ -245,7 +247,7 @@ Los límites urbanos de España han cambiado hace muy poco. Hasta 2021, en la ma
 
 **En el archivo de configuración, los números; en los documentos, los motivos.** Los límites de los intervalos, en el CSV; por qué son así, en el supuesto A3. No hace falta meter un párrafo de razonamiento en una celda de la tabla.
 
-**«Nuestra elección» también es una fuente.** Un valor sin una ley detrás no es ninguna vergüenza si está firmado con honestidad. La vergüenza es que un número inventado parezca igual que uno tomado de la ley.
+**«Nuestra elección» también es una fuente.** Un valor sin una ley detrás no es ninguna vergüenza si está indicado con honestidad. La vergüenza es que un número inventado parezca igual que uno tomado de la ley.
 
 **Una regla en lugar de dieciséis decisiones.** «Si una clase puede ser de dos tipos, tomamos el límite mayor»: una sola frase, y con ella cualquiera comprueba cualquier fila del archivo.
 
@@ -276,9 +278,9 @@ Los límites urbanos de España han cambiado hace muy poco. Hasta 2021, en la ma
 
 **El archivo se ha llamado `road_speeds.csv.txt`.** Pasa si el archivo se ha creado en un editor de texto sencillo de Windows. Creamos los archivos en VS Code.
 
-## Tus datos
+## Sus datos
 
-Las velocidades dependen de la ley del país, y la nuestra es una sola para toda España, así que el archivo de velocidades sirve para cualquier municipio español. Pero hay dos sitios que conviene mirar pensando en el nuestro. Si en el municipio hay muchos caminos forestales y agrícolas asfaltados, la excepción de `track` pesa más que en Lena. Y si el parque de bomberos sale con un vehículo que la ley trata como turismo o como pick-up, para él se aplica otra columna de la ley: 120 km/h en autopista y autovía y 90 km/h en carretera convencional [1]. Esa decisión se anota en el supuesto A7, no se corrige en silencio en el archivo.
+Las velocidades dependen de la ley del país, y la nuestra es una sola para toda España, así que el archivo de velocidades sirve para cualquier municipio español. Pero mire dos sitios pensando en el suyo. Si en su municipio hay muchos caminos forestales y agrícolas asfaltados, la excepción de `track` pesa más que en Lena. Y si el parque de bomberos sale con un vehículo que la ley trata como turismo o como pick-up, para él se aplica otra columna de la ley: 120 km/h en autopista y autovía y 90 km/h en carretera convencional [1]. Anote esa decisión en el supuesto A7; no la corrija en silencio en el archivo.
 
 ## Tres preguntas para pensar
 
@@ -302,10 +304,18 @@ Porque cada velocidad se toma de un sitio, y la relación «número – de dónd
 
 ## Tres ejercicios
 
-1. El trayecto del parque de bomberos al edificio va por 6 km de `primary` y 1,5 km de `residential`. Calcular el tiempo de viaje con nuestro archivo de velocidades.
+1. El trayecto del parque de bomberos al edificio va por 6 km de `primary` y 1,5 km de `residential`. Calcule el tiempo de viaje con nuestro archivo de velocidades.
 
 :::{dropdown} Respuesta
-`primary`, 80 km/h: 6 / 80 × 60 = 4,5 minutos. `residential`, 50 km/h: 1,5 / 50 × 60 = 1,8 minutos. En total, 6,3 minutos. Es un límite inferior: en la realidad, lo más probable es que se tarde más.
+Calculamos igual que el tramo `tertiary` de la comprobación: la longitud dividida entre la velocidad y multiplicada por 60. La velocidad de `primary` es 80 km/h, y la de `residential`, 50 km/h.
+
+```
+6 / 80 * 60 = 4.5 minutes
+1.5 / 50 * 60 = 1.8 minutes
+4.5 + 1.8 = 6.3 minutes
+```
+
+En total, 6,3 minutos. Es un límite inferior: en la realidad, lo más probable es que se tarde más.
 :::
 
 2. Con el archivo `distance_bands.csv` y la regla «el límite inferior entra, el superior no»: ¿en qué intervalo caerá un edificio justo a 25 metros? ¿Y justo a 100?
@@ -314,10 +324,30 @@ Porque cada velocidad se toma de un sitio, y la relación «número – de dónd
 El edificio a 25 metros: en el segundo intervalo, 25 no entra, porque es su límite superior; en el tercero sí entra, porque es el inferior. Por tanto, tercer intervalo. El edificio a 100 metros caerá en el quinto: para el cuarto, 100 es el límite superior, y para el quinto, el inferior.
 :::
 
-3. ¿Se puede meter en el repositorio de la herramienta `config/road_speeds.csv`? ¿Y el archivo ZIP de los edificios de Lena del catastro?
+3. En este trozo del archivo de intervalos hay tres errores de formato. Encuéntrelos y corríjalos.
+
+```
+band,from_m,to_m,label
+1,0,10,under or beside the conductors
+2,10,25,very close, almost under
+3,25,50
+4,50,100,near
+5,100,beyond 100 m
+```
 
 :::{dropdown} Respuesta
-El archivo de velocidades, sí: es un archivo nuestro, sus números salen de la ley, y la ley es pública. El archivo del catastro, no: la licencia del catastro prohíbe distribuir los archivos originales sin transformarlos. En el repositorio solo está la línea del registro `DATA.md`, con la que cada uno descargará los edificios por su cuenta.
+Los errores están en las filas de los intervalos 2, 3 y 5. En el intervalo 2, la coma dentro de la etiqueta la ha partido en dos celdas: han salido cinco celdas en lugar de cuatro. En el intervalo 3 hay tres celdas: falta la etiqueta. La hemos añadido; y si no hubiera etiqueta, la fila acabaría igualmente en coma, `3,25,50,`, porque también una celda vacía hay que marcarla. En el intervalo 5 falta la celda vacía `to_m`, y la etiqueta se ha corrido a su sitio. El archivo corregido:
+
+```
+band,from_m,to_m,label
+1,0,10,under or beside the conductors
+2,10,25,very close: almost under
+3,25,50,close
+4,50,100,near
+5,100,,beyond 100 m
+```
+
+La comprobación es la misma de antes: en cada fila hay tres comas, como en el encabezado.
 :::
 
 ## Notas y fuentes

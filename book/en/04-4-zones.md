@@ -119,7 +119,7 @@ len(registry.algorithms())
 
 `QgsApplication` is the running QGIS program itself. `processingRegistry()` returns the registry, and its method `algorithms()` the list of all the tools. In code a Processing tool is called an **algorithm**. We have 802 of them. The number depends on the installed plugins: QGIS without plugins has fewer; on our computer two plugins added 15 tools.
 
-We go through the list with a loop and print those whose identifier contains the word `buffer` [2]. A loop in the console is a block: we type the second and third lines shifted, and at the end press **Enter** on an empty line.
+We go through the list with a loop and print those whose identifier contains the word `buffer` [2]. A loop in the console is a block: we type the second and third lines shifted, and after the last one press **Enter** once more, on an empty line.
 
 ```python
 for algorithm in registry.algorithms():
@@ -467,7 +467,7 @@ There is no file yet. Layers are put into a GeoPackage by the tool `native:packa
 | `OUTPUT` | the address of the file, as text |
 | `OVERWRITE` | `True` – if the file already exists, it is first deleted entirely and created anew; `False` – the layers are added to the existing file |
 
-We take `False`. What happens then to a layer whose name is already in the file, the documentation does not say, so we checked by running it: the layer is replaced by the new one, and no second one of the same kind appears.
+We take `False`. What happens then to a layer whose name is already in the file, the documentation does not say [5]. We will check it ourselves when we run the zones script a second time: if the features were added to the old layer, there would be two of them in it.
 
 ```python
 saved = processing.run("native:package", {"LAYERS": [boundary, zone], "OUTPUT": str(output_file), "OVERWRITE": False})
@@ -650,7 +650,20 @@ the project already has the layer zone_1km: nothing to add
 the project already has the layer boundary: nothing to add
 ```
 
-The layers in the file were replaced by identical ones, and nothing in the project was duplicated. We save the project: **Project → Save**.
+Nothing in the project was duplicated. And what happened to the layers in the boundary file? We open each layer from the file and count its features; the console knows the name `output_file` after **Run Script**. After the second line of the loop we press **Enter** once more, on an empty line.
+
+```python
+for layer_name in ["boundary", "zone_1km", "zone_20km"]:
+    print(layer_name, QgsVectorLayer(f"{output_file}|layername={layer_name}", layer_name, "ogr").featureCount())
+```
+
+```
+boundary 1
+zone_1km 1
+zone_20km 1
+```
+
+Each layer still has one feature: with `"OVERWRITE": False` a layer with the same name is replaced by the new one, not added to. We save the project: **Project → Save**.
 
 ## Checking the result a second way
 
@@ -748,7 +761,17 @@ At the closest place, the edge of the 1 km zone runs 974 m from the boundary, an
 26.408006142413168
 ```
 
-About 26°. Why the tool put a longer segment in this place than we expected, its documentation does not explain. So we rely on the measured number, not on the calculated one: the edge of the zone can be 2.6% closer than the margin.
+About 26°. The reason lies in how the buffer is built inside. QGIS calculates it with the GEOS library, and at every convex corner of the boundary GEOS divides the arc of the rounded corner into a whole number of segments: the angle through which the boundary turns at that place is divided by 18° and rounded to the nearest whole number [8]. An angle of 26.4° gets 26.4 / 18 ≈ 1.47, that is, one segment and not two, and that segment spans the whole arc. Angles up to almost 27° get one segment; beyond that there are two. So the widest arc under one segment is 27°, and the middle of such a segment lies from the corner at the margin multiplied by the cosine of 13.5°:
+
+```python
+round(1000 * math.cos(math.radians(13.5)), 1)
+```
+
+```
+972.4
+```
+
+For a margin of 1000 m that is 972.4 m: at a rounded corner a segment can cut off up to 2.8% of the margin. Our 2.6% and 2.5% are the case of the boundary of Lena, and they fit within this rule.
 
 For a frame with which we select data, this is enough. The arc is made more precise by the field `SEGMENTS`. We check with 30 segments per quarter circle:
 
@@ -766,13 +789,17 @@ boundary_geometry.distance(edge_fine)
 
 With 30 segments, the 20 km zone falls short of the margin by only 12 m.
 
-**The file lives without the service.** We close the project (**Project → Close**) and open `linereach_lena.qgz` again. In the console:
+**The file lives without the service.** We close the project (**Project → Close**) and open `linereach_lena.qgz` again. In the console we ask for the names of all the layers of the project: `mapLayers()` gives the dictionary of layers of the project, and `values()` the layers themselves.
 
 ```python
 [layer.name() for layer in QgsProject.instance().mapLayers().values()]
 ```
 
-The list should contain `boundary`, `municipalities`, `zone_1km` and `zone_20km`; the order of the names in the answer can be anything. The three new layers are now read from the boundary file and will open without the internet too.
+```
+['boundary', 'municipalities', 'zone_1km', 'zone_20km']
+```
+
+The order of the names in the answer may be different. What matters is that the list has `boundary`, `zone_1km` and `zone_20km`: the three new layers are now read from the boundary file and will open without the internet too.
 
 ## Recording the download in the data register
 
@@ -782,7 +809,7 @@ Today for the first time we saved data from source D1, the boundary from the IDE
 | D1 | IDEAS WFS, `UnidadesAdministrativas:Concejos`; the boundary of the municipality is saved as `output/boundary.gpkg` in the workspace | the state of the service on the day of download | <date> | 78 municipalities, EPSG:25830; the file is not kept in this folder |
 ```
 
-The service has no version date that can be read from the layer, so we write honestly: the state of the service on the day of download. We also update the version line at the top of the file: `Version 0.2` and the date.
+The service has no version date that can be read from the layer, so we write honestly: the state of the service on the day of download. We also update the version line at the top of the file: `Version 0.2` and the date. We save the file.
 
 ## Did you know
 
@@ -810,7 +837,7 @@ GeoPackage is an open standard of the OGC consortium. The standard itself descri
 | processing registry | the list of all the tools: `QgsApplication.processingRegistry()` |
 | `processing.algorithmHelp` | the description of a tool: its fields, what can be written into them, its results |
 | `processing.run` | the run of a tool: the identifier and the dictionary of fields; the answer is a dictionary of results |
-| parameter | a field of the tool window; in code, a dictionary key: `INPUT`, `DISTANCE`, `OUTPUT` |
+| algorithm parameter | a field of the tool window; in code, a dictionary key: `INPUT`, `DISTANCE`, `OUTPUT` |
 | memory layer | a temporary layer without a file, provider `memory`; it disappears when QGIS is closed |
 | buffer | a zone at a given distance around a geometry |
 | `contains` | a method of a geometry: whether it contains another geometry entirely |
@@ -850,7 +877,7 @@ Could not create destination layer for OUTPUT: no value specified for parameter
 
 `OUTPUT` has no default value: we always say where to write the result.
 
-**The input is not a layer.** For example, text with the name of a layer that is not in the project:
+**The input is not a layer.** For example, the text `"no such layer"` is put into `INPUT`, and the project has no layer with that name. In the last line of the message the words `no such layer` are the text we put in:
 
 ```
 _core.QgsProcessingException: Unable to execute algorithm
@@ -877,7 +904,7 @@ The answer is an ordinary dictionary. We take the name of the result from the **
 
 ## Your data
 
-In the zones script we change one line, `municipality_code`, to the INE code of another municipality. If the municipalities layer comes from another service, we also change `code_field`, and the layer's coordinate reference system must be in metres. We look at the lines with the areas: the 1 km zone usually lies close to the upper limit, the 20 km zone well below it. The more indented the boundary, the further the area of the zone from the upper limit. We do not change the file name `boundary.gpkg`: it lies in the workspace of its own municipality, and the folder shows whose boundary it is.
+In the zones script change one line, `municipality_code`, to the INE code of your own municipality. If the municipalities layer comes from another service, change `code_field` too, and the layer's coordinate reference system must be in metres. Look at the lines with the areas: the 1 km zone usually lies close to the upper limit, the 20 km zone well below it. The more indented the boundary, the further the area of the zone from the upper limit. Do not change the file name `boundary.gpkg`: it lies in the workspace of its own municipality, and the folder shows whose boundary it is.
 
 ## Three questions to think about
 
@@ -991,7 +1018,7 @@ residential: 20 km at 50 km/h -> 24 min
 track: 20 km at 30 km/h -> 40 min
 ```
 
-Length divided by speed gives hours, and multiplying by 60 gives minutes; `:.0f` prints a number with no decimal places. On a main road, 20 km is a quarter of an hour. So the 20 km margin takes in fire stations about 15 minutes' drive from the boundary on a good road, and this is a lower bound on the time: by the speed limits.
+After the second line of the loop we press **Enter** once more, on an empty line. Length divided by speed gives hours, and multiplying by 60 gives minutes; `:.0f` prints a number with no decimal places. On a main road, 20 km is a quarter of an hour. So the 20 km margin takes in fire stations about 15 minutes' drive from the boundary on a good road, and this is a lower bound on the time: by the speed limits.
 :::
 
 ## Notes and sources
@@ -1002,4 +1029,5 @@ Length divided by speed gives hours, and multiplying by 60 gives minutes; `:.0f`
 4. Open Geospatial Consortium, GeoPackage: an open, platform-independent, portable, self-describing format for transferring geospatial data. <https://www.geopackage.org/> (accessed 12.12.2026).
 5. QGIS User Guide 4.4, Processing algorithms: Package layers (the parameter `OVERWRITE`), Buffer, Extract by expression. <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/database.html> ; <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectorgeometry.html> ; <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectorselection.html> (accessed 12.12.2026).
 6. PyQGIS Developer Cookbook, Loading Layers: the provider `ogr`, the address of a layer in a GeoPackage with `|layername=`. <https://docs.qgis.org/4.4/en/docs/pyqgis_developer_cookbook/loadlayer.html> (accessed 12.12.2026).
-7. The answers of the code and the distances from the edge of the zones to the boundary were obtained by us on 12.12.2026 in QGIS 4.4.0 (Python 3.12.11, macOS), and from the IDEAS WFS service on the same day. LineReach, specification (`docs/SPEC.md`), section 3. <https://github.com/ElviraGD-lab/linereach/blob/main/docs/SPEC.md>
+7. The answers of the code and the distances from the edge of the zones to the boundary were obtained by us on 12.12.2026 in QGIS 4.4.0 (Python 3.12.11, macOS), and from the IDEAS WFS service on the same day. LineReach, specification (`docs/SPEC.md`), section 3. <https://github.com/ElviraGD-lab/linereach/blob/main/docs/SPEC.md> The cells added later were run in the same place on 27.12.2026.
+8. GEOS, source code of the buffer construction, file `OffsetSegmentGenerator.cpp`, function `addDirectedFillet`: the number of segments at a corner is the turning angle divided by the step (90° over the number of segments per quarter circle) and rounded to a whole number. <https://github.com/libgeos/geos/blob/main/src/operation/buffer/OffsetSegmentGenerator.cpp> ; QGIS 4.4 calculates the buffer with this library: `QgsGeometry::buffer` calls `QgsGeos::buffer`. <https://github.com/qgis/QGIS/blob/release-4_4/src/core/geometry/qgsgeometry.cpp> (accessed 27.12.2026).

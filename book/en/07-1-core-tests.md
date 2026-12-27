@@ -10,20 +10,20 @@ So far the core has lived among the lesson scripts, and we checked it with a sep
 
 Today the core moves to the tool folder, and it gets **tests**: checks that the computer runs itself and itself reports whether everything is in order.
 
-Files of the lesson. There are four new names:
+Files of the lesson. There are three new names:
 
 | File | What we call it | What it is |
 |---|---|---|
 | `linereach/linereach_core.py` | **core** | its new place: the tool folder |
 | `linereach_lena/scripts/linereach_core.py` | **pointer to the core** | new: two lines that read the core from the tool folder |
 | `linereach/tests/test_core.py` | **core tests** | new: nine checks of the core functions |
-| the **Terminal** window in VS Code | **terminal** | the line where we type commands to the computer; now right inside VS Code |
+| the **Terminal** window in VS Code | **terminal** | the VS Code terminal, the same one we use for git: the window where we type commands to the computer |
 
 ## Where we are in the project
 
 LineReach answers the question: which residential buildings stand close to overhead power lines, and how far away help is. Version 0.1 works: it is made by scripts that we run one at a time in QGIS. Version 0.2 turns the scripts into a tool: a core with tests, one Processing algorithm with settings in files and a run report, and working in QGIS 3.44 and 4.x. Today is the first step: the core moves to the tool folder and gets tests.
 
-Why start with the core? In the tool description the code is split into two layers. The **core** is the rules and calculations without a map, plain Python without QGIS. The **QGIS layer** is everything that reads layers, measures geometry and writes results. The core is the easiest to check: it needs neither a map nor QGIS, which means it can be checked as many times as we like in a second. If the core makes a mistake, every result of the tool will be wrong, so we check it first [3].
+Why start with the core? In the specification the code is split into two layers. The **core** is the rules and calculations without a map, plain Python without QGIS. The **QGIS layer** is everything that reads layers, measures geometry and writes results. The core is the easiest to check: it needs neither a map nor QGIS, which means it can be checked as many times as we like in a second. If the core makes a mistake, every result of the tool will be wrong, so we check it first [3].
 
 ## What we want to know
 
@@ -64,10 +64,10 @@ There are no new data. The tests read only the bands file `config/distance_bands
 
 ## Building block 1. The core in the tool folder
 
-**The move.** The core is the code of the tool, not a lesson script. Its place is in the tool folder `linereach`, next to the description, the settings and the check rules. Then whoever takes the tool gets the core with it.
+**The move.** The core is the code of the tool, not a lesson script. Its place is in the tool folder `linereach`, next to the tool description, the settings and the check rules. Then whoever takes the tool gets the core with it.
 
-1. We open the folder `linereach_lena/scripts` in Finder.
-2. We copy the file `linereach_core.py` (**Cmd+C**) and paste it (**Cmd+V**) into the tool folder `linereach`, next to `README.md`.
+1. We open the folder `linereach_lena/scripts` in Finder (File Explorer on Windows).
+2. We copy the file `linereach_core.py` (**Cmd+C** on macOS, **Ctrl+C** on Windows and Linux) and paste it (**Cmd+V** or **Ctrl+V**) into the tool folder `linereach`, next to `README.md`.
 3. We open the tool folder in VS Code: **File → Open Folder…** → `linereach`.
 
 In VS Code the list of the folder's files opens on the left, and `linereach_core.py` is in it. We open it and amend two lines of description.
@@ -88,7 +88,7 @@ We save the file: **Cmd+S** on macOS, **Ctrl+S** on Windows and Linux.
 
 **The pointer.** Now the old copy of the core remains in the scripts folder. Two copies are dangerous: fix one, forget the other, and the scripts will calculate by the old rules. So we replace the old copy with a **pointer**: a file with the same name that calculates nothing itself but reads the core from the tool folder.
 
-We open the file `linereach_lena/scripts/linereach_core.py` in VS Code (**File → Open File…**), select all the text (**Cmd+A**) and replace it with these four lines:
+We open the file `linereach_lena/scripts/linereach_core.py` in VS Code (**File → Open File…**), select all the text (**Cmd+A** on macOS, **Ctrl+A** on Windows and Linux) and replace it with these four lines, two of comment and two of code:
 
 ```python
 # The core of LineReach lives in the tool folder: linereach/linereach_core.py.
@@ -121,14 +121,14 @@ import linereach_core as core
 ```
 
 ```python
-core.__file__.endswith("scripts/linereach_core.py"), core.band_for_distance(10.0, core.read_bands(Path(QgsProject.instance().homePath()).parent / "linereach" / "config" / "distance_bands.csv"))
+Path(core.__file__).parent.name == "scripts", core.band_for_distance(10.0, core.read_bands(Path(QgsProject.instance().homePath()).parent / "linereach" / "config" / "distance_bands.csv"))
 ```
 
 ```
 (True, 2)
 ```
 
-The module was loaded from the scripts folder: that is the pointer. And the function `band_for_distance` came from the core in the tool folder: a building exactly 10 m away fell into the second band, as it should, since the lower limit belongs to the band [4].
+`core.__file__` is the path of the file from which Python took the module; `Path(…).parent` is the folder of that file, and `.name` is the name of the folder. The name is `scripts`: the module was loaded from the scripts folder, and that is the pointer. And the function `band_for_distance` came from the core in the tool folder: a building exactly 10 m away fell into the second band, as it should, since the lower limit belongs to the band [4].
 
 **In short:** the core lives in the tool folder; the scripts folder has a pointer that reads it.
 
@@ -149,7 +149,17 @@ Python has the standard module `unittest` for this [1]. It is part of Python its
 | `self.assertAlmostEqual(a, b)` | `a` and `b` are equal to seven decimal places: for decimal numbers |
 | `with self.assertRaises(ValueError):` | the code in the block under `with` stops with a `ValueError` |
 
-Why decimal numbers have their own check: `2.4 / 80 * 60` in Python gives `1.7999999999999998`, not exactly `1.8` (we checked this in the Python from QGIS). Decimal numbers are stored in binary with a tiny error, and `assertEqual` will not forgive that.
+Why do decimal numbers have their own check? We ask the Python console in QGIS how many minutes 2.4 km take at 80 km/h:
+
+```python
+2.4 / 80 * 60
+```
+
+```
+1.7999999999999998
+```
+
+Not exactly `1.8`. Decimal numbers are stored in binary with a tiny error, and `assertEqual` will not forgive that.
 
 We create a folder `tests` in the tool folder: in VS Code, right-click on the empty space below the list of files on the left → **New Folder…** → `tests`. In it, a file `test_core.py`: right-click on the folder `tests` → **New File…** → `test_core.py`. We type:
 
@@ -248,7 +258,7 @@ We save the file. We go through where each expected answer came from. A test is 
 
 ## Building block 3. Running in the terminal
 
-The **terminal** is a window where commands to the computer are written in words. In VS Code it opens at the bottom: **Terminal → New Terminal**. It already stands in the folder open in VS Code, the tool folder `linereach`.
+Tests are run in the terminal, the same VS Code window for typed commands in which we work with git. We open it: **View → Terminal**. It already stands in the folder open in VS Code, the tool folder `linereach`.
 
 We run the tests with the Python that is inside QGIS: then the version of Python is the same as that of the tool in QGIS. On macOS it lives inside the QGIS application. For us it is `/Applications/QGIS-final-4_4_0.app/Contents/MacOS/python`; if QGIS has another name, the path will be different. First we ask for its version:
 
@@ -357,7 +367,7 @@ We read it from top to bottom:
 4. `First differing element 1`: the first difference is in element number 1 (counting from zero), that is, the second: the function answered `2`, we expected `1`.
 5. At the bottom, `FAILED (failures=1)`: one test failed.
 
-Here it is the test that is wrong, not the core: the bands rule is written in the bands file and in the tool description, and the lower limit belongs to the band. We put the `2` back, save and run again: `OK` once more.
+Here it is the test that is wrong, not the core: the bands rule is written in the bands file and in the specification, and the lower limit belongs to the band. We put the `2` back, save and run again: `OK` once more.
 
 It also happens the other way round: someone changes the core, and a test that used to pass starts failing. Then the test has caught an error before it reached the results. That is what tests are written for.
 
@@ -367,22 +377,30 @@ It also happens the other way round: someone changes the core, and a test that u
 
 The tests passed: that is the first check. The second is the old scripts: in QGIS we loaded the core through the pointer and got `(True, 2)`. The pointer works, and the band is still calculated by the rule.
 
-We add to the description of the tool folder. In `README.md`, in the table of files, we add two lines:
+We add to the tool description. In `README.md`, in the table of files, we add two rows:
 
 ```
 | `linereach_core.py` | the core: rules and calculations that need no map |
 | `tests/test_core.py` | tests of the core: `python -m unittest discover -s tests -v` |
 ```
 
-We save.
+We save and record what we have done in the history: the git working cycle, in the same terminal. First `git status` and `git diff`, then:
+
+```
+git add linereach_core.py tests/test_core.py README.md
+git commit -m "Core in the tool folder with its first tests"
+git push
+```
+
+Three files of the tool folder go into the history. The pointer lives in the workspace `linereach_lena`, which is not part of the repository.
 
 ## Did you know
 
-Tests that check small pieces of code separately are called **unit tests**. The module `unittest` came into Python in version 2.1, in April 2001, under the name PyUnit; it was written by Steve Purcell [2]. It was made on the model of JUnit, a test library for the Java language, and JUnit in its turn repeats the test library that Kent Beck wrote for the Smalltalk language [2]. Hence the look of our tests: classes, `self` and `self.assertEqual`. That is how tests were written in Java long before Python.
+Tests that check small pieces of code separately are called **unit tests**. The module `unittest` came into Python in version 2.1, in April 2001, under the name PyUnit; it was written by Steve Purcell [2]. It was made on the model of JUnit, a test library for the Java language, and JUnit in its turn repeats the test library that Kent Beck wrote for the Smalltalk language [2]. Hence the look of our tests: the test classes and the `assert…` checks follow the model of JUnit [1].
 
 ## Programmer's secrets
 
-**The answer in a test is worked out by hand.** If the expected answer is obtained with the same function, the test checks only that the function agrees with itself. The answer must come from the rule: from the settings file, from the tool description, from a recalculation on paper.
+**The answer in a test is worked out by hand.** If the expected answer is obtained with the same function, the test checks only that the function agrees with itself. The answer must come from the rule: from the settings file, from the specification, from a recalculation on paper.
 
 **Limits are the main place for tests.** 10.0 and 25.0 metres catch the error "less than" instead of "less than or equal to". In the middle of a band such an error cannot be seen.
 
@@ -398,14 +416,15 @@ Tests that check small pieces of code separately are called **unit tests**. The 
 | module `unittest` | the standard Python module for tests |
 | test class, `unittest.TestCase` | a group of tests under one name; the tests are `test_…` functions |
 | `self.assertEqual`, `assertIsNone`, `assertAlmostEqual`, `assertRaises` | checks: equal, is `None`, almost equal, stopped with an error |
-| terminal | a window for commands to the computer; in VS Code, **Terminal → New Terminal** |
 | `python -m unittest discover -s tests -v` | find and run all the tests in the folder `tests`, in detail |
 | pointer to the core | a file in the scripts folder that reads the core from the tool folder |
 | `exec(text)` | run a text as Python code |
 
 ## If something goes wrong
 
-**`ModuleNotFoundError: No module named 'linereach_core'`** in the terminal: the command was not run from the tool folder. VS Code must have the folder `linereach` open; where the terminal stands can be checked with the command `pwd`.
+**`ModuleNotFoundError: No module named 'linereach_core'`** in the terminal: the tests did not find the core: the file `linereach_core.py` was not copied to the tool folder `linereach`, or it has another name. The tests file itself puts the tool folder into the search list, so the trouble is with the core file: it has to lie next to `README.md`.
+
+**`ImportError: Start directory is not importable: 'tests'`** in the terminal: the command was not run from the tool folder, and there is no folder `tests` beside it. VS Code must have the folder `linereach` open; where the terminal stands can be checked with the command `pwd`.
 
 **`FileNotFoundError: … linereach/linereach_core.py`** in QGIS: the pointer did not find the core: the file was not copied to the tool folder, or the tool folder does not lie next to `linereach_lena`.
 
@@ -415,16 +434,16 @@ Tests that check small pieces of code separately are called **unit tests**. The 
 
 ## Your data
 
-**Other settings, other tests.** With other bands in `distance_bands.csv`, the test `test_band_boundaries` will fail: it has the limits 10, 25, 50 and 100 m. That is right: the test is saying that the rule has changed. We correct the distances near the new limits and the expected bands in the test.
+**Your settings, your tests.** If you have other bands in `distance_bands.csv`, the test `test_band_boundaries` will fail: it has the limits 10, 25 and 100 m. That is right: the test is saying that the rule has changed. Correct the distances near your limits and the expected bands in the test.
 
-**Our own cases.** Found an unusual voltage tag in the data, for example `"20000;20000"` or `"110000"`? We add it to the test `test_voltage_classes` or to a new test, with an answer worked out by hand.
+**Your own cases.** Found an unusual voltage tag in your data, for example `"20000;20000"` or `"110000"`? Add a check for it to the test `test_two_circuits_take_the_highest`, which checks `parse_voltage`, the function that reads the tag, or write a new test with an answer worked out by hand.
 
 ## Three questions to think about
 
 1. Why can the expected answer in a test not be obtained with the same function that is being checked?
 
 :::{dropdown} Answer
-Then the test compares the function with itself and always passes, even if the function is wrong. The expected answer must come from the rule: from the settings, from the description, from a calculation by hand.
+Then the test compares the function with itself and always passes, even if the function is wrong. The expected answer must come from the rule: from the settings, from the specification, from a calculation by hand.
 :::
 
 2. Why is there a pointer in the scripts folder if the core is already in the tool folder?
@@ -444,24 +463,63 @@ Decimal numbers are stored in a computer with a tiny error: 2.4 / 80 × 60 in Py
 1. What answer will `band_for_distance` give for 50.0 m? First by the rule, then with a command: add the distance to the test `test_band_boundaries`.
 
 :::{dropdown} Answer
-By the rule the lower limit belongs to the band: 50.0 m is the start of the fourth band, so the answer is 4. We add the pair `50.0` and `4` to the lists `distances` and `expected` and run the tests: `Ran 9 tests … OK`.
+By the rule the lower limit belongs to the band: 50.0 m is the start of the fourth band, so the answer is 4. We add the pair `50.0` and `4` to the lists `distances` and `expected`. The two lines of the test become:
+
+```python
+        distances = [4.2, 10.0, 24.9, 25.0, 50.0, 99.99, 100.0, 250.0]
+        expected = [1, 2, 2, 3, 4, 4, 5, 5]      # a band includes its lower boundary only
+```
+
+We save the file and run the tests with the same command. The answer ends like this:
+
+```
+Ran 9 tests in 0.001s
+
+OK
+```
+
+There are still nine tests, and they all pass: the function answered 4.
 :::
 
 2. Where in the core is it written that the lower limit belongs to the band and the upper one does not?
 
 :::{dropdown} Answer
-In the method `contains` of the class `DistanceBand`: `self.from_m <= distance_m and (self.to_m is None or distance_m < self.to_m)`. On the left `<=`, on the right `<`.
+In the method `contains` of the class `DistanceBand`: `self.from_m <= distance_m and (self.to_m is None or distance_m < self.to_m)`. On the left `<=`, on the right `<`. We check it in the QGIS console on the second band, from 10 to 25 m:
+
+```python
+band = core.DistanceBand(2, 10.0, 25.0, "very close")
+```
+
+```python
+band.contains(10.0), band.contains(25.0)
+```
+
+```
+(True, False)
+```
+
+10 m belongs to the band; 25 m no longer does.
 :::
 
 3. What voltage class does the tag `"132000"` have? Work it out yourself, then check in the QGIS console or in a test.
 
 :::{dropdown} Answer
-132 kV is between 100 and 150 kV, class `"02"`. In the test `test_voltage_classes` it is the second case: 132 → `"02"`.
+132 kV is between 100 and 150 kV, class `"02"`. In the QGIS console, where the core is already loaded under the name `core`:
+
+```python
+core.voltage_class(core.parse_voltage("132000"))
+```
+
+```
+'02'
+```
+
+The function `parse_voltage` read the tag and gave 132 kV, and `voltage_class` found the class. In the test `test_voltage_classes` it is the second case: 132 → `"02"`.
 :::
 
 ## Notes and sources
 
-1. Python 3.12, module `unittest`: test classes, `assert…` checks, running with `python -m unittest discover`. <https://docs.python.org/3.12/library/unittest.html>
+1. Python 3.12, module `unittest`: test classes, `assert…` checks, running with `python -m unittest discover`; the module was modelled on JUnit. <https://docs.python.org/3.12/library/unittest.html>
 2. What's New in Python 2.1 (A. M. Kuchling): PyUnit added to the standard library, author Steve Purcell; modelled on JUnit, which in turn was modelled on Kent Beck's test library for Smalltalk; Python 2.1 was released on 17 April 2001. <https://docs.python.org/3/whatsnew/2.1.html>
-3. LineReach, tool description `docs/SPEC.md`, section 8: two layers of code, the core without QGIS; assumptions `docs/ASSUMPTIONS.md`, A1. <https://github.com/ElviraGD-lab/linereach>
-4. The answers were obtained by us on 23.12.2026: the tests with Python 3.12.11 from QGIS 4.4.0 (macOS) in the VS Code terminal; the check of the pointer in the QGIS 4.4.0 console.
+3. LineReach, specification `docs/SPEC.md`, section 8: two layers of code, the core without QGIS; assumptions `docs/ASSUMPTIONS.md`, A1. <https://github.com/ElviraGD-lab/linereach>
+4. The answers were obtained by us on 23.12.2026: the tests with Python 3.12.11 from QGIS 4.4.0 (macOS) in the VS Code terminal; the check of the pointer in the QGIS 4.4.0 console. The answers of the three exercises and of the cell `2.4 / 80 * 60` were obtained on 27.12.2026 with the same core functions and the same tests; they do not depend on the version of Python.

@@ -4,7 +4,7 @@ title: "Voltage classes on two maps"
 
 ## Where we left off
 
-The three maps of lines in Lena have been compared each with each, in six directions. BTN and OpenStreetMap agree best: for 86.9% of the length of the BTN lines an OpenStreetMap line lies no more than 10 metres away, and in the other direction for 84.4%. This comparison is done by the map comparison script, `scripts/05_06_compare_lines.py`.
+The three maps of lines in Lena have been compared, each with the other two, in six directions. BTN and OpenStreetMap agree best: for 86.9% of the length of the BTN lines an OpenStreetMap line lies no more than 10 metres away, and in the other direction for 84.4%. This comparison is done by the map comparison script, `scripts/05_06_compare_lines.py`.
 
 But that is one number for all the lines at once, from a village line on poles to a 400 kV transmission line. And these are different networks: different towers, different widths, different people drawing them. The agreement may depend strongly on the voltage class. Today we split the comparison by class.
 
@@ -65,6 +65,22 @@ How far BTN and OpenStreetMap agree within each voltage class.
 
 To count this, we need to know the class of the line for every point. The BTN points already have a class: the code from the field `tensi_0710`. The OpenStreetMap points have only the voltage text in volts. So we need a translation: text → kilovolts → BTN class code.
 
+There are three places on this path where things can go wrong, and one building block for each:
+
+1. **What counts as a line at all.** In OpenStreetMap, wires inside substations are drawn that are not power lines. They must not be taken into the comparison.
+2. **Several circuits.** If the towers carry two circuits, the line belongs to the class of the higher voltage. The function must take the largest value, not the first.
+3. **Unreadable text.** A mapper can write anything in `voltage`. Such values have to be found and shown, not lost silently.
+
+The new skill of the lesson: bringing two maps to one language of classes and splitting the comparison by class. The new code lies in two layers: turning a voltage into a class belongs to the core, in plain Python; splitting the distances by class belongs to the QGIS layer, in the map comparison script.
+
+The check of the lesson: the sum of the points by class equals the number of all the points, and the length of each BTN class counted by points matches the length counted from the lines themselves.
+
+## Data for this lesson
+
+There are no new data: we work with the BTN lines layer (release of 26.06.2026) and the OSM lines layer (data up to 13.12.2026) from the lines file, both in EPSG:25830. Source attributions: "Obra derivada de BTN 2026 CC-BY 4.0 ign.es"; "© OpenStreetMap contributors", <https://www.openstreetmap.org/copyright>.
+
+## The picture of the lesson
+
 ```text
 OSM point                      BTN point
 voltage "30000;12000"          tensi_0710 "01"
@@ -76,23 +92,11 @@ voltage "30000;12000"          tensi_0710 "01"
 "01"  ------------------- same language -------------------  "01"
 ```
 
-There are three places on this path where things can go wrong, and one building block for each:
-
-1. **What counts as a line at all.** In OpenStreetMap, wires inside substations are drawn that are not power lines. We must not take them.
-2. **Several circuits.** If the towers carry two circuits, the line belongs to the class of the higher voltage. The function must take the largest value, not the first.
-3. **Unreadable text.** A mapper can write anything in `voltage`. Such values have to be found and shown, not lost silently.
-
-The new skill of the lesson: bringing two maps to one language of classes and splitting the comparison by class. The new code lies in two layers: turning a voltage into a class belongs to the core, in plain Python; splitting the distances by class belongs to the QGIS layer, in the map comparison script.
-
-The check of the lesson: the sum of the lengths by class equals the length of all the lines, and the length of each BTN class counted by points matches the length counted from the lines themselves.
-
-## Data for this lesson
-
-There are no new data: we work with the BTN lines layer (release of 26.06.2026) and the OSM lines layer (data up to 13.12.2026) from the lines file, both in EPSG:25830. Source attributions: "Obra derivada de BTN 2026 CC-BY 4.0 ign.es"; "© OpenStreetMap contributors", <https://www.openstreetmap.org/copyright>.
+On the left, an OpenStreetMap point: the text of its voltage passes through two functions of the core and becomes a class code. On the right, a BTN point: it already has the code. Once both points speak the same language, the distances can be split by class.
 
 ## Building block 1. Substation wires: checking the input
 
-In OpenStreetMap the key `power=line` can have a refinement `line`: the value `busbar` is a busbar, and `bay` is a bay that connects an incoming circuit to the busbars [3]. Both are wires inside a substation, not lines between towers. In the registration log of the LineReach study we recorded that we do not take such wires, and that we give their number in the report [5].
+In OpenStreetMap, lines with the tag `power=line` can also have the key `line`: the value `busbar` is a busbar, and `bay` is a bay that connects an incoming circuit to the busbars [3]. Both are wires inside a substation, not lines between towers. For the LineReach study we recorded that we do not take such wires, and that we give their number in the report [5]. The entry is in the registration log of the study: the file `docs/OSF-LOG.md` in the LineReach repository, which we keep for our own registered study. Whoever repeats the work on their own data, without a registered study, does not need to keep one.
 
 Where do we look for this key? The tags that have no field of their own in the layer sit in the field `other_tags` as one piece of text. The OSM lines script copied `power` and `voltage` into fields of their own, but they also stayed in `other_tags`. We look at one line:
 
@@ -121,9 +125,9 @@ Not one. Two details of the line:
 | `'"line"=>' in text` | whether this piece is inside the text: `True` or `False` |
 | `(feature["other_tags"] or "")` | if the field is empty (`None`), we take empty text: `None` cannot be asked `in` |
 
-The OSM lines layer of Lena has neither busbars nor bays, so the layer does not change. The tool will exclude them in its code for any municipality: where there are some, their number goes into the report.
+The OSM lines layer of Lena has neither busbars nor bays: there is nothing to remove, and the layer does not change. We note that this is a check of the input, not a ready-made exclusion. We have no code that removes such lines by itself: the OSM lines script does not discard them, and the tool calculates with the lines layers it is given. So for another municipality this count is repeated before the comparison. If it is not zero, such lines are removed from the layer and their number is given in the report; how to do it is shown in the section "Your data".
 
-**In short:** substation wires in OpenStreetMap are marked with the key `line`; Lena has 0 of them.
+**In short:** substation wires in OpenStreetMap are marked with the key `line`; Lena has 0 of them, and in another municipality this count is repeated before the comparison.
 
 ## Building block 2. Two circuits: we take the largest
 
@@ -193,7 +197,7 @@ max([int(part) for part in "12000;30000".split(";")])
 "12000;30000" --split(";")--> ["12000", "30000"] --int()--> [12000, 30000] --max--> 30000 --/1000--> 30.0
 ```
 
-Now we fix the core itself. We open `scripts/linereach_core.py` in the console editor (**Open Script…**), find the function `parse_voltage` and replace it entirely with the new one. Right after it we add a second function, `voltage_class`, which building block 4 explains. In the comment about sources at the top of the file, after the line about the `voltage` tag, we add a line about the source of the classes. We save the file (**Cmd+S**; on Windows and Linux, **Ctrl+S**).
+Now we fix the core itself. We open `scripts/linereach_core.py` in the console editor (**Open Script…**), find the function `parse_voltage` and replace it entirely with the new one. Right after it we add a second function, `voltage_class`, which building block 4 explains. In the comment about sources at the top of the file, after the line about the `voltage` tag, we add a line about the source of the classes. We save the file (**Cmd+S** on macOS, **Ctrl+S** on Windows and Linux).
 
 ```python
 # Voltage classes: BTN specification, class 0710 L, field TENSI_0710 (IGN).
@@ -301,6 +305,8 @@ for feature in lines_osm.getFeatures():
         except ValueError:
             unreadable.append(voltage_tag)
 ```
+
+We paste the loop into the console as a whole; after the last line we press **Enter** once more, on an empty line.
 
 | Line | What it does |
 |---|---|
@@ -598,6 +604,8 @@ What we see:
 - **The OpenStreetMap lines without a voltage tag agree with BTN worst of all**: 44.7%. More than half of their length is not on BTN. What these lines are, the numbers cannot tell; it is a question for a check on the orthophoto.
 - **Class 02 is small**: 4.8 and 2.7 km. On such lengths the share changes with a single line, and it should not be read as a pattern.
 
+And one caveat about this table. We counted a match if any line of the other map was nearby, whatever its class. Where a 30 kV line runs in the same corridor as a 400 kV line, a point of the 30 kV line on one map may find a match in the 400 kV line on the other, although its own 30 kV line is not there. So the agreement for class 01 may be overstated. By how much, we have not counted for Lena; how to check it is explained in the section "Your data".
+
 The overall 86.9% was made up of very different parts. For transmission lines the maps are interchangeable, for distribution lines they are not. These are exploratory numbers for Lena: under the plan of the LineReach study they do not count as proof [5].
 
 **In short:** `zip` goes through two lists in pairs; `split_by_class` sorts the distances by the class of their points; the agreement of the maps depends strongly on the class.
@@ -751,7 +759,7 @@ print("share of the length of the first map that has a line of the second map ne
 for key in results:
     shares = [share_within(results[key], limit) for limit in tolerances_m]
     far_km = len([d for d in results[key] if d > max(tolerances_m)]) * step_m / 1000
-    print(f"  {key:14} within 5 m {shares[0]:.1%}   within 10 m {shares[1]:.1%}   beyond 10 m {far_km:.1f} km")
+    print(f"  {key:14} within {tolerances_m[0]} m {shares[0]:.1%}   within {tolerances_m[1]} m {shares[1]:.1%}   beyond {max(tolerances_m)} m {far_km:.1f} km")
 
 print("by voltage class (BTN codes: 01 below 100 kV, 02 100-150 kV, 03 220 kV, 04 400 kV):")
 for name, other in [("BTN", "OSM"), ("OSM", "BTN")]:
@@ -759,7 +767,7 @@ for name, other in [("BTN", "OSM"), ("OSM", "BTN")]:
     for code in sorted(groups):
         shares = [share_within(groups[code], limit) for limit in tolerances_m]
         km = len(groups[code]) * step_m / 1000
-        print(f"  {name} -> {other}  class {code:10} {km:6.1f} km   within 5 m {shares[0]:.1%}   within 10 m {shares[1]:.1%}")
+        print(f"  {name} -> {other}  class {code:10} {km:6.1f} km   within {tolerances_m[0]} m {shares[0]:.1%}   within {tolerances_m[1]} m {shares[1]:.1%}")
 ```
 
 What is new in the script, line by line:
@@ -772,7 +780,7 @@ What is new in the script, line by line:
 | `for name, other in [("BTN", "OSM"), ("OSM", "BTN")]:` | we count by class only for the two maps that have classes; IDEAS has no voltage |
 | `groups = split_by_class(results[...], codes[name])` | the distances of the given direction, sorted by the class of their points |
 
-We save (**Cmd+S**) and press **Run Script**. After a while:
+We save (**Cmd+S** on macOS, **Ctrl+S** on Windows and Linux) and press **Run Script**. After a while:
 
 ```
 BTN: 57 lines, 221.8 km, 44396 points
@@ -826,7 +834,7 @@ The same towers can carry several circuits of different voltages. OpenStreetMap 
 
 ## If something goes wrong
 
-**After editing the core, `parse_voltage("12000;30000")` still answers `12.0`.** The console is working with the old version of the module. We run `import importlib` and `importlib.reload(core)`. If it is still `12.0` after that, the core file has not been saved: **Cmd+S** in the editor.
+**After editing the core, `parse_voltage("12000;30000")` still answers `12.0`.** The console is working with the old version of the module. We run `import importlib` and `importlib.reload(core)`. If it is still `12.0` after that, the core file has not been saved: we save it in the editor (**Cmd+S** on macOS, **Ctrl+S** on Windows and Linux) and repeat `importlib.reload(core)`.
 
 **`ValueError: invalid literal for int() with base 10: 'medium'`** when calling `core.parse_voltage`. The tag is not a number. This is not an error in the core but a signal: such a tag has to be shown in the report. We call the core inside `try` / `except ValueError`, as in building block 3.
 
@@ -844,11 +852,27 @@ The third element disappeared silently. Before `zip` we check the lengths: `len(
 
 ## Your data
 
-The map comparison script by class works for any municipality, as long as the project has the three lines layers. On other data we look at two things.
+The map comparison script by class works for any municipality, as long as the project has the three lines layers. On your own data, look at three things.
 
-**Unreadable tags.** We run the loop from building block 3 on the OSM lines layer of that municipality. If the list `unreadable` is not empty, these are values that mappers did not write by the rule. Each is worth opening on the OpenStreetMap map to understand what was meant.
+**Unreadable tags.** Run the loop from building block 3 on your own OSM lines layer. If the list `unreadable` is not empty, these are values that mappers did not write by the rule. Each is worth opening on the OpenStreetMap map to understand what was meant.
 
-**False matches in shared corridors.** We counted a match if any line of the other map was nearby, whatever its class. But where a 30 kV line runs in the same corridor as a 400 kV line, a point of the 30 kV line on one map may find a match in the 400 kV line on the other, although its own 30 kV line is not there. That makes the agreement for class 01 too high. To check this, we count a match only if the class of the nearest line is the same as the class of the point: for this the index is built separately on the lines of each class. If the shares have hardly changed, there are few shared corridors in the territory.
+**False matches in shared corridors.** We counted a match if any line of the other map was nearby, whatever its class. But where a 30 kV line runs in the same corridor as a 400 kV line, a point of the 30 kV line on one map may find a match in the 400 kV line on the other, although its own 30 kV line is not there. That makes the agreement for class 01 too high. To check this, count a match only if the class of the nearest line is the same as the class of the point: for this the index is built separately on the lines of each class. If the shares have hardly changed, there are few shared corridors in your territory.
+
+**Substation wires.** Run the count from building block 1 on your own OSM lines layer. If the answer is not zero, remove such lines before the comparison. The tool `native:extractbyexpression` does this, the same one the OSM lines script uses to select lines by their tags. The condition reads: the value of the key `line` is neither `busbar` nor `bay`; `NOT IN` means "not in this list", and `coalesce` gives empty text to the lines that have no key `line`, so that they stay in the selection:
+
+```python
+without_substations = processing.run("native:extractbyexpression", {"INPUT": lines_osm, "EXPRESSION": """coalesce(hstore_to_map("other_tags")['line'], '') NOT IN ('busbar', 'bay')""", "OUTPUT": "memory:"})["OUTPUT"]
+```
+
+```python
+without_substations.featureCount(), lines_osm.featureCount()
+```
+
+```
+(132, 132)
+```
+
+In Lena the two numbers are equal: there is nothing to remove. On your own data the difference between them is the number of substation wires; that is the number given in the report. The comparison is then calculated without them: in the cells of building block 5, `without_substations` is taken instead of the layer `lines_osm`. For the map comparison script to calculate the same way, the same condition is added to the selection expression in the OSM lines script, next to the condition on `location=underground`.
 
 ## Three questions to think about
 
@@ -947,5 +971,5 @@ power_counts
 2. QGIS User Guide 4.4, Processing algorithms, Vector geometry: Points along geometry. <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectorgeometry.html> (accessed 17.12.2026).
 3. OpenStreetMap Wiki, "Key:line": `line=busbar`, `line=bay`. <https://wiki.openstreetmap.org/wiki/Key:line> (accessed 17.12.2026).
 4. OpenStreetMap Wiki, "Key:voltage": volts, several values separated by semicolons, the largest first. <https://wiki.openstreetmap.org/wiki/Key:voltage> (accessed 14.12.2026).
-5. LineReach study, registration on OSF: analysis plan, sections 8.3, 10 and 11; registration log, the entry on excluding `line=busbar` and `line=bay`. <https://doi.org/10.17605/OSF.IO/2CF6X> ; <https://github.com/ElviraGD-lab/linereach/blob/main/docs/OSF-LOG.md>
-6. The code answers were obtained by us on 17.12.2026 in QGIS 4.4.0 (macOS) on the layers of the lines file: BTN release of 26.06.2026 and the OpenStreetMap extract with data up to 13.12.2026.
+5. LineReach study, registration on OSF (the record is dated 7 December 2026): analysis plan, sections 8.3, 10 and 11; registration log `docs/OSF-LOG.md` in the LineReach repository, entry of 16 December 2026 on excluding `line=busbar` and `line=bay`. <https://doi.org/10.17605/OSF.IO/2CF6X> ; <https://github.com/ElviraGD-lab/linereach/blob/main/docs/OSF-LOG.md>
+6. The code answers were obtained by us on 17.12.2026 in QGIS 4.4.0 (macOS) on the layers of the lines file: BTN release of 26.06.2026 and the OpenStreetMap extract with data up to 13.12.2026. The cells added later were run in the same place on 27.12.2026.

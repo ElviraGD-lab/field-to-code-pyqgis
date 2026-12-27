@@ -228,7 +228,7 @@ first_parish["code"], first_parish["topo_ofi"]
 ('331500', 'PIÑERA')
 ```
 
-**¿Está completa la respuesta?** La capa tiene un límite: 2000 objetos por respuesta. Las parroquias son 24, muy lejos del límite. Pero conviene cotejar lo que ha llegado con lo que el propio servicio cuenta. Para eso está el parámetro `returnCountOnly`: el servicio no responde con los objetos, sino con su número. Abrimos en el navegador:
+**¿Está completa la respuesta?** La capa tiene un tope: 2000 objetos por respuesta. Las parroquias son 24, muy lejos del tope. Pero conviene cotejar lo que ha llegado con lo que el propio servicio cuenta. Para eso está el parámetro `returnCountOnly`: el servicio no responde con los objetos, sino con su número. Abrimos en el navegador:
 
 <https://sig.asturias.es/servicios/rest/services/UnidadesAdministrativas/MapServer/3/query?where=concejo%3D%27LENA%27&returnCountOnly=true&f=json>
 
@@ -304,7 +304,25 @@ len(outside), sum(f["numberOfDwellings"] for f in outside)
 (2, 2)
 ```
 
-Dos edificios, con una vivienda cada uno. Son los dos edificios residenciales del catastro de Lena que están fuera del límite del municipio, a 8,4 y a 148,1 metros de él: el mapa de parroquias está ajustado al mismo límite, y fuera de él no hay parroquias de Lena. Los dos edificios que cruzan la línea límite sí han recibido parroquia: se cortan con una parroquia de Lena por la parte que queda dentro del límite.
+Dos edificios. A los resultados abiertos, es decir, a la tabla por territorios, las viviendas de estos dos edificios no pasan: según la regla del pliego de condiciones, un total no se muestra donde hay menos de cinco edificios residenciales. Aquí, en la comprobación de las sumas, ese resto se ve: sin él las sumas no cuadran.
+
+¿Qué edificios son? Miramos a qué distancia está cada uno del límite del municipio. Primero tomamos la geometría del límite, de la capa `boundary`:
+
+```python
+boundary_geometry = next(QgsProject.instance().mapLayersByName("boundary")[0].getFeatures()).geometry()
+```
+
+Después, la distancia de cada uno de los dos edificios al límite, en metros y con un decimal:
+
+```python
+[round(f.geometry().distance(boundary_geometry), 1) for f in outside]
+```
+
+```
+[148.1, 8.4]
+```
+
+8,4 y 148,1 metros: son los dos edificios residenciales del catastro de Lena que están enteros fuera del límite del municipio. El mapa de parroquias está ajustado al mismo límite, y fuera de él no hay parroquias de Lena. En el supuesto A8 están anotados cuatro edificios residenciales que no están dentro del límite: dos están fuera y dos lo cruzan. Sin parroquia se han quedado solo los dos primeros. Los edificios que cruzan la línea límite sí han recibido parroquia: se cortan con una parroquia de Lena por la parte que queda dentro del límite.
 
 **En pocas palabras:** `native:joinattributesbylocation` da a cada edificio los campos de la parroquia en la que está; `METHOD: 2`, exactamente una parroquia por edificio; los 2 edificios de fuera del límite se han quedado sin parroquia.
 
@@ -331,7 +349,7 @@ by_parish.featureCount(), by_parish.fields().names()
 
 Es una tabla sin contornos: una fila por grupo. Hay 25 filas: 24 parroquias y un grupo más, del que hablamos abajo. De todas las columnas nos hacen falta dos: `count`, cuántos objetos hay en el grupo, es decir, edificios residenciales, y `sum`, la suma de viviendas.
 
-Miramos dos filas: la parroquia más grande, La Pola, con el código `331600`, y el grupo sin código:
+Miramos dos filas de la tabla: el grupo sin código y una parroquia, La Pola. La fila de la parroquia la buscaremos por su código. El código se ve en la respuesta del servicio que abrimos en el navegador. Buscamos allí `POLA, LA` (**Cmd+F** en macOS, **Ctrl+F** en Windows y Linux): así escribe el servicio este nombre. Al lado, en las mismas `properties`, está el código `331600`. Ahora, las dos filas. Es un bucle de tres líneas, una sola celda. Después de la última línea pulsamos **Enter** otra vez, en una línea vacía.
 
 ```python
 for f in by_parish.getFeatures():
@@ -344,7 +362,7 @@ None 2 2.0
 331600 966 4550.0
 ```
 
-El grupo vigésimo quinto es `None`: los dos edificios sin parroquia, con dos viviendas. La herramienta no los ha descartado, sino que los ha reunido en un grupo propio. La suma ha llegado como número decimal, `4550.0`: la herramienta siempre responde así, sea cual sea el campo.
+El grupo vigésimo quinto es `None`: los dos edificios sin parroquia. La herramienta no los ha descartado, sino que los ha reunido en un grupo propio. La suma ha llegado como número decimal, `4550.0`: la herramienta siempre responde así, sea cual sea el campo.
 
 **En pocas palabras:** `native:statisticsbycategories` divide los edificios por código de parroquia y calcula para cada grupo el número de edificios (`count`) y la suma de viviendas (`sum`).
 
@@ -352,7 +370,7 @@ El grupo vigésimo quinto es `None`: los dos edificios sin parroquia, con dos vi
 
 Los totales están en una tabla, y las parroquias, en una capa con contornos. Para obtener las parroquias con sus totales, hay que poner a cada fila de la tabla su parroquia. Lo que tienen en común es el código de la parroquia: en la tabla está en el campo `code`, y en la capa de parroquias, también en el campo `code`.
 
-A un campo así se le llama campo clave. Unir por un campo clave es lo mismo que hace en el campo un ingeniero con dos estadillos: en uno, las estacas con sus coordenadas; en el otro, las estacas con sus cotas, y las filas se casan por el número de la estaca. La herramienta de Processing para esto es `native:joinattributestable`, en el panel **Processing Toolbox**, **Join attributes by field value** [3]:
+A un campo así se le llama campo clave. Unir por un campo clave es lo mismo que hace sobre el terreno un ingeniero con dos estadillos: en uno, las estacas con sus coordenadas; en el otro, las estacas con sus cotas, y las filas se casan por el número de la estaca. La herramienta de Processing para esto es `native:joinattributestable`, en el panel **Processing Toolbox**, **Join attributes by field value** [3]:
 
 ```python
 parishes_counted = processing.run("native:joinattributestable", {"INPUT": parishes, "FIELD": "code", "INPUT_2": by_parish, "FIELD_2": "code", "FIELDS_TO_COPY": ["count", "sum"], "METHOD": 1, "DISCARD_NONMATCHING": False, "PREFIX": "", "OUTPUT": "memory:"})["OUTPUT"]
@@ -412,7 +430,7 @@ SAMIGUEL DEL RÍO 42 44
 
 `lambda f: f["sum"]` es una pequeña función sin nombre, escrita en el mismo sitio: recibe la parroquia `f` y responde con su suma de viviendas. Con esas respuestas ordena `sorted` las parroquias.
 
-Más de la mitad de las viviendas de Lena están en una sola parroquia, La Pola, donde está la capital del municipio: 4550 de 8196. En las demás parroquias hay entre 44 y 569. En todas, salvo La Pola, Campumanes, Vil.layana y Castiel.lo, hay casi tantas viviendas como edificios residenciales: son casas sueltas. En Lena no hay parroquias con menos de cinco edificios residenciales, así que aquí no hay que ocultar ninguna cifra.
+Más de la mitad de las viviendas de Lena están en una sola parroquia, La Pola, donde está la capital del municipio: 4550 de 8196. En las demás parroquias hay entre 44 y 569. En todas, salvo La Pola, Campumanes, Vil.layana y Castiel.lo, hay casi tantas viviendas como edificios residenciales: son casas sueltas. En Lena no hay parroquias con menos de cinco edificios residenciales, así que aquí no hay que suprimir ninguna cifra.
 
 **En pocas palabras:** `native:joinattributestable` casa la tabla de totales con la capa de parroquias por el campo clave, el código de la parroquia; en La Pola está más de la mitad de las viviendas de Lena.
 
@@ -448,18 +466,18 @@ in_parishes + sum(f["numberOfDwellings"] for f in outside) == all_dwellings
 True
 ```
 
-Por parroquias, 8194; fuera de toda parroquia, 2; en total, exactamente 8196. No se ha perdido ninguna vivienda ni se ha contado ninguna dos veces.
+Por parroquias, 8194, y junto con las viviendas de los dos edificios de fuera de toda parroquia, exactamente 8196. No se ha perdido ninguna vivienda ni se ha contado ninguna dos veces.
 
 ¿Por qué no comparamos sin más «por parroquias» y «por edificios»? Porque 8194 no es igual a 8196, y la comprobación, así planteada, fallaría. Pero la diferencia no es un error de cálculo: son los dos edificios conocidos de fuera del límite, que están anotados en los supuestos. Por eso, en el informe, los totales por parroquias llevarán una fila más, «fuera de toda parroquia», y la comprobación exige la igualdad exacta de la suma completa. Si algún día la igualdad deja de cumplirse, es que algún edificio se ha desdoblado en la unión o se ha perdido, y eso ya es un error.
 
-**En pocas palabras:** 8194 por parroquias + 2 fuera de toda parroquia = 8196 por edificios; la fila «fuera de toda parroquia» es parte del informe, no un error.
+**En pocas palabras:** las viviendas por parroquias, 8194, junto con las de los dos edificios de fuera de toda parroquia, dan exactamente 8196 por edificios; la fila «fuera de toda parroquia» es parte del informe, no un error.
 
 ## Al archivo del script
 
 Lo reunimos todo en el script de parroquias. Qué tiene de nuevo respecto a la consola:
 
 - **El nombre del municipio, en una sola línea**, `municipality_name = "LENA"`, en mayúsculas, como lo escribe el servicio. Con ella se monta la condición `where`.
-- **La comprobación de la respuesta del servicio:** han llegado parroquias, y son menos que el límite del servicio, 2000. Si son cero, el script se detiene y sugiere revisar el nombre.
+- **La comprobación de la respuesta del servicio:** han llegado parroquias, y son menos que el tope del servicio, 2000. Si son cero, el script se detiene y sugiere revisar el nombre.
 - **La comprobación de las sumas, en el propio script:** si la suma por parroquias, junto con las viviendas fuera de toda parroquia, no es igual a la suma por edificios, el script se detiene.
 - **El script imprime** cuántas parroquias tienen menos de cinco edificios residenciales: sus cifras no se muestran en las publicaciones.
 
@@ -577,7 +595,7 @@ Lo nuevo del script, línea a línea:
 | `query = {...}` con `f"concejo = '{municipality_name}'"` | la condición de selección se monta a partir del nombre |
 | `QgsVectorLayer(f"{service}?{urlencode(query)}", ...)` | la capa, directamente desde la respuesta del servicio |
 | `if not parishes.isValid() or parishes.featureCount() == 0:` | `or` significa «o»: detenerse si la capa no se ha abierto o tiene cero parroquias |
-| `if parishes.featureCount() >= max_records:` | la respuesta puede haber quedado cortada por el límite del servicio |
+| `if parishes.featureCount() >= max_records:` | la respuesta puede haber quedado cortada por el tope del servicio |
 | `for layer in [parishes, buildings]:` | una sola comprobación del sistema de referencia de coordenadas para las dos capas |
 | `f["sum"] or 0` | si la parroquia no tiene totales (vacío), tomar 0 |
 | `int(...)` | la suma de la herramienta es decimal; para imprimirla y compararla la hacemos entera |
@@ -643,11 +661,18 @@ len([f for f in buildings.getFeatures() if pola.intersects(f.geometry())]), sum(
 (966, 4550)
 ```
 
-966 edificios y 4550 viviendas, como en la capa de parroquias.
+966 edificios y 4550 viviendas, como en la capa de parroquias. La regla aquí no es del todo la misma que en el script: `intersects` cuenta también un edificio que entra en La Pola solo por un borde, y `METHOD: 2` daría ese edificio a la parroquia vecina, si está allí en su mayor parte. En Lena los dos recuentos coinciden exactamente. Con otros datos pueden diferir en los edificios que cruzan el contorno de una parroquia, y entonces son esos los que hay que mirar.
 
 **Con el ratón.** Clic derecho en la capa `parishes` y **Open Attribute Table**: en el título de la ventana, 24 objetos; un clic en el encabezado de la columna `sum` ordena las parroquias por número de viviendas.
 
-Los totales se ven también en el mapa. Coloreamos la capa de parroquias por el campo `sum`: doble clic en la capa `parishes`, pestaña **Symbology**, en lugar de **Single Symbol** elegimos **Graduated**, en **Value**, `sum`, y pulsamos **Classify** y **OK**. Las etiquetas: pestaña **Labels**, **Single Labels**, en **Value**, `sum`.
+Los totales se ven también en el mapa. Coloreamos la capa de parroquias por el campo `sum` y ponemos a cada parroquia una etiqueta con su número de viviendas. Paso a paso:
+
+1. Doble clic en la capa `parishes` del panel **Layers**. Se abre la ventana **Layer Properties**.
+2. A la izquierda elegimos la pestaña **Symbology**. En la lista de arriba, en lugar de **Single Symbol**, elegimos **Graduated**: el color de cada parroquia dependerá del número del campo.
+3. En **Value** elegimos `sum` y pulsamos **Classify**. QGIS reparte los números en clases y da a cada clase su color.
+4. Pulsamos **Apply**. El mapa cambia de color, y la ventana sigue abierta.
+5. A la izquierda elegimos la pestaña **Labels**. En la lista de arriba, en lugar de **No Labels**, elegimos **Single Labels**, y en **Value**, `sum`.
+6. Pulsamos **OK**. La ventana se cierra, y cada parroquia lleva su número de viviendas.
 
 ```{figure} ../images/ch05-09-parishes.png
 :alt: La capa de parroquias de Lena en el proyecto de QGIS; el color y la etiqueta de cada parroquia son su número de viviendas (campo `sum`); alrededor, la zona de 1 km y las líneas de los tres mapas. Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Líneas eléctricas, Mapa Topográfico de Asturias 1:5.000, vuelo 2003); límites municipales: Instituto Geográfico Nacional (IGN); Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21; Obra derivada de BTN 2026 CC-BY 4.0 ign.es; © OpenStreetMap contributors
@@ -664,7 +689,7 @@ Abrimos en VS Code la carpeta de la herramienta `linereach`, el archivo `docs/DA
 | D1 | IDEAS map service (REST) `UnidadesAdministrativas`, layer 3 `Parroquias`, the parishes of the municipality; saved as `output/parishes.gpkg` in the workspace | the state of the service on the day of download | <date> | 24 parishes, EPSG:25830; a statistical map, not an official boundary (description of the layer); the file is not kept in this folder |
 ```
 
-Arriba del archivo subimos el número de versión y ponemos la fecha. Anotamos el cambio en el historial. En el terminal de VS Code:
+Arriba del archivo actualizamos la línea de la versión: `Version 0.7` y la fecha. Anotamos el cambio en el historial. En el terminal de VS Code:
 
 ```bash
 git status
@@ -727,15 +752,15 @@ Las parroquias en Asturias no son solo circunscripciones eclesiásticas. En la d
 
 **`ValueError: the project has no layer residential_buildings: run the buildings script first`**: primero el script de edificios, y después guardar el proyecto.
 
-## Tus datos
+## Sus datos
 
 En Asturias, el script de parroquias funciona para cualquier municipio: cambia una línea, `municipality_name`, en mayúsculas, tal como figura el nombre en el campo `concejo`. Merece la pena mirar tres cosas.
 
-**Cuántos edificios quedan fuera de toda parroquia.** Son los mismos edificios que no están dentro del límite. Si son muchos, conviene abrirlos en la ortofoto.
+**Cuántos edificios quedan fuera de toda parroquia.** Son los edificios que no se cortan con ninguna parroquia; lo normal es que estén enteros fuera del límite del municipio. Un edificio que solo cruza el límite sí recibe parroquia. Por eso puede haber menos edificios fuera de toda parroquia que edificios que no están dentro del límite: en Lena son 2 de 4. Si son muchos, conviene abrirlos en la ortofoto.
 
 **Las parroquias con menos de cinco edificios residenciales.** El script da su número. En los resultados abiertos, las cifras de esas parroquias no se muestran.
 
-**Qué son las partes de su municipio.** Las parroquias como unidades estadísticas existen en Asturias y en Galicia. En otras regiones, las partes serán distritos o secciones censales, con su propia fuente, sus propios campos y su propio campo clave. Entonces cambian la dirección del servicio, los parámetros de la consulta y el nombre del campo clave, pero los tres pasos siguen siendo los mismos: dar a cada edificio su parte, sumar por partes y unir los totales por el campo clave.
+**Qué son las partes de su municipio.** Las parroquias como unidades estadísticas no existen en toda España. El INE llama a estas partes del municipio «entidades colectivas de población» y dice que solo existen en algunas regiones: son parroquias, hermandades, concejos, diputaciones y otras [7]. En otras regiones, las partes serán distritos o secciones censales, con su propia fuente, sus propios campos y su propio campo clave. Entonces cambian la dirección del servicio, los parámetros de la consulta y el nombre del campo clave, pero los tres pasos siguen siendo los mismos: dar a cada edificio su parte, sumar por partes y unir los totales por el campo clave.
 
 ## Tres preguntas para pensar
 
@@ -748,13 +773,13 @@ Con `0`, un edificio que corta dos parroquias se convierte en dos objetos, uno p
 2. La suma de viviendas por parroquias es 8194, y por edificios, 8196. ¿Por qué damos por superada la comprobación de las «Sumas»?
 
 :::{dropdown} Respuesta
-Porque la diferencia son dos edificios conocidos, con una vivienda cada uno, que están fuera del límite del municipio, donde no hay parroquias. No forzamos las sumas: mostramos el resto en una fila aparte, «fuera de toda parroquia». La comprobación exige que por parroquias más fuera de toda parroquia dé exactamente lo mismo que por edificios, y se cumple: 8194 + 2 = 8196.
+Porque la diferencia son las viviendas de dos edificios conocidos, que están fuera del límite del municipio, donde no hay parroquias. No forzamos las sumas: mostramos el resto en una fila aparte, «fuera de toda parroquia». La comprobación exige que por parroquias más fuera de toda parroquia dé exactamente lo mismo que por edificios, y se cumple: en total salen exactamente 8196.
 :::
 
-3. ¿Para qué cotejar el número de parroquias que han llegado con la respuesta de `returnCountOnly`, si las parroquias son solo 24 y el límite del servicio es 2000?
+3. ¿Para qué cotejar el número de parroquias que han llegado con la respuesta de `returnCountOnly`, si las parroquias son solo 24 y el tope del servicio es 2000?
 
 :::{dropdown} Respuesta
-Hoy la respuesta está completa sin duda. Pero el mismo código trabajará con otros municipios y, quizá, con otras capas y otros servicios en los que los objetos superen el límite. El servicio corta la respuesta en silencio, sin error, así que siempre que los datos llegan de un servicio conviene cotejar lo que ha llegado con lo que el servicio conoce.
+Hoy la respuesta está completa sin duda. Pero el mismo código trabajará con otros municipios y, quizá, con otras capas y otros servicios en los que los objetos superen el tope. El servicio corta la respuesta en silencio, sin error, así que siempre que los datos llegan de un servicio conviene cotejar lo que ha llegado con lo que el servicio conoce.
 :::
 
 ## Tres ejercicios
@@ -787,7 +812,7 @@ sum(1 for f in buildings.getFeatures() if f["numberOfDwellings"] >= 10)
 Cada edificio que cumple la condición aporta un uno, y `sum` suma los unos.
 :::
 
-3. Comparar la superficie de Lena calculada como suma de las superficies de las parroquias y a partir de la capa del límite, en kilómetros cuadrados, con una precisión de décimas.
+3. Compare la superficie de Lena calculada como suma de las superficies de las parroquias y a partir de la capa del límite, en kilómetros cuadrados y con un decimal.
 
 :::{dropdown} Respuesta
 ```python
@@ -816,4 +841,5 @@ Es la misma: el mapa de parroquias está ajustado al mismo límite del municipio
 3. QGIS User Guide 4.4, Processing algorithms, Vector general: Join attributes by location; Join attributes by field value. <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectorgeneral.html> (consultado el 19.12.2026).
 4. QGIS User Guide 4.4, Processing algorithms, Vector analysis: Statistics by categories. <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectoranalysis.html> (consultado el 19.12.2026).
 5. Esri, ArcGIS REST API, «Query (Map Service/Layer)»: parámetros `where`, `outFields`, `outSR`, `f`, `returnCountOnly`. <https://developers.arcgis.com/rest/services-reference/enterprise/query-map-service-layer/> (consultado el 19.12.2026).
-6. Las respuestas del código las obtuvimos el 19.12.2026 en QGIS 4.4.0 (macOS) con la capa de edificios residenciales (catastro, edición del 21.08.2026) y la respuesta del servicio de IDEAS de ese mismo día.
+6. Las respuestas del código las obtuvimos el 19.12.2026 en QGIS 4.4.0 (macOS) con la capa de edificios residenciales (catastro, edición del 21.08.2026) y la respuesta del servicio de IDEAS de ese mismo día. Las celdas añadidas después se ejecutaron allí mismo el 27.12.2026.
+7. Instituto Nacional de Estadística (INE), «Nomenclátor. Población por unidad poblacional. Metodología»: la entidad colectiva de población, unidad intermedia entre la entidad singular y el municipio, existe en algunas regiones. <https://ine.es/nomenclator/metodologia.htm> (consultado el 27.12.2026).

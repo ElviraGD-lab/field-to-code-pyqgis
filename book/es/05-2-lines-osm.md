@@ -20,7 +20,7 @@ Los archivos y las capas de la lección. Tres nombres son nuevos, y así los lla
 
 ## Preparación: el proyecto y el archivo de líneas
 
-Abrimos el proyecto `linereach_lena.qgz` y la consola de Python (**Plugins → Python Console**) (las respuestas de esta lección son las nuestras [8]):
+Abrimos el proyecto `linereach_lena.qgz` y la consola de Python (**Plugins → Python Console**). Las respuestas de esta lección son las nuestras [8]. Preguntamos qué capas hay en el proyecto:
 
 ```python
 [layer.name() for layer in QgsProject.instance().mapLayers().values()]
@@ -38,7 +38,7 @@ El orden de los nombres puede ser otro. Nos hacen falta `zone_1km` y `boundary`.
 
 Por dónde pasan, en Lena y en un kilómetro a su alrededor, las líneas aéreas según el mapa de OpenStreetMap, y qué sabe ese mapa de su tensión.
 
-OpenStreetMap está organizado de otra forma que la BTN. La BTN tenía una capa de líneas eléctricas con un campo de tensión ya hecho. En OpenStreetMap, todas las líneas del mundo están juntas: carreteras, ríos, vallas, cables. Qué es cada cosa lo dicen las etiquetas: pares «clave y valor» que ponen los mapeadores. Por eso hoy las preguntas son cuatro:
+OpenStreetMap está organizado de otra forma que la BTN. La BTN tenía una capa de líneas eléctricas con un campo de tensión ya hecho. En OpenStreetMap, todas las líneas del mundo están juntas: carreteras, ríos, vallas, tendidos eléctricos. Qué es cada cosa lo dicen las etiquetas: pares «clave y valor» que ponen los mapeadores. Por eso hoy las preguntas son cuatro:
 
 1. Qué hay en el archivo OSM y dónde están en él las etiquetas.
 2. Cómo seleccionar por las etiquetas solo las líneas eléctricas aéreas.
@@ -50,7 +50,7 @@ El código nuevo pertenece a la capa de QGIS. El núcleo hoy no lo cambiamos, si
 La comprobación de la lección:
 - en el archivo de líneas hay dos capas, `lines_btn` y `lines_osm`;
 - la capa `lines_osm` está en EPSG:25830, y ninguna línea se sale de la zona de 1 km;
-- la longitud de las líneas dentro del límite de Lena coincide con la cifra del registro del LineReach study o se le acerca: con un extracto de otro día puede haber diferencia.
+- la longitud de las líneas dentro del límite de Lena coincide con la cifra del plan registrado del LineReach study o se le acerca: con un extracto de otro día puede haber diferencia.
 
 ## Datos de partida
 
@@ -77,7 +77,7 @@ En la página nos hacen falta tres cosas:
 
 Descargamos el archivo y lo ponemos en la carpeta `data` de la carpeta de trabajo, sin cambiarle el nombre. A este archivo lo llamamos **archivo OSM** hasta el final del libro.
 
-OpenStreetMap se corrige todos los días, y Geofabrik vuelve a preparar el extracto cada día. Por eso las cifras de esta lección dependen del día de la descarga. Las nuestras se obtuvieron con datos hasta el 13 de diciembre de 2026. Cada uno tendrá un archivo más reciente, y las cifras pueden variar un poco: no es un error.
+OpenStreetMap se edita todos los días, y Geofabrik vuelve a preparar el extracto cada día. Por eso las cifras de esta lección dependen del día de la descarga. Las nuestras se obtuvieron con datos hasta el 13 de diciembre de 2026. Cada uno tendrá un archivo más reciente, y las cifras pueden variar un poco: no es un error.
 
 ### Comprobamos que el archivo ha llegado entero
 
@@ -117,9 +117,9 @@ Lo leemos de dentro hacia fuera:
 
 Abrimos en la página de Geofabrik el enlace **.md5** y comparamos la cadena con la nuestra. A nosotros nos ha coincidido. Si las cadenas son distintas, el archivo no se ha descargado entero: lo descargamos de nuevo.
 
-Las atribuciones de los mapas y las tablas de esta lección remiten al titular de los datos: Administración del Principado de Asturias, <https://www.asturias.es/>; OpenStreetMap, <https://www.openstreetmap.org/copyright>.
+Las atribuciones de los mapas y las tablas de esta lección remiten a los titulares de los datos: Instituto Geográfico Nacional, <https://www.ign.es/>; Administración del Principado de Asturias, <https://www.asturias.es/>; OpenStreetMap, <https://www.openstreetmap.org/copyright>.
 
-## La idea de la lección: de todas las líneas de Asturias a los cables junto a Lena
+## La idea de la lección: de todas las líneas de Asturias a los tendidos junto a Lena
 
 ```
 OSM file                    layer "lines"                 power lines             our zone
@@ -135,11 +135,13 @@ Seguimos por piezas: qué hay en el archivo, las etiquetas, la selección por et
 
 ## Pieza 1. Qué hay en el archivo
 
-Pedimos la lista de capas de la misma forma con que miramos el archivo BTN:
+Pedimos la lista de capas de la misma forma en que miramos el archivo BTN:
 
 ```python
 sublayers = QgsProviderRegistry.instance().providerMetadata("ogr").querySublayers(str(osm_file))
 ```
+
+El bucle se termina en la consola como siempre: después de la última línea pulsamos **Enter** otra vez, en una línea vacía.
 
 ```python
 for sublayer in sublayers:
@@ -154,7 +156,7 @@ multipolygons | MultiPolygon
 other_relations | GeometryCollection
 ```
 
-Las capas son cinco, y quien hace esta división no es OpenStreetMap, sino la biblioteca GDAL, con la que QGIS lee este formato [2]. La división es por geometría, no por significado. Los cables, las carreteras y los ríos van a parar a una misma capa, `lines`.
+Las capas son cinco, y quien hace esta división no es OpenStreetMap, sino la biblioteca GDAL, con la que QGIS lee este formato [2]. La división es por geometría, no por significado. Los tendidos eléctricos, las carreteras y los ríos van a parar a una misma capa, `lines`.
 
 ```python
 osm = QgsVectorLayer(f"{osm_file}|layername=lines", "osm_asturias", "ogr")
@@ -268,7 +270,7 @@ Aquí hay tres tipos de comillas, y cada uno tiene su función:
 
 Toda la expresión se lee así: en el campo `other_tags`, el valor de la clave `power` es uno de estos dos, `line` o `minor_line`.
 
-Comprobamos la escritura y seleccionamos. La herramienta es la misma con la que recortamos Lena de la capa de municipios:
+Comprobamos la escritura y seleccionamos. La herramienta es la misma con la que extrajimos Lena de la capa de municipios:
 
 ```python
 QgsExpression(expression).hasParserError()
@@ -517,7 +519,17 @@ for feature in lines_osm.getFeatures():
 
 `if voltage_tag:` significa «si la etiqueta no está vacía». Las líneas sin etiqueta reciben `None` y se suman aparte, con esa clave.
 
-El diccionario `osm_length_km` no lo mostramos como respuesta de la consola, sino como tabla, por orden creciente de tensión y redondeado:
+Miramos el diccionario, con los kilómetros redondeados a un decimal:
+
+```python
+{voltage_kv: round(km, 1) for voltage_kv, km in osm_length_km.items()}
+```
+
+```
+{None: 22.1, 132.0: 2.7, 220.0: 31.6, 12.0: 47.6, 30.0: 37.2, 400.0: 58.1, 20.0: 17.6, 45.0: 10.3, 13.2: 3.3, 3.0: 0.4}
+```
+
+Las claves van en el orden en que las tensiones han ido apareciendo en la capa. Las mismas cifras las reunimos en una tabla, por orden creciente de tensión:
 
 | Tensión | Longitud en la zona |
 |---|---|
@@ -676,7 +688,8 @@ Las líneas que no se leen a la primera:
 | Línea | Qué hace |
 |---|---|
 | `import linereach_core as core` | importa el núcleo con el nombre corto `core` |
-| `coalesce(..., '') <> 'underground'` | `<>` es «distinto de». Una línea sin la etiqueta `location` no tiene valor, y comparar «sin valor» con un texto no da ni «sí» ni «no»: esa línea se caería de la selección. `coalesce` pone un texto vacío en lugar de «sin valor», y la línea se queda |
+| `… AND …` | `AND` es «y»: tienen que cumplirse las dos condiciones a la vez, la de `power` y la de `location` |
+| `coalesce(..., '') <> 'underground'` | `<>` es «distinto de». Una línea sin la etiqueta `location` no tiene valor, y comparar «sin valor» con un texto no da ni «sí» ni «no»: esa línea quedaría fuera de la selección. `coalesce` pone un texto vacío en lugar de «sin valor», y la línea se queda |
 | `if voltage_tag:` | ¿hay etiqueta y no está vacía? |
 | `feature["power"] not in power_values` | el valor de `power` no está en la lista de permitidos |
 | `sorted([key for key in length_km if key is not None])` | las claves del diccionario sin `None`, en orden creciente: `None` no se puede comparar con números, así que lo imprimimos aparte |
@@ -732,7 +745,7 @@ Guardamos el proyecto: **Project → Save**.
 
 ## Comprobamos el resultado por una segunda vía
 
-**La cifra del registro.** En el plan del LineReach study está anotado lo que se sabía antes del cálculo: la longitud de las líneas de OpenStreetMap en Lena es de 205,1 km [7]. Es la cifra dentro del límite del municipio. Calculamos lo mismo con nuestra capa:
+**La cifra del plan registrado.** En el plan del LineReach study está anotado lo que se sabía antes del cálculo: la longitud de las líneas de OpenStreetMap en Lena es de 205,1 km [7]. Es la cifra dentro del límite del municipio. Calculamos lo mismo con nuestra capa:
 
 ```python
 saved = QgsProject.instance().mapLayersByName("lines_osm")[0]
@@ -880,9 +893,9 @@ Una línea de 3169, y no está en nuestra zona. Para ella, el núcleo responder�
 
 **Las cifras no son las de la lección.** Es un extracto de otro día. Es normal: anotamos nuestra propia fecha de los datos.
 
-## Tus datos
+## Sus datos
 
-Geofabrik prepara extractos por regiones y por países. Para nuestro municipio buscamos en el sitio web nuestra región, descargamos su archivo y cambiamos en el script de líneas OSM un solo nombre de archivo. Miramos tres cifras: cuántas líneas hay en la zona, qué parte de la longitud no tiene la etiqueta `voltage` y si hay etiquetas con varios valores. Donde se mapea menos, puede que casi no haya líneas `minor_line`: eso no significa que no existan sobre el terreno.
+Geofabrik prepara extractos por regiones y por países. Para su municipio, busque en el sitio web su región, descargue el archivo y cambie en el script de líneas OSM un solo nombre de archivo. Mire tres cifras: cuántas líneas hay en la zona, qué parte de la longitud no tiene la etiqueta `voltage` y si hay etiquetas con varios valores. Donde se mapea menos, puede que casi no haya líneas `minor_line`: eso no significa que no existan sobre el terreno.
 
 ## Tres preguntas para pensar
 
@@ -948,7 +961,7 @@ len([feature for feature in saved.getFeatures() if feature.geometry().length() >
 Diez líneas de 132. La longitud está en metros, así que comparamos con 5000.
 :::
 
-3. En la zona hay 231,0 km de líneas de OpenStreetMap, y de ellos, 22,1 km sin etiqueta de tensión. ¿Qué porcentaje es? Imprimir la respuesta con una f-string, con un decimal.
+3. En la zona hay 231,0 km de líneas de OpenStreetMap, y de ellos, 22,1 km sin etiqueta de tensión. ¿Qué porcentaje es? Imprima la respuesta con una f-string, con un decimal.
 
 :::{dropdown} Respuesta
 ```python
@@ -970,5 +983,5 @@ Casi una décima parte de la longitud. De esas líneas sabemos dónde están, pe
 4. OpenStreetMap Wiki: «Key:voltage» (voltios, varios valores separados por punto y coma, el mayor primero); «Tag:power=minor_line». <https://wiki.openstreetmap.org/wiki/Key:voltage> ; <https://wiki.openstreetmap.org/wiki/Tag:power%3Dminor_line> (consultado el 14.12.2026).
 5. QGIS Python API 4.4, clase `QgsHstoreUtils`. <https://qgis.org/pyqgis/4.4/core/QgsHstoreUtils.html> (consultado el 14.12.2026).
 6. Python, módulo `hashlib`. <https://docs.python.org/3/library/hashlib.html> (consultado el 14.12.2026).
-7. LineReach study, registro en OSF, plan de análisis, apartado 10 «Prior knowledge of the data». <https://doi.org/10.17605/OSF.IO/2CF6X>
-8. Las respuestas del código las obtuvimos el 14.12.2026 en QGIS 4.4.0 (Python 3.12.11, macOS) con el extracto con datos hasta el 13.12.2026, 21:20:59 UTC. © OpenStreetMap contributors.
+7. LineReach study, registro en OSF (lleva fecha de 7 de diciembre de 2026), plan de análisis, apartado 10 «Prior knowledge of the data». <https://doi.org/10.17605/OSF.IO/2CF6X>
+8. Las respuestas del código las obtuvimos el 14.12.2026 en QGIS 4.4.0 (Python 3.12.11, macOS) con el extracto con datos hasta el 13.12.2026, 21:20:59 UTC. © OpenStreetMap contributors. Las celdas añadidas después se ejecutaron allí mismo el 27.12.2026.

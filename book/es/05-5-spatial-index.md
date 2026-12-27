@@ -199,7 +199,7 @@ len([d for d in distances if d <= 100])
 
 ### El método directo en una función
 
-Para comparar después los dos métodos con honradez, escribimos el método directo como una función. Una función es un trozo de código con nombre: se le da un punto y responde con un número.
+Para comparar después los dos métodos en igualdad de condiciones, escribimos el método directo como una función. Una función es un trozo de código con nombre: se le da un punto y responde con un número.
 
 ```python
 def nearest_by_search(point):
@@ -207,7 +207,7 @@ def nearest_by_search(point):
     return min(distances)
 ```
 
-Después de la última línea pulsamos Enter en una línea vacía.
+Después de la última línea pulsamos **Enter** otra vez, en una línea vacía.
 
 | Línea | Qué hace |
 |---|---|
@@ -276,7 +276,7 @@ start = time.perf_counter(); nearest_m = [nearest_by_search(point) for point in 
 | `nearest_m = [nearest_by_search(point) for point in all_points]` | para cada punto, la distancia más corta por el método directo; las respuestas van a la lista `nearest_m` |
 | `seconds_search = time.perf_counter() - start` | cuántos segundos han pasado; lo guardamos en `seconds_search` |
 
-La consola se queda callada calculando; a nosotros, cerca de medio minuto. Esperamos a que vuelva a aparecer el indicador `>>>`.
+La consola se queda callada calculando; en nuestro ordenador, cerca de medio minuto. Esperamos a que vuelva a aparecer el indicador `>>>`.
 
 ```python
 seconds_search
@@ -294,7 +294,7 @@ len(nearest_m)
 44396
 ```
 
-27,3 segundos en nuestro ordenador; en el suyo saldrá otra cifra. Hay tantas respuestas como puntos. Y distancias, el método directo ha medido:
+27,3 segundos en nuestro ordenador; en el suyo saldrá otra cifra. Hay tantas respuestas como puntos. Y el número de distancias que ha medido el método directo:
 
 ```python
 len(all_points) * len(osm_geometries)
@@ -406,7 +406,7 @@ boxes_only.nearestNeighbor(first_point.geometry(), 1)
 |---|---|
 | `first_point.geometry()` | desde qué geometría buscamos |
 | `1` | cuántos de los más cercanos nos hacen falta |
-| la respuesta `[3, 38, 6, 11, 53]` | una lista de números de líneas de la capa `lines_osm` |
+| la respuesta `[3, 38, 6, 11, 53]` | una lista de números de líneas de la capa `lines_osm`. Son los números de los objetos dentro de la capa, los que responde `feature.id()`; no el número de la línea de la BTN del campo `id` ni el número de OpenStreetMap del campo `osm_id` |
 
 Pedimos una y hemos recibido cinco. Y la más cercana, según el método directo, era una línea a 33,1 metros. ¿Qué está pasando?
 
@@ -469,7 +469,7 @@ La línea 3, de 22,3 kilómetros, cruza todo el municipio, y su caja mide 5,5 po
 
 ## Pieza 4. Un punto, con el índice
 
-Desmontamos a mano, hasta el final, la respuesta del índice para el primer punto. El número de la línea más cercana es el primer y único elemento de la lista:
+Analizamos a mano, hasta el final, la respuesta del índice para el primer punto. El número de la línea más cercana es el primer y único elemento de la lista:
 
 ```python
 nearest_id = index.nearestNeighbor(first_point.geometry(), 1)[0]
@@ -669,7 +669,7 @@ También nuestro archivo de líneas tiene un árbol R. El estándar GeoPackage d
 
 **El método rápido se coteja con el lento con los mismos datos.** El método lento, pero sencillo, es la referencia. Mientras `nearest_fast == nearest_m` no responda `True`, no hay que fiarse del rápido.
 
-**El índice se construye una sola vez.** Construirlo lleva fracciones de segundo; preguntarle, miles de veces. Construir el índice dentro de la función, de nuevo para cada punto, es perder toda la aceleración.
+**El índice se construye una sola vez.** Basta con construirlo una vez, y le preguntamos decenas de miles de veces. Construir el índice dentro de la función, de nuevo para cada punto, es perder toda la aceleración.
 
 **Los avisos de la documentación merecen leerse.** Que un índice sin geometrías guardadas solo busca por las cajas está escrito en la ayuda de `nearestNeighbor`. En la consola se abre así: `help(QgsSpatialIndex.nearestNeighbor)`.
 
@@ -723,11 +723,11 @@ TypeError: QgsSpatialIndex.nearestNeighbor(): arguments did not match any overlo
 
 Escribimos `first_point.geometry()`.
 
-**`nearestNeighbor(..., 1)` responde con varios números.** No es un error: con distancias iguales, el índice entrega todas las iguales. Con cajas sin geometrías pasa a menudo; con geometrías, rara vez (a nosotros, 51 puntos). La función con `min` da una sola respuesta en cualquier caso.
+**`nearestNeighbor(..., 1)` responde con varios números.** No es un error: con distancias iguales, el índice entrega todas las iguales. Con cajas sin geometrías pasa a menudo; con geometrías, rara vez (en nuestro caso, 51 puntos). La función con `min` da una sola respuesta en cualquier caso.
 
-**Después de `def`, la consola muestra `...` y no pasa nada.** La consola espera el final de la función. Pulsamos Enter en una línea vacía.
+**Después de `def`, la consola muestra `...` y no pasa nada.** La consola espera el final de la función. Pulsamos **Enter** en una línea vacía.
 
-## Tus datos
+## Sus datos
 
 El índice no depende de Lena: hace falta una capa de líneas y unos puntos en el mismo sistema de referencia de coordenadas en metros. La comprobación más útil es la dirección contraria, de las líneas de OpenStreetMap a las líneas de la BTN. Para ella hace falta un índice, ahora de las líneas de la BTN:
 
@@ -769,7 +769,7 @@ En el 84,4 % de la longitud de las líneas de OpenStreetMap hay una línea de la
 1. El índice sin geometrías guardadas respondió para el primer punto con cinco líneas, y ninguna era la más cercana. ¿Por qué?
 
 :::{dropdown} Respuesta
-Un índice así solo conoce las cajas. El primer punto está dentro de las cajas de cinco líneas, así que para el índice las cinco están a cero metros. Y la línea más cercana de verdad, la número 5, está a 33,1 metros del punto, y su caja tampoco está a cero. Comparar las propias líneas el índice no puede: no las tiene.
+Un índice así solo conoce las cajas. El primer punto está dentro de las cajas de cinco líneas, así que para el índice las cinco están a cero metros. Y la línea más cercana de verdad, la número 5, está a 33,1 metros del punto, y su caja tampoco está a cero. El índice no puede comparar las propias líneas: no las tiene.
 :::
 
 2. ¿Por qué con la caja se puede descartar una línea sin medir la distancia hasta ella?
@@ -786,7 +786,7 @@ Hacer las cajas más pequeñas. Una línea larga y sinuosa da una caja enorme, e
 
 ## Tres ejercicios
 
-1. Cortar las líneas de OpenStreetMap en segmentos entre vértices vecinos con la herramienta `native:explodelines` [2] (campos `INPUT` y `OUTPUT`), construir un índice de los segmentos, buscar la distancia más corta para todos los puntos de la BTN y cronometrar el tiempo. ¿Coincide la lista con `nearest_m`?
+1. Corte las líneas de OpenStreetMap en segmentos entre vértices vecinos con la herramienta `native:explodelines` [2] (campos `INPUT` y `OUTPUT`), construya un índice de los segmentos, busque la distancia más corta para todos los puntos de la BTN y cronometre el tiempo. ¿Coincide la lista con `nearest_m`?
 
 :::{dropdown} Respuesta
 ```python
@@ -835,7 +835,7 @@ True
 Las 132 líneas se han convertido en 1129 segmentos. El tiempo ha bajado de 4,3 a 1,7 segundos, 16,5 veces más rápido que el método directo, y la lista es la misma. La distancia a una línea es la distancia a su segmento más cercano, así que las respuestas no cambian; solo cambian las cajas: un segmento corto tiene una caja pequeña.
 :::
 
-2. Escribir una función `share_within(distances, limit)` que responda con la proporción de las distancias de una lista que no superan `limit`. Probarla con `nearest_fast` para 5 y 10 metros.
+2. Escriba una función `share_within(distances, limit)` que responda con la proporción de las distancias de una lista que no superan `limit`. Pruébela con `nearest_fast` para 5 y 10 metros.
 
 :::{dropdown} Respuesta
 ```python
@@ -853,7 +853,7 @@ share_within(nearest_fast, 5), share_within(nearest_fast, 10)
 ```
 :::
 
-3. Imprimir en una sola línea el tiempo de los dos métodos, con una cifra decimal, con una f-string, en la forma `27.3 s against 4.3 s`.
+3. Imprima en una sola línea el tiempo de los dos métodos, con una cifra decimal, con una f-string, en la forma `27.3 s against 4.3 s`.
 
 :::{dropdown} Respuesta
 ```python
@@ -873,8 +873,8 @@ En su caso las cifras serán otras: el tiempo depende del ordenador.
 2. QGIS User Guide 4.4, Processing algorithms, Vector geometry: Points along geometry, Explode lines. <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectorgeometry.html> (consultado el 17.12.2026).
 3. Python 3.12 documentation, módulo `time`, función `perf_counter`. <https://docs.python.org/3.12/library/time.html#time.perf_counter>
 4. A. Guttman, «R-trees: a dynamic index structure for spatial searching», Proceedings of the 1984 ACM SIGMOD International Conference on Management of Data, págs. 47–57. <https://doi.org/10.1145/602259.602266>
-5. LineReach study, registro en OSF, plan de análisis, apartado 10: Lena, municipio exploratorio; Cabrales, municipio de comprobación. <https://doi.org/10.17605/OSF.IO/2CF6X>
-6. Las respuestas del código las obtuvimos el 17.12.2026 en QGIS 4.4.0 (macOS) con las capas del archivo de líneas: la BTN de la edición del 26.06.2026 y la descarga de OpenStreetMap con datos hasta el 13.12.2026. El tiempo de cálculo depende del ordenador.
+5. LineReach study, registro en OSF (lleva fecha de 7 de diciembre de 2026), plan de análisis, apartado 10: Lena, municipio exploratorio; Cabrales, municipio de comprobación. <https://doi.org/10.17605/OSF.IO/2CF6X>
+6. Las respuestas del código las obtuvimos el 17.12.2026 en QGIS 4.4.0 (macOS) con las capas del archivo de líneas: la BTN de la edición del 26.06.2026 y el extracto de OpenStreetMap con datos hasta el 13.12.2026. El tiempo de cálculo depende del ordenador.
 7. N. Roussopoulos, S. Kelley, F. Vincent, «Nearest neighbor queries», Proceedings of the 1995 ACM SIGMOD International Conference on Management of Data, págs. 71–79. <https://doi.org/10.1145/223784.223794>
 8. OGC GeoPackage Encoding Standard, versión 1.4, anexo F.3 «R-tree Spatial Indexes», extensión `gpkg_rtree_index`. <https://www.geopackage.org/spec/> (consultado el 17.12.2026).
 9. GDAL, driver GPKG — GeoPackage vector, opción de creación de capa `SPATIAL_INDEX` (por defecto, `YES`). <https://gdal.org/en/stable/drivers/vector/gpkg.html> (consultado el 17.12.2026).

@@ -19,7 +19,7 @@ title: "Линии BTN"
 
 ## Подготовка: слои зон и место для данных
 
-Откроем проект `linereach_lena.qgz` и консоль Python (**Plugins → Python Console**) (ответы в этом уроке — наши [5]):
+Откроем проект `linereach_lena.qgz` и консоль Python (**Plugins → Python Console**). Ответы в этом уроке — наши [5]. Спросим, какие слои есть в проекте:
 
 ```python
 [layer.name() for layer in QgsProject.instance().mapLayers().values()]
@@ -61,7 +61,7 @@ title: "Линии BTN"
 | Линии электропередачи, вся Испания | BTN, IGN; раздаёт CNIG | выпуск от 26.06.2026 | EPSG:4258 | Centro de Descargas CNIG, скачиваем ниже |
 | Зона 1 км | слой зоны 1 км из файла границ | наш файл | EPSG:25830 | уже в проекте QGIS |
 
-Лицензия BTN — CC BY 4.0. Подпись мы записали в реестр данных заранее, с пустым местом для даты. Теперь дата известна:
+Лицензия BTN — CC BY 4.0 [2]. Подпись мы записали в реестр данных заранее, с пустым местом для даты. Теперь дата известна:
 
 ```
 BTN 2026 CC-BY 4.0 ign.es
@@ -143,6 +143,8 @@ len(sublayers)
 ```
 7
 ```
+
+Теперь имя и тип геометрии каждого подслоя. Цикл в консоли заканчиваем как обычно: после последней строки нажимаем **Enter** ещё раз, на пустой строке.
 
 ```python
 for sublayer in sublayers:
@@ -295,9 +297,11 @@ sum(feature.geometry().length() for feature in wrong.getFeatures())
 2.255701746892802
 ```
 
+Сумма — 2,26: это градусы, а не километры. Внутри `sum(...)` стоит та же запись с `for`, что в квадратных скобках собирает список. Когда она — единственное, что передано функции, квадратные скобки можно не писать: `sum` получает длины по одной и складывает их, не собирая список.
+
 **Коротко:** слой в градусах не выдаёт ошибок. Он молча даёт длины и расстояния, которые ничего не значат.
 
-Наш инструмент меряет расстояние от дома до линии в метрах. Поэтому линии должны лежать в той же системе координат, что и всё остальное: EPSG:25830.
+Наш инструмент мерит расстояние от дома до линии в метрах. Поэтому линии должны лежать в той же системе координат, что и всё остальное: EPSG:25830.
 
 ## Кирпичик 4. Перепроецирование
 
@@ -363,13 +367,13 @@ sum(feature.geometry().length() for feature in lines_btn.getFeatures()) / 1000
 
 В зоне 221,8 км линий.
 
-**Обрезать или отобрать?** Есть похожий инструмент, `native:extractbylocation`: он не режет, а отбирает объекты, которые касаются зоны, целиком [4]. Сравним:
+**Обрезать или отобрать?** Есть похожий инструмент, `native:extractbylocation`: он не режет, а отбирает целиком объекты, у которых есть общие точки с зоной [4]. Сравним:
 
 ```python
 touching = processing.run("native:extractbylocation", {"INPUT": btn_utm, "PREDICATE": [0], "INTERSECT": zone, "OUTPUT": "memory:"})["OUTPUT"]
 ```
 
-`PREDICATE: [0]` значит «пересекается».
+`PREDICATE: [0]` значит «пересекается»: у объекта и зоны есть хотя бы одна общая точка.
 
 ```python
 touching.featureCount()
@@ -635,6 +639,8 @@ distance_area.setEllipsoid(saved.crs().ellipsoidAcronym())
 True
 ```
 
+Площадь на эллипсоиде мы считали методом `measureArea`. Для длины у того же объекта есть метод `measureLength`: длина геометрии на эллипсоиде, в метрах [6].
+
 ```python
 round(sum(distance_area.measureLength(feature.geometry()) for feature in saved.getFeatures()) / 1000, 2)
 ```
@@ -698,7 +704,7 @@ git push
 
 **Сначала привести к одной системе координат, потом считать.** Все слои инструмента — в EPSG:25830.
 
-**Обрезка и отбор — разные вопросы.** «Что лежит внутри?» — обрезка. «Что касается?» — отбор. Число объектов может совпасть, длина — нет.
+**Обрезка и отбор — разные вопросы.** «Что лежит внутри?» — обрезка. «Что пересекает зону?» — отбор. Число объектов может совпасть, длина — нет.
 
 **Коды расшифровываем по описанию источника.** И проверяем, что в данных нет кодов, которых в описании нет.
 
@@ -718,6 +724,7 @@ git push
 | `native:extractbylocation` | инструмент Processing: отобрать объекты по положению, целиком |
 | MultiLineString | линия из нескольких частей как один объект |
 | `intersection` | метод геометрии: общая часть двух геометрий |
+| `measureLength` | метод `QgsDistanceArea`: длина геометрии на эллипсоиде |
 
 ## Возможные ошибки
 
@@ -826,20 +833,37 @@ sublayers = QgsProviderRegistry.instance().providerMetadata("ogr").querySublayer
 
 :::{dropdown} Ответ
 ```python
-round(221.8 - 202.5, 1)
+saved = QgsProject.instance().mapLayersByName("lines_btn")[0]
+```
+
+```python
+boundary_geometry = next(QgsProject.instance().mapLayersByName("boundary")[0].getFeatures()).geometry()
+```
+
+```python
+in_zone_km = sum(feature.geometry().length() for feature in saved.getFeatures()) / 1000
+```
+
+```python
+in_boundary_km = sum(feature.geometry().intersection(boundary_geometry).length() for feature in saved.getFeatures()) / 1000
+```
+
+```python
+in_zone_km > in_boundary_km, round(in_zone_km - in_boundary_km, 1)
 ```
 
 ```
-19.3
+(True, 19.4)
 ```
 
-В кольце шириной 1 км вокруг Lena лежит 19,3 км линий BTN. Эти линии стоят за границей муниципалитета, но могут оказаться ближе к дому у границы, чем любая линия внутри. Ради них зона и построена.
+Обе длины считаем по слою: всю длину линий в зоне и длину частей внутри границы. Первое значение в ответе — `True`: в зоне линий больше, чем внутри границы. Второе — разность: в кольце шириной 1 км вокруг Lena лежит 19,4 км линий BTN. Эти линии стоят за границей муниципалитета, но могут оказаться ближе к дому у границы, чем любая линия внутри. Ради них зона и построена.
 :::
 
 ## Источники
 
 1. Instituto Geográfico Nacional, «Base Topográfica Nacional (BTN). Puntos de interés de la Base Topográfica Nacional (BTN-POI). Especificaciones»: раздел 4.1, точность положения чётко опознаваемых точек, с. 4–5; класс 0710 L «Línea eléctrica», коды поля `TENSI_0710` и правило о подземных участках, с. 145–146. <https://www.ign.es/resources/docs/IGNCnig/BTN/ESPBTN.pdf> (открыто 13.12.2026).
 2. Centro de Descargas del CNIG, BTN: темы, форматы, лицензия. <https://centrodedescargas.cnig.es/CentroDescargas/btn> (открыто 14.12.2026).
-3. LineReach study, регистрация на OSF, план анализа, раздел 10 «Prior knowledge of the data». <https://doi.org/10.17605/OSF.IO/2CF6X>
+3. LineReach study, регистрация на OSF (запись датирована 7 декабря 2026 года), план анализа, раздел 10 «Prior knowledge of the data». <https://doi.org/10.17605/OSF.IO/2CF6X>
 4. QGIS User Guide 4.4, Processing algorithms: Reproject layer, Clip, Extract by location. <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectorgeneral.html> ; <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectoroverlay.html> ; <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectorselection.html> (открыто 14.12.2026).
-5. Ответы кода получены у нас 14.12.2026 в QGIS 4.4.0 (Python 3.12.11, macOS) на файле BTN выпуска 26.06.2026, скачанном в тот же день.
+5. Ответы кода получены у нас 14.12.2026 в QGIS 4.4.0 (Python 3.12.11, macOS) на файле BTN выпуска 26.06.2026, скачанном в тот же день. Ячейки, добавленные позже, выполнены там же 27.12.2026.
+6. QGIS Python API 4.4, класс `QgsDistanceArea` (`measureLength`). <https://qgis.org/pyqgis/4.4/core/QgsDistanceArea.html> (открыто 27.12.2026).

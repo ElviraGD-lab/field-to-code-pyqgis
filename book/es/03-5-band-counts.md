@@ -18,7 +18,7 @@ Las dos tareas se resuelven con la misma herramienta de Python: el **diccionario
 2. **Calculamos**: el número de edificios en cada intervalo y el tiempo en el tramo.
 3. **Comprobamos el resultado**: la suma por intervalos frente al número de edificios, y el tiempo calculado a mano.
 
-Al terminar la lección, el archivo imprimirá la tabla `band 1 (under or beside the conductors): 1` … `band 5 (beyond 100 m): 2`, la comprobación `7 buildings in all bands, 7 distances` y el tiempo `tertiary road, 2.4 km at 80 km/h -> 1.8 min`.
+Al terminar la lección, el archivo imprimirá la tabla `band 1 (under or beside the conductors): 1` … `band 5 (beyond 100 m): 2`, la comprobación `7 buildings in all bands, 0 without a band, 7 distances` y el tiempo `tertiary road, 2.4 km at 80 km/h -> 1.8 min`.
 
 ## Datos de partida
 
@@ -138,7 +138,7 @@ d
 
 ## Pieza 2. La clave no está: `KeyError`, `get` e `in`
 
-En OpenStreetMap hay carreteras que no están en nuestra tabla de velocidades. Por ejemplo, `path`, una senda: se recorre a pie, en bicicleta o a caballo [5]. Preguntamos la velocidad:
+En OpenStreetMap hay vías que no están en nuestra tabla de velocidades. Por ejemplo, `path`, una senda: se recorre a pie, en bicicleta o a caballo [5]. Preguntamos la velocidad:
 
 ```python
 road_speeds_kmh["path"]
@@ -176,7 +176,7 @@ road_speeds_kmh.get("path", 0)
 0
 ```
 
-Si la clave está, también se puede comprobar con la palabra `in`:
+Para comprobar si la clave está, sirve también la palabra `in`:
 
 ```python
 "path" in road_speeds_kmh
@@ -210,7 +210,7 @@ road_speeds_kmh
 
 Si la clave ya estaba, el valor se ha sustituido: `track` tiene ahora 25. Si la clave no estaba, ha aparecido un par nuevo: `service` se ha añadido al final. Un diccionario, igual que una lista, se modifica en su sitio.
 
-Ahora lo principal de la lección: el contador por intervalos. Es la línea más difícil, así que la vemos con detalle. La leemos con la vista, no la ejecutamos: en ella están los nombres `band_counts` y `band`, y todavía no tenemos ninguno de los dos.
+Ahora lo principal de la lección: el contador por intervalos. Es la línea más difícil, así que la vemos con detalle. La leemos con la vista, no la ejecutamos: en ella está el nombre `band_counts`, y ese diccionario todavía no lo tenemos.
 
 ```
 band_counts[band] = band_counts.get(band, 0) + 1
@@ -285,7 +285,7 @@ Fijémonos en el orden: el intervalo 3 va primero en el diccionario porque apare
 
 ## Pieza 4. Recorrer un diccionario: `items` y `values`
 
-El bucle siguiente, como cualquier bucle en la consola, lo tecleamos con sangría en la segunda línea y lo terminamos pulsando Enter en una línea vacía.
+El bucle siguiente, como cualquier bucle en la consola, lo tecleamos con sangría en la segunda línea y lo terminamos pulsando **Enter** en una línea vacía.
 
 Un diccionario, como una lista, se puede recorrer con un bucle. El método `items` da los pares «clave, valor» [4]:
 
@@ -311,7 +311,7 @@ sum(band_counts.values())
 3
 ```
 
-Tres edificios, tres palotes. En nuestro archivo será una comprobación: la suma por intervalos tiene que ser igual al número de edificios. Cada edificio cae en un único intervalo, así que, si la suma no coincide con el número de edificios, un edificio se ha perdido o se ha contado dos veces.
+Tres edificios, tres palotes. En nuestro archivo, la suma por intervalos será una comprobación: tiene que ser igual al número de edificios. Cada edificio cae en un único intervalo, así que, si la suma no coincide con el número de edificios, algún edificio se ha quedado sin intervalo o se ha contado dos veces. Solo que la calcularemos de una forma más estricta que con `values`: por los números de intervalo del 1 al 5. El porqué lo muestra la pieza siguiente.
 
 ## Pieza 5. `range`: los números de los intervalos en orden
 
@@ -354,6 +354,48 @@ Paso a paso:
 
 La tabla va en orden, y los intervalos vacíos se ven como ceros. Sin `get(..., 0)`, con corchetes, en el número 2 habría un error `KeyError: 2`.
 
+Con ese mismo recorrido por los números se calcula también la suma por intervalos, y aquí es más exacta que `values`. Para ver la diferencia, añadimos al contador un edificio sin intervalo. Un edificio así, por ejemplo con una distancia negativa, tiene `None` en la lista `bands`, y el contador le abre honradamente una fila aparte: la clave de un diccionario también puede ser `None`.
+
+```python
+band_counts[None] = band_counts.get(None, 0) + 1
+```
+
+```python
+band_counts
+```
+
+```
+{3: 2, 1: 1, None: 1}
+```
+
+```python
+sum(band_counts.values())
+```
+
+```
+4
+```
+
+Cuatro palotes para cuatro edificios: `values` suma todas las filas del contador, y la suma coincide con el número de edificios aunque uno de ellos no tenga intervalo. Una comprobación así no habría notado nada. Ahora sumamos solo lo que hay frente a los números del 1 al 5. Es una lista por comprensión con `sum`, el mismo recurso con el que contamos los edificios a menos de 25 metros:
+
+```python
+sum([band_counts.get(band_number, 0) for band_number in range(1, 6)])
+```
+
+```
+3
+```
+
+```python
+band_counts.get(None, 0)
+```
+
+```
+1
+```
+
+Tres edificios en los intervalos y uno sin intervalo. Tres no es igual a cuatro, y la diferencia se ve enseguida. Así escribiremos la comprobación en el archivo: la suma por números de intervalo y, aparte, el número de edificios sin intervalo.
+
 ## Al archivo
 
 **Tomamos los datos.** Añadimos dos tablas y un tramo de carretera. Las etiquetas de los intervalos las copiamos de la columna `label` del archivo de intervalos [1]; las velocidades, las 16 filas de `road_speeds.csv` [2]. Un diccionario largo es cómodo de escribir en columna: un par por línea, con sangría, y la llave de cierre en una línea aparte. Python lo permite: dentro de los paréntesis y las llaves, un salto de línea no molesta.
@@ -387,7 +429,17 @@ road_speeds_kmh = {
 }
 ```
 
-Fijémonos en la coma después del último par, antes de la llave de cierre. No es obligatoria: `{1: "a", 2: "b",}` y `{1: "a", 2: "b"}` son el mismo diccionario; Python lo comprueba y responde `True`. Se pone por costumbre cuando cada par está en su propia línea. Así lo aconseja la guía de estilo de Python, PEP 8: si los elementos están escritos en columna y la llave de cierre va en una línea aparte, se pone una coma después de cada elemento, también después del último [8]. Para qué sirve se ve cuando se añade una línea nueva al diccionario. Si el último par no tenía coma, es fácil olvidarla:
+Fijémonos en la coma después del último par, antes de la llave de cierre. No es obligatoria: `{1: "a", 2: "b",}` y `{1: "a", 2: "b"}` son el mismo diccionario. Lo comprobamos en la consola:
+
+```python
+{1: "a", 2: "b",} == {1: "a", 2: "b"}
+```
+
+```
+True
+```
+
+La coma se pone por costumbre cuando cada par está en su propia línea. Así lo aconseja la guía de estilo de Python, PEP 8: si los elementos están escritos en columna y la llave de cierre va en una línea aparte, se pone una coma después de cada elemento, también después del último [8]. Para qué sirve se ve cuando se añade una línea nueva al diccionario. Si el último par no tenía coma, es fácil olvidarla:
 
 ```
 band_labels = {
@@ -432,7 +484,7 @@ Aquí la línea del contador va después de `band_counts = {}` y dentro del bucl
 | 6 | 5 | 0 | `{1: 1, 2: 2, 3: 1, 4: 1, 5: 1}` |
 | 7 | 5 | 1 | `{1: 1, 2: 2, 3: 1, 4: 1, 5: 2}` |
 
-El nombre `band` es aquí el mismo que en el primer bucle. No molesta: el bucle nuevo vuelve a guardar valores con `band`, ahora tomados de la lista `bands`.
+El nombre `band` es aquí el mismo que en el primer bucle. No molesta: el bucle nuevo vuelve a guardar valores en `band`, ahora tomados de la lista `bands`.
 
 Después, el tiempo en el tramo:
 
@@ -465,13 +517,15 @@ El orden de las líneas es el mismo que en la bifurcación de los intervalos. Pr
 
 Sin la comprobación de `None`, para `path` saldría la división `0.8 / None` y un error. Con la comprobación, el tiempo se queda en `None`, y lo diremos en la salida. La larga cola `1.7999999999999998` es el mismo error binario de los números decimales que encontramos al calcular el margen. Al imprimir, redondearemos a las décimas.
 
-**Comprobamos el resultado.** Imprimimos el contador tal cual, después la tabla por números de intervalo con sus etiquetas, la comprobación de la suma y el tiempo:
+**Comprobamos el resultado.** Imprimimos el contador tal cual, después la tabla por números de intervalo con sus etiquetas, la comprobación de la suma con el número de edificios sin intervalo y el tiempo:
 
 ```python
 print(band_counts)
 for band_number in range(1, 6):
     print(f"band {band_number} ({band_labels[band_number]}): {band_counts.get(band_number, 0)}")
-print(f"{sum(band_counts.values())} buildings in all bands, {len(distances_m)} distances")
+in_bands_count = sum([band_counts.get(band_number, 0) for band_number in range(1, 6)])
+no_band_count = band_counts.get(None, 0)
+print(f"{in_bands_count} buildings in all bands, {no_band_count} without a band, {len(distances_m)} distances")
 
 if segment_min is None:
     print(f"road class {road_class} has no speed in the settings")
@@ -479,7 +533,7 @@ else:
     print(f"{road_class} road, {segment_km} km at {speed_kmh} km/h -> {round(segment_min, 1)} min")
 ```
 
-En la línea de la tabla hay dos búsquedas en diccionarios a la vez. `band_labels[band_number]` toma la etiqueta: aquí van corchetes, porque cada uno de los cinco intervalos tiene etiqueta, y que faltara sería un error en los datos. `band_counts.get(band_number, 0)` toma el número de edificios: aquí va `get` con cero, porque en un intervalo puede no haber ningún edificio.
+En la línea de la tabla hay dos búsquedas en diccionarios a la vez. `band_labels[band_number]` toma la etiqueta: aquí van corchetes, porque cada uno de los cinco intervalos tiene etiqueta, y que faltara sería un error en los datos. `band_counts.get(band_number, 0)` toma el número de edificios: aquí va `get` con cero, porque en un intervalo puede no haber ningún edificio. Las dos líneas de debajo de la tabla preparan la comprobación. `in_bands_count` suma los números de edificios por números de intervalo del 1 al 5, como acabamos de hacer en la consola. `no_band_count` es el número de edificios sin intervalo: `band_counts.get(None, 0)` le pregunta al contador por la clave `None` y responde cero si esa clave no está. La última línea imprime los dos números junto al número de distancias.
 
 El archivo completo:
 
@@ -609,7 +663,9 @@ print(f"the same count in one line: {near_count_short}")
 print(band_counts)
 for band_number in range(1, 6):
     print(f"band {band_number} ({band_labels[band_number]}): {band_counts.get(band_number, 0)}")
-print(f"{sum(band_counts.values())} buildings in all bands, {len(distances_m)} distances")
+in_bands_count = sum([band_counts.get(band_number, 0) for band_number in range(1, 6)])
+no_band_count = band_counts.get(None, 0)
+print(f"{in_bands_count} buildings in all bands, {no_band_count} without a band, {len(distances_m)} distances")
 
 if segment_min is None:
     print(f"road class {road_class} has no speed in the settings")
@@ -617,7 +673,7 @@ else:
     print(f"{road_class} road, {segment_km} km at {speed_kmh} km/h -> {round(segment_min, 1)} min")
 ```
 
-Guardamos (**Cmd+S** en macOS, **Ctrl+S** en Windows y Linux; en estos sistemas, según la documentación, no lo hemos comprobado) y ejecutamos con el botón **Run Script**:
+Guardamos (**Cmd+S** en macOS, **Ctrl+S** en Windows y Linux; para estos dos sistemas, según la documentación: no lo hemos comprobado) y ejecutamos con el botón **Run Script**:
 
 ```
 7 distances, from 4.2 m to 250.0 m
@@ -644,7 +700,7 @@ band 2 (very close): 2
 band 3 (close): 1
 band 4 (near): 1
 band 5 (beyond 100 m): 2
-7 buildings in all bands, 7 distances
+7 buildings in all bands, 0 without a band, 7 distances
 tertiary road, 2.4 km at 80 km/h -> 1.8 min
 ```
 
@@ -652,7 +708,21 @@ tertiary road, 2.4 km at 80 km/h -> 1.8 min
 
 **La tabla frente a la lista, a simple vista.** En la lista `[1, 2, 2, 3, 4, 5, 5]` hay un uno, dos doses, un tres, un cuatro y dos cincos. En la tabla, 1, 2, 1, 1, 2. Coincide.
 
-**La suma por intervalos frente al número de edificios.** 1 + 2 + 1 + 1 + 2 = 7, y hay 7 edificios. Cada edificio ha caído en un único intervalo: ninguno se ha perdido ni se ha contado dos veces. Es justamente la regla por la que los intervalos son semiabiertos, y ahora se comprueba con una sola línea.
+**La suma por intervalos frente al número de edificios.** 1 + 2 + 1 + 1 + 2 = 7, hay 7 edificios y ninguno se ha quedado sin intervalo. Por tanto, cada edificio ha caído en un único intervalo: ninguno se ha perdido ni se ha contado dos veces. Es justamente la regla por la que los intervalos son semiabiertos, y ahora se comprueba con una sola línea.
+
+**Un edificio sin intervalo.** Comprobamos también la propia comprobación. Añadimos al principio de la lista `distances_m` la distancia `-3.0`, guardamos y ejecutamos. En la salida aparecen, entre otras, estas líneas:
+
+```
+{None: 1, 1: 1, 2: 2, 3: 1, 4: 1, 5: 2}
+band 1 (under or beside the conductors): 1
+band 2 (very close): 2
+band 3 (close): 1
+band 4 (near): 1
+band 5 (beyond 100 m): 2
+7 buildings in all bands, 1 without a band, 8 distances
+```
+
+En el contador ha aparecido una fila con la clave `None`, en los intervalos hay siete edificios de ocho, y uno queda señalado directamente: sin intervalo. Dejamos la lista como estaba.
 
 **El tiempo, a mano.** 80 km/h son 80 km en 60 minutos. Por tanto, un kilómetro lleva 60 / 80 = 0,75 minutos, y 2,4 km, 2,4 × 0,75 = 1,8 minutos. El código ha dado 1,8.
 
@@ -743,7 +813,7 @@ TypeError: unhashable type: 'list'
 
 Solo puede ser clave algo que no cambia: un número, un texto. Una lista se modifica en su sitio, así que no puede ser clave.
 
-**Una clave repetida**: un error silencioso. En la escritura `{"a": 1, "a": 2}` solo queda `'a': 2`, sin aviso. Si la velocidad de una clase está escrita dos veces, vale la última. Al copiar una tabla a mano, comprobamos que el `len` del diccionario es igual al número de filas del archivo: en nuestro caso, 16.
+**Una clave repetida**: un error silencioso. En `{"a": 1, "a": 2}` solo queda `'a': 2`, sin aviso. Si la velocidad de una clase está escrita dos veces, vale la última. Al copiar una tabla a mano, comprobamos que el `len` del diccionario es igual al número de filas del archivo: en nuestro caso, 16.
 
 **Una coma olvidada en una lista de textos**: también un error silencioso. Python une dos textos que están juntos sin coma:
 
@@ -763,9 +833,9 @@ No habrá error, pero en la lista quedará:
 
 Dos clases de carretera se han fundido en una que no existe. Por eso, en columna, ponemos una coma después de cada elemento.
 
-## Tus datos
+## Sus datos
 
-Abrimos en el navegador <https://www.openstreetmap.org>, buscamos una carretera por la que la ayuda llega a un edificio de nuestro municipio y hacemos clic en ella (la capa de datos se activa con el icono de capas de la derecha, **Map Data**). En la tabla **Tags** estará la etiqueta `highway`, que es la clase de la carretera. La longitud del tramo la medimos en QGIS con la herramienta **Measure Line**, que se encuentra fácilmente con la barra de búsqueda de abajo a la izquierda. Ponemos la clase y la longitud en `road_class` y `segment_km` y ejecutamos el archivo. Si la clase no está en la tabla de velocidades, el archivo lo dirá, y eso también es una respuesta: pensamos si por ahí pasaría un vehículo.
+Abra en el navegador <https://www.openstreetmap.org>, busque una carretera por la que la ayuda llega a un edificio de su municipio y haga clic en ella (la capa de datos se activa con el icono de capas de la derecha, **Map Data**). En la tabla **Tags** estará la etiqueta `highway`, que es la clase de la carretera. Estime la longitud del tramo con la barra de escala de la esquina inferior izquierda del mapa: para este ejercicio basta con una precisión de unos cien metros. Ponga la clase y la longitud en `road_class` y `segment_km` y ejecute el archivo. Si la clase no está en la tabla de velocidades, el archivo lo dirá, y eso también es una respuesta: piense si por ahí pasaría un vehículo.
 
 ## Tres preguntas para pensar
 
@@ -789,12 +859,18 @@ El diccionario guarda los intervalos en el orden en que aparecen, y en los datos
 
 ## Tres ejercicios
 
-1. Un tramo de camino de tierra `track` de 0,8 km. ¿Cuántos minutos se tarda en él con la velocidad de la tabla? Compararlo con el tramo `tertiary` de 2,4 km.
+1. Un tramo de camino de tierra `track` de 0,8 km. ¿Cuántos minutos se tarda en él con la velocidad de la tabla? Compárelo con el tramo `tertiary` de 2,4 km.
 
 :::{dropdown} Respuesta
 ```python
 road_speeds_kmh = {"tertiary": 80, "track": 30}
+```
+
+```python
 speed_kmh = road_speeds_kmh.get("track")
+```
+
+```python
 0.8 / speed_kmh * 60
 ```
 
@@ -805,7 +881,7 @@ speed_kmh = road_speeds_kmh.get("track")
 1,6 minutos, casi lo mismo que 2,4 km por la carretera `tertiary` (1,8 minutos). Con los límites de velocidad, un kilómetro de camino de tierra equivale a casi tres kilómetros de carretera normal: 80 / 30 ≈ 2,7. Por eso, para el tiempo de viaje no solo importa la longitud del trayecto, sino también la clase de cada tramo.
 :::
 
-2. Obtener con una sola lista por comprensión las distancias de los edificios del quinto intervalo, de 100 metros en adelante.
+2. Obtenga con una sola lista por comprensión las distancias de los edificios del quinto intervalo, de 100 metros en adelante.
 
 :::{dropdown} Respuesta
 ```python
@@ -819,11 +895,14 @@ speed_kmh = road_speeds_kmh.get("track")
 Exactamente 100 metros entra: el límite inferior entra en el intervalo, por eso `>=` y no `>`. Dos edificios, los mismos que tiene el intervalo 5 en la tabla.
 :::
 
-3. La etiqueta de una línea es `voltage = 45000`. Obtener la tensión en kilovoltios.
+3. La etiqueta de una línea es `voltage = 45000`. Obtenga la tensión en kilovoltios.
 
 :::{dropdown} Respuesta
 ```python
 voltage_tag = "45000"
+```
+
+```python
 int(voltage_tag.split(";")[0]) / 1000
 ```
 
@@ -836,8 +915,8 @@ No hay punto y coma, `split` devuelve una lista de un solo trozo, `[0]` lo toma,
 
 ## Notas y fuentes
 
-1. LineReach, archivo de intervalos `config/distance_bands.csv`; para cotejar: <https://github.com/ElviraGD-lab/linereach/blob/main/config/distance_bands.csv>
-2. LineReach, archivo de velocidades `config/road_speeds.csv`: límites de velocidad para camiones, con la fuente de cada valor en la columna `source`; para cotejar: <https://github.com/ElviraGD-lab/linereach/blob/main/config/road_speeds.csv>
+1. LineReach, archivo de intervalos `config/distance_bands.csv`; para comprobar: <https://github.com/ElviraGD-lab/linereach/blob/main/config/distance_bands.csv>
+2. LineReach, archivo de velocidades `config/road_speeds.csv`: límites de velocidad para camiones, con la fuente de cada valor en la columna `source`; para comprobar: <https://github.com/ElviraGD-lab/linereach/blob/main/config/road_speeds.csv>
 3. Python Software Foundation, «The Python Tutorial», 5.5 Dictionaries. <https://docs.python.org/3/tutorial/datastructures.html#dictionaries>
 4. Python Software Foundation, «Built-in Types», Mapping Types — dict (`get`, `items`, `values`). <https://docs.python.org/3/library/stdtypes.html> ; «The Python Tutorial», 5.6 Looping Techniques. <https://docs.python.org/3/tutorial/datastructures.html#looping-techniques>
 5. OpenStreetMap Wiki, Key:highway (valores `primary`, `tertiary`, `track`, `path`), consultado el 06.12.2026. <https://wiki.openstreetmap.org/wiki/Key:highway>

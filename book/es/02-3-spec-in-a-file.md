@@ -6,7 +6,7 @@ title: "El pliego de condiciones en un archivo"
 
 Tenemos la carpeta de trabajo `linereach_lena`. En ella hay un proyecto de QGIS, `linereach_lena.qgz`, en el sistema de referencia de coordenadas ETRS89 / UTM zone 30N y tres carpetas: `data`, para lo descargado; `output`, para lo calculado; y `scripts`, para el código. En `scripts` ya está el primer archivo, el script del proyecto `02_02_project.py`. La carpeta de trabajo es nuestro sitio para Lena: en ella calcularemos, probaremos y nos equivocaremos.
 
-También tenemos decisiones sobre la propia herramienta: qué calcula, para quién, qué recibe como entrada y qué no hace, cómo medimos la distancia, por qué los edificios se reparten en intervalos y cómo nos vamos a comprobar. Pero todas esas decisiones solo existen, de momento, en nuestra cabeza y en el texto del libro. No están en ninguna carpeta.
+También tenemos decisiones sobre la propia herramienta: qué calcula, para quién, qué recibe como entrada y qué no hace, cómo medimos la distancia, por qué los edificios se reparten en intervalos y cómo vamos a comprobar nuestro trabajo. Pero todas esas decisiones solo existen, de momento, en nuestra cabeza y en el texto del libro. No están en ninguna carpeta.
 
 ## Qué queremos saber
 
@@ -37,7 +37,7 @@ Por eso instalamos un editor de código. Es un programa que escribe exactamente 
 
 Lo instalamos desde la página <https://code.visualstudio.com/download>.
 
-**macOS:** descargamos la imagen `.dmg`, la abrimos y arrastramos `Visual Studio Code.app` a la carpeta Applications; después abrimos VS Code con doble clic. Hay versiones para Mac con procesador Intel y con Apple silicon, y la versión universal incluye las dos [2]. Nosotros tenemos la versión 1.139.
+**macOS:** descargamos la imagen `.dmg`, la abrimos y arrastramos `Visual Studio Code.app` a la carpeta **Applications**; después abrimos VS Code con doble clic. Hay versiones para Mac con procesador Intel y con Apple silicon, y la versión universal incluye las dos [2]. Nosotros tenemos la versión 1.139.
 
 **Windows:** a la mayoría le sirve el instalador User setup, `VSCodeUserSetup-{version}.exe`: no necesita permisos de administrador [3]. (según la documentación; no comprobado en nuestro ordenador)
 
@@ -51,9 +51,11 @@ Ahora creamos la carpeta de la herramienta. Va junto a `linereach_lena`, en la m
 
 **Linux:** `/home/<name>/linereach` (según la documentación; no comprobado en nuestro ordenador)
 
-Abrimos VS Code y, en él, la carpeta de la herramienta: **File → Open Folder…** y elegimos `linereach`. A la izquierda aparecerá el panel **Explorer** con el árbol de esa carpeta, vacío por ahora. VS Code trabaja ahora dentro de `linereach`, y todo lo que creemos irá allí.
+Abrimos VS Code y, en él, la carpeta de la herramienta: **File → Open Folder…** y elegimos `linereach`. VS Code abre con cautela una carpeta nueva, en **Restricted Mode**: en la parte superior de la ventana aparece una franja con ese nombre, porque el editor todavía no sabe si puede fiarse de los archivos de la carpeta. No impide escribir texto, pero algunas funciones, como el terminal, quedan desactivadas en ese modo. La carpeta es nuestra, así que pulsamos **Manage** en la franja y, en la pestaña que se abre, **Trust** [5]. Si en lugar de la franja VS Code pregunta directamente si confiamos en los autores de los archivos de la carpeta, respondemos que sí. (según la documentación; no comprobado en nuestro ordenador)
 
-Creamos una carpeta para los documentos. En el panel **Explorer**, pasamos el ratón por encima del nombre de la carpeta: a su lado aparecen unos botones pequeños. Pulsamos **New Folder** y llamamos a la carpeta `docs`. Después seleccionamos `docs`, pulsamos **New File** y llamamos al archivo `SPEC.md`. Se abrirá a la derecha, vacío.
+A la izquierda aparecerá el panel **Explorer** con el árbol de esa carpeta, vacío por ahora. VS Code trabaja ahora dentro de `linereach`, y todo lo que creemos irá allí.
+
+Creamos una carpeta para los documentos. En el panel **Explorer**, pasamos el ratón por encima del nombre de la carpeta: a su lado aparecen unos botones pequeños. Pulsamos **New Folder…** y llamamos a la carpeta `docs`. Después seleccionamos `docs`, pulsamos **New File…** y llamamos al archivo `SPEC.md`. Se abrirá a la derecha, vacío.
 
 ## Markdown: texto que se lee también sin formato
 
@@ -82,10 +84,10 @@ A paragraph is plain text. An empty line starts a new paragraph.
 - Una línea vacía separa un párrafo de otro.
 - Una línea que empieza por un guion y un espacio es un punto de una lista.
 - Dos asteriscos a cada lado ponen el texto en negrita.
-- Las comillas invertidas marcan el código y los nombres de archivos y campos. En el teclado es el signo `` ` ``, normalmente a la izquierda del 1 o junto a Enter.
+- Las comillas invertidas marcan el código y los nombres de archivos y campos. En el teclado es el signo `` ` ``, normalmente a la izquierda del 1 o junto a Enter. En el teclado español no tiene tecla propia: es la tecla del acento grave, a la derecha de la P. Es una tecla muerta, es decir, espera la letra siguiente para ponerle el acento; por eso, después de pulsarla, pulsamos la barra espaciadora y aparece el signo solo.
 - Una tabla se dibuja con barras verticales `|`. La primera línea son los títulos de las columnas; la segunda, un separador de guiones; y después, las filas de la tabla. Cada fila tiene tantas celdas como columnas.
 
-Cómo quedará la página con formato lo muestra el propio VS Code. La vista previa se activa con la combinación **Cmd+Shift+V** en macOS y **Ctrl+Shift+V** en Windows y Linux. Y la vista previa junto al texto se abre con **Cmd+K** y luego **V** en macOS, y con **Ctrl+K** y luego **V** en Windows y Linux [5]. Lo más cómodo es la segunda forma: escribimos a la izquierda y a la derecha vemos el resultado al momento.
+Cómo quedará la página con formato lo muestra el propio VS Code. La vista previa se activa con la combinación **Cmd+Shift+V** en macOS y **Ctrl+Shift+V** en Windows y Linux. Y la vista previa junto al texto se abre con **Cmd+K** y luego **V** en macOS, y con **Ctrl+K** y luego **V** en Windows y Linux [6]. Lo más cómodo es la segunda forma: escribimos a la izquierda y a la derecha vemos el resultado al momento.
 
 ## Escribimos el pliego de condiciones
 
@@ -99,7 +101,7 @@ Lo recorremos por apartados. Cada apartado es una decisión o un grupo de decisi
 
 **2. Users and what each one needs.** Tres usuarios, y para cada uno está escrita la decisión que toma y el nivel de resultado que necesita para ello: tramos de línea, edificios o subáreas.
 
-**3. Inputs.** Todo lo que depende del lugar llega desde fuera. Una tabla: qué recibe la herramienta, en qué forma y de dónde suele salir en España. Aquí también están los tres archivos de configuración. Todavía no existe ninguno: dos los escribiremos pronto, y la matriz de urgencia, cuando tengamos el tiempo de viaje. Debajo de la tabla, el margen alrededor del municipio: las líneas, un kilómetro; las carreteras y los parques de bomberos, 20 kilómetros.
+**3. Inputs.** Todo lo que depende del lugar llega desde fuera. Una tabla: qué recibe la herramienta, en qué forma y de dónde suele salir en España. En la fila de los parques de bomberos está escrita una decisión que ya hemos tomado: solo se usan los parques del servicio responsable del municipio, aunque un parque de la región vecina esté más cerca por carretera. Aquí también están los tres archivos de configuración. Todavía no existe ninguno: dos los escribiremos pronto, y la matriz de urgencia, cuando tengamos el tiempo de viaje. Debajo de la tabla, el margen alrededor del municipio: las líneas, un kilómetro; las carreteras y los parques de bomberos, 20 kilómetros.
 
 **4. Calculation.** Seis pasos de cálculo, en orden: la distancia desde la fachada hasta la línea más cercana en metros, el intervalo según la regla «el límite inferior entra», las viviendas, el tiempo de viaje de día y de noche como límite inferior, la clase de urgencia y los tramos de línea.
 
@@ -144,7 +146,7 @@ Everything that depends on the place is an input. Nothing in the code is true on
 | Power lines | one or more line layers, with an optional voltage field | OpenStreetMap and BTN (IGN) |
 | Residential buildings | polygon layer with a dwellings field | Cadastre INSPIRE Buildings |
 | Roads | line layer with a road class field | OpenStreetMap regional extract |
-| Fire stations | point layer or CSV with operating hours | the user's table |
+| Fire stations | point layer or CSV with operating hours and the responsible service | the user's table; only stations of the service responsible for the municipality are used, even if a station of a neighbouring region is nearer by road |
 | Sub-areas (optional) | any polygon layer: parishes, census sections, districts | the user's layer |
 | Road speeds | `config/road_speeds.csv` | settings file, each value with its source |
 | Distance bands | `config/distance_bands.csv` | settings file |
@@ -201,7 +203,7 @@ Guardamos: **Cmd+S** en macOS, **Ctrl+S** en Windows y Linux. Mientras el archiv
 
 La herramienta no aparecerá entera de golpe. Irá creciendo por versiones, y después de cada una tiene que quedar algo que se pueda mostrar y comprobar. Sin un plan así, el trabajo se convierte fácilmente en un interminable «terminar un poco más».
 
-Creamos en `docs` un segundo archivo, `ROADMAP.md`. En él hay una tabla: el número de versión, qué sabe hacer la herramienta en ella y qué resultados del pliego de condiciones ya están listos. Los números de los resultados son los mismos que en el apartado 5 del pliego. En el plan no hay fechas, y es a propósito: una versión sale cuando se han superado sus comprobaciones, no cuando llega un día. En la última fila de la tabla, la de la versión 1.0, figura el DOI: un identificador permanente con el que se puede citar la publicación del complemento en un artículo. Y debajo de la tabla, qué vendrá después de la primera versión completa: el cálculo para los 78 municipios de Asturias junto a las llamadas al 112 por árboles sobre las líneas. Para eso está pensada la herramienta como una sola para todos los municipios.
+Creamos en `docs` un segundo archivo, `ROADMAP.md`. En él hay una tabla: el número de versión, qué sabe hacer la herramienta en ella y qué resultados del pliego de condiciones ya están listos. Los números de los resultados son los mismos que en el apartado 5 del pliego. En el plan no hay fechas, y es a propósito: una versión sale cuando se han superado sus comprobaciones, no cuando llega un día. En la última fila de la tabla, la de la versión 1.0, figura el DOI: un identificador permanente con el que se puede citar la publicación del complemento en un artículo. Y debajo de la tabla, lo que se hará junto con la versión 1.0: el cálculo para los 78 municipios de Asturias, para contrastar con las llamadas al 112 por árboles sobre las líneas la hipótesis escrita en el plan de LineReach study. Para eso está pensada la herramienta como una sola para todos los municipios.
 
 ```markdown
 # Roadmap
@@ -212,12 +214,12 @@ The tool grows in versions. Each version leaves a result that can be shown and c
 |---|---|---|
 | 0.1 | Distance from every residential building to the nearest line of two sources, distance bands, table by sub-area, completeness map of the line data | 1 (without travel time), 3, 5 |
 | 0.2 | Core in plain Python with tests; the same calculation as one Processing algorithm, with settings in files and a run report; runs in QGIS 3.44 and 4.x | + 6 |
-| 0.3 | Grid of zones with no individual buildings | + 4 (by distance) |
-| 0.4 | Travel time from fire stations, urgency class, line sections | 1 and 2 complete, 4 final |
+| 0.3 | Travel time from fire stations, urgency class, line sections | 1 and 2 complete |
+| 0.4 | Grid of zones with no individual buildings | + 4 |
 | 0.9 | Every check in `CHECKS.md` run and reported, the run on Cabrales without any change to the code among them; tests run automatically on every commit | |
 | 1.0 | Plugin in the QGIS plugin repository, DOI | all six |
 
-After 1.0: a run on all 78 municipalities of Asturias, read next to the 112 calls about trees on lines.
+With 1.0: a run on all 78 municipalities of Asturias, for the test of the preregistered hypothesis against the 112 calls about trees on lines.
 ```
 
 ## Comprobamos el resultado
@@ -244,19 +246,19 @@ Miramos también las dos carpetas dentro de la carpeta personal. En la carpeta d
     └── scripts/
 ```
 
-Y una última comprobación, ya de contenido. Tomamos del pliego de condiciones cada uno de los seis resultados y buscamos en el apartado 2 el usuario que lo necesita. Después tomamos cada entrada del apartado 3 y buscamos el paso de cálculo del apartado 4 que la usa. Si algo no encuentra pareja, es que sobra o se ha olvidado, y corregimos el pliego ahora, que todavía sale barato.
+Y una última comprobación, ya de contenido. Tomamos del pliego de condiciones cada uno de los seis resultados y miramos la columna «For whom»: en cada uno tiene que figurar quién lo necesita. En los tres primeros son los usuarios del apartado 2; la malla, el mapa de completitud y el informe tienen un destinatario más amplio: todos los que miran el resultado y quien repite el cálculo. Después tomamos cada entrada del apartado 3 y buscamos dónde se usa. Las líneas y los edificios se usan en el paso 1 del apartado 4; las carreteras y los parques de bomberos, en el paso 4; el archivo de intervalos, en el paso 2; la matriz de urgencia, en el paso 5. Las velocidades de las carreteras las necesita el paso 4: sin ellas no se puede calcular el tiempo, aunque el archivo no se nombre allí. El límite del municipio se usa en el párrafo de debajo de la tabla de entradas, donde se dice qué se toma dentro de él y qué con margen, y las subáreas, en el resultado 3 del apartado 5. Si algo se queda sin pareja, es que sobra o se ha olvidado, y corregimos el pliego ahora, que todavía sale barato.
 
-Nuestro pliego de condiciones y nuestro plan de versiones están también en el repositorio de LineReach, y se pueden cotejar con los archivos propios [8]. Allí los archivos son más recientes que los modelos de la lección: desde el 16.12.2026 el tiempo de viaje (versión 0.3) va antes que la malla de zonas (0.4), y el pliego incluye los parques del servicio responsable y los umbrales de las comprobaciones.
+Nuestro pliego de condiciones y nuestro plan de versiones están también en el repositorio de LineReach, y se pueden cotejar con los archivos propios [7]. Allí son más recientes que en esta lección: al pliego se le van añadiendo decisiones a lo largo del libro, y en el repositorio está ya en su última versión; en el plan de versiones figura además qué versiones están terminadas. Por eso conviene cotejar apartado por apartado, sin esperar que coincidan palabra por palabra.
 
 ## Dato curioso
 
-Markdown lo inventó John Gruber, autor del sitio Daring Fireball. Se puso un solo objetivo: que el marcado fuera lo más legible posible, para que un documento se pudiera publicar como texto corriente sin que pareciera marcado con etiquetas [6]. En el primer Markdown no había tablas en absoluto. Las añadió GitHub en su propia variante del lenguaje, GitHub Flavored Markdown: en su especificación, las tablas aparecen tal cual en el apartado «Tables (extension)», y una tabla consta de una fila de títulos, una fila separadora y filas de datos [7]. Es esta variante la que entienden GitHub y VS Code, y por eso nuestras tablas se ven igual en los dos.
+Markdown lo inventó John Gruber, autor del sitio Daring Fireball. Se puso un solo objetivo: que el marcado fuera lo más legible posible, para que un documento se pudiera publicar como texto corriente sin que pareciera marcado con etiquetas [8]. En el primer Markdown no había tablas en absoluto. Las añadió GitHub en su propia variante del lenguaje, GitHub Flavored Markdown: en su especificación, las tablas aparecen tal cual en el apartado «Tables (extension)», y una tabla consta de una fila de títulos, una fila separadora y filas de datos [9]. Es esta variante la que entienden GitHub y VS Code, y por eso nuestras tablas se ven igual en los dos.
 
 ## Secretos del programador
 
-**La vista previa al lado.** Escribimos a la izquierda y miramos a la derecha: Cmd+K y luego V en macOS; Ctrl+K y luego V en Windows y Linux. Así un error en una tabla se ve al momento, y no después de publicar.
+**La vista previa al lado.** Escribimos a la izquierda y miramos a la derecha: **Cmd+K** y luego **V** en macOS; **Ctrl+K** y luego **V** en Windows y Linux. Así un error en una tabla se ve al momento, y no después de publicar.
 
-**Una frase, una idea.** En un pliego de condiciones no hay sitio para palabras como «en la medida de lo posible», «aproximadamente» o «sería deseable». Si una decisión todavía no está tomada, lo escribimos tal cual: «defined when travel times exist». Es más honesto que una frase vaga que cada uno entenderá a su manera.
+**Sin palabras vagas.** En un pliego de condiciones no hay sitio para palabras como «en la medida de lo posible», «aproximadamente» o «sería deseable». Si una decisión todavía no está tomada, lo escribimos tal cual: «defined when travel times exist». Es más honesto que una frase vaga que cada uno entenderá a su manera.
 
 **Los nombres de los documentos, en mayúsculas.** `SPEC.md`, `ROADMAP.md`, `CHECKS.md`, `README.md`: así se suelen llamar los documentos principales de un proyecto, y en la lista de archivos se distinguen enseguida entre el código.
 
@@ -287,17 +289,17 @@ Markdown lo inventó John Gruber, autor del sitio Daring Fireball. Se puso un so
 
 **Un título no se ha convertido en título.** Después de la almohadilla no hay espacio: `##Inputs` en lugar de `## Inputs`. Hace falta el espacio.
 
-**El archivo se ha llamado `SPEC.md.txt`.** Pasa si el archivo no se ha creado en VS Code, sino en un editor sencillo de Windows que ha añadido `.txt` por su cuenta. Y el Explorador de archivos de Windows oculta por defecto las extensiones, así que el error no se ve. Creamos los archivos en VS Code, con **New File**, y comprobamos el nombre en **Explorer**. (según la documentación; no comprobado en nuestro ordenador)
+**El archivo se ha llamado `SPEC.md.txt`.** Pasa si el archivo no se ha creado en VS Code, sino en un editor sencillo de Windows que ha añadido `.txt` por su cuenta. Y el Explorador de archivos de Windows oculta por defecto las extensiones, así que el error no se ve. Creamos los archivos en VS Code, con **New File…**, y comprobamos el nombre en **Explorer**. (según la documentación; no comprobado en nuestro ordenador)
 
 **Los documentos han acabado en la carpeta de trabajo.** Si en VS Code está abierta la carpeta `linereach_lena` y no `linereach`, la carpeta `docs` aparecerá en la carpeta de trabajo. Miramos el título del panel **Explorer**: ahí está el nombre de la carpeta abierta. Si no es la buena, abrimos `linereach` con **File → Open Folder…** y llevamos `docs` allí con el ratón, en Finder, en el Explorador de archivos o en el gestor de archivos.
 
-**El archivo ha acabado en otra carpeta dentro de la carpeta de la herramienta.** Si antes de **New File** no seleccionamos la carpeta `docs`, el archivo aparecerá en la raíz de `linereach`. Se puede arrastrar con el ratón a `docs` directamente en el panel **Explorer**.
+**El archivo ha acabado en otra carpeta dentro de la carpeta de la herramienta.** Si antes de **New File…** no seleccionamos la carpeta `docs`, el archivo aparecerá en la raíz de `linereach`. Se puede arrastrar con el ratón a `docs` directamente en el panel **Explorer**.
 
 **Las comillas se han vuelto «tipográficas».** Si el texto se ha copiado de Word o de TextEdit con formato, las comillas rectas pueden haberse convertido en tipográficas. En un documento no se nota enseguida, pero en el código y en los archivos de configuración es un error. Por eso escribimos en un editor de código.
 
-## Tus datos
+## Sus datos
 
-El pliego de condiciones se escribe igual para cualquier municipio, pero conviene releer pensando en el nuestro las líneas que dependen del lugar. En el apartado 3, en las entradas, comprobamos las fuentes. Si el municipio está en el País Vasco o en Navarra, los edificios no vendrán del Catastro, sino del servicio de catastro de su territorio, y conviene anotarlo. Si en la región no hay parroquias, en la fila de las subáreas irán distritos o secciones censales. Y en el apartado 9, en la aceptación, en lugar de Cabrales escribimos nuestro segundo municipio para la comprobación de portabilidad. La carpeta de trabajo de nuestro municipio la llamamos por su nombre: `linereach_<municipality>`.
+El pliego de condiciones se escribe igual para cualquier municipio, pero relea pensando en el suyo las líneas que dependen del lugar. En el apartado 3, en las entradas, compruebe las fuentes. Si el municipio está en el País Vasco o en Navarra, los edificios no vendrán del Catastro, sino del servicio de catastro de su territorio, y conviene anotarlo. Si en la región no hay parroquias, en la fila de las subáreas irán distritos o secciones censales. Y en el apartado 9, en la aceptación, en lugar de Cabrales, escriba su segundo municipio para la comprobación de portabilidad. A la carpeta de trabajo de su municipio póngale su nombre: `linereach_<municipality>`.
 
 ## Tres preguntas para pensar
 
@@ -316,12 +318,12 @@ Las comprobaciones dicen cómo comprobamos el resultado. La aceptación dice cu�
 3. ¿Por qué los documentos de la herramienta están en `linereach` y no en `linereach_lena`?
 
 :::{dropdown} Respuesta
-Porque la herramienta es una sola para todos los municipios, y `linereach_lena` es la carpeta de trabajo de uno de ellos: el proyecto de QGIS, los datos y resultados de Lena, las pruebas y los errores. Si metiéramos ahí los documentos, para Cabrales habría que copiarlos a una carpeta nueva, y las copias se irían separando. En la carpeta de la herramienta, `linereach`, solo está lo que pertenece a la propia herramienta y ya está decidido.
+Porque la herramienta es una sola para todos los municipios, y `linereach_lena` es la carpeta de trabajo de uno de ellos: el proyecto de QGIS, los datos y resultados de Lena, las pruebas y los errores. Si metiéramos ahí los documentos, para Cabrales habría que copiarlos a una carpeta nueva, y las copias dejarían de coincidir. En la carpeta de la herramienta, `linereach`, solo está lo que pertenece a la propia herramienta y ya está decidido.
 :::
 
 ## Tres ejercicios
 
-1. Componer en Markdown una tabla de tres columnas —intervalo, desde, hasta— para nuestros cinco intervalos de distancia y mirarla en la vista previa.
+1. Componga en Markdown una tabla de tres columnas —intervalo, desde, hasta— para nuestros cinco intervalos de distancia y mírela en la vista previa.
 
 :::{dropdown} Respuesta
 ```markdown
@@ -337,7 +339,7 @@ Porque la herramienta es una sola para todos los municipios, y `linereach_lena` 
 El quinto intervalo no tiene límite superior, así que la última celda está vacía, pero la barra vertical del final de la fila está: cada fila tiene tantas celdas como columnas.
 :::
 
-2. Abrir el proyecto `linereach_lena.qgz` y preguntar en la Python Console en qué sistema de referencia de coordenadas está el proyecto. ¿Qué debe salir y por qué precisamente ese sistema?
+2. Abra el proyecto `linereach_lena.qgz` y pregunte en la Python Console en qué sistema de referencia de coordenadas está el proyecto. ¿Qué debe salir y por qué precisamente ese sistema?
 
 :::{dropdown} Respuesta
 ```python
@@ -351,19 +353,20 @@ QgsProject.instance().crs().authid()
 Es ETRS89 / UTM zone 30N. Lena cae entera en esta proyección, y en ella una distancia en el mapa son metros sobre el terreno. En un sistema en grados, la «distancia» saldría en fracciones de grado, y ahí un grado de longitud no son tantos metros como un grado de latitud.
 :::
 
-3. De las simplificaciones que hemos acordado, ¿cuáles subestiman el número de edificios junto a las líneas o su cercanía, y cuál lo sobrestima?
+3. De las simplificaciones que hemos acordado, ¿cuáles subestiman el número de edificios junto a las líneas o su cercanía, y cuáles lo sobrestiman?
 
 :::{dropdown} Respuesta
-Lo subestiman dos. La distancia la medimos hasta el trazo del mapa y no hasta el conductor extremo, así que en realidad los edificios están más cerca. Y una línea que no recoge ninguno de los dos mapas no dará ni un edificio. Lo sobrestima una: un cable subterráneo dibujado como línea aérea añadirá edificios a los que la línea no amenaza. Por eso, en conjunto, nuestras cifras son un límite inferior: «por lo menos, tantos».
+Lo subestiman dos. La distancia la medimos hasta el trazo del mapa y no hasta el conductor extremo, así que en realidad los edificios están más cerca. Y una línea que no recoge ninguno de los dos mapas no dará ni un edificio. Lo sobrestiman también dos: un cable subterráneo dibujado como línea aérea y una línea que sigue en uno de los mapas aunque sobre el terreno ya no exista. Las dos añaden edificios a los que la línea no amenaza. Y el error de posición de la línea acerca o aleja el edificio. Por eso «por lo menos, tantos» es una lectura honesta para la mayoría de nuestras cifras, pero no para todas.
 :::
 
 ## Notas y fuentes
 
-1. Visual Studio Magazine, «Stack Overflow 2026 Survey: VS Code Leads, Visual Studio Takes Third», 06.10.2026. <https://visualstudiomagazine.com/articles/2026/10/06/stack-overflow-2026-survey-vs-code-leads-visual-studio-takes-third.aspx>
-2. Visual Studio Code, «Visual Studio Code on macOS». <https://code.visualstudio.com/docs/setup/mac>
-3. Visual Studio Code, «Visual Studio Code on Windows». <https://code.visualstudio.com/docs/setup/windows>
-4. Visual Studio Code, «Visual Studio Code on Linux». <https://code.visualstudio.com/docs/setup/linux>
-5. Visual Studio Code, «Markdown and Visual Studio Code». <https://code.visualstudio.com/docs/languages/markdown>
-6. J. Gruber, «Markdown», Daring Fireball. <https://daringfireball.net/projects/markdown/>
-7. GitHub, «GitHub Flavored Markdown Spec», 4.10 Tables (extension). <https://github.github.com/gfm/>
-8. LineReach, pliego de condiciones (`docs/SPEC.md`) y plan de versiones (`docs/ROADMAP.md`), para cotejar. <https://github.com/ElviraGD-lab/linereach/tree/main/docs>
+1. Visual Studio Magazine, «Stack Overflow 2026 Survey: VS Code Leads, Visual Studio Takes Third», 06.10.2026. <https://visualstudiomagazine.com/articles/2026/10/06/stack-overflow-2026-survey-vs-code-leads-visual-studio-takes-third.aspx> (consultado el 27.12.2026).
+2. Visual Studio Code, «Visual Studio Code on macOS». <https://code.visualstudio.com/docs/setup/mac> (consultado el 27.12.2026).
+3. Visual Studio Code, «Visual Studio Code on Windows». <https://code.visualstudio.com/docs/setup/windows> (consultado el 27.12.2026).
+4. Visual Studio Code, «Visual Studio Code on Linux». <https://code.visualstudio.com/docs/setup/linux> (consultado el 27.12.2026).
+5. Visual Studio Code, «Workspace Trust»: una carpeta nueva se abre en Restricted Mode; la franja con el enlace Manage y el botón Trust. <https://code.visualstudio.com/docs/editing/workspaces/workspace-trust> (consultado el 27.12.2026).
+6. Visual Studio Code, «Markdown and Visual Studio Code». <https://code.visualstudio.com/docs/languages/markdown> (consultado el 27.12.2026).
+7. LineReach, pliego de condiciones (`docs/SPEC.md`) y plan de versiones (`docs/ROADMAP.md`), para cotejar. <https://github.com/ElviraGD-lab/linereach/tree/main/docs>
+8. J. Gruber, «Markdown», Daring Fireball. <https://daringfireball.net/projects/markdown/> (consultado el 27.12.2026).
+9. GitHub, «GitHub Flavored Markdown Spec», 4.10 Tables (extension). <https://github.github.com/gfm/> (consultado el 27.12.2026).

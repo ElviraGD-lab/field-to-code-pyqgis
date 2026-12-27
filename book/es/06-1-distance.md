@@ -37,7 +37,7 @@ Abrimos el proyecto `linereach_lena.qgz` y la consola de Python (**Plugins → P
 ['boundary', 'lines_btn', 'lines_ideas', 'lines_osm', 'municipalities', 'parishes', 'residential_buildings', 'zone_1km', 'zone_20km']
 ```
 
-El orden de los nombres puede ser otro. Nos hacen falta `residential_buildings`, `lines_btn` y `lines_osm`. Si falta alguna, ejecutamos el script que la hace y guardamos el proyecto.
+El orden de los nombres puede ser otro. Nos hacen falta `residential_buildings`, `lines_btn` y `lines_osm`. Si falta alguna, abrimos en el editor el script que la hace, pulsamos **Run Script** y guardamos el proyecto. Para `residential_buildings` es el script de edificios `scripts/05_08_buildings.py`; para `lines_btn`, el script de líneas BTN `scripts/05_01_lines_btn.py`; para `lines_osm`, el script de líneas OSM `scripts/05_02_lines_osm.py`.
 
 Tomamos las tres capas por su nombre:
 
@@ -135,7 +135,7 @@ El método de geometría `distance` responde con la distancia mínima entre dos 
      +-------------+
 ```
 
-Para comparar hace falta la línea más cercana. La encontramos con un índice espacial. Es un catálogo de cajas, los rectángulos envolventes de las líneas: con él, la línea más cercana se encuentra sin recorrer todas las líneas una tras otra. Con la opción `FlagStoreFeatureGeometries`, el índice guarda también las propias líneas, así que mide la distancia hasta la línea de verdad, y no hasta su caja. El índice lo construimos por separado para cada mapa.
+Para comparar la distancia desde la pared y desde el centro en un edificio de verdad, hace falta la línea más cercana a él. La encontramos con un índice espacial. Es un catálogo de cajas, los rectángulos envolventes de las líneas: con él, la línea más cercana se encuentra sin recorrer todas las líneas una tras otra. Con la opción `FlagStoreFeatureGeometries`, el índice guarda también las propias líneas, así que mide la distancia hasta la línea de verdad, y no hasta su caja. El índice lo construimos por separado para cada mapa.
 
 Guardamos la opción en una variable para no repetir el nombre largo:
 
@@ -217,13 +217,13 @@ lines_btn.getFeature(57)["tensi_0710"], lines_osm.getFeature(118)["power"], line
 ('04', 'minor_line', '13200')
 ```
 
-Según la BTN, la línea más cercana al edificio es de 400 kV, a 63 metros. Según OpenStreetMap, una pequeña línea de distribución de 13,2 kV (`minor_line`), a 16 metros. Esta pequeña línea junto al edificio no está en el mapa BTN. Para eso toma la herramienta la línea más cercana de los dos mapas a la vez: ningún mapa ve todas las líneas.
+Según la BTN, la línea más cercana al edificio es de 400 kV, a 63 metros. Según OpenStreetMap, una pequeña línea de distribución de 13,2 kV (`minor_line`), a 16 metros. Esta pequeña línea junto al edificio no está en el mapa BTN. Por eso la herramienta toma la línea más cercana de los dos mapas a la vez: ningún mapa ve todas las líneas.
 
 **En pocas palabras:** `distance` desde el contorno del edificio es la distancia desde la pared, 0 si la línea corta el contorno; la línea más cercana la encuentra `nearestNeighbor`, con un índice por cada mapa.
 
 ## Pieza 2. La línea más cercana, con una sola función
 
-Para cada edificio y cada mapa se repite lo mismo: preguntar al índice, tomar la geometría, medir. Lo reunimos en una función. El índice a veces no responde con un solo número, sino con varios: pasa cuando dos líneas están a la misma distancia del edificio. Por eso medimos hasta cada una y tomamos la menor.
+Para cada edificio y cada mapa se repite lo mismo: preguntar al índice, tomar la geometría, medir. Lo reunimos en una función. El índice a veces no responde con un solo número, sino con varios: pasa cuando dos líneas están a la misma distancia del edificio. Por eso medimos hasta cada una y tomamos la menor. La función es una sola celda de tres líneas; después de la última línea pulsamos **Enter** otra vez, en una línea vacía.
 
 ```python
 def nearest_line(index, geometry):
@@ -257,7 +257,7 @@ Las mismas cifras que obtuvimos paso a paso.
 
 En una línea BTN, la clase la tomamos directamente del campo `tensi_0710`. En una línea de OpenStreetMap, el campo `voltage` tiene un texto en voltios, por ejemplo `"13200"` o `"30000;12000"`, o puede no tener nada. Convertir el texto en el código de clase de la BTN lo sabe hacer el núcleo: `parse_voltage` da los kilovoltios (la mayor de las tensiones de los circuitos), y `voltage_class`, el código de clase, o `None` si la BTN no tiene clase para esa tensión.
 
-Conectamos el núcleo. Le mostramos a la consola la carpeta `scripts` e importamos el módulo:
+Importamos el núcleo: le mostramos a la consola la carpeta `scripts` y cargamos el módulo:
 
 ```python
 sys.path.append(QgsProject.instance().homePath() + "/scripts")
@@ -267,7 +267,7 @@ sys.path.append(QgsProject.instance().homePath() + "/scripts")
 import linereach_core as core
 ```
 
-Una función que, para cualquier texto de tensión, responde con el código de clase o con unas palabras que dicen por qué no hay clase:
+Ahora, la función `class_of_tag`: para cualquier texto de tensión responde con el código de clase o con unas palabras que dicen por qué no hay clase. Es la misma función que escribimos cuando comparamos los mapas por clases de tensión. La consola solo recuerda una función hasta que se cierra QGIS, así que en una sesión nueva la volvemos a escribir, en una sola celda:
 
 ```python
 def class_of_tag(voltage_tag):
@@ -412,7 +412,7 @@ position
 
 Los campos se cuentan desde cero: `fid` es el 0, `localId` el 1, … `distance_m` el 4.
 
-**La escritura.** Los datos de una capa los guarda su proveedor, el que lee y escribe los datos. En nuestra capa en memoria es el proveedor de memoria. Al proveedor de la capa se le llama con `dataProvider()`, y los valores nuevos se escriben con su método `changeAttributeValues`. Este recibe un diccionario de diccionarios: número de objeto → {número de campo: valor}. Lo montamos para todos los edificios en una sola línea:
+**La escritura.** Los datos de una capa los guarda su proveedor, el que lee y escribe los datos. En nuestra capa en memoria es el proveedor de memoria. El proveedor de la capa se obtiene con `dataProvider()`, y los valores nuevos se escriben con su método `changeAttributeValues`. Este recibe un diccionario de diccionarios: número de objeto → {número de campo: valor}. Lo montamos para todos los edificios en una sola línea:
 
 ```python
 changes = {feature.id(): {position: results[feature["localId"]][0]} for feature in with_distance.getFeatures()}
@@ -614,7 +614,7 @@ Lo nuevo del script, línea a línea:
 | `[... .indexOf(name) for name, _, _, _ in new_fields]` | los números de los tres campos; `_` es el nombre para un valor que no nos hace falta |
 | `distance_m, source, voltage = results[...]` | el trío se reparte en tres nombres |
 | `changes[feature.id()] = {positions[0]: ..., positions[1]: ..., positions[2]: ...}` | cada edificio, tres valores en tres campos |
-| `row = by_class.setdefault(code, [0, 0])` | la fila de totales de la clase; si todavía no existe, el diccionario la crea con el valor `[0, 0]` |
+| `row = by_class.setdefault(feature["voltage_class"], [0, 0])` | la fila de totales de la clase; si todavía no existe, el diccionario la crea con el valor `[0, 0]` |
 | `row[0] += 1`, `row[1] += ...` | sumar el edificio y sus viviendas: `+=` significa «sumar a lo que ya hay» |
 
 ## Lo ejecutamos
@@ -638,9 +638,9 @@ added to the project: buildings_distance, 4183 features, EPSG:25830
 
 Guardamos el proyecto (**Project → Save**). En la segunda ejecución, la última línea será `the project already has the layer buildings_distance: nothing to add`.
 
-Cómo leer estas cifras. Son cifras exploratorias de Lena: según el plan del LineReach study, no cuentan como prueba. En 2244 edificios, la línea más cercana es del mapa BTN, y en 1939, del mapa de OpenStreetMap: hacen falta los dos mapas. En la mayoría de los edificios, la línea más cercana es de distribución, de la clase `01`, de menos de 100 kV: así tiene que ser, porque son precisamente esas líneas las que llegan a las casas. En 321 edificios, la línea más cercana es una línea de OpenStreetMap sin etiqueta de tensión, y su clase es desconocida.
+Cómo leer estas cifras. Son cifras exploratorias de Lena: según el plan del LineReach study, no cuentan como prueba [6]. En 2244 edificios, la línea más cercana es del mapa BTN, y en 1939, del mapa de OpenStreetMap: hacen falta los dos mapas. En la mayoría de los edificios, la línea más cercana es de distribución, de la clase `01`, de menos de 100 kV: así tiene que ser, porque son precisamente esas líneas las que llegan a las casas. En 321 edificios, la línea más cercana es una línea de OpenStreetMap sin etiqueta de tensión, y su clase es desconocida.
 
-La clase no está anotada por adorno. Medimos hasta el eje de la línea, y los conductores van a ambos lados de él. En las líneas de 220 y 400 kV, el conductor exterior puede estar a varios metros del eje, más lejos que el error medio cuadrático del mapa BTN, 3 metros; así está anotado en el supuesto A2, y todavía no tenemos una fuente documental del ancho de las crucetas. Así que, en esos edificios, la distancia real al conductor es menor que la nuestra (supuesto A2 [1]). Mientras no haya una corrección por la anchura de la cruceta, damos los totales por clases, y en ellos se ve a cuántos edificios afecta: las clases `03` y `04` suman 796 edificios.
+La clase no está anotada por adorno. Medimos hasta el eje de la línea, y los conductores van a ambos lados de él. En las líneas de 220 y 400 kV, el conductor exterior puede estar a varios metros del eje. Eso es más que el error cuadrático medio del mapa BTN, 3 metros [4]. Así está anotado en el supuesto A2 [1]; todavía no tenemos una fuente documental del ancho de las crucetas. Así que, en esos edificios, la distancia real al conductor es menor que la nuestra. Mientras no haya una corrección por la anchura de la cruceta, damos los totales por clases, y en ellos se ve a cuántos edificios afecta: las clases `03` y `04` suman 796 edificios.
 
 ## Comprobamos el resultado por una segunda vía
 
@@ -700,7 +700,7 @@ for f in nearest_btn.getFeatures():
 [2]
 ```
 
-Un edificio aparece dos veces: tiene dos líneas BTN a la misma distancia, y la herramienta ha entregado las dos. Nuestra función, en ese caso, toma una, y la distancia es la misma.
+Un edificio aparece dos veces: la herramienta le ha entregado dos líneas BTN. Nuestra función toma una. Si en sus dos filas figura la misma distancia lo dirá la comprobación siguiente, que recorre todas las filas.
 
 Ahora, las propias distancias. Calculamos con nuestra función la distancia a la BTN de cada edificio, en un diccionario por referencia catastral:
 
@@ -718,7 +718,7 @@ max(abs(f["distance"] - ours_btn[f["localId"]]) for f in nearest_btn.getFeatures
 4.552873633656418e-10
 ```
 
-`4.55e-10` son 0,000 000 000 455 metros. `abs` quita el signo de la diferencia, y `max` toma la mayor. La diferencia está en las últimas cifras del número decimal: las distancias son las mismas.
+`4.55e-10` son 0,000 000 000 455 metros. `abs` quita el signo de la diferencia, y `max` toma la mayor. La diferencia está en las últimas cifras del número decimal: las distancias son las mismas. La comparación ha recorrido las 4184 filas, es decir, también las dos filas del edificio que aparece dos veces. Las dos coinciden con nuestra distancia y, por tanto, entre sí: ese edificio tiene dos líneas BTN a la misma distancia, y la herramienta ha entregado las dos.
 
 Lo mismo para OpenStreetMap:
 
@@ -738,7 +738,7 @@ nearest_osm.featureCount(), max(abs(f["distance"] - ours_osm[f["localId"]]) for 
 (4212, 4.6497916628140956e-10)
 ```
 
-4212 objetos, 29 filas de más: en OpenStreetMap hay más líneas equidistantes. Y las distancias, otra vez, son las mismas.
+4212 objetos, 29 filas de más: en OpenStreetMap hay más edificios a los que la herramienta ha entregado más de una línea. Y las distancias, otra vez, son las mismas en todas las filas, así que también aquí las filas de más son líneas a la misma distancia del edificio.
 
 Y por último: ¿coincide lo escrito en la capa de distancias con la menor de las dos?
 
@@ -790,11 +790,11 @@ El campo `distance_m` guarda centímetros, y la herramienta de QGIS ha calculado
 
 **La distancia escrita se diferencia de la calculada en las últimas cifras.** El campo `distance_m` guarda dos cifras después de la coma. El valor se redondea al centímetro al escribirlo, y la diferencia llega hasta medio centímetro.
 
-**`ValueError: the project has no layer lines_osm: run the script that makes it first`**: en el proyecto falta una de las tres capas. Ejecutamos el script que la hace, guardamos el proyecto y volvemos a ejecutar el script de distancias.
+**`ValueError: the project has no layer lines_osm: run the script that makes it first`**: en el proyecto falta una de las tres capas. Ejecutamos el script que la hace (el script de edificios, el script de líneas BTN o el script de líneas OSM), guardamos el proyecto y volvemos a ejecutar el script de distancias.
 
-**`NameError: name 'core' is not defined`** al llamar a `class_of_tag` en la consola. No se han ejecutado las dos celdas que conectan el núcleo: `sys.path.append(...)` e `import linereach_core as core`.
+**`NameError: name 'core' is not defined`** al llamar a `class_of_tag` en la consola. No se han ejecutado las dos celdas que importan el núcleo: `sys.path.append(...)` e `import linereach_core as core`.
 
-## Tus datos
+## Sus datos
 
 El script de distancias funciona para cualquier municipio que tenga la capa de edificios residenciales y las capas de líneas BTN y OSM. Con sus datos, merece la pena mirar cuatro cosas.
 
@@ -811,7 +811,7 @@ El script de distancias funciona para cualquier municipio que tenga la capa de e
 1. ¿Por qué medimos la distancia desde el contorno del edificio, y no desde su centro?
 
 :::{dropdown} Respuesta
-Lo más cercano a la línea es la pared, no el centro. En el primer edificio de Lena, la diferencia es de 15,7 metros desde la pared frente a 22,0 desde el centro, y en un edificio largo puede ser varias veces mayor. Medir desde el centro significaría alejar de la línea casas que están junto a los mismos conductores.
+Lo más cercano a la línea es la pared, no el centro. En el primer edificio de Lena, la diferencia es de 15,7 metros desde la pared frente a 22,0 desde el centro, y en un edificio largo puede ser varias veces mayor. Medir desde el centro significaría alejar de la línea casas que están justo al lado de los conductores.
 :::
 
 2. ¿Para qué anotar en cada edificio no solo la distancia, sino también el mapa y la clase de la línea más cercana?
@@ -842,7 +842,7 @@ sum(f["numberOfDwellings"] for f in saved.getFeatures() if f["distance_m"] == 0)
 En 11 edificios hay 69 viviendas. Es una cifra exploratoria de Lena, y todas estas casas son sitios para comprobar en la ortofoto.
 :::
 
-2. ¿A qué clase de tensión se asignará una línea de OpenStreetMap con la etiqueta `voltage` = `"30000;12000"`? El núcleo está conectado.
+2. ¿A qué clase de tensión se asignará una línea de OpenStreetMap con la etiqueta `voltage` = `"30000;12000"`? El núcleo ya está importado.
 
 :::{dropdown} Respuesta
 ```python
@@ -856,7 +856,7 @@ core.voltage_class(core.parse_voltage("30000;12000"))
 `parse_voltage` toma la mayor tensión de los dos circuitos, 30 kV, y `voltage_class` la asigna a la clase `01`, menos de 100 kV.
 :::
 
-3. Montar con la función `urlencode` la cadena de parámetros de una consulta al servicio de parroquias que devuelva solo el número de parroquias del municipio de Aller.
+3. Monte con la función `urlencode` la cadena de parámetros de una consulta al servicio de parroquias que devuelva solo el número de parroquias del municipio de Aller.
 
 :::{dropdown} Respuesta
 ```python
@@ -881,3 +881,4 @@ El nombre va en mayúsculas, como lo escribe el servicio; `returnCountOnly=true`
 3. QGIS User Guide 4.4, Processing algorithms, Vector general: Join attributes by nearest. <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectorgeneral.html#join-attributes-by-nearest> (consultado el 19.12.2026).
 4. Instituto Geográfico Nacional, «Base Topográfica Nacional (BTN)… Especificaciones»: precisión de posición, clases de tensión 0710 L. <https://www.ign.es/resources/docs/IGNCnig/BTN/ESPBTN.pdf> (consultado el 13.12.2026).
 5. Las respuestas del código las obtuvimos el 19.12.2026 en QGIS 4.4.0 (macOS) con la capa de edificios residenciales (catastro, edición del 21.08.2026), la capa de líneas BTN (edición del 26.06.2026) y la capa de líneas OSM (datos hasta el 13.12.2026).
+6. LineReach study, registro en OSF (lleva fecha de 7 de diciembre de 2026), plan de análisis, apartado 10: Lena, municipio exploratorio; Cabrales, municipio de comprobación. <https://doi.org/10.17605/OSF.IO/2CF6X>

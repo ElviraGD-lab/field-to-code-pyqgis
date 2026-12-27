@@ -92,14 +92,14 @@ La comprobación de la lección: la escala del mapa del diseño que calcula QGIS
 
 ## Datos de partida
 
-No hay datos nuevos: en la hoja van la capa de puntos (catastro, edición del 21.08.2026), las capas de líneas (BTN, edición del 26.06.2026; OpenStreetMap, datos hasta el 13.12.2026; IDEAS, mapa 1:5000, vuelo de 2003) y la capa del límite, todas en EPSG:25830. Las atribuciones:
+No hay datos nuevos: en la hoja van la capa de puntos (catastro, edición del 21.08.2026), las capas de líneas (BTN, edición del 26.06.2026; OpenStreetMap, datos hasta el 13.12.2026; IDEAS, mapa 1:5000, vuelo de 2003) y la capa del límite (servicio de IDEAS, Unidades Administrativas), todas en EPSG:25830. Las atribuciones:
 
 ```
 Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21
 Obra derivada de BTN 2026 CC-BY 4.0 ign.es
 © OpenStreetMap contributors, https://www.openstreetmap.org/copyright
 Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Líneas eléctricas, Mapa Topográfico de Asturias 1:5.000, vuelo 2003)
-límites municipales: Instituto Geográfico Nacional (IGN)
+Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN)
 ```
 
 Son justo estas líneas las que tendrán que estar en la hoja antes de que el PDF se pueda entregar a nadie.
@@ -150,7 +150,7 @@ boundary.extent().width(), boundary.extent().height()
 (22321.122399999993, 26841.30740000028)
 ```
 
-El municipio de Lena mide 22,3 kilómetros de oeste a este y 26,8 kilómetros de norte a sur: es más alto que ancho. Una figura así queda mejor en una hoja vertical; si no, a los lados quedarán márgenes vacíos, y el mapa mismo saldrá más pequeño. Cuánto más pequeño lo calcularemos en «Tus datos»; ahora simplemente damos la vuelta a la hoja.
+El municipio de Lena mide 22,3 kilómetros de oeste a este y 26,8 kilómetros de norte a sur: es más alto que ancho. Una figura así queda mejor en una hoja vertical; si no, a los lados quedarán márgenes vacíos, y el mapa mismo saldrá más pequeño. Cuánto más pequeño lo calcularemos en «Sus datos»; ahora simplemente damos la vuelta a la hoja.
 
 Un tamaño en la hoja se da con dos números, la anchura y la altura. Para eso, PyQGIS tiene `QgsLayoutSize`: un tamaño en milímetros [3]. El A4 vertical mide 210 de ancho y 297 de alto:
 
@@ -190,7 +190,7 @@ En la hoja todavía no hay nada. El mapa del diseño es un objeto del diseño de
 map_item = QgsLayoutItemMap(layout)
 ```
 
-Cualquier objeto de la hoja tiene dos preguntas: dónde está y de qué tamaño es.
+Para cualquier objeto de la hoja hay dos preguntas: dónde está y de qué tamaño es.
 
 Dónde está es la posición de su esquina superior izquierda, la distancia al borde izquierdo y al borde superior de la hoja. La posición la da `QgsLayoutPoint`: un punto de la hoja, también en milímetros [3]. Nos separamos 10 milímetros de los bordes:
 
@@ -204,7 +204,7 @@ De qué tamaño es: otra vez `QgsLayoutSize`. La hoja mide 210 milímetros de an
 map_item.attemptResize(QgsLayoutSize(190, 277))
 ```
 
-En los nombres de los métodos aparece la palabra attempt, «intento»: mover y cambiar el tamaño. Un intento, porque algunos objetos tienen sus propias limitaciones de posición y tamaño, y el diseño de impresión puede corregirlas. El mapa no tiene limitaciones así. Comprobamos qué ha salido:
+En los nombres de los métodos aparece la palabra attempt, «intento»: mover y cambiar el tamaño. Un intento, porque algunos objetos tienen sus propias limitaciones de posición y tamaño, y el diseño de impresión puede ajustar ambas cosas. El mapa no tiene limitaciones así. Comprobamos qué ha salido. `positionWithUnits()` responde con la posición del objeto en la hoja, y `sizeWithUnits()`, con su tamaño, los dos en las unidades de la hoja, en nuestro caso milímetros:
 
 ```python
 map_item.positionWithUnits().x(), map_item.positionWithUnits().y(), map_item.sizeWithUnits().width(), map_item.sizeWithUnits().height()
@@ -347,7 +347,8 @@ Abrimos en el editor de la consola un archivo nuevo (**New Editor**), escribimos
 # A draft: legend, scale bar and data attributions are not on the sheet yet, so the PDF is not handed out.
 # Data: Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21;
 # Obra derivada de BTN 2026 CC-BY 4.0 ign.es; © OpenStreetMap contributors, openstreetmap.org/copyright;
-# Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (líneas eléctricas, MTA 1:5.000, vuelo 2003)
+# Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Líneas eléctricas, Mapa Topográfico de Asturias 1:5.000, vuelo 2003);
+# Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN)
 
 from pathlib import Path
 
@@ -425,8 +426,8 @@ Líneas que en la consola no estaban:
 | `if old_layout:` | la condición se cumple cuando se ha encontrado el diseño; `None` no la cumple |
 | `manager.removeLayout(old_layout)` | quita el diseño de impresión antiguo del proyecto, para que el nuevo ocupe su lugar |
 | `page_width_mm - 2 * margin_mm` | la anchura del mapa: la hoja menos los dos márgenes, a izquierda y derecha |
-| `boundary.extent().width() / (map_width_mm / 1000)` | la escala con la que el municipio cabe exactamente a lo ancho en el mapa: los metros de terreno divididos entre los metros de papel (los milímetros divididos entre 1000) |
-| `max(..., ...)` | de las dos escalas, a lo ancho y a lo alto, tomamos la mayor: con ella, el municipio cabe en los dos sentidos |
+| `boundary.extent().width() / (map_width_mm / 1000)` | el denominador de la escala con la que el municipio cabe exactamente a lo ancho en el mapa: los metros de terreno divididos entre los metros de papel (los milímetros divididos entre 1000) |
+| `max(..., ...)` | de los dos denominadores, a lo ancho y a lo alto, tomamos el mayor: con él, el municipio cabe en los dos sentidos |
 | `abs(map_item.scale() - expected_scale) > 1` | `abs` es el valor de un número sin signo; si las escalas difieren en más de una unidad, el script se detiene |
 | `{map_item.scale():.0f}` | la escala en una f-string, sin decimales |
 | `result != QgsLayoutExporter.Success` | si el exportador no ha respondido `Success`, no hay archivo, y el script se detiene |
@@ -470,7 +471,17 @@ A lo ancho, el municipio cabe con una escala de 1:117 480; a lo alto, ya con 1:9
 
 Un solo diseño de impresión, el nuestro: el antiguo, el de la consola, lo ha quitado el script, y no hay dos iguales.
 
-**El tamaño de la página, en el propio PDF.** Dentro de un archivo PDF, el tamaño de cada página está escrito en la línea `/MediaBox [...]`: cuatro números, la esquina inferior izquierda y la superior derecha de la página [5]. Leemos el archivo como bytes y buscamos esas líneas. `re.findall` busca en un texto todos los sitios que encajan con un patrón: aquí, todo lo que va entre corchetes después de `/MediaBox`. La letra `b` delante de las comillas indica que el patrón también es de bytes, como el archivo.
+**El tamaño de la página, en el propio PDF.** Dentro de un archivo PDF, el tamaño de cada página está escrito en la línea `/MediaBox [...]`: cuatro números, la esquina inferior izquierda y la superior derecha de la página [5]. Leemos el archivo como bytes y buscamos esas líneas. `read_bytes()` lee el archivo entero como bytes. Para buscar usamos `re`, el módulo de Python para buscar en un texto con un patrón (regular expression, expresión regular) [8]. La consola de QGIS 4.4 lo carga ella misma al arrancar, igual que `sys` y `Path`, así que aquí no hace falta `import`. Si la consola responde aun así `NameError: name 're' is not defined`, ejecutamos `import re` y repetimos la línea. `re.findall(patrón, texto)` busca en un texto todos los sitios que encajan con el patrón y responde con la lista de ellos. Nuestro patrón es todo lo que va entre corchetes después de `/MediaBox`. Se lee por partes:
+
+| Parte del patrón | Qué significa |
+|---|---|
+| `/MediaBox` y un espacio | esos caracteres, tal cual |
+| `\[` | el corchete de apertura; la barra invertida de delante quiere decir «el corchete mismo», porque sin ella los corchetes tienen una función propia dentro de un patrón |
+| `(` y `)` | a la respuesta solo va lo que queda entre los paréntesis |
+| `[^\]]*` | cualquier carácter que no sea el corchete de cierre, tantos seguidos como haya |
+| `\]` | el corchete de cierre |
+
+Delante de las comillas del patrón hay dos letras. La `b` indica que el patrón también es de bytes, como el archivo. La `r` (raw, «tal cual») le pide a Python que no toque las barras invertidas del patrón y se las pase al módulo `re` sin cambios.
 
 ```python
 pdf_file = Path(QgsProject.instance().homePath()) / "output" / "lena_bands.pdf"
@@ -484,7 +495,7 @@ re.findall(rb"/MediaBox \[([^\]]*)\]", pdf_file.read_bytes())
 [b'0 0 595.000000 842.000000', b' 0 0 595 842 ']
 ```
 
-La página va del punto 0, 0 al punto 595, 842. No son milímetros: en PDF, las longitudes se miden en puntos, y un punto es 1/72 de pulgada [5]. Una pulgada tiene 25,4 milímetros, así que los puntos se pasan a milímetros así: se dividen entre 72 y se multiplican por 25,4.
+La página va del punto 0, 0 al punto 595, 842. En la respuesta hay dos anotaciones, aunque la página es una sola; el tamaño es el mismo en las dos, y solo cambia la forma de escribir los números. Ocurre que el archivo se ha escrito en dos veces. Primero, QGIS ha pasado la hoja a PDF. Después ha añadido al final del archivo los datos que dicen a qué lugar del terreno corresponde el mapa y, con ellos, una copia nueva de la descripción de la página [3]. En PDF es lo habitual: los cambios se añaden al final del archivo sin borrar lo anterior, y el programa que abre el archivo toma la última anotación [5]. Estos números no son milímetros: en PDF, las longitudes se miden en puntos, y un punto es 1/72 de pulgada [5]. Una pulgada tiene 25,4 milímetros, así que los puntos se pasan a milímetros así: se dividen entre 72 y se multiplican por 25,4.
 
 ```python
 round(595 / 72 * 25.4), round(842 / 72 * 25.4)
@@ -496,13 +507,13 @@ round(595 / 72 * 25.4), round(842 / 72 * 25.4)
 
 210 por 297 milímetros: un A4 vertical, la hoja que indicamos.
 
-**A simple vista.** Abrimos `output/lena_bands.pdf` (en el Finder, doble clic; en Windows y Linux, en cualquier programa para PDF). Una hoja vertical, márgenes blancos alrededor del mapa, el límite de Lena ocupa el mapa a lo ancho, y arriba y abajo se ve una franja fuera del límite. Los puntos de los edificios quedan encima de las líneas, y el límite, de fondo. Los colores de las líneas y del límite son los que tienen esas capas en el proyecto; sus símbolos los definiremos junto con la leyenda. La misma hoja en QGIS: **Project → Layouts → LineReach bands**.
+**A simple vista.** Abrimos `output/lena_bands.pdf` (doble clic sobre el archivo en el Finder de macOS, en el Explorador de archivos de Windows o en el gestor de archivos de Linux). Una hoja vertical, márgenes blancos alrededor del mapa, el límite de Lena ocupa el mapa a lo ancho, y arriba y abajo se ve una franja fuera del límite. Los puntos de los edificios quedan encima de las líneas, y el límite, de fondo. Los colores de las líneas y del límite son los que tienen esas capas en el proyecto; sus símbolos los definiremos junto con la leyenda. La misma hoja en QGIS: **Project → Layouts → LineReach bands**.
 
 ```{figure} ../images/ch06-04-draft-pdf.png
-:alt: El PDF de borrador del mapa de intervalos: una hoja A4 vertical, el municipio de Lena ocupando el mapa a lo ancho, los edificios residenciales como puntos con los colores de los intervalos, las tres capas de líneas y el límite del municipio; en la hoja todavía no hay leyenda, ni barra de escala, ni atribuciones de las fuentes. Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21; Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Líneas eléctricas, Mapa Topográfico de Asturias 1:5.000, vuelo 2003); Obra derivada de BTN 2026 CC-BY 4.0 ign.es; © OpenStreetMap contributors; límites municipales: Instituto Geográfico Nacional (IGN)
+:alt: El PDF de borrador del mapa de intervalos: una hoja A4 vertical, el municipio de Lena ocupando el mapa a lo ancho, los edificios residenciales como puntos con los colores de los intervalos, las tres capas de líneas y el límite del municipio; en la hoja todavía no hay leyenda, ni barra de escala, ni atribuciones de las fuentes. Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21; Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Líneas eléctricas, Mapa Topográfico de Asturias 1:5.000, vuelo 2003); Obra derivada de BTN 2026 CC-BY 4.0 ign.es; © OpenStreetMap contributors; Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN)
 :width: 80%
 
-El PDF de borrador del mapa de intervalos: una hoja A4 vertical, el municipio de Lena ocupando el mapa a lo ancho, los edificios residenciales como puntos con los colores de los intervalos, las tres capas de líneas y el límite del municipio; en la hoja todavía no hay leyenda, ni barra de escala, ni atribuciones de las fuentes. Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21; Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Líneas eléctricas, Mapa Topográfico de Asturias 1:5.000, vuelo 2003); Obra derivada de BTN 2026 CC-BY 4.0 ign.es; © OpenStreetMap contributors; límites municipales: Instituto Geográfico Nacional (IGN).
+El PDF de borrador del mapa de intervalos: una hoja A4 vertical, el municipio de Lena ocupando el mapa a lo ancho, los edificios residenciales como puntos con los colores de los intervalos, las tres capas de líneas y el límite del municipio; en la hoja todavía no hay leyenda, ni barra de escala, ni atribuciones de las fuentes. Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21; Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Líneas eléctricas, Mapa Topográfico de Asturias 1:5.000, vuelo 2003); Obra derivada de BTN 2026 CC-BY 4.0 ign.es; © OpenStreetMap contributors; Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN).
 ```
 
 ## Dato curioso
@@ -531,7 +542,7 @@ La hoja mayor de la serie, el A0, se eligió para que su superficie fuera un met
 
 Un millón menos 51 milímetros cuadrados, es decir, un metro cuadrado. Un A4 es un A0 cortado por la mitad cuatro veces: la dieciseisava parte de un metro cuadrado. Por eso el papel se vende por el peso del metro cuadrado: un paquete de A4 de 80 gramos por metro cuadrado son 5 gramos por hoja.
 
-Para nosotros, de aquí sale una comodidad. Un mapa montado en A4 se amplía sin deformarse a A3 o A2: las proporciones de la hoja son las mismas, y solo cambia la escala.
+Para nosotros, esto tiene una ventaja práctica. Un mapa montado en A4 se amplía sin deformarse a A3 o A2: las proporciones de la hoja son las mismas, y solo cambia la escala.
 
 ## Secretos del programador
 
@@ -562,6 +573,7 @@ Para nosotros, de aquí sale una comodidad. Un mapa montado en A4 se amplía sin
 | `QgsLayoutExporter(diseño)` | convierte un diseño de impresión en un archivo |
 | `exportToPdf(ruta, ajustes)` | guarda el diseño de impresión en PDF; la respuesta `Success` significa que el archivo se ha escrito |
 | punto (point) | la unidad de longitud en PDF: 1/72 de pulgada |
+| patrón de búsqueda (regular expression), `re.findall(patrón, texto)` | la forma de escribir qué se busca en un texto; `re.findall` responde con la lista de todos los sitios que encajan con él |
 
 ## Si algo falla
 
@@ -617,11 +629,21 @@ Pedimos un mapa de 277 milímetros de alto y hemos obtenido 228,5: `setExtent` h
 
 **El PDF sale vacío, sin mapa.** El mapa se ha creado, pero no se ha puesto en la hoja: se ha olvidado `layout.addLayoutItem(map_item)`. Un objeto que no está en la hoja no llega al PDF.
 
-## Tus datos
+## Sus datos
 
 El script del diseño funciona para cualquier municipio que tenga la capa de puntos, las capas de líneas y la capa del límite. Con sus datos, merece la pena mirar tres cosas.
 
-**Hoja vertical u horizontal.** Calcule la escala para las dos posiciones de la hoja, como en el apartado «Comprobamos el resultado por una segunda vía»: para cada una, dos divisiones, a lo ancho y a lo alto, y de las dos respuestas, la mayor. La hoja que dé el denominador menor es la buena: en ella, el mapa sale más grande. Para Lena, la hoja vertical da 1:117 480. Si el municipio es alargado de oeste a este, ganará la horizontal, y entonces, en el apartado de los datos del script, la anchura y la altura de la hoja se intercambian.
+**Hoja vertical u horizontal.** Calcule la escala para las dos posiciones de la hoja, como en el apartado «Comprobamos el resultado por una segunda vía»: para cada una, dos divisiones, a lo ancho y a lo alto, y de las dos respuestas, la mayor. La hoja que dé el denominador menor es la buena: en ella, el mapa sale más grande. Para Lena, la hoja vertical da 1:117 480. En la horizontal, el mapa mediría 277 milímetros de ancho y 190 de alto:
+
+```python
+round(max(boundary.extent().width() / 0.277, boundary.extent().height() / 0.190))
+```
+
+```
+141270
+```
+
+1:141 270, una escala 1,2 veces más pequeña: para Lena es mejor la hoja vertical. Si el municipio es alargado de oeste a este, ganará la horizontal, y entonces, en el apartado de los datos del script, la anchura y la altura de la hoja se intercambian.
 
 **Cuánto terreno queda fuera del límite.** Mire `map_item.extent()` después de `zoomToExtent`: cuánto mayor es que la extensión del límite y por qué lados. Unas franjas grandes significan que la forma de la hoja se ajusta mal a la forma del municipio.
 
@@ -701,8 +723,9 @@ sum(f["numberOfDwellings"] for f in points.getFeatures() if f["band"] == 1)
 
 1. LineReach, pliego de condiciones `docs/SPEC.md`: apartado 5 (resultado 1), apartado 7 (la capa con cada edificio se queda en manos del usuario). <https://github.com/ElviraGD-lab/linereach/blob/main/docs/SPEC.md>
 2. QGIS User Guide 4.4, Laying out the maps. <https://docs.qgis.org/4.4/en/docs/user_manual/print_composer/index.html> (consultado el 21.12.2026).
-3. QGIS Python API 4.4: `QgsPrintLayout` <https://qgis.org/pyqgis/4.4/core/QgsPrintLayout.html> ; `QgsLayoutItemMap` <https://qgis.org/pyqgis/4.4/core/QgsLayoutItemMap.html> ; `QgsLayoutSize` <https://qgis.org/pyqgis/4.4/core/QgsLayoutSize.html> ; `QgsLayoutPoint` <https://qgis.org/pyqgis/4.4/core/QgsLayoutPoint.html> ; `QgsLayoutExporter` <https://qgis.org/pyqgis/4.4/core/QgsLayoutExporter.html> ; `QgsLayoutManager` <https://qgis.org/pyqgis/4.4/core/QgsLayoutManager.html> (consultado el 21.12.2026).
+3. QGIS Python API 4.4: `QgsPrintLayout` <https://qgis.org/pyqgis/4.4/core/QgsPrintLayout.html> ; `QgsLayoutItemMap` <https://qgis.org/pyqgis/4.4/core/QgsLayoutItemMap.html> ; `QgsLayoutSize` <https://qgis.org/pyqgis/4.4/core/QgsLayoutSize.html> ; `QgsLayoutPoint` <https://qgis.org/pyqgis/4.4/core/QgsLayoutPoint.html> ; `QgsLayoutExporter` <https://qgis.org/pyqgis/4.4/core/QgsLayoutExporter.html> ; `QgsLayoutManager` <https://qgis.org/pyqgis/4.4/core/QgsLayoutManager.html> (consultado el 21.12.2026). El ajuste `appendGeoreference` de `QgsLayoutExporter.PdfExportSettings` está activado por defecto: código fuente de QGIS 4.4, `src/core/layout/qgslayoutexporter.h`. <https://github.com/qgis/QGIS/blob/release-4_4/src/core/layout/qgslayoutexporter.h> (consultado el 27.12.2026).
 4. ISO 216:2007, Writing paper and certain classes of printed matter — Trimmed sizes — A and B series, and indication of machine direction. <https://www.iso.org/standard/36631.html>
-5. ISO 32000-1:2008, Document management — Portable document format — Part 1: PDF 1.7, apartado 8.3.2.3 (la unidad de longitud por defecto es 1/72 de pulgada) y el diccionario de página con `MediaBox`; copia libre de Adobe. <https://opensource.adobe.com/dc-acrobat-sdk-docs/pdfstandards/PDF32000_2008.pdf>
-6. Las respuestas del código las obtuvimos el 21.12.2026 en QGIS 4.4.0 (macOS) con la capa de puntos (catastro, edición del 21.08.2026; líneas BTN, edición del 26.06.2026; líneas de OpenStreetMap, datos hasta el 13.12.2026).
+5. ISO 32000-1:2008, Document management — Portable document format — Part 1: PDF 1.7, apartado 8.3.2.3 (la unidad de longitud por defecto es 1/72 de pulgada), el diccionario de página con `MediaBox` y el apartado 7.5.6 «Incremental Updates» (los cambios se añaden al final del archivo); copia libre de Adobe. <https://opensource.adobe.com/dc-acrobat-sdk-docs/pdfstandards/PDF32000_2008.pdf>
+6. Las respuestas del código las obtuvimos el 21.12.2026 en QGIS 4.4.0 (macOS) con la capa de puntos (catastro, edición del 21.08.2026; líneas BTN, edición del 26.06.2026; líneas de OpenStreetMap, datos hasta el 13.12.2026). Las celdas añadidas después se ejecutaron el 27.12.2026 en Python 3.13: son Python puro y sus respuestas no dependen de la versión.
 7. M. Kuhn, International standard paper sizes: la proporción de los lados es la raíz de dos, y la superficie del A0, un metro cuadrado. <https://www.cl.cam.ac.uk/~mgk25/iso-paper.html> (consultado el 21.12.2026).
+8. Python Software Foundation, The Python Standard Library, «re — Regular expression operations», `re.findall`. <https://docs.python.org/3/library/re.html> (consultado el 27.12.2026).

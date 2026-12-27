@@ -20,7 +20,7 @@ The files and layers of the lesson. Three names are new, and that is what we wil
 
 ## Preparation: the project and the lines file
 
-We open the project `linereach_lena.qgz` and the Python console (**Plugins → Python Console**) (the answers in this lesson are ours [8]):
+We open the project `linereach_lena.qgz` and the Python console (**Plugins → Python Console**). The answers in this lesson are ours [8]. We ask which layers the project has:
 
 ```python
 [layer.name() for layer in QgsProject.instance().mapLayers().values()]
@@ -38,7 +38,7 @@ The order of the names may be different. We need `zone_1km` and `boundary`.
 
 Where overhead lines run in Lena and for a kilometre around it on the OpenStreetMap map, and what this map knows about their voltage.
 
-OpenStreetMap is built differently from BTN. BTN had a layer of power lines with a ready voltage field. In OpenStreetMap all the lines of the world lie together: roads, rivers, fences, wires. What is what is told by tags: "key and value" pairs set by the mappers. So today there are four questions:
+OpenStreetMap is built differently from BTN. BTN had a layer of power lines with a ready voltage field. In OpenStreetMap all the lines of the world lie together: roads, rivers, fences, wires. What each one is, the tags say: "key and value" pairs set by the mappers. So today there are four questions:
 
 1. What is in the OSM file, and where the tags are in it.
 2. How to select by tag only the overhead power lines.
@@ -117,7 +117,7 @@ We read it from the inside out:
 
 We open the **.md5** link on the Geofabrik page and compare its string with ours. Ours matched. If the strings differ, the file did not download completely: we download it again.
 
-The attributions on the maps and tables of this lesson lead to the holder of the data: Administración del Principado de Asturias, <https://www.asturias.es/>; OpenStreetMap, <https://www.openstreetmap.org/copyright>.
+The attributions on the maps and tables of this lesson lead to the holders of the data: Instituto Geográfico Nacional, <https://www.ign.es/>; Administración del Principado de Asturias, <https://www.asturias.es/>; OpenStreetMap, <https://www.openstreetmap.org/copyright>.
 
 ## The picture of the lesson: from all the lines of Asturias to the wires near Lena
 
@@ -140,6 +140,8 @@ We ask for the list of layers in the same way as we looked into the BTN file:
 ```python
 sublayers = QgsProviderRegistry.instance().providerMetadata("ogr").querySublayers(str(osm_file))
 ```
+
+A loop in the console ends as usual: after the last line we press **Enter** once more, on an empty line.
 
 ```python
 for sublayer in sublayers:
@@ -268,7 +270,7 @@ There are three kinds of quotes here, and each has its own job:
 
 The whole expression reads: in the field `other_tags`, the value of the key `power` is one of two, `line` or `minor_line`.
 
-We check the writing and select. The tool is the same one we used to cut Lena out of the municipalities layer:
+We check the writing and select. The tool is the same one with which we extracted Lena from the municipalities layer:
 
 ```python
 QgsExpression(expression).hasParserError()
@@ -282,7 +284,7 @@ False
 power_lines = processing.run("native:extractbyexpression", {"INPUT": osm, "EXPRESSION": expression, "OUTPUT": "memory:"})["OUTPUT"]
 ```
 
-The line works for a few seconds: the tool reads all the lines of Asturias and takes apart the tags of each one.
+The line takes a few seconds to run: the tool reads all the lines of Asturias and takes apart the tags of each one.
 
 ```python
 power_lines.featureCount(), power_lines.crs().authid()
@@ -517,7 +519,17 @@ for feature in lines_osm.getFeatures():
 
 `if voltage_tag:` means "if the tag is not empty". Lines without a tag get `None` and are added up separately under that key.
 
-We show the dictionary `osm_length_km` not as a console answer but as a table, in order of voltage and rounded:
+We look at the dictionary, with the kilometres rounded to one decimal place:
+
+```python
+{voltage_kv: round(km, 1) for voltage_kv, km in osm_length_km.items()}
+```
+
+```
+{None: 22.1, 132.0: 2.7, 220.0: 31.6, 12.0: 47.6, 30.0: 37.2, 400.0: 58.1, 20.0: 17.6, 45.0: 10.3, 13.2: 3.3, 3.0: 0.4}
+```
+
+The keys come in the order in which the voltages turned up in the layer. We put the same numbers into a table, in ascending order of voltage:
 
 | Voltage | Length in the zone |
 |---|---|
@@ -533,7 +545,7 @@ We show the dictionary `osm_length_km` not as a console answer but as a table, i
 | no tag | 22.1 km |
 | total | 231.0 km |
 
-The terms in the table are rounded, so their sum gives 230.9; the total is calculated from the unrounded numbers. The OSM lines script will print the same numbers.
+The lengths in the table are rounded, so they add up to 230.9; the total is calculated from the unrounded numbers. The OSM lines script will print the same numbers.
 
 BTN had four classes; here there are nine exact values. OpenStreetMap knows the voltage in more detail, but not everywhere: for 22.1 km out of 231.0 it is not recorded. The 400 kV lines give 58.1 km on both maps. This is not yet a comparison of the maps, only a first look: what has to be compared is not the sums but the lines themselves, place by place.
 
@@ -676,6 +688,7 @@ The lines that do not read at once:
 | Line | What it does |
 |---|---|
 | `import linereach_core as core` | imports the core under the short name `core` |
+| `… AND …` | `AND` means "and": both conditions must hold at once, the one about `power` and the one about `location` |
 | `coalesce(..., '') <> 'underground'` | `<>` means "not equal". A line without the tag `location` has no value, and comparing "no value" with a text gives neither "yes" nor "no": such a line would drop out of the selection. `coalesce` puts an empty text in place of "no value", and the line stays |
 | `if voltage_tag:` | is there a tag, and is it not empty? |
 | `feature["power"] not in power_values` | the value of `power` is not in the list of allowed values |
@@ -882,7 +895,7 @@ One line out of 3169, and it is not in our zone. For it the core would answer 24
 
 ## Your data
 
-Geofabrik makes extracts by region and by country. For another municipality we find its region on the site, download its file and change one file name in the OSM lines script. We look at three numbers: how many lines there are in the zone, what share of the length has no `voltage` tag, and whether there are tags with several values. Where the map is drawn less, there may be almost no `minor_line` lines: this does not mean there are none on the ground.
+Geofabrik makes extracts by region and by country. For your own municipality, find its region on the site, download its file and change one file name in the OSM lines script. Look at three numbers: how many lines there are in the zone, what share of the length has no `voltage` tag, and whether there are tags with several values. Where the map is drawn less, there may be almost no `minor_line` lines: this does not mean there are none on the ground.
 
 ## Three questions to think about
 
@@ -970,5 +983,5 @@ Almost a tenth of the length. For these lines we know where they are, but not wh
 4. OpenStreetMap Wiki: "Key:voltage" (volts, several values separated by a semicolon, the largest first); "Tag:power=minor_line". <https://wiki.openstreetmap.org/wiki/Key:voltage> ; <https://wiki.openstreetmap.org/wiki/Tag:power%3Dminor_line> (accessed 14.12.2026).
 5. QGIS Python API 4.4, class `QgsHstoreUtils`. <https://qgis.org/pyqgis/4.4/core/QgsHstoreUtils.html> (accessed 14.12.2026).
 6. Python, module `hashlib`. <https://docs.python.org/3/library/hashlib.html> (accessed 14.12.2026).
-7. LineReach study, registration on OSF, analysis plan, section 10 "Prior knowledge of the data". <https://doi.org/10.17605/OSF.IO/2CF6X>
-8. The answers of the code were obtained by us on 14.12.2026 in QGIS 4.4.0 (Python 3.12.11, macOS) on the extract with data up to 13.12.2026, 21:20:59 UTC. © OpenStreetMap contributors.
+7. LineReach study, registration on OSF (the record is dated 7 December 2026), analysis plan, section 10 "Prior knowledge of the data". <https://doi.org/10.17605/OSF.IO/2CF6X>
+8. The answers of the code were obtained by us on 14.12.2026 in QGIS 4.4.0 (Python 3.12.11, macOS) on the extract with data up to 13.12.2026, 21:20:59 UTC. © OpenStreetMap contributors. The cells added later were run in the same place on 27.12.2026.

@@ -26,7 +26,7 @@ The whole lesson is a rebuild of the core, and we will check it by the answers n
 
 We open the QGIS project `linereach_lena.qgz` and the Python console (**Plugins → Python Console**). We press **Show Editor**, open the check script `scripts/check_core.py` and press **Run Script**. At the bottom 27 lines should appear. The first is `bands file: distance_bands.csv, 5 bands`, the last `tertiary road, 2.4 km at 80 km/h -> 1.8 min`, and somewhere in the middle `bands as worked out by hand: True`. We note these lines or copy them into a text file: at the end of the lesson we will compare against them.
 
-**If the script stopped with an error or there are fewer lines**, we do not fix anything piece by piece. Below, in "Into the file", the core and the check script are given in full. We replace both files with them and come back to this step. If the error says there is no file `distance_bands.csv`, we create it in the tool folder `linereach/config/`. It has six lines, with no spaces after the commas:
+**If the script stopped with an error or there are fewer lines**, we do not fix anything piece by piece. In the book's repository, in the folder `code/ch03`, both files lie in the state they should be in at the start of this work: the core, `03_08_linereach_core.py`, and the check script, `03_08_check_core.py` [8]. We copy their text into our own `linereach_core.py` and `check_core.py`, save, and come back to this step. The texts in "Into the file" below will not do here: in them the work of this lesson is already done. If the error says there is no file `distance_bands.csv`, we create it in the tool folder `linereach/config/`. It has six lines, with no spaces after the commas:
 
 ```
 band,from_m,to_m,label
@@ -45,7 +45,7 @@ The first is that the column names are written as strings. If in one place we wr
 
 The second is that the band rule lives apart from the band itself. What a band is, we know from the dictionary. But how to decide whether a distance falls into it is known to the function `band_for_distance`, somewhere else in the core. The data and the rule about them are separated.
 
-Today we make our own **class**, `DistanceBand`. It is a template from which Python will make bands: with columns declared in advance, and with the rule "does the distance fall into this band" inside. And along the way we will understand why everything in QGIS looks like `layer.name()` and `QgsProject.instance()`: every layer and project in QGIS is also made from a class.
+Today we make our own **class**, `DistanceBand`. It is a template from which Python will make bands: with columns declared in advance, and with the rule "does the distance fall into this band" inside. And along the way we will understand why everything in QGIS is written with dots and brackets, like `QgsProject.instance().homePath()`: the project and every layer in QGIS are also made from a class.
 
 The check of the lesson:
 - the check script prints the same 27 lines as before the rebuild;
@@ -171,7 +171,7 @@ Python stopped at the filling-in itself and named the missing column. A dictiona
 
 A method is a function written inside a class. As its first parameter it receives `self`, that is, its own sheet, and so it sees that sheet's columns. We add the band rule to the form: the lower boundary belongs, the upper one does not, and the last band has no upper boundary at all.
 
-In the console a class cannot be extended bit by bit, so we type it again in full, with the method, and fill in the two sheets again:
+In the console a class cannot be extended bit by bit, so we type it again in full, with the method, and fill in the two sheets again. In the console we put no empty line between `__init__` and `contains`: at an empty line the console decides that the block is finished, and the method would end up outside the class. In a script file an empty line between methods is usual and does no harm.
 
 ```python
 class DistanceBand:
@@ -180,7 +180,6 @@ class DistanceBand:
         self.from_m = from_m
         self.to_m = to_m
         self.label = label
-
     def contains(self, distance_m):
         return self.from_m <= distance_m and (self.to_m is None or distance_m < self.to_m)
 ```
@@ -267,6 +266,8 @@ There are very many classes that mainly store numbers. So Python has the module 
 from dataclasses import dataclass
 ```
 
+And we print the form again. As before, we paste the block whole and with no empty lines inside.
+
 ```python
 @dataclass
 class DistanceBand:
@@ -274,7 +275,6 @@ class DistanceBand:
     from_m: float
     to_m: float | None
     label: str
-
     def contains(self, distance_m: float) -> bool:
         return self.from_m <= distance_m and (self.to_m is None or distance_m < self.to_m)
 ```
@@ -703,7 +703,9 @@ print(f"{near_count} of {len(building_bands)} buildings are closer than 25 m")
 print(band_counts)
 for band_number in band_labels:
     print(f"band {band_number} ({band_labels[band_number]}): {band_counts.get(band_number, 0)}")
-print(f"{sum(band_counts.values())} buildings in all bands, {len(distances_m)} distances")
+in_bands_count = sum([band_counts.get(band_number, 0) for band_number in band_labels])
+no_band_count = band_counts.get(None, 0)
+print(f"{in_bands_count} buildings in all bands, {no_band_count} without a band, {len(distances_m)} distances")
 
 if segment_min is None:
     print(f"road class {road_class} has no speed in the settings")
@@ -741,11 +743,11 @@ band 2 (very close): 2
 band 3 (close): 1
 band 4 (near): 1
 band 5 (beyond 100 m): 2
-7 buildings in all bands, 7 distances
+7 buildings in all bands, 0 without a band, 7 distances
 tertiary road, 2.4 km at 80 km/h -> 1.8 min
 ```
 
-Now that the core is in memory, we look at the bands from the bands file in the console. The line with `bands` is long, but it fits in a single cell as a whole:
+Now that the core is in memory, we look at the bands from the bands file in the console. If QGIS has been restarted in the meantime and the console does not know `core`, we first run the check script (**Run Script**): it imports the core. The line with `bands` is long, but it fits in a single cell as a whole:
 
 ```python
 bands = core.read_bands(Path(QgsProject.instance().homePath()).parent / "linereach" / "config" / "distance_bands.csv")
@@ -785,13 +787,11 @@ bands[1].contains(24.9), bands[1].contains(25.0)
 (True, False)
 ```
 
-If QGIS has been restarted in the meantime and the console does not know `core`, we first run the check script (**Run Script**): it imports the core.
-
 ## Checking the result a second way
 
 **The same answers.** The rebuild was not supposed to change a single number, only the structure of the core. We compare the 27 output lines with the lines noted in "Preparation". They agree line by line. So `contains` calculates by the same rule as the earlier conditions in `band_for_distance`, and the acceptance reads the same bands file.
 
-**The acceptance is in place.** We spoil the bands file as we did when building the acceptance: in the second line we put the lower boundary `12` instead of `10`, and save. **Run Script** stops:
+**The acceptance is in place.** We spoil the bands file as we did when building the acceptance: for the second band (the third line of the file) we put the lower boundary `12` instead of `10`, and save. **Run Script** stops:
 
 ```
 ValueError: distance_bands.csv, band 2: starts at 12.0 m, but the band before ends at 10.0 m
@@ -830,6 +830,8 @@ In Python everything is an object, not just our sheets. The number `4.2` is an o
 
 ## If something goes wrong
 
+All the messages are from Python 3.12 inside QGIS 4.4 [1].
+
 **`TypeError: DistanceBand.__init__() takes 4 positional arguments but 5 were given`** – `self` is missing in `def __init__`. Python passes the object first anyway, and there turns out to be one parameter more than written.
 
 **`TypeError: DistanceBand.contains() takes 1 positional argument but 2 were given`** – the parameter `self` is missing in `def contains`. The cause is the same: Python passes the object first, and one value more arrives than there are parameters written.
@@ -846,7 +848,7 @@ In Python everything is an object, not just our sheets. The number `4.2` is an o
 
 ## Your data
 
-The class `DistanceBand` does not depend on the municipality: it stores what is written in the bands file. If another area has other boundaries (in a town, say, `0, 5, 15, 30, 60`), we change them in the bands file, not in the code. We run the check script: the lines `band ...: from ... m to ... m` show the new boundaries. The line `bands as worked out by hand` becomes `False`, because the expected answers `expected_bands` were worked out by hand for our boundaries. For the new boundaries they have to be worked out again by hand, by the same rule.
+The class `DistanceBand` does not depend on the municipality: it stores what is written in the bands file. If your area has other boundaries (in a town, say, `0, 5, 15, 30, 60`), change them in the bands file, not in the code. Run the check script: the lines `band ...: from ... m to ... m` show the new boundaries. The line `bands as worked out by hand` becomes `False`, because the expected answers `expected_bands` were worked out by hand for our boundaries. For the new boundaries they have to be worked out again by hand, by the same rule.
 
 ## Three questions to think about
 
@@ -870,7 +872,7 @@ So that the rule lives next to the data it belongs to and is written in one plac
 
 ## Three exercises
 
-1. We add to the class `DistanceBand` a method `width` that returns the width of the band in metres, and `None` for the last band, which has no upper boundary. We save the core, run the check script (it imports the new core) and get the widths of all the bands in the console in one line.
+1. Add to the class `DistanceBand` a method `width` that returns the width of the band in metres, and `None` for the last band, which has no upper boundary. Save the core, run the check script (it imports the new core) and get the widths of all the bands in the console in one line.
 
 :::{dropdown} Answer
 Into the class, after `contains`:
@@ -900,10 +902,10 @@ bands = core.read_bands(Path(QgsProject.instance().homePath()).parent / "linerea
 The widths grow from band to band: 10, 15, 25 and 50 metres.
 :::
 
-2. From the 112 table: how many records of incidents are there for Lena in each year? We run the prologue script `scripts/03_09_prologue_numbers.py` (**Run Script**): after it the console has the list of table rows `rows`. We count the records by year with a dictionary and check the sum a second way.
+2. From the 112 table: how many records of incidents are there for Lena in each year? Run the prologue script `scripts/03_09_prologue_numbers.py` (**Run Script**): after it the console has the list of table rows `rows`. Count the records by year with a dictionary and check the sum a second way.
 
 :::{dropdown} Answer
-One after the other:
+One after the other. Both loops are blocks: after the last line of each we press **Enter** once more, on an empty line.
 
 ```python
 by_year = {}
@@ -950,7 +952,7 @@ sum(by_year.values())
 The sum by year equals the Lena total from the prologue script, 617 records. Lena has fewer rows, 584: one row can hold several records. Each record is counted in exactly one year. The year 2018 stands out, with 98 records. Twenty of them fall on a single day, 28 October 2018, the day of the early snow in the prologue. 2012 and 2013 cannot be compared with the others: it seems records were kept differently in the first years, and 2012 and 2026 are also incomplete: the table begins on 15 June 2012 and ends on 19 November 2026. And these are records of calls, not verified damage. Fuente: Servicio de Emergencias del Principado de Asturias (SEPA) – 112 Asturias. Extracción de 19/11/2026.
 :::
 
-3. How many minutes does it take to drive 1.5 km along a street of class `residential`? We work it out with the core function `segment_minutes` and the speed from the dictionary of speeds, rounded to one decimal. What does the function answer for the class `footway`, and why?
+3. How many minutes does it take to drive 1.5 km along a street of class `residential`? Work it out with the core function `segment_minutes` and the speed from the dictionary of speeds, rounded to one decimal. What does the function answer for the class `footway`, and why?
 
 :::{dropdown} Answer
 ```python
@@ -976,10 +978,11 @@ The class `footway` (a footpath) is not in the dictionary of speeds, `get` retur
 
 ## Notes and sources
 
-1. The answers of the code and the error messages were obtained by us on 10.12.2026 in QGIS 4.4.0 (Python 3.12.11, macOS). Object addresses (`0x...`) and paths differ from computer to computer.
+1. The answers of the code and the error messages were obtained by us on 10.12.2026 in QGIS 4.4.0 (Python 3.12.11, macOS). Object addresses (`0x...`) and paths differ from computer to computer. The cells added later were run on 27.12.2026 in Python 3.13: they are plain Python, and their answers do not depend on the version.
 2. Python Software Foundation, "The Python Tutorial", 9. Classes, 9.3 A First Look at Classes: class syntax, `__init__`, attributes, methods, `self` as a convention. <https://docs.python.org/3/tutorial/classes.html>
 3. Python Software Foundation, "dataclasses — Data Classes": the decorator `@dataclass`, the generated methods `__init__`, display and comparison; type annotations are not checked. <https://docs.python.org/3/library/dataclasses.html>
 4. Python Software Foundation, "code — Interpreter base classes": `InteractiveInterpreter`, the namespace with `__name__ = '__console__'`. <https://docs.python.org/3/library/code.html>
 5. QGIS Python API 4.4, class `QgsProject`, method `instance()`. <https://qgis.org/pyqgis/4.4/core/QgsProject.html>
 6. QGIS Python API 4.4, class `QgsVectorLayer`: `isValid()`, `name()`, `crs()`, `featureCount()`. <https://qgis.org/pyqgis/4.4/core/QgsVectorLayer.html>
 7. PyQGIS Developer Cookbook, Using Vector Layers, Memory provider. <https://docs.qgis.org/4.4/en/docs/pyqgis_developer_cookbook/vector.html>
+8. The book's repository, reference files of the lessons: `code/ch03/03_08_linereach_core.py` and `code/ch03/03_08_check_core.py`. <https://github.com/ElviraGD-lab/field-to-code-pyqgis/tree/main/code/ch03>
