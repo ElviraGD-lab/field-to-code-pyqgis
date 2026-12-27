@@ -49,5 +49,10 @@ These files run inside QGIS, from the editor of the Python Console: names such a
 | `ch07/07_03_linereach_algorithm.py` | A Processing algorithm: the calculation with one button |
 | `ch07/07_04_linereach_algorithm.py` | The run report: what, on what data and with which settings |
 | `ch07/07_05_linereach_algorithm.py` | One code for QGIS 3.44 and 4.4 |
+| `ch08/08_01_roads.py`, `ch08/08_01_linereach_core.py`, `ch08/08_01_test_core.py`, `ch08/08_01_check_core.py` | Roads and fire stations |
+| `ch08/08_02_travel_time.py` | The road graph and the shortest time |
+| `ch08/08_03_building_times.py` | From the road to the house, and a check of the time |
 
 `ch07/07_01_test_core.py` is the file `tests/test_core.py` of the tool folder `linereach`; it runs in a terminal, not in the Python Console: `python -m unittest discover -s tests -v`.
+
+The table of fire stations written in the lesson on roads and fire stations is published with the tool: `data/fire_stations_asturias.csv` in the repository `linereach` (points from OpenStreetMap: © OpenStreetMap contributors, ODbL 1.0).
