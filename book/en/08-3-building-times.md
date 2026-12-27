@@ -895,19 +895,19 @@ The routing service we used to check the time is almost twenty years old: openro
 1. Why were nine houses in La Pola left without a time, although there are roads all around?
 
 :::{dropdown} Answer
-their nearest node is on a bit of street 8.7 m long that is connected to the network only by pedestrian streets. The speeds file has no class `pedestrian`, so the pedestrian streets are not in the graph, and the bit of street was left as an island.
+Their nearest node is on a bit of street 8.7 m long that is connected to the network only by pedestrian streets. The speeds file has no class `pedestrian`, so the pedestrian streets are not in the graph, and the bit of street was left as an island.
 :::
 
 2. Why write down and publish the seed of the draw before it is made?
 
 :::{dropdown} Answer
-with the same seed anyone can repeat the same draw and get the same pairs; and a rule written down in advance cannot be fitted to the result.
+With the same seed anyone can repeat the same draw and get the same pairs; and a rule written down in advance cannot be fitted to the result.
 :::
 
 3. Why is our time almost always shorter than the time of the routing service, and is that bad?
 
 :::{dropdown} Answer
-we calculate at the speed limits for lorries, without traffic lights, turns or acceleration: this is a lower bound. It is not bad, as long as we say so: the travel time is no less than ours. A failure would be a difference of an order of magnitude.
+We calculate at the speed limits for lorries, without traffic lights, turns or acceleration: this is a lower bound. It is not bad, as long as we say so: the travel time is no less than ours. A failure would be a difference of an order of magnitude.
 :::
 
 ## Three exercises
@@ -915,7 +915,7 @@ we calculate at the speed limits for lorries, without traffic lights, turns or a
 1. How many residential buildings of Lena are within 15 minutes of the nearest station?
 
 :::{dropdown} Answer
-in the console: `sum(1 for f in reached.values() if f["minutes_day"] <= 15)` → `2827` of 4174, about two thirds.
+In the console: `sum(1 for f in reached.values() if f["minutes_day"] <= 15)` → `2827` of 4174, about two thirds.
 :::
 
 2. In the small graph A, B, C, D with the costs A–B 5, A–C 2, C–B 2, B–D 4, C–D 7, the road A–C has become slower: 5 minutes instead of 2. What is now the fastest time from A to D, and by which path? First in your head.
@@ -927,7 +927,7 @@ B: directly 5, or through C 5 + 2 = 7, so 5, directly. D: through B 5 + 4 = 9, t
 3. What speed will the rule `road_speed` give for a `residential` street with a `maxspeed` sign of 30?
 
 :::{dropdown} Answer
-the limit for the class is 50 km/h; the sign is stricter: 30 km/h. In the console, after loading the core and the speeds file: `core.road_speed("residential", "30", speeds)` → `30.0`.
+The limit for the class is 50 km/h; the sign is stricter: 30 km/h. In the console, after loading the core and the speeds file: `core.road_speed("residential", "30", speeds)` → `30.0`.
 :::
 
 ## Notes and sources

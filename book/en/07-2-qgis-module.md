@@ -600,13 +600,13 @@ The other names in the lesson have appeared before and are explained again in th
 2. Why does the QGIS layer module need the line `from qgis.core import …`, when in the console the same classes are known without it?
 
 :::{dropdown} Answer
-the console loads the QGIS classes itself when it starts, but the module does not belong to it. Through `import`, Python runs the module file from a clean slate, and in it only what the file has loaded itself is known.
+The console loads the QGIS classes itself when it starts, but the module does not belong to it. Through `import`, Python runs the module file from a clean slate, and in it only what the file has loaded itself is known.
 :::
 
 3. The difference between the module function and the field `distance_m` is 0.004999 m. Why is this not an error?
 
 :::{dropdown} Answer
-the field stores the distance to the centimetre. Rounding to the centimetre shifts a number by at most half a centimetre, 0.005 m. The difference is smaller than that, so it is the rounding of the field, and the calculation is the same.
+The field stores the distance to the centimetre. Rounding to the centimetre shifts a number by at most half a centimetre, 0.005 m. The difference is smaller than that, so it is the rounding of the field, and the calculation is the same.
 :::
 
 ## Three exercises

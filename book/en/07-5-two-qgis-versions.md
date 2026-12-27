@@ -494,13 +494,13 @@ QGIS 3.44 has no PyQt6 package: it stands on Qt 5 and PyQt5, and such a line wou
 2. Why is it not enough that the result by band matched in the two versions?
 
 :::{dropdown} Answer
-the result is five numbers for 4183 buildings. Two buildings could have swapped bands, and the result would have stayed the same. The comparison by `localId` checks every building.
+The result is five numbers for 4183 buildings. Two buildings could have swapped bands, and the result would have stayed the same. The comparison by `localId` checks every building.
 :::
 
 3. Why did we save the output layer to a file in QGIS 3.44, but leave it in memory in QGIS 4.4?
 
 :::{dropdown} Answer
-a temporary layer lives in the memory of the program that created it. QGIS 4.4 cannot see the memory of QGIS 3.44, but it can see a file.
+A temporary layer lives in the memory of the program that created it. QGIS 4.4 cannot see the memory of QGIS 3.44, but it can see a file.
 :::
 
 ## Three exercises

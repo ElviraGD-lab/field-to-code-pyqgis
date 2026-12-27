@@ -701,13 +701,13 @@ QGIS runs each calculation on a separate copy of the algorithm, so that two wind
 2. Why are the lines layers in the form a list, and not two fields "BTN" and "OpenStreetMap"?
 
 :::{dropdown} Answer
-the open maps are incomplete, and the user may supply their own line data, for example from a network operator. A list takes any number of layers; the algorithm looks for the nearest line in all of them and records in which layer it was found.
+The open maps are incomplete, and the user may supply their own line data, for example from a network operator. A list takes any number of layers; the algorithm looks for the nearest line in all of them and records in which layer it was found.
 :::
 
 3. Why does the check `feedback.isCanceled()` stand inside the loop, and not once before it?
 
 :::{dropdown} Answer
-the person presses cancel during the calculation. A check before the loop would see the button not yet pressed; a check at the start of every pass stops the calculation between two buildings.
+The person presses cancel during the calculation. A check before the loop would see the button not yet pressed; a check at the start of every pass stops the calculation between two buildings.
 :::
 
 ## Three exercises
@@ -733,7 +733,7 @@ sum(1 for f in result_btn["OUTPUT"].getFeatures() if f["band"] == 1)
 2. Which band does a building exactly 25 m away fall into? First by the rule, then with the core function and the bands file from the algorithm module.
 
 :::{dropdown} Answer
-the lower limit belongs to the band, the upper one does not: 25 m is the start of the third band.
+The lower limit belongs to the band, the upper one does not: 25 m is the start of the third band.
 
 ```python
 import linereach_core as core

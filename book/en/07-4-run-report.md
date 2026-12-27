@@ -704,19 +704,19 @@ An algorithm with a form can be run not only on its own. With **Processing → M
 1. Why does the report need a checksum, if it already has the file name?
 
 :::{dropdown} Answer
-the name says nothing about the contents: a file with the same name can lie in another folder or have been changed. The sum changes if even one byte has changed, so equal sums mean equal files.
+The name says nothing about the contents: a file with the same name can lie in another folder or have been changed. The sum changes if even one byte has changed, so equal sums mean equal files.
 :::
 
 2. Why do the layers `lines_btn` and `lines_osm` have the same sum in the report?
 
 :::{dropdown} Answer
-both layers lie in one file, `lines.gpkg`, and the sum is calculated over the whole file.
+Both layers lie in one file, `lines.gpkg`, and the sum is calculated over the whole file.
 :::
 
 3. Why does the person, not the algorithm, write the release date of the cadastre?
 
 :::{dropdown} Answer
-this date is not recorded inside the buildings file, and the algorithm cannot find it out. The person knows it from the data source; the algorithm carries the note into the report as it is, and the checksum ties it to the file.
+This date is not recorded inside the buildings file, and the algorithm cannot find it out. The person knows it from the data source; the algorithm carries the note into the report as it is, and the checksum ties it to the file.
 :::
 
 ## Three exercises
@@ -756,7 +756,7 @@ For 1939 buildings out of 4183. These are exploratory numbers for Lena.
 3. Which band does a building exactly 100 m away fall into? First by the rule, then with the core function and the bands file from the algorithm module.
 
 :::{dropdown} Answer
-the lower limit belongs to the band, the upper one does not. The fourth band is from 50 to 100 m, without 100; the fifth starts at 100 m.
+The lower limit belongs to the band, the upper one does not. The fourth band is from 50 to 100 m, without 100; the fifth starts at 100 m.
 
 ```python
 import linereach_core as core

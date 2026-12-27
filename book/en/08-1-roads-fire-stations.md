@@ -1065,19 +1065,19 @@ Two places for one rule will one day diverge: someone fixes the file, forgets th
 1. How many road segments of class `track` are in the roads layer, and how many minutes do they have together?
 
 :::{dropdown} Answer
-in the console: `len([road for road in roads.getFeatures() if road["highway"] == "track"])` and `round(sum(road["minutes"] for road in roads.getFeatures() if road["highway"] == "track"), 1)`. The answers: 4170 segments and 4384.8 minutes. We check by hand: the length of the class is 2189.0 km, which at 30 km/h is 2189.0 / 30 × 60 = 4378 minutes. The layer has 6.8 minutes more: on some unpaved roads the `maxspeed` sign is stricter than 30, and the speed there is lower. The sum cannot be less than 4378: the rule `road_speed` only ever lowers the speed.
+In the console: `len([road for road in roads.getFeatures() if road["highway"] == "track"])` and `round(sum(road["minutes"] for road in roads.getFeatures() if road["highway"] == "track"), 1)`. The answers: 4170 segments and 4384.8 minutes. We check by hand: the length of the class is 2189.0 km, which at 30 km/h is 2189.0 / 30 × 60 = 4378 minutes. The layer has 6.8 minutes more: on some unpaved roads the `maxspeed` sign is stricter than 30, and the speed there is lower. The sum cannot be less than 4378: the rule `road_speed` only ever lowers the speed.
 :::
 
 2. Which distance band will a building exactly 50.0 m from a line fall into? Answer by the rule and check with the core function.
 
 :::{dropdown} Answer
-the lower limit belongs to the band: 50.0 m is the start of the fourth band. In the console: `core.band_for_distance(50.0, core.read_bands(tool_folder / "config" / "distance_bands.csv"))` → `4`.
+The lower limit belongs to the band: 50.0 m is the start of the fourth band. In the console: `core.band_for_distance(50.0, core.read_bands(tool_folder / "config" / "distance_bands.csv"))` → `4`.
 :::
 
 3. What voltage class does the OpenStreetMap tag `"20000;45000"` have? First by the rule, then with the core function.
 
 :::{dropdown} Answer
-two circuits, 20 and 45 kV; we take the larger, 45 kV, which is below 100 kV: class `"01"`. In the console: `core.class_of_tag("20000;45000")` → `'01'`.
+Two circuits, 20 and 45 kV; we take the larger, 45 kV, which is below 100 kV: class `"01"`. In the console: `core.class_of_tag("20000;45000")` → `'01'`.
 :::
 
 ## Notes and sources

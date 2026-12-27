@@ -760,19 +760,19 @@ The algorithm that found almost three hundred thousand paths today was invented 
 1. Why does the road graph have almost twice as many edges as nodes?
 
 :::{dropdown} Answer
-a two-way piece of road is two edges, there and back; an edge in a QGIS graph leads in one direction only.
+A two-way piece of road is two edges, there and back; an edge in a QGIS graph leads in one direction only.
 :::
 
 2. What does the time `inf` at a node mean, and why do such nodes not go into the travel times layer?
 
 :::{dropdown} Answer
-no road leads from the starting station to this node. Writing a number there would be an invention; such nodes are counted separately and looked at when the houses are tied to the roads.
+No road leads from the starting station to this node. Writing a number there would be an invention; such nodes are counted separately and looked at when the houses are tied to the roads.
 :::
 
 3. Why is there no need to run `dijkstra` again for the night time?
 
 :::{dropdown} Answer
-the time from each station to each node has already been calculated. At night only the set of stations from which we choose the smallest time changes.
+The time from each station to each node has already been calculated. At night only the set of stations from which we choose the smallest time changes.
 :::
 
 ## Three exercises
@@ -780,19 +780,19 @@ the time from each station to each node has already been calculated. At night on
 1. How many road nodes of Lena are more than 30 minutes from the nearest station?
 
 :::{dropdown} Answer
-in the console after the script: `sum(1 for feature in inside if feature["minutes_day"] > 30)` → `2538` of 36,413, about 7%.
+In the console after the script: `sum(1 for feature in inside if feature["minutes_day"] > 30)` → `2538` of 36,413, about 7%.
 :::
 
 2. At what speed does an engine drive along an unpaved `track` road with a `maxspeed` sign of 20, and how many minutes will 3 km take? First by the rule, then with the core functions.
 
 :::{dropdown} Answer
-the limit for the class `track` is 30 km/h; the sign is stricter: 20 km/h. 3 km / 20 km/h × 60 = 9 minutes. In the console: `core.road_speed("track", "20", speeds)` → `20.0`; `core.segment_minutes(3.0, 20.0)` → `9.0` (the core is loaded from the tool folder: `tool_folder = Path(project.homePath()).parent / "linereach"`, `sys.path.append(str(tool_folder))`, `import linereach_core as core`, `speeds = core.read_speeds(tool_folder / "config" / "road_speeds.csv")`).
+The limit for the class `track` is 30 km/h; the sign is stricter: 20 km/h. 3 km / 20 km/h × 60 = 9 minutes. In the console: `core.road_speed("track", "20", speeds)` → `20.0`; `core.segment_minutes(3.0, 20.0)` → `9.0` (the core is loaded from the tool folder: `tool_folder = Path(project.homePath()).parent / "linereach"`, `sys.path.append(str(tool_folder))`, `import linereach_core as core`, `speeds = core.read_speeds(tool_folder / "config" / "road_speeds.csv")`).
 :::
 
 3. Which distance band will a building exactly 25.0 m from a line fall into?
 
 :::{dropdown} Answer
-the lower limit belongs to the band: 25.0 m is the start of the third. `core.band_for_distance(25.0, core.read_bands(tool_folder / "config" / "distance_bands.csv"))` → `3`.
+The lower limit belongs to the band: 25.0 m is the start of the third. `core.band_for_distance(25.0, core.read_bands(tool_folder / "config" / "distance_bands.csv"))` → `3`.
 :::
 
 ## Notes and sources
