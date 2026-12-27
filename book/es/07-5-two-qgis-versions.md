@@ -1,7 +1,5 @@
 ---
 title: "Un mismo código para QGIS 3.44 y 4.4"
-site:
-  hide_footer_links: true
 ---
 
 ## Dónde lo dejamos

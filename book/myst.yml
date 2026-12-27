@@ -63,6 +63,9 @@ project:
         - file: es/07-3-processing-algorithm.md
         - file: es/07-4-run-report.md
         - file: es/07-5-two-qgis-versions.md
+        - file: es/08-1-roads-fire-stations.md
+        - file: es/08-2-road-graph.md
+        - file: es/08-3-building-times.md
     - title: English
       children:
         - file: en/index.md
@@ -115,6 +118,9 @@ project:
         - file: en/07-3-processing-algorithm.md
         - file: en/07-4-run-report.md
         - file: en/07-5-two-qgis-versions.md
+        - file: en/08-1-roads-fire-stations.md
+        - file: en/08-2-road-graph.md
+        - file: en/08-3-building-times.md
     - title: Русский
       children:
         - file: ru/index.md

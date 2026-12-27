@@ -68,3 +68,6 @@ The book is being written now: new lessons appear as the project moves forward. 
 - [A Processing algorithm: the calculation with one button](07-3-processing-algorithm.md)
 - [The run report: what, on what data and with which settings](07-4-run-report.md)
 - [One code for QGIS 3.44 and 4.4](07-5-two-qgis-versions.md)
+- [Roads and fire stations](08-1-roads-fire-stations.md)
+- [The road graph and the shortest time](08-2-road-graph.md)
+- [From the road to the house, and a check of the time](08-3-building-times.md)

@@ -68,3 +68,6 @@ El libro se está escribiendo ahora: las lecciones nuevas van saliendo a medida 
 - [El algoritmo de Processing: el cálculo con un solo botón](07-3-processing-algorithm.md)
 - [El informe de ejecución: qué, con qué datos y con qué ajustes](07-4-run-report.md)
 - [Un mismo código para QGIS 3.44 y 4.4](07-5-two-qgis-versions.md)
+- [Las carreteras y los parques de bomberos](08-1-roads-fire-stations.md)
+- [El grafo de carreteras y el tiempo más corto](08-2-road-graph.md)
+- [De la carretera a la casa, y la comprobación del tiempo](08-3-building-times.md)
