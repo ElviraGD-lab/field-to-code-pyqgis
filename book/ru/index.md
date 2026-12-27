@@ -70,3 +70,6 @@ site:
 - [Алгоритм Processing: расчёт одной кнопкой](07-3-processing-algorithm.md)
 - [Отчёт о запуске: что, на чём и с какими настройками](07-4-run-report.md)
 - [Один код для QGIS 3.44 и 4.4](07-5-two-qgis-versions.md)
+- [Дороги и пожарные части](08-1-roads-fire-stations.md)
+- [Граф дорог и кратчайшее время](08-2-road-graph.md)
+- [От дороги до дома и проверка времени](08-3-building-times.md)

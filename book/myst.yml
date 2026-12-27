@@ -173,6 +173,9 @@ project:
         - file: ru/07-3-processing-algorithm.md
         - file: ru/07-4-run-report.md
         - file: ru/07-5-two-qgis-versions.md
+        - file: ru/08-1-roads-fire-stations.md
+        - file: ru/08-2-road-graph.md
+        - file: ru/08-3-building-times.md
 site:
   template: book-theme
   options:
