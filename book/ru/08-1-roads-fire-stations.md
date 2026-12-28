@@ -153,10 +153,10 @@ asturias-latest.osm.pbf, layer lines  ->  roads with a speed class, clipped to z
 Широта и долгота из адресной строки — центр найденного объекта: у Mieres это 43.237773 и -5.778956. Их и можно записать в свою таблицу. В нашей таблице у Mieres стоят 43.237776 и -5.778977: это центр контура того же здания по данным выгрузки [3]. Разница — 0,000003° по широте и 0,000021° по долготе. Градус широты — около 111 км, градус долготы на широте Asturias — около 81 км, значит, точки расходятся примерно на 0,3 м и 1,7 м: меньше двух метров. Для времени по дорогам такая разница ничего не значит. В таблице долгота идёт первой (столбец `lon`), широта второй (`lat`), а в адресе браузера наоборот: сначала широта. Это частая ошибка, поэтому при записи строки смотрим, что долгота в Asturias отрицательная, около -5…-7, а широта около 43.
 
 ```{figure} ../images/ch08-01-osm-search.png
-:alt: Сайт openstreetmap.org после щелчка по результату поиска `Parque de Bomberos de Mieres`: слева заголовок `Way: Parque de Bomberos de Mieres (266118324)` и теги объекта (`amenity` — `fire_station`), справа здание части, выделенное на карте
+:alt: Сайт openstreetmap.org после щелчка по результату поиска `Parque de Bomberos de Mieres`: слева заголовок `Way: Parque de Bomberos de Mieres (266118324)` и теги объекта (`amenity` — `fire_station`), справа здание части, выделенное на карте. © OpenStreetMap contributors
 :width: 80%
 
-Сайт openstreetmap.org после щелчка по результату поиска `Parque de Bomberos de Mieres`: слева заголовок `Way: Parque de Bomberos de Mieres (266118324)` и теги объекта (`amenity` — `fire_station`), справа здание части, выделенное на карте.
+Сайт openstreetmap.org после щелчка по результату поиска `Parque de Bomberos de Mieres`: слева заголовок `Way: Parque de Bomberos de Mieres (266118324)` и теги объекта (`amenity` — `fire_station`), справа здание части, выделенное на карте. © OpenStreetMap contributors.
 ```
 
 Часы дежурства — со страницы части на сайте службы, а для городских служб — со страницы города. Источник часов пишем в столбец `hours_source`.
@@ -351,10 +351,10 @@ project.addMapLayer(stations).name()
 ```
 
 ```{figure} ../images/ch08-01-stations-map.png
-:alt: Карта QGIS со слоем `fire_stations` поверх границы `boundary` и зоны `zone_20km`, масштаб всей Asturias; видна 21 точка частей
+:alt: Карта QGIS со слоем `fire_stations` поверх границы `boundary` и зоны `zone_20km`, масштаб всей Asturias; видна 21 точка частей. © OpenStreetMap contributors; Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN)
 :width: 80%
 
-Карта QGIS со слоем `fire_stations` поверх границы `boundary` и зоны `zone_20km`, масштаб всей Asturias; видна 21 точка частей.
+Карта QGIS со слоем `fire_stations` поверх границы `boundary` и зоны `zone_20km`, масштаб всей Asturias; видна 21 точка частей. © OpenStreetMap contributors; Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN).
 ```
 
 **Коротко:** таблица с координатами и источником в каждой строке; провайдер `delimitedtext` читает её как слой точек по адресу `file:///…?delimiter=,&xField=lon&yField=lat&crs=EPSG:4326`.
@@ -878,10 +878,10 @@ added to the project: roads, 22197 features, EPSG:25830
 Слово «явным» здесь важно. По вики OpenStreetMap автомагистраль (`highway=motorway`) и кольцевая развязка (`junction=roundabout`) односторонние по определению, и тег `oneway` у них необязателен [11]. Если у такого отрезка тега нет, в счёт 4615 он не вошёл, и, когда по дорогам будет строиться путь, он пойдёт как двусторонний. Код мы из-за этого не меняем, а записываем как есть: лишнее разрешённое направление может путь только сократить, значит, время от этого бывает только меньше настоящего, и нижняя граница времени сохраняется.
 
 ```{figure} ../images/ch08-01-roads-map.png
-:alt: Карта QGIS: слой `roads` поверх `boundary` и `zone_20km`, масштаб всей зоны; слева в Layers видны `roads`, `fire_stations`, `zone_20km`, `boundary`
+:alt: Карта QGIS: слой `roads` поверх `boundary` и `zone_20km`, масштаб всей зоны; слева в Layers видны `roads`, `fire_stations`, `zone_20km`, `boundary`. © OpenStreetMap contributors; Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN)
 :width: 80%
 
-Карта QGIS: слой `roads` поверх `boundary` и `zone_20km`, масштаб всей зоны; слева в Layers видны `roads`, `fire_stations`, `zone_20km`, `boundary`.
+Карта QGIS: слой `roads` поверх `boundary` и `zone_20km`, масштаб всей зоны; слева в Layers видны `roads`, `fire_stations`, `zone_20km`, `boundary`. © OpenStreetMap contributors; Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN).
 ```
 
 ## Проверяем результат вторым способом
