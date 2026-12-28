@@ -1,5 +1,7 @@
 ---
 title: "The tool becomes a plugin"
+site:
+  hide_footer_links: true
 ---
 
 ## Where we left off

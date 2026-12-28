@@ -1,7 +1,5 @@
 ---
 title: "From the road to the house, and a check of the time"
-site:
-  hide_footer_links: true
 ---
 
 ## Where we left off

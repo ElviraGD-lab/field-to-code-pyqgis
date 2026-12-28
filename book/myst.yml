@@ -182,6 +182,9 @@ project:
         - file: ru/08-1-roads-fire-stations.md
         - file: ru/08-2-road-graph.md
         - file: ru/08-3-building-times.md
+        - file: ru/09-1-urgency-sections.md
+        - file: ru/10-1-grid-zones.md
+        - file: ru/10-2-plugin.md
 site:
   template: book-theme
   options:
