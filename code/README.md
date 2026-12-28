@@ -52,7 +52,12 @@ These files run inside QGIS, from the editor of the Python Console: names such a
 | `ch08/08_01_roads.py`, `ch08/08_01_linereach_core.py`, `ch08/08_01_test_core.py`, `ch08/08_01_check_core.py` | Roads and fire stations |
 | `ch08/08_02_travel_time.py` | The road graph and the shortest time |
 | `ch08/08_03_building_times.py` | From the road to the house, and a check of the time |
+| `ch09/09_01_urgency.py`, `ch09/09_01_building_times.py`, `ch09/09_01_linereach_core.py`, `ch09/09_01_test_core.py`, `ch09/09_01_urgency_matrix.csv` | Urgency: the class of a house and the line sections |
+| `ch10/10_01_grid.py`, `ch10/10_01_linereach_core.py`, `ch10/10_01_test_core.py` | A grid of zones: not one individual house |
+| `ch10/10_02_metadata.txt`, `ch10/10_02_init.py`, `ch10/10_02_linereach_plugin.py`, `ch10/10_02_linereach_algorithm.py` | The tool becomes a plugin |
 
 `ch07/07_01_test_core.py` is the file `tests/test_core.py` of the tool folder `linereach`; it runs in a terminal, not in the Python Console: `python -m unittest discover -s tests -v`.
 
 The table of fire stations written in the lesson on roads and fire stations is published with the tool: `data/fire_stations_asturias.csv` in the repository `linereach` (points from OpenStreetMap: © OpenStreetMap contributors, ODbL 1.0).
+
+`ch09/09_01_building_times.py` is the building times script as it stands after the lesson on urgency, and `ch09/09_01_urgency_matrix.csv` is the file `config/urgency_matrix.csv` of the tool folder. `ch10/10_02_init.py` is the file `__init__.py` of the tool folder and `ch10/10_02_metadata.txt` is its `metadata.txt`.

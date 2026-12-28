@@ -1,0 +1,12 @@
+[general]
+name=LineReach
+description=Residential buildings near overhead power lines, and how long help takes to reach them
+about=For one municipality: the distance from every residential building to the nearest overhead power line, the distance band and a run report. Everything that depends on the place is an input. The tool measures consequences, not the probability of a line failure.
+version=0.4.dev0
+qgisMinimumVersion=3.44
+qgisMaximumVersion=4.99
+author=Elvira Gayanova
+email=204414890+ElviraGD-lab@users.noreply.github.com
+repository=https://github.com/ElviraGD-lab/linereach
+tracker=https://github.com/ElviraGD-lab/linereach/issues
+hasProcessingProvider=yes
