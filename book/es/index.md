@@ -71,3 +71,6 @@ El libro se está escribiendo ahora: las lecciones nuevas van saliendo a medida 
 - [Las carreteras y los parques de bomberos](08-1-roads-fire-stations.md)
 - [El grafo de carreteras y el tiempo más corto](08-2-road-graph.md)
 - [De la carretera a la casa, y la comprobación del tiempo](08-3-building-times.md)
+- [La urgencia: la clase de cada casa y los tramos de línea](09-1-urgency-sections.md)
+- [La cuadrícula de zonas: ni una sola casa a la vista](10-1-grid-zones.md)
+- [La herramienta se convierte en complemento](10-2-plugin.md)

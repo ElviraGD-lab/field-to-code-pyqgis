@@ -71,3 +71,6 @@ The book is being written now: new lessons appear as the project moves forward. 
 - [Roads and fire stations](08-1-roads-fire-stations.md)
 - [The road graph and the shortest time](08-2-road-graph.md)
 - [From the road to the house, and a check of the time](08-3-building-times.md)
+- [Urgency: the class of a house and the line sections](09-1-urgency-sections.md)
+- [A grid of zones: not one individual house](10-1-grid-zones.md)
+- [The tool becomes a plugin](10-2-plugin.md)

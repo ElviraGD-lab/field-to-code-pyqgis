@@ -1,7 +1,5 @@
 ---
 title: "De la carretera a la casa, y la comprobación del tiempo"
-site:
-  hide_footer_links: true
 ---
 
 ## Dónde lo dejamos

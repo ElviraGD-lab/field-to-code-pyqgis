@@ -66,6 +66,9 @@ project:
         - file: es/08-1-roads-fire-stations.md
         - file: es/08-2-road-graph.md
         - file: es/08-3-building-times.md
+        - file: es/09-1-urgency-sections.md
+        - file: es/10-1-grid-zones.md
+        - file: es/10-2-plugin.md
     - title: English
       children:
         - file: en/index.md
@@ -121,6 +124,9 @@ project:
         - file: en/08-1-roads-fire-stations.md
         - file: en/08-2-road-graph.md
         - file: en/08-3-building-times.md
+        - file: en/09-1-urgency-sections.md
+        - file: en/10-1-grid-zones.md
+        - file: en/10-2-plugin.md
     - title: Русский
       children:
         - file: ru/index.md
