@@ -20,7 +20,7 @@ Files of the lesson. There are five new names:
 
 ## Where we are in the project
 
-LineReach answers the question: which residential buildings stand close to overhead power lines, and how far away help is. After this lesson the first result of the tool is complete: every residential building of Lena has its distance to the line, its band, its number of dwellings and its travel time. And the "Travel time" check from the tool's check rules has been run and is not failed: our time is compared with an independent routing service on 30 random pairs.
+LineReach answers the question: which residential buildings stand close to overhead power lines, and how far away help is. After this lesson the first result of the tool has everything except the urgency class: every residential building of Lena has its distance to the line, its band and its number of dwellings, and 4174 buildings out of 4183 have a travel time. And the "Travel time" check from the tool's check rules has been run and is not failed: our time is compared with an independent routing service on 30 random pairs.
 
 The code of the lesson belongs to the QGIS layer. The speed rule still comes from the core, while the sample size, the random seed and the check threshold come from the checks file `config/checks.csv`.
 
@@ -426,10 +426,10 @@ added to the project: buildings_time_20km, 4183 features, EPSG:25830
 The script assembled by itself the same 22,197 road segments and the same graph as the roads script and the travel time script: this is also a check that the steps were carried over correctly. Of the 4183 residential buildings, 4174 have a time. The middle of the list is 12.1 minutes, the longest 27.6 minutes; the nearest station for all of them is Mieres. Night does not differ from day. The median distance of a building from its node is 11 m: even along a residential street at 30 km/h that is about a second of driving, so tying to the node hardly changes the time. And the 9 buildings that no road from the stations reaches are all in the parish of La Pola, all in the fifth band, more than 100 m from the lines.
 
 ```{figure} ../images/ch08-03-buildings-time.png
-:alt: A QGIS map: the layer `buildings_time_20km` over the boundary `boundary`, at the scale of the whole of Lena; the layer `buildings_time_20km` can be seen in the Layers panel
+:alt: A QGIS map: the layer `buildings_time_20km` over the boundary `boundary`, at the scale of the whole of Lena; the layer `buildings_time_20km` can be seen in the Layers panel. Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21; © OpenStreetMap contributors; Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN)
 :width: 80%
 
-A QGIS map: the layer `buildings_time_20km` over the boundary `boundary`, at the scale of the whole of Lena; the layer `buildings_time_20km` can be seen in the Layers panel.
+A QGIS map: the layer `buildings_time_20km` over the boundary `boundary`, at the scale of the whole of Lena; the layer `buildings_time_20km` can be seen in the Layers panel. Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21; © OpenStreetMap contributors; Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN).
 ```
 
 **In short:** the building times script assembles the zone, the roads, the stations and the graph by itself and gives each building the time of its nearest node; houses without a road are printed one by one.
@@ -822,6 +822,8 @@ Not one pair outside the limits of 1/10 to 10. By the rule, the check is **not f
 ```
 [(1, 8.22, 11.99), (2, 12.27, 15.62), (3, 13.82, 18.05), (4, 17.16, 23.99), (5, 17.93, 26.45), (6, 9.78, 15.29), (7, 5.75, 10.9), (8, 12.15, 15.2), (9, 25.25, 31.97), (10, 7.63, 10.16), (11, 25.93, 37.89), (12, 17.61, 23.73), (13, 23.09, 33.29), (14, 8.23, 11.97), (15, 17.65, 22.12), (16, 12.27, 15.62), (17, 9.74, 15.16), (18, 21.29, 27.2), (19, 12.14, 15.19), (20, 6.91, 11.37), (21, 16.49, None), (22, 12.75, 17.2), (23, 6.43, 9.75), (24, 10.7, 18.37), (25, 8.25, 11.46), (26, 8.38, 11.84), (27, 15.0, 19.44), (28, 11.54, 11.42), (29, 8.21, 11.91), (30, 8.32, 12.03)]
 ```
+
+The third number in each triple is the routing service's time: © openrouteservice by HeiGIT | Data from [OpenStreetMap](https://openstreetmap.org/copyright), licence CC BY-SA 4.0 [3].
 
 Our time is shorter for 28 pairs of the 29, and only for pair 28 is it longer, by 0.12 minutes. That is how it should be: we calculate at the speed limits for lorries, without traffic lights, turns or acceleration, which gives a lower bound, as the assumptions say [5]. The service takes more into account, and its time is closer to an ordinary journey. One time several times the other: no; a difference of 20–50%: yes, and it has to be stated whenever we show the time.
 

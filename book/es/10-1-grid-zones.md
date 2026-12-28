@@ -31,7 +31,7 @@ Hoy modificamos cuatro archivos:
 
 LineReach responde a la pregunta de qué casas están cerca de las líneas eléctricas aéreas y cuánto tarda en llegarles la ayuda. El pliego de condiciones de la herramienta tiene seis resultados [1]. Cuatro están listos: los edificios con su distancia, su tiempo y su clase; los tramos de línea; la tabla por partes del municipio; y el mapa de completitud de los datos de las líneas. También existe el sexto, el informe de ejecución, aunque de momento solo lo tiene el algoritmo de distancias. Hoy hacemos el cuarto por número: la cuadrícula de zonas de urgencia sin edificios sueltos. Según el plan de versiones, ese es el contenido de la versión 0.4 [1].
 
-Este resultado es el único de los seis pensado para publicarse entero. La tabla por parroquias ya la imprimimos, pero cada municipio tiene sus propias parroquias, y con ellas no se pueden comparar dos municipios. La cuadrícula es igual en todas partes.
+De los resultados sobre los edificios, este es el único pensado para publicarse entero; el mapa de completitud también está abierto a todos, pero solo contiene líneas. La tabla por parroquias ya la imprimimos, pero cada municipio tiene sus propias parroquias, y con ellas no se pueden comparar dos municipios. La cuadrícula es igual en todas partes.
 
 Para LineReach study, la cuadrícula es un resultado exploratorio: en el plan registrado, entre los análisis exploratorios figuran las viviendas por parroquias y en la cuadrícula de 1 km, con las celdas de menos de cinco edificios ocultas [2]. Allí mismo está escrita la regla de publicación: hacia fuera van los totales por territorio, y no se muestra ningún valor de una celda detrás de la cual haya menos de cinco edificios [2].
 
@@ -779,10 +779,10 @@ Lo leemos por orden.
 **El mapa.** El script ha añadido la capa de la cuadrícula al proyecto, y en el panel **Layers** está la primera. En el mapa, los cuadrados forman una cadena de norte a sur, a lo largo de las carreteras, y la mayor parte del municipio está vacía. Los 97 cuadrados están dibujados con un solo color: por el color no se distingue una celda con números de una sin números.
 
 ```{figure} ../images/ch10-01-grid-cells.png
-:alt: Mapa de QGIS: la capa `grid_1km`, con cuadrados amarillos de 1 × 1 km, sobre el límite del municipio `boundary` (línea roja) y las carreteras `roads` (azul oscuro); a la escala de toda Lena; en el panel Layers, la capa `grid_1km` es la primera
+:alt: Mapa de QGIS: la capa `grid_1km`, con cuadrados amarillos de 1 × 1 km, sobre el límite del municipio `boundary` (línea roja) y las carreteras `roads` (azul oscuro); a la escala de toda Lena; en el panel Layers, la capa `grid_1km` es la primera. Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21; © OpenStreetMap contributors; Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN)
 :width: 80%
 
-Mapa de QGIS: la capa `grid_1km`, con cuadrados amarillos de 1 × 1 km, sobre el límite del municipio `boundary` (línea roja) y las carreteras `roads` (azul oscuro); a la escala de toda Lena; en el panel Layers, la capa `grid_1km` es la primera.
+Mapa de QGIS: la capa `grid_1km`, con cuadrados amarillos de 1 × 1 km, sobre el límite del municipio `boundary` (línea roja) y las carreteras `roads` (azul oscuro); a la escala de toda Lena; en el panel Layers, la capa `grid_1km` es la primera. Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21; © OpenStreetMap contributors; Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN).
 ```
 
 Guardamos el proyecto: **Cmd+S** en macOS, **Ctrl+S** en Windows y Linux.
@@ -914,7 +914,7 @@ inside
 
 ## Qué mostramos y qué no
 
-La capa de la cuadrícula y los dos ráster son el primer resultado de la herramienta que se puede publicar entero, y no solo en totales. No contiene ni un edificio, y solo tiene número una celda con cinco edificios o más. Así está escrito en el pliego de condiciones de la herramienta y en el plan de LineReach study [1, 2].
+La capa de la cuadrícula y los dos ráster son el primer resultado sobre los edificios que se puede publicar entero, y no solo en totales. No contiene ni un edificio, y solo tiene número una celda con cinco edificios o más. Así está escrito en el pliego de condiciones de la herramienta y en el plan de LineReach study [1, 2].
 
 Aquí conviene detenerse en un punto. Cuando calculamos las clases de urgencia de los edificios, las dos clases más urgentes no se imprimieron: en una de ellas hay menos de cinco edificios. Y hoy el script ha impreso que una celda tiene como clase más urgente la 1. No hay contradicción, pero hay que entender la diferencia. El número de edificios de clase 1 seguimos sin darlo. Una celda de clase 1 dice otra cosa: entre sus edificios, que son cinco o más, hay al menos uno de esa clase. Cuál y cuántos, la cuadrícula no lo dice. Ese es precisamente el nivel de detalle para el que está pensado el cuarto resultado.
 

@@ -20,7 +20,7 @@ Los archivos de la lección. Hay cinco nombres nuevos:
 
 ## Dónde estamos en el proyecto
 
-LineReach responde a la pregunta de qué casas están cerca de las líneas eléctricas aéreas y cuánto tarda en llegarles la ayuda. Después de esta lección, el primer resultado de la herramienta está completo: cada edificio residencial de Lena tiene su distancia a la línea, su intervalo, su número de viviendas y su tiempo de llegada. Y la comprobación «Travel time» de las reglas de comprobación de la herramienta queda hecha y no falla: nuestro tiempo se compara con un servicio de rutas independiente en 30 parejas aleatorias.
+LineReach responde a la pregunta de qué casas están cerca de las líneas eléctricas aéreas y cuánto tarda en llegarles la ayuda. Después de esta lección, al primer resultado de la herramienta solo le falta la clase de urgencia: cada edificio residencial de Lena tiene su distancia a la línea, su intervalo y su número de viviendas, y 4174 edificios de 4183 tienen su tiempo de llegada. Y la comprobación «Travel time» de las reglas de comprobación de la herramienta queda hecha y no falla: nuestro tiempo se compara con un servicio de rutas independiente en 30 parejas aleatorias.
 
 El código de la lección pertenece a la capa QGIS. La regla de la velocidad sigue llegando del núcleo, y el tamaño de la muestra, la semilla del azar y el umbral de la comprobación, del archivo de comprobaciones `config/checks.csv`.
 
@@ -426,10 +426,10 @@ added to the project: buildings_time_20km, 4183 features, EPSG:25830
 El script ha montado por sí solo los mismos 22 197 tramos de carretera y el mismo grafo que el script de carreteras y el script de tiempos: es también la comprobación de que los pasos se han trasladado bien. De los 4183 edificios residenciales, 4174 tienen tiempo. La mediana es de 12,1 minutos, y el más largo, de 27,6 minutos; el parque más cercano para todos es Mieres. La noche no se diferencia del día. La mediana de la distancia de un edificio a su nodo es de 11 m: incluso por una calle residencial a 30 km/h, eso es alrededor de un segundo de trayecto, así que el enganche al nodo apenas cambia el tiempo. Y 9 edificios a los que la carretera no llega desde los parques: todos en la parroquia de La Pola, todos en el quinto intervalo, a más de 100 m de las líneas.
 
 ```{figure} ../images/ch08-03-buildings-time.png
-:alt: Mapa de QGIS: la capa `buildings_time_20km` sobre el límite `boundary`, a la escala de toda Lena; en el panel Layers se ve la capa `buildings_time_20km`
+:alt: Mapa de QGIS: la capa `buildings_time_20km` sobre el límite `boundary`, a la escala de toda Lena; en el panel Layers se ve la capa `buildings_time_20km`. Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21; © OpenStreetMap contributors; Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN)
 :width: 80%
 
-Mapa de QGIS: la capa `buildings_time_20km` sobre el límite `boundary`, a la escala de toda Lena; en el panel Layers se ve la capa `buildings_time_20km`.
+Mapa de QGIS: la capa `buildings_time_20km` sobre el límite `boundary`, a la escala de toda Lena; en el panel Layers se ve la capa `buildings_time_20km`. Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21; © OpenStreetMap contributors; Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN).
 ```
 
 **En pocas palabras:** el script de tiempos de los edificios monta por sí solo la zona, las carreteras, los parques y el grafo, y da a cada edificio el tiempo de su nodo más cercano; las casas sin carretera se imprimen una a una.
@@ -822,6 +822,8 @@ Ninguna pareja fuera del intervalo de 1/10 a 10. Según la regla, la comprobaci�
 ```
 [(1, 8.22, 11.99), (2, 12.27, 15.62), (3, 13.82, 18.05), (4, 17.16, 23.99), (5, 17.93, 26.45), (6, 9.78, 15.29), (7, 5.75, 10.9), (8, 12.15, 15.2), (9, 25.25, 31.97), (10, 7.63, 10.16), (11, 25.93, 37.89), (12, 17.61, 23.73), (13, 23.09, 33.29), (14, 8.23, 11.97), (15, 17.65, 22.12), (16, 12.27, 15.62), (17, 9.74, 15.16), (18, 21.29, 27.2), (19, 12.14, 15.19), (20, 6.91, 11.37), (21, 16.49, None), (22, 12.75, 17.2), (23, 6.43, 9.75), (24, 10.7, 18.37), (25, 8.25, 11.46), (26, 8.38, 11.84), (27, 15.0, 19.44), (28, 11.54, 11.42), (29, 8.21, 11.91), (30, 8.32, 12.03)]
 ```
+
+El tercer número de cada terna es el tiempo del servicio de rutas: © openrouteservice by HeiGIT | Data from [OpenStreetMap](https://openstreetmap.org/copyright), licencia CC BY-SA 4.0 [3].
 
 Nuestro tiempo es más corto en 28 de las 29 parejas, y solo en la pareja 28 es más largo, en 0,12 minutos. Así debe ser: calculamos con los límites de velocidad para camiones, sin semáforos, giros ni aceleraciones, y eso es un límite inferior, como está escrito en los supuestos [5]. El servicio tiene en cuenta más cosas, y su tiempo se acerca más a un viaje normal. Que un tiempo sea varias veces el otro, no; una diferencia del 20 al 50 %, sí, y hay que decirla siempre que mostremos el tiempo.
 

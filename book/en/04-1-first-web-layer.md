@@ -343,7 +343,7 @@ layer.extent().width() / 1000, layer.extent().height() / 1000
 (222.12859949272726, 98.84804893091228)
 ```
 
-About 222 by 99 kilometres. This is the frame the service declares for the layer, with some margin around Asturias. What matters is that the number is in kilometres, not fractions of a degree: the coordinates really did come in metres, in EPSG:25830.
+About 222 by 99 kilometres. This is the frame the service declares for the layer, with some margin around Asturias. The number is in kilometres, not fractions of a degree: QGIS holds this layer in metres, in EPSG:25830. The frame does not check the coordinates of the features themselves.
 
 **With our own eyes.** We right-click the layer → **Open Attribute Table**. The title of the window gives the total number of features: 78.
 

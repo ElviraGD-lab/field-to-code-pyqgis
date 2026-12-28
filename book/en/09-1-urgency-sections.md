@@ -428,9 +428,9 @@ Decisions like this are written down as a **decision table**: a ready answer for
 | 4: 50–100 m | 5 | 5 | 4 | 3 |
 | 5: from 100 m | 5 | 5 | 5 | 5 |
 
-The logic is simple. The most urgent corner is close to the line and far from help: class 1. Each step towards "farther from the line" or "quicker to reach" lowers the urgency by one class; the class number does not go outside the limits of 1 to 5, so in the corners of the table the numbers repeat. The last row is special: a house more than 100 m from the line is not touched by a failure on the line, however long it takes to get there, so it is always class 5.
+The logic is simple. The most urgent corner is close to the line and far from help: class 1. Each step towards "farther from the line" or "quicker to reach" lowers the urgency by one class; the class number does not go outside the limits of 1 to 5, so in the corners of the table the numbers repeat. The last row is special: we treat a house more than 100 m from the line as out of reach of a failure on the line, however long it takes to get there, so it is always class 5. The 100 m itself is our choice too: it is the boundary of the last distance band.
 
-All twenty numbers are **our choice**. They are not a measurement and not a standard. So, first, the table lives in a settings file, not in the code: the user of the tool can set their own limits and their own classes without touching the program. Second, it was written down before the calculation. Third, how robust the answer is to our choices is checked separately: the tool's check rules include the "Robustness" check, a recalculation with other band limits and other speeds; it fails if the list of the most urgent sections changes completely as a result [1].
+All twenty numbers are **our choice**. They are not a measurement and not a standard. So, first, the table lives in a settings file, not in the code: the user of the tool can set their own limits and their own classes without touching the program. Second, it was written down before the calculation. Third, how robust the answer is to our choices is checked separately: the tool's check rules include the "Robustness" check, a recalculation with other band limits and other speeds; it fails if fewer than ten of the twenty most urgent sections stay in the list [1].
 
 **The urgency file.** In VS Code, in the folder `linereach`: right-click the folder `config` → **New File…**, name `urgency_matrix.csv`. We type:
 
@@ -1382,21 +1382,21 @@ We save the project: **Cmd+S** on macOS, **Ctrl+S** on Windows and Linux.
 
 ## Checking the result a second way
 
-**The class, by a direct condition.** By the table, the third class is three table cells: the first distance band and less than 10 minutes; the second and from 10 to 20; the third and from 20 to 30. We count such buildings without the matrix and without the core, with one condition:
+**The class, by a direct condition.** By the table, the third class is four table cells: the first distance band and less than 10 minutes; the second and from 10 to 20; the third and from 20 to 30; the fourth and 30 minutes or more. We count such buildings without the matrix and without the core, with one condition:
 
 ```python
 result = project.mapLayersByName("buildings_urgency")[0]
 ```
 
 ```python
-sum(1 for f in result.getFeatures() if (f["band"] == 1 and f["minutes_night"] < 10) or (f["band"] == 2 and 10 <= f["minutes_night"] < 20) or (f["band"] == 3 and 20 <= f["minutes_night"] < 30))
+sum(1 for f in result.getFeatures() if (f["band"] == 1 and f["minutes_night"] < 10) or (f["band"] == 2 and 10 <= f["minutes_night"] < 20) or (f["band"] == 3 and 20 <= f["minutes_night"] < 30) or (f["band"] == 4 and f["minutes_night"] >= 30))
 ```
 
 ```
 184
 ```
 
-184: the same as the script printed.
+184: the same as the script printed. The fourth table cell is empty in Lena: the longest time is 27.6 minutes.
 
 **The two hidden classes together.** We do not print each one separately, and the sum of the two follows from what is printed anyway:
 

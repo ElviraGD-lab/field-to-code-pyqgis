@@ -20,7 +20,7 @@ Los archivos de la lección. Hay cinco nombres nuevos:
 
 ## Dónde estamos en el proyecto
 
-LineReach responde a la pregunta de qué casas están cerca de las líneas eléctricas aéreas y cuánto tarda en llegarles la ayuda. La distancia a las líneas está calculada para los 4183 edificios residenciales de Lena. Para el tiempo de llegada hemos reunido los parques y las carreteras. Hoy, el tiempo más corto por carretera desde el parque más cercano hasta cada punto de la red viaria. Después quedarán el trayecto de la carretera a la propia casa y la comprobación del tiempo con un servicio de rutas independiente; entonces el primer resultado de la herramienta estará completo.
+LineReach responde a la pregunta de qué casas están cerca de las líneas eléctricas aéreas y cuánto tarda en llegarles la ayuda. La distancia a las líneas está calculada para los 4183 edificios residenciales de Lena. Para el tiempo de llegada hemos reunido los parques y las carreteras. Hoy, el tiempo más corto por carretera desde el parque más cercano hasta cada punto de la red viaria. Después quedarán el trayecto de la carretera a la propia casa y la comprobación del tiempo con un servicio de rutas independiente; entonces al primer resultado de la herramienta solo le faltará la clase de urgencia.
 
 El código de la lección pertenece a la capa QGIS: el grafo lo construye la biblioteca de QGIS, y nuestras reglas (qué servicio, qué margen, qué parques de noche) llegan de la tabla de parques y de los ajustes del script.
 
@@ -569,10 +569,10 @@ sum(1 for feature in inside if feature["minutes_night"] != feature["minutes_day"
 Ningún nodo de Lena es distinto de noche que de día, como esperábamos.
 
 ```{figure} ../images/ch08-02-road-times.png
-:alt: Mapa de QGIS: la capa `road_times` sobre `boundary`, a la escala de toda Lena, y la ruta de comprobación `route_check` (después de la comprobación de abajo) encima
+:alt: Mapa de QGIS: la capa `road_times` sobre `boundary`, a la escala de toda Lena, y la ruta de comprobación `route_check` (después de la comprobación de abajo) encima. © OpenStreetMap contributors; Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN)
 :width: 80%
 
-Mapa de QGIS: la capa `road_times` sobre `boundary`, a la escala de toda Lena, y la ruta de comprobación `route_check` (después de la comprobación de abajo) encima.
+Mapa de QGIS: la capa `road_times` sobre `boundary`, a la escala de toda Lena, y la ruta de comprobación `route_check` (después de la comprobación de abajo) encima. © OpenStreetMap contributors; Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN).
 ```
 
 ## Comprobamos el resultado por una segunda vía
@@ -743,7 +743,7 @@ En el mapa se ve cómo la ruta sale de Mieres y va por el valle hacia el sur, at
 
 ## Dato curioso
 
-El algoritmo que hoy ha encontrado casi trescientos mil caminos se inventó sin papel ni lápiz. En una entrevista de 2001, Edsger Dijkstra contó que se le ocurrió en unos veinte minutos: una mañana estaba de compras en Amsterdam con su prometida, se cansaron y se sentaron a tomar un café en la terraza de una cafetería [4]. El problema se lo planteó así: cuál es la forma más rápida de ir de Rotterdam a Groningen. El algoritmo se ideó en 1956 y se publicó en 1959: un artículo de tres páginas en el primer volumen de la revista Numerische Mathematik [1].
+El algoritmo que hoy ha encontrado casi trescientos mil caminos se inventó sin papel ni lápiz. En una entrevista de 2001, Edsger Dijkstra contó que se le ocurrió en unos veinte minutos: una mañana estaba de compras en Amsterdam con su prometida, se cansaron y se sentaron a tomar un café en la terraza de una cafetería [4]. El problema se lo planteó así: cuál es el camino más corto para ir de Rotterdam a Groningen. El algoritmo se ideó en 1956 y se publicó en 1959: un artículo de tres páginas en el primer volumen de la revista Numerische Mathematik [1].
 
 ## Secretos del programador
 

@@ -153,10 +153,10 @@ A number of the form `way/266118324` is the address of an object in OpenStreetMa
 The latitude and longitude in the address bar are the centre of the object found: for Mieres, 43.237773 and -5.778956. These are the values that can go into a table of our own. In our table Mieres has 43.237776 and -5.778977: the centre of the outline of the same building according to the data of the extract [3]. The difference is 0.000003° in latitude and 0.000021° in longitude. A degree of latitude is about 111 km, and a degree of longitude at the latitude of Asturias about 81 km, so the points are about 0.3 m and 1.7 m apart: less than two metres. For time by road such a difference means nothing. In the table the longitude comes first (column `lon`) and the latitude second (`lat`), while in the browser address it is the other way round: latitude first. This is a common mistake, so when writing a row we check that the longitude in Asturias is negative, about -5…-7, and the latitude about 43.
 
 ```{figure} ../images/ch08-01-osm-search.png
-:alt: The openstreetmap.org site after clicking the search result `Parque de Bomberos de Mieres`: on the left the heading `Way: Parque de Bomberos de Mieres (266118324)` and the tags of the object (`amenity`, `fire_station`), on the right the station building highlighted on the map
+:alt: The openstreetmap.org site after clicking the search result `Parque de Bomberos de Mieres`: on the left the heading `Way: Parque de Bomberos de Mieres (266118324)` and the tags of the object (`amenity`, `fire_station`), on the right the station building highlighted on the map. © OpenStreetMap contributors
 :width: 80%
 
-The openstreetmap.org site after clicking the search result `Parque de Bomberos de Mieres`: on the left the heading `Way: Parque de Bomberos de Mieres (266118324)` and the tags of the object (`amenity`, `fire_station`), on the right the station building highlighted on the map.
+The openstreetmap.org site after clicking the search result `Parque de Bomberos de Mieres`: on the left the heading `Way: Parque de Bomberos de Mieres (266118324)` and the tags of the object (`amenity`, `fire_station`), on the right the station building highlighted on the map. © OpenStreetMap contributors.
 ```
 
 The duty hours come from the station's page on the service's site, and for the municipal services from the city's page. The source of the hours goes in the column `hours_source`.
@@ -351,10 +351,10 @@ project.addMapLayer(stations).name()
 ```
 
 ```{figure} ../images/ch08-01-stations-map.png
-:alt: A QGIS map with the layer `fire_stations` over the boundary `boundary` and the zone `zone_20km`, at the scale of the whole of Asturias; the 21 station points can be seen
+:alt: A QGIS map with the layer `fire_stations` over the boundary `boundary` and the zone `zone_20km`, at the scale of the whole of Asturias; the 21 station points can be seen. © OpenStreetMap contributors; Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN)
 :width: 80%
 
-A QGIS map with the layer `fire_stations` over the boundary `boundary` and the zone `zone_20km`, at the scale of the whole of Asturias; the 21 station points can be seen.
+A QGIS map with the layer `fire_stations` over the boundary `boundary` and the zone `zone_20km`, at the scale of the whole of Asturias; the 21 station points can be seen. © OpenStreetMap contributors; Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN).
 ```
 
 **In short:** a table with coordinates and a source in each row; the provider `delimitedtext` reads it as a points layer from the address `file:///…?delimiter=,&xField=lon&yField=lat&crs=EPSG:4326`.
@@ -878,10 +878,10 @@ In the whole of Asturias there are 99,040 road lines of those 16 classes. In the
 The word "explicit" matters. According to the OpenStreetMap wiki, a motorway (`highway=motorway`) and a roundabout (`junction=roundabout`) are one-way by definition, and for them the `oneway` tag is optional [11]. If such a segment has no tag, it is not among the 4615, and when a path is built along the roads it will count as two-way. We do not change the code for this; we record it as it is: one more permitted direction can only shorten a path, so the time can only come out shorter than the real one, and the lower bound of the time holds.
 
 ```{figure} ../images/ch08-01-roads-map.png
-:alt: A QGIS map: the layer `roads` over `boundary` and `zone_20km`, at the scale of the whole zone; on the left, in Layers, `roads`, `fire_stations`, `zone_20km`, `boundary` can be seen
+:alt: A QGIS map: the layer `roads` over `boundary` and `zone_20km`, at the scale of the whole zone; on the left, in Layers, `roads`, `fire_stations`, `zone_20km`, `boundary` can be seen. © OpenStreetMap contributors; Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN)
 :width: 80%
 
-A QGIS map: the layer `roads` over `boundary` and `zone_20km`, at the scale of the whole zone; on the left, in Layers, `roads`, `fire_stations`, `zone_20km`, `boundary` can be seen.
+A QGIS map: the layer `roads` over `boundary` and `zone_20km`, at the scale of the whole zone; on the left, in Layers, `roads`, `fire_stations`, `zone_20km`, `boundary` can be seen. © OpenStreetMap contributors; Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN).
 ```
 
 ## Checking the result a second way

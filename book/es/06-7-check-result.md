@@ -404,7 +404,7 @@ sorted(missing.items())
 [(0, 53), (1, 20), (2, 24), (3, 3)]
 ```
 
-Lo leemos: en 53 edificios, la línea que vimos en la foto está en los tres mapas. En 20 falta en uno de los tres mapas. En 24, en dos. En 3, en ninguno. En total, en 47 edificios de 100, al menos en un mapa falta una línea sobre apoyos metálicos que existe sobre el terreno. Cada mapa, por separado, está incompleto, y cada uno a su manera. Por separado para la BTN, nuestra comparación principal:
+Lo leemos: en 53 edificios, la línea que vimos en la foto está en los tres mapas. En 20 falta en uno de los tres mapas. En 24, en dos. En 3 falta en los tres: a esos tres edificios volvemos un poco más abajo. En total, en 47 edificios de 100, al menos en un mapa falta una línea sobre apoyos metálicos que existe sobre el terreno. Cada mapa, por separado, está incompleto, y cada uno a su manera. Por separado para la BTN, nuestra comparación principal:
 
 ```python
 sum(1 for local_id in measured if core.band_for_distance(map_distance["btn"][local_id], bands) > seen_band[local_id])
@@ -415,6 +415,54 @@ sum(1 for local_id in measured if core.band_for_distance(map_distance["btn"][loc
 ```
 
 En 22 edificios de 100, la línea que se ve en la foto no está en la BTN.
+
+**Los tres edificios sin línea en los tres mapas.** Nuestra condición es estricta: compara intervalos. Una línea dibujada en el mapa un par de metros más lejos de lo que medimos en la foto también puede caer en el intervalo siguiente, y al mapa le toca un «no hay línea» aunque la línea esté en él. Por eso miramos esos tres edificios aparte. Los reunimos en una lista:
+
+```python
+gaps = [local_id for local_id in measured if sum(1 for name in maps if core.band_for_distance(map_distance[name][local_id], bands) > seen_band[local_id]) == 3]
+```
+
+```python
+len(gaps)
+```
+
+```
+3
+```
+
+Lo que medimos en la foto, en metros:
+
+```python
+sorted(round(measured[local_id], 1) for local_id in gaps)
+```
+
+```
+[8.7, 9.4, 9.7]
+```
+
+Y cuánto más lejos queda la línea más cercana de los mapas:
+
+```python
+sorted(round(min(map_distance[name][local_id] for name in maps) - measured[local_id], 1) for local_id in gaps)
+```
+
+```
+[1.4, 5.2, 7.7]
+```
+
+Las tres casas están, según la foto, a menos de 10 m de la línea, en el primer intervalo, y la línea más cercana de los mapas queda 1,4, 5,2 y 7,7 m más lejos y cae en el segundo. Diferencias así están dentro de la precisión de los propios mapas: la BTN, según su propia especificación, tiene un error medio cuadrático de posición de 3 m y un error máximo de 5 m [11], y una medida sobre la foto también tiene su error. Lo más probable es que sea la misma línea, dibujada en el mapa unos metros a un lado. Así que de estos tres edificios no se puede decir «la línea no está en ningún mapa»: según la regla son tres posibles omisiones, pero la comprobación no encontró ningún edificio cuya línea visible falte con seguridad en los mapas.
+
+Para lo demás, esto casi no cambia nada. Contamos otra vez, pero consideramos que a un mapa le falta la línea solo si su línea más cercana está en un intervalo más lejano y, además, más de 10 m más lejos que lo medido:
+
+```python
+sorted(Counter(sum(1 for name in maps if core.band_for_distance(map_distance[name][local_id], bands) > seen_band[local_id] and map_distance[name][local_id] - measured[local_id] > 10) for local_id in measured).items())
+```
+
+```
+[(0, 56), (1, 19), (2, 25)]
+```
+
+Al menos en un mapa falta la línea en 19 + 25 = 44 edificios en lugar de 47, y en los tres, en ninguno. Este segundo recuento es una descripción y no forma parte de la regla de comprobación: la regla se anotó antes de unir los datos y se queda como está anotada.
 
 **La dirección contraria.** También pasa al revés: en el mapa hay una línea más cercana que la que marcamos. ¿Qué líneas son? Tomamos de la capa de intervalos la fuente y la clase de tensión de la línea más cercana y miramos los edificios en los que el intervalo de la herramienta es más cercano que el intervalo de la foto:
 
@@ -448,7 +496,7 @@ ideas 63
 
 Ningún mapa coincide con la foto ni siquiera en tres cuartas partes. Las cifras son distintas porque cada mapa tiene su propio conjunto de líneas: en uno faltan líneas sobre apoyos metálicos, en otro hay líneas que no marcamos en la foto.
 
-**En pocas palabras:** el cálculo es correcto; lo que difiere son los datos. En 47 edificios de 100, la línea sobre apoyos metálicos que se ve en la foto falta al menos en un mapa, y en 3, en todos; en 19, el mapa tiene una línea más cercana de la clase 01 o sin tensión indicada que la foto no marcó, probablemente sobre postes.
+**En pocas palabras:** el cálculo es correcto; lo que difiere son los datos. En 47 edificios de 100, la línea sobre apoyos metálicos que se ve en la foto falta al menos en un mapa; en 3, según la regla, cae en un intervalo más lejano en los tres mapas, pero solo entre 1,4 y 7,7 m más lejos de lo medido, así que lo más probable es que sea la misma línea; en 19, el mapa tiene una línea más cercana de la clase 01 o sin tensión indicada que la foto no marcó, probablemente sobre postes.
 
 ## Al archivo del script
 
@@ -639,7 +687,7 @@ saved: check_distances.csv, 15 rows
 
 ## Comprobamos el resultado por una segunda vía
 
-Cada cifra del script ya la obtuvimos en la consola con otro código: la diferencia de medio centímetro, el 70 y el 74, los intervalos de Wilson, el 70, el 56 y el 63 por mapas, el 11, el 9, el 18, el 20 y el 16 por intervalos, y el 53, el 20, el 24 y el 3 de la completitud de los mapas. Las cifras coinciden. Las tres «posibles omisiones» según la regla son los mismos 3 edificios en los que la línea visible no está en ningún mapa.
+Cada cifra del script ya la obtuvimos en la consola con otro código: la diferencia de medio centímetro, el 70 y el 74, los intervalos de Wilson, el 70, el 56 y el 63 por mapas, el 11, el 9, el 18, el 20 y el 16 por intervalos, y el 53, el 20, el 24 y el 3 de la completitud de los mapas. Las cifras coinciden. Las tres «posibles omisiones» según la regla son los mismos 3 edificios en los que la línea de los tres mapas cayó en un intervalo más lejano que en la foto.
 
 Abrimos la tabla del resultado en cualquier editor de texto: 16 filas, la primera es la cabecera. No hay referencias de edificios.
 
@@ -649,7 +697,7 @@ Abrimos la tabla del resultado en cualquier editor de texto: 16 filas, la primer
 
 **La comprobación, según la regla, no se ha superado: 70 de 100 con un umbral de 90.** Esta cifra está escrita de antemano en la regla, y no la cambiamos: ese es el sentido del registro. Pero la causa del fallo no es el cálculo, sino los datos:
 
-1. **Los mapas de líneas están incompletos.** En 47 edificios de 100, la línea sobre apoyos metálicos que se ve en la foto falta al menos en uno de los tres mapas, y en 3, en todos. Las líneas dibujadas están, en conjunto, donde tienen que estar (en el 86,9 % de la longitud de las líneas BTN hay una línea de OpenStreetMap a 10 m o menos [10]), pero no están dibujadas todas las líneas.
+1. **Los mapas de líneas están incompletos.** En 47 edificios de 100, la línea sobre apoyos metálicos que se ve en la foto falta al menos en uno de los tres mapas (con un margen de 10 m, en 44). La comprobación no encontró ningún edificio cuya línea visible falte con seguridad en todos los mapas: las tres posibles omisiones según la regla son líneas dibujadas entre 1,4 y 7,7 m más lejos. Las líneas dibujadas están, en conjunto, donde tienen que estar (en el 86,9 % de la longitud de las líneas BTN hay una línea de OpenStreetMap a 10 m o menos [10]), pero no están dibujadas todas las líneas.
 2. **Las líneas no van de una en una.** Junto a las casas pasan a menudo varias líneas en paralelo, que se cruzan, y el mapa y la foto pueden mostrar líneas distintas de un mismo pasillo.
 3. **La foto y los mapas cuentan líneas distintas.** En 19 edificios, el mapa tiene una línea más cercana de la clase 01 o sin tensión indicada, probablemente sobre postes, que en la foto no marcamos a propósito.
 
@@ -719,7 +767,7 @@ Si no, se podría haber mirado el resultado y haber elegido la comparación con 
 2. La comprobación, según la regla, no se ha superado. ¿Significa esto que la herramienta calcula mal?
 
 :::{dropdown} Respuesta
-No. La distancia a la BTN calculada de nuevo coincide al centímetro con el cálculo de la herramienta. Lo que difiere son los datos: en 47 edificios de 100, la línea que se ve en la foto falta al menos en uno de los tres mapas, y en 3, en todos; y en 19, el mapa tiene una línea más cercana que la foto no marcó, probablemente sobre postes. Por eso, la herramienta tiene que saber aceptar datos de líneas más completos, por ejemplo de la distribuidora.
+No. La distancia a la BTN calculada de nuevo coincide al centímetro con el cálculo de la herramienta. Lo que difiere son los datos: en 47 edificios de 100, la línea que se ve en la foto falta al menos en uno de los tres mapas; y en 19, el mapa tiene una línea más cercana que la foto no marcó, probablemente sobre postes. Por eso, la herramienta tiene que saber aceptar datos de líneas más completos, por ejemplo de la distribuidora.
 :::
 
 3. ¿Por qué para la proporción de confirmados usamos el intervalo de Wilson, y no «la proporción más o menos 1,96 errores típicos»?
@@ -782,5 +830,6 @@ sum(b["numberOfDwellings"] for b in project.mapLayersByName("buildings_bands")[0
 6. E. B. Wilson, «Probable Inference, the Law of Succession, and Statistical Inference», Journal of the American Statistical Association, 22 (158), 1927, págs. 209–212. <https://doi.org/10.1080/01621459.1927.10502953>
 7. L. D. Brown, T. T. Cai, A. DasGupta, «Interval Estimation for a Binomial Proportion», Statistical Science, 16 (2), 2001, págs. 101–133. <https://doi.org/10.1214/ss/1009213286>
 8. E. C. Willroth, O. E. Atherton, «Best Laid Plans: A Guide to Reporting Preregistration Deviations», Advances in Methods and Practices in Psychological Science, 7 (1), 2024. <https://doi.org/10.1177/25152459231213802>
-9. Las respuestas del código las obtuvimos el 23.12.2026 en QGIS 4.4.0 (macOS) con la capa de la muestra (mediciones en la ortofoto del PNOA del 22 y el 23.12.2026), la capa de intervalos (catastro, edición del 21.08.2026; líneas BTN, edición del 26.06.2026; líneas de OpenStreetMap, datos hasta el 13.12.2026) y las líneas de IDEAS 1:5000 (vuelo de 2003). Las celdas añadidas después se ejecutaron el 27.12.2026 en Python 3.13: son Python puro y sus respuestas no dependen de la versión.
+9. Las respuestas del código las obtuvimos el 23.12.2026 en QGIS 4.4.0 (macOS) con la capa de la muestra (mediciones en la ortofoto del PNOA del 22 y el 23.12.2026), la capa de intervalos (catastro, edición del 21.08.2026; líneas BTN, edición del 26.06.2026; líneas de OpenStreetMap, datos hasta el 13.12.2026) y las líneas de IDEAS 1:5000 (vuelo de 2003). Las celdas añadidas después se ejecutaron el 27.12.2026 en Python 3.13: son Python puro y sus respuestas no dependen de la versión. Las celdas sobre las tres posibles omisiones se añadieron y se ejecutaron el 28.12.2026 en QGIS 4.4.0 con las mismas capas.
 10. LineReach, supuestos `docs/ASSUMPTIONS.md`, A3: la coincidencia de las líneas BTN y OpenStreetMap en Lena (el 83,0 % y el 86,9 % de la longitud de la BTN a 5 y 10 m o menos de OpenStreetMap). <https://github.com/ElviraGD-lab/linereach/blob/main/docs/ASSUMPTIONS.md>
+11. Instituto Geográfico Nacional, «Base Topográfica Nacional (BTN). Puntos de interés de la Base Topográfica Nacional (BTN-POI). Especificaciones», apartado 4.1 «Exactitud posicional»: 4.1.1, error medio cuadrático de 3 m; 4.1.2, error máximo de 5 m; ambos valores se miden en puntos claramente identificables. <https://www.ign.es/resources/docs/IGNCnig/BTN/ESPBTN.pdf> (consultado el 02.12.2026).

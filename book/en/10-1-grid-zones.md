@@ -31,7 +31,7 @@ Today we edit four files:
 
 LineReach answers the question: which residential buildings stand close to overhead power lines, and how far away help is. The tool's specification has six outputs [1]. Four are ready: the buildings with distance, time and class; the line sections; the table by parts of the municipality; the map of the completeness of the line data. There is also the sixth, the run report, but for now only the distance algorithm has one. Today we make the fourth by number: the grid of urgency zones with no individual buildings. In the version plan this is the content of version 0.4 [1].
 
-This output is the only one of the six that is meant to be published in full. We have already printed the table by parish, but every municipality has its own parishes, and two municipalities cannot be compared by them. The grid is the same everywhere.
+Of the outputs about buildings, this is the only one meant to be published in full; the completeness map is open to everyone too, but it holds only lines. We have already printed the table by parish, but every municipality has its own parishes, and two municipalities cannot be compared by them. The grid is the same everywhere.
 
 For the LineReach study the grid is an exploratory result: the registered plan names, among the exploratory analyses, the dwellings by parish and on a 1 km grid, with the cells that hold fewer than five buildings hidden [2]. The same plan records the publication rule: what goes out are totals for the territory, and no value is shown for a cell that stands for fewer than five buildings [2].
 
@@ -779,10 +779,10 @@ We read it in order.
 **The map.** The script added the grid layer to the project, and it stands at the top of the **Layers** panel. On the map the squares stretch in a chain from north to south, along the roads, while most of the municipality is empty. All 97 squares are drawn in one colour: a cell with numbers cannot be told from a cell without numbers by its colour.
 
 ```{figure} ../images/ch10-01-grid-cells.png
-:alt: A QGIS map: the layer `grid_1km`, yellow squares of 1 × 1 km, over the boundary of the municipality `boundary` (red line) and the roads `roads` (dark blue); at the scale of the whole of Lena; in the Layers panel the layer `grid_1km` is first
+:alt: A QGIS map: the layer `grid_1km`, yellow squares of 1 × 1 km, over the boundary of the municipality `boundary` (red line) and the roads `roads` (dark blue); at the scale of the whole of Lena; in the Layers panel the layer `grid_1km` is first. Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21; © OpenStreetMap contributors; Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN)
 :width: 80%
 
-A QGIS map: the layer `grid_1km`, yellow squares of 1 × 1 km, over the boundary of the municipality `boundary` (red line) and the roads `roads` (dark blue); at the scale of the whole of Lena; in the Layers panel the layer `grid_1km` is first.
+A QGIS map: the layer `grid_1km`, yellow squares of 1 × 1 km, over the boundary of the municipality `boundary` (red line) and the roads `roads` (dark blue); at the scale of the whole of Lena; in the Layers panel the layer `grid_1km` is first. Derived from Dirección General del Catastro, INSPIRE Buildings, 2026-08-21; © OpenStreetMap contributors; Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN).
 ```
 
 We save the project: **Cmd+S** on macOS, **Ctrl+S** on Windows and Linux.
@@ -914,7 +914,7 @@ inside
 
 ## What we show and what we do not
 
-The grid layer and the two rasters are the first output of the tool that can be published in full, and not only as totals. There is not one building in it, and only a cell with no fewer than five buildings has a number. This is recorded both in the tool's specification and in the plan of the LineReach study [1, 2].
+The grid layer and the two rasters are the first output about buildings that can be published in full, and not only as totals. There is not one building in it, and only a cell with no fewer than five buildings has a number. This is recorded both in the tool's specification and in the plan of the LineReach study [1, 2].
 
 It is worth stopping at one point here. When we calculated the urgency classes of the buildings, the two most urgent classes were not printed: one of them has fewer than five buildings. Yet today the script printed that one cell has 1 as its most urgent class. There is no contradiction, but the difference has to be understood. We still do not give the number of buildings of the first class. A cell of the first class says something else: among its buildings, of which there are no fewer than five, there is at least one of that class. Which one, and how many there are, cannot be learnt from the grid. That is exactly the level of detail the fourth output is designed for.
 

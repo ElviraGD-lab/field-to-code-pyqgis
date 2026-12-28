@@ -404,7 +404,7 @@ sorted(missing.items())
 [(0, 53), (1, 20), (2, 24), (3, 3)]
 ```
 
-We read it: for 53 buildings the line we saw on the photo is on all three maps. For 20 it is missing from one map of the three. For 24, from two. For 3, from all of them. In all, for 47 buildings out of 100 at least one map lacks a line on metal towers that stands on the ground. Each map on its own is incomplete, and incomplete in its own way. Separately for BTN, our main comparison:
+We read it: for 53 buildings the line we saw on the photo is on all three maps. For 20 it is missing from one map of the three. For 24, from two. For 3, from all three: we come back to these three buildings just below. In all, for 47 buildings out of 100 at least one map lacks a line on metal towers that stands on the ground. Each map on its own is incomplete, and incomplete in its own way. Separately for BTN, our main comparison:
 
 ```python
 sum(1 for local_id in measured if core.band_for_distance(map_distance["btn"][local_id], bands) > seen_band[local_id])
@@ -415,6 +415,54 @@ sum(1 for local_id in measured if core.band_for_distance(map_distance["btn"][loc
 ```
 
 For 22 buildings out of 100 the line that can be seen on the photo is not in BTN.
+
+**The three buildings with no line on all three maps.** Our condition is strict: it compares bands. A line drawn on the map a couple of metres farther than we measured on the photo can also land in the next band, and the map gets "no line" although the line is on it. So we look at these three buildings separately. We collect them in a list:
+
+```python
+gaps = [local_id for local_id in measured if sum(1 for name in maps if core.band_for_distance(map_distance[name][local_id], bands) > seen_band[local_id]) == 3]
+```
+
+```python
+len(gaps)
+```
+
+```
+3
+```
+
+What we measured on the photo, in metres:
+
+```python
+sorted(round(measured[local_id], 1) for local_id in gaps)
+```
+
+```
+[8.7, 9.4, 9.7]
+```
+
+And how much farther the nearest line of the maps lies:
+
+```python
+sorted(round(min(map_distance[name][local_id] for name in maps) - measured[local_id], 1) for local_id in gaps)
+```
+
+```
+[1.4, 5.2, 7.7]
+```
+
+On the photo all three houses stand closer than 10 m to the line, in the first band, and the nearest line of the maps lies 1.4, 5.2 and 7.7 m farther and falls in the second. Differences like these are within the accuracy of the maps themselves: BTN, by its own specification, has a root mean square positional error of 3 m and a maximum error of 5 m [11], and a measurement on the photo has its own error too. Most probably it is the same line, drawn on the map a few metres to the side. So we cannot say of these three buildings that "the line is on none of the maps": by the rule they are three possible gaps, but the check found no building whose visible line is certainly missing from the maps.
+
+For the rest this changes almost nothing. We count once more, but a map counts as lacking the line only when its nearest line is both in a farther band and more than 10 m farther than the measured one:
+
+```python
+sorted(Counter(sum(1 for name in maps if core.band_for_distance(map_distance[name][local_id], bands) > seen_band[local_id] and map_distance[name][local_id] - measured[local_id] > 10) for local_id in measured).items())
+```
+
+```
+[(0, 56), (1, 19), (2, 25)]
+```
+
+At least one map lacks the line for 19 + 25 = 44 buildings instead of 47, and all three for none. This second count is a description and is not part of the check rule: the rule was written down before the join and stays as written.
 
 **The other direction.** It also happens the other way round: the map has a line closer than the one we marked. What lines are these? We take from the bands layer the source and voltage class of the nearest line and look at the buildings where the tool's band is closer than the band of the photo:
 
@@ -448,7 +496,7 @@ ideas 63
 
 No map agrees with the photo even three times out of four. The numbers differ because each map has its own set of lines: in one place lines on metal towers are missing, in another there are lines that we did not mark on the photo.
 
-**In short:** the calculation is correct; the data differ. For 47 buildings out of 100 the line on metal towers seen on the photo is missing from at least one map, and for 3 from all of them; for 19 the map has a closer line of class 01 or with no voltage given that the photo did not mark, probably on poles.
+**In short:** the calculation is correct; the data differ. For 47 buildings out of 100 the line on metal towers seen on the photo is missing from at least one map; for 3 it falls, by the rule, in a farther band on all three maps, but only 1.4 to 7.7 m farther than measured, so most probably it is the same line; for 19 the map has a closer line of class 01 or with no voltage given that the photo did not mark, probably on poles.
 
 ## Into the script file
 
@@ -639,7 +687,7 @@ saved: check_distances.csv, 15 rows
 
 ## Checking the result a second way
 
-We have already obtained every number of the script in the console with other code: the difference of half a centimetre, 70 and 74, the Wilson intervals, 70, 56 and 63 by map, 11, 9, 18, 20 and 16 by band, 53, 20, 24 and 3 for map completeness. The numbers match. The three "possible gaps" by the rule are the same 3 buildings whose visible line is on none of the maps.
+We have already obtained every number of the script in the console with other code: the difference of half a centimetre, 70 and 74, the Wilson intervals, 70, 56 and 63 by map, 11, 9, 18, 20 and 16 by band, 53, 20, 24 and 3 for map completeness. The numbers match. The three "possible gaps" by the rule are the same 3 buildings for which the line of all three maps fell in a farther band than on the photo.
 
 We open the result table in any text editor: 16 lines, the first is the header. There are no building references in it.
 
@@ -649,7 +697,7 @@ We open the result table in any text editor: 16 lines, the first is the header. 
 
 **By the rule, the check failed: 70 out of 100 with a threshold of 90.** This number was written in the rule in advance, and we do not change it: that is the point of registration. But the cause of the failure is not the calculation but the data:
 
-1. **The line maps are incomplete.** For 47 buildings out of 100 the line on metal towers that can be seen on the photo is missing from at least one of the three maps, and for 3 from all of them. The lines that are drawn lie, on the whole, where they should: for 86.9% of the length of the BTN lines an OpenStreetMap line lies within 10 m [10]. But not all the lines are drawn.
+1. **The line maps are incomplete.** For 47 buildings out of 100 the line on metal towers that can be seen on the photo is missing from at least one of the three maps (with a margin of 10 m, for 44). The check found no building whose visible line is certainly on none of the maps: the three possible gaps by the rule are lines drawn 1.4 to 7.7 m farther. The lines that are drawn lie, on the whole, where they should: for 86.9% of the length of the BTN lines an OpenStreetMap line lies within 10 m [10]. But not all the lines are drawn.
 2. **Lines do not run one at a time.** Near houses several lines often run in parallel and cross, and the map and the photo can show different lines of one corridor.
 3. **The photo and the maps count different lines.** For 19 buildings the map has a closer line of class 01 or with no voltage given, probably on poles, which we deliberately did not mark on the photo.
 
@@ -719,7 +767,7 @@ Otherwise we could have looked at the result and chosen the comparison with more
 2. By the rule, the check failed. Does this mean that the tool calculates wrongly?
 
 :::{dropdown} Answer
-No. The distance to BTN, calculated again, matched the tool's calculation to the centimetre. It is the data that differ: for 47 buildings out of 100 the line that can be seen on the photo is missing from at least one of the three maps, and for 3 from all of them; and for 19 the map has a closer line that the photo did not mark, probably on poles. So the tool must be able to take more complete line data, for example from a network operator.
+No. The distance to BTN, calculated again, matched the tool's calculation to the centimetre. It is the data that differ: for 47 buildings out of 100 the line that can be seen on the photo is missing from at least one of the three maps; and for 19 the map has a closer line that the photo did not mark, probably on poles. So the tool must be able to take more complete line data, for example from a network operator.
 :::
 
 3. Why do we use the Wilson interval for the share of confirmed buildings, and not "the share plus or minus 1.96 standard errors"?
@@ -782,5 +830,6 @@ sum(b["numberOfDwellings"] for b in project.mapLayersByName("buildings_bands")[0
 6. E. B. Wilson, "Probable Inference, the Law of Succession, and Statistical Inference", Journal of the American Statistical Association, 22 (158), 1927, pp. 209–212. <https://doi.org/10.1080/01621459.1927.10502953>
 7. L. D. Brown, T. T. Cai, A. DasGupta, "Interval Estimation for a Binomial Proportion", Statistical Science, 16 (2), 2001, pp. 101–133. <https://doi.org/10.1214/ss/1009213286>
 8. E. C. Willroth, O. E. Atherton, "Best Laid Plans: A Guide to Reporting Preregistration Deviations", Advances in Methods and Practices in Psychological Science, 7 (1), 2024. <https://doi.org/10.1177/25152459231213802>
-9. The code answers were obtained by us on 23.12.2026 in QGIS 4.4.0 (macOS) on the sample layer (measurements on the PNOA orthophoto, 22–23.12.2026), the bands layer (cadastre, release of 21.08.2026; BTN lines, release of 26.06.2026; OpenStreetMap lines, data up to 13.12.2026) and the IDEAS 1:5000 lines (flight of 2003). The cells added later were run on 27.12.2026 in Python 3.13: they are plain Python, and their answers do not depend on the version.
+9. The code answers were obtained by us on 23.12.2026 in QGIS 4.4.0 (macOS) on the sample layer (measurements on the PNOA orthophoto, 22–23.12.2026), the bands layer (cadastre, release of 21.08.2026; BTN lines, release of 26.06.2026; OpenStreetMap lines, data up to 13.12.2026) and the IDEAS 1:5000 lines (flight of 2003). The cells added later were run on 27.12.2026 in Python 3.13: they are plain Python, and their answers do not depend on the version. The cells about the three possible gaps were added and run on 28.12.2026 in QGIS 4.4.0 on the same layers.
 10. LineReach, assumptions `docs/ASSUMPTIONS.md`, A3: agreement of the BTN and OpenStreetMap lines in Lena (83.0% and 86.9% of the BTN length within 5 and 10 m of OpenStreetMap). <https://github.com/ElviraGD-lab/linereach/blob/main/docs/ASSUMPTIONS.md>
+11. Instituto Geográfico Nacional, "Base Topográfica Nacional (BTN). Puntos de interés de la Base Topográfica Nacional (BTN-POI). Especificaciones", section 4.1 "Exactitud posicional": 4.1.1, root mean square error 3 m; 4.1.2, maximum error 5 m; both are measured on clearly identifiable points. <https://www.ign.es/resources/docs/IGNCnig/BTN/ESPBTN.pdf> (accessed 02.12.2026).

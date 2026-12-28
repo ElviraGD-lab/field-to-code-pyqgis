@@ -428,9 +428,9 @@ Las decisiones así se escriben con una **tabla de decisión**: para cada combin
 | 4: 50–100 m | 5 | 5 | 4 | 3 |
 | 5: desde 100 m | 5 | 5 | 5 | 5 |
 
-La lógica es sencilla. La esquina más urgente es cerca de la línea y lejos de la ayuda: clase 1. Cada paso en la dirección «más lejos de la línea» o «se llega antes» baja la urgencia una clase; el número de la clase no sale del intervalo de 1 a 5, por eso en las esquinas de la tabla los números se repiten. La última fila es especial: una avería en la línea no afecta a una casa a más de 100 m de ella, se tarde lo que se tarde en llegar; siempre es clase 5.
+La lógica es sencilla. La esquina más urgente es cerca de la línea y lejos de la ayuda: clase 1. Cada paso en la dirección «más lejos de la línea» o «se llega antes» baja la urgencia una clase; el número de la clase no sale del intervalo de 1 a 5, por eso en las esquinas de la tabla los números se repiten. La última fila es especial: a una casa a más de 100 m de la línea la consideramos fuera del alcance de una avería en la línea, se tarde lo que se tarde en llegar; siempre es clase 5. Los 100 m también son elección nuestra: es el límite del último intervalo de distancia.
 
-Las veinte cifras son **elección nuestra**. No es una medida ni una norma. Por eso, primero, la tabla está en un archivo de ajustes y no en el código: quien use la herramienta puede poner sus propios límites y sus propias clases sin tocar el programa. Segundo, está escrita antes del cálculo. Y tercero, la robustez de la respuesta frente a nuestras elecciones se comprueba aparte: en las reglas de comprobación de la herramienta está la comprobación «Robustness», un recálculo con otros límites de intervalo y otras velocidades; falla si la lista de los tramos más urgentes cambia por completo [1].
+Las veinte cifras son **elección nuestra**. No es una medida ni una norma. Por eso, primero, la tabla está en un archivo de ajustes y no en el código: quien use la herramienta puede poner sus propios límites y sus propias clases sin tocar el programa. Segundo, está escrita antes del cálculo. Y tercero, la robustez de la respuesta frente a nuestras elecciones se comprueba aparte: en las reglas de comprobación de la herramienta está la comprobación «Robustness», un recálculo con otros límites de intervalo y otras velocidades; falla si de los veinte tramos más urgentes se quedan en la lista menos de diez [1].
 
 **El archivo de urgencia.** En VS Code, en la carpeta `linereach`: clic derecho en la carpeta `config` → **New File…**, con el nombre `urgency_matrix.csv`. Escribimos:
 
@@ -1382,21 +1382,21 @@ Guardamos el proyecto: **Cmd+S** en macOS, **Ctrl+S** en Windows y Linux.
 
 ## Comprobamos el resultado por una segunda vía
 
-**La clase, con una condición directa.** La clase 3, según la tabla, son tres casillas: el primer intervalo de distancia y menos de 10 minutos; el segundo y de 10 a 20; el tercero y de 20 a 30. Contamos esos edificios sin la matriz y sin el núcleo, con una sola condición:
+**La clase, con una condición directa.** La clase 3, según la tabla, son cuatro casillas: el primer intervalo de distancia y menos de 10 minutos; el segundo y de 10 a 20; el tercero y de 20 a 30; el cuarto y 30 minutos o más. Contamos esos edificios sin la matriz y sin el núcleo, con una sola condición:
 
 ```python
 result = project.mapLayersByName("buildings_urgency")[0]
 ```
 
 ```python
-sum(1 for f in result.getFeatures() if (f["band"] == 1 and f["minutes_night"] < 10) or (f["band"] == 2 and 10 <= f["minutes_night"] < 20) or (f["band"] == 3 and 20 <= f["minutes_night"] < 30))
+sum(1 for f in result.getFeatures() if (f["band"] == 1 and f["minutes_night"] < 10) or (f["band"] == 2 and 10 <= f["minutes_night"] < 20) or (f["band"] == 3 and 20 <= f["minutes_night"] < 30) or (f["band"] == 4 and f["minutes_night"] >= 30))
 ```
 
 ```
 184
 ```
 
-184, lo mismo que imprimió el script.
+184, lo mismo que imprimió el script. La cuarta casilla está vacía en Lena: el tiempo más largo es de 27,6 minutos.
 
 **Las dos clases ocultas, juntas.** Cada una por separado no la imprimimos, pero la suma de las dos ya se deduce de lo impreso:
 

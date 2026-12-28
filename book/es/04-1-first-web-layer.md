@@ -343,7 +343,7 @@ layer.extent().width() / 1000, layer.extent().height() / 1000
 (222.12859949272726, 98.84804893091228)
 ```
 
-Unos 222 por 99 kilómetros. Es el marco en el que el servicio inscribe la capa, con algo de margen alrededor de Asturias. Lo importante es que la cifra está en kilómetros y no en fracciones de grado: las coordenadas han llegado de verdad en metros, en EPSG:25830.
+Unos 222 por 99 kilómetros. Es el marco en el que el servicio inscribe la capa, con algo de margen alrededor de Asturias. La cifra está en kilómetros y no en fracciones de grado: QGIS tiene esta capa en metros, en EPSG:25830. El marco no comprueba las coordenadas de los propios objetos.
 
 **A la vista.** Hacemos clic con el botón derecho en la capa → **Open Attribute Table**. En el título de la ventana figura el número total de objetos: 78.
 

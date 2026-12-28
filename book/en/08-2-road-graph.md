@@ -20,7 +20,7 @@ Files of the lesson. There are five new names:
 
 ## Where we are in the project
 
-LineReach answers the question: which residential buildings stand close to overhead power lines, and how far away help is. The distance to the lines has been calculated for all 4183 residential buildings of Lena. For travel time we have gathered the stations and the roads. Today comes the shortest time by road from the nearest station to every point of the road network. After that, what remains is the path from the road to the house itself and a check of the time with an independent routing service; then the first result of the tool will be complete.
+LineReach answers the question: which residential buildings stand close to overhead power lines, and how far away help is. The distance to the lines has been calculated for all 4183 residential buildings of Lena. For travel time we have gathered the stations and the roads. Today comes the shortest time by road from the nearest station to every point of the road network. After that, what remains is the path from the road to the house itself and a check of the time with an independent routing service; then the first result of the tool will lack only the urgency class.
 
 The code of the lesson belongs to the QGIS layer: the graph is built by a QGIS library, and our rules (which service, which margin, which stations at night) come from the fire stations table and from the settings of the script.
 
@@ -569,10 +569,10 @@ sum(1 for feature in inside if feature["minutes_night"] != feature["minutes_day"
 Not one node of Lena differs at night from the day, as we expected.
 
 ```{figure} ../images/ch08-02-road-times.png
-:alt: A QGIS map: the layer `road_times` over `boundary`, at the scale of the whole of Lena, with the check route `route_check` (after the check below) on top
+:alt: A QGIS map: the layer `road_times` over `boundary`, at the scale of the whole of Lena, with the check route `route_check` (after the check below) on top. © OpenStreetMap contributors; Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN)
 :width: 80%
 
-A QGIS map: the layer `road_times` over `boundary`, at the scale of the whole of Lena, with the check route `route_check` (after the check below) on top.
+A QGIS map: the layer `road_times` over `boundary`, at the scale of the whole of Lena, with the check route `route_check` (after the check below) on top. © OpenStreetMap contributors; Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN).
 ```
 
 ## Checking the result a second way
@@ -743,7 +743,7 @@ On the map we can see the route running from Mieres south along the valley throu
 
 ## Did you know
 
-The algorithm that found almost three hundred thousand paths today was invented without pencil and paper. In a 2001 interview Edsger Dijkstra said that he came up with it in about twenty minutes: one morning he was out shopping in Amsterdam with his fiancée, they were tired, and they sat down for a coffee on a café terrace [4]. He set himself the problem of the fastest way to travel from Rotterdam to Groningen. The algorithm was invented in 1956 and published in 1959: a three-page article in the first volume of the journal Numerische Mathematik [1].
+The algorithm that found almost three hundred thousand paths today was invented without pencil and paper. In a 2001 interview Edsger Dijkstra said that he came up with it in about twenty minutes: one morning he was out shopping in Amsterdam with his fiancée, they were tired, and they sat down for a coffee on a café terrace [4]. He set himself the problem of the shortest way to travel from Rotterdam to Groningen. The algorithm was invented in 1956 and published in 1959: a three-page article in the first volume of the journal Numerische Mathematik [1].
 
 ## Programmer's secrets
 

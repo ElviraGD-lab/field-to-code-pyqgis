@@ -153,10 +153,10 @@ Un número como `way/266118324` es la dirección de un objeto en OpenStreetMap: 
 La latitud y la longitud de la barra de direcciones son el centro del objeto encontrado: en Mieres, 43.237773 y -5.778956. Esas son las que se pueden anotar en una tabla propia. En nuestra tabla, Mieres tiene 43.237776 y -5.778977: es el centro del contorno del mismo edificio según los datos del extracto [3]. La diferencia es de 0,000003° en latitud y de 0,000021° en longitud. Un grado de latitud son unos 111 km, y un grado de longitud, a la latitud de Asturias, unos 81 km, así que los puntos se separan unos 0,3 m y 1,7 m: menos de dos metros. Para el tiempo por carretera, esa diferencia no significa nada. En la tabla la longitud va primero (columna `lon`) y la latitud después (`lat`), mientras que en la dirección del navegador es al revés: primero la latitud. Es un error frecuente, así que al anotar una fila comprobamos que la longitud en Asturias es negativa, de unos -5…-7, y la latitud, de unos 43.
 
 ```{figure} ../images/ch08-01-osm-search.png
-:alt: La web openstreetmap.org después de hacer clic en el resultado de búsqueda `Parque de Bomberos de Mieres`: a la izquierda, el título `Way: Parque de Bomberos de Mieres (266118324)` y las etiquetas del objeto (`amenity`, `fire_station`); a la derecha, el edificio del parque resaltado en el mapa
+:alt: La web openstreetmap.org después de hacer clic en el resultado de búsqueda `Parque de Bomberos de Mieres`: a la izquierda, el título `Way: Parque de Bomberos de Mieres (266118324)` y las etiquetas del objeto (`amenity`, `fire_station`); a la derecha, el edificio del parque resaltado en el mapa. © OpenStreetMap contributors
 :width: 80%
 
-La web openstreetmap.org después de hacer clic en el resultado de búsqueda `Parque de Bomberos de Mieres`: a la izquierda, el título `Way: Parque de Bomberos de Mieres (266118324)` y las etiquetas del objeto (`amenity`, `fire_station`); a la derecha, el edificio del parque resaltado en el mapa.
+La web openstreetmap.org después de hacer clic en el resultado de búsqueda `Parque de Bomberos de Mieres`: a la izquierda, el título `Way: Parque de Bomberos de Mieres (266118324)` y las etiquetas del objeto (`amenity`, `fire_station`); a la derecha, el edificio del parque resaltado en el mapa. © OpenStreetMap contributors.
 ```
 
 El horario de guardia sale de la página del parque en la web del servicio y, para los servicios municipales, de la página del ayuntamiento. La fuente del horario se escribe en la columna `hours_source`.
@@ -351,10 +351,10 @@ project.addMapLayer(stations).name()
 ```
 
 ```{figure} ../images/ch08-01-stations-map.png
-:alt: Mapa de QGIS con la capa `fire_stations` sobre el límite `boundary` y la zona `zone_20km`, a la escala de toda Asturias; se ven los 21 puntos de los parques
+:alt: Mapa de QGIS con la capa `fire_stations` sobre el límite `boundary` y la zona `zone_20km`, a la escala de toda Asturias; se ven los 21 puntos de los parques. © OpenStreetMap contributors; Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN)
 :width: 80%
 
-Mapa de QGIS con la capa `fire_stations` sobre el límite `boundary` y la zona `zone_20km`, a la escala de toda Asturias; se ven los 21 puntos de los parques.
+Mapa de QGIS con la capa `fire_stations` sobre el límite `boundary` y la zona `zone_20km`, a la escala de toda Asturias; se ven los 21 puntos de los parques. © OpenStreetMap contributors; Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN).
 ```
 
 **En pocas palabras:** una tabla con las coordenadas y la fuente en cada fila; el proveedor `delimitedtext` la lee como una capa de puntos con la dirección `file:///…?delimiter=,&xField=lon&yField=lat&crs=EPSG:4326`.
@@ -878,10 +878,10 @@ En toda Asturias hay 99 040 líneas de carretera de esas 16 clases. En la zona d
 La palabra «explícita» importa. Según la wiki de OpenStreetMap, una autopista o autovía (`highway=motorway`) y una glorieta (`junction=roundabout`) son de sentido único por definición, y en ellas la etiqueta `oneway` es opcional [11]. Si un tramo así no lleva la etiqueta, no entra en la cuenta de 4615 y, cuando se construya el camino por las carreteras, contará como de doble sentido. No cambiamos el código por ello; lo anotamos tal cual: un sentido permitido de más solo puede acortar el camino, así que el tiempo solo puede salir menor que el real, y el límite inferior del tiempo se mantiene.
 
 ```{figure} ../images/ch08-01-roads-map.png
-:alt: Mapa de QGIS: la capa `roads` sobre `boundary` y `zone_20km`, a la escala de toda la zona; a la izquierda, en Layers, se ven `roads`, `fire_stations`, `zone_20km` y `boundary`
+:alt: Mapa de QGIS: la capa `roads` sobre `boundary` y `zone_20km`, a la escala de toda la zona; a la izquierda, en Layers, se ven `roads`, `fire_stations`, `zone_20km` y `boundary`. © OpenStreetMap contributors; Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN)
 :width: 80%
 
-Mapa de QGIS: la capa `roads` sobre `boundary` y `zone_20km`, a la escala de toda la zona; a la izquierda, en Layers, se ven `roads`, `fire_stations`, `zone_20km` y `boundary`.
+Mapa de QGIS: la capa `roads` sobre `boundary` y `zone_20km`, a la escala de toda la zona; a la izquierda, en Layers, se ven `roads`, `fire_stations`, `zone_20km` y `boundary`. © OpenStreetMap contributors; Origen de los datos: Administración del Principado de Asturias, CC BY 4.0 (Unidades Administrativas, 2026); límites municipales: Instituto Geográfico Nacional (IGN).
 ```
 
 ## Comprobamos el resultado por una segunda vía
