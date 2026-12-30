@@ -1,0 +1,7 @@
+# Settings of the tools that check the code of LineReach.
+
+[tool.ruff]
+target-version = "py312"                 # the Python of QGIS 4.4
+
+[tool.ruff.lint]
+ignore = ["I001"]                        # the order of imports: we keep our own, the same in every file
