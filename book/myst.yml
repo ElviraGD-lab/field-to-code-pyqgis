@@ -195,6 +195,11 @@ project:
         - file: ru/09-1-urgency-sections.md
         - file: ru/10-1-grid-zones.md
         - file: ru/10-2-plugin.md
+        - file: ru/10-3-all-results.md
+        - file: ru/11-1-tests-on-github.md
+        - file: ru/11-2-can-we-trust-the-tool.md
+        - file: ru/11-3-cabrales.md
+        - file: ru/11-4-position-error.md
 site:
   template: book-theme
   options:
