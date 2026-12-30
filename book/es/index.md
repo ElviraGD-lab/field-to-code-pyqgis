@@ -74,3 +74,8 @@ El libro se está escribiendo ahora: las lecciones nuevas van saliendo a medida 
 - [La urgencia: la clase de cada casa y los tramos de línea](09-1-urgency-sections.md)
 - [La cuadrícula de zonas: ni una sola casa a la vista](10-1-grid-zones.md)
 - [La herramienta se convierte en complemento](10-2-plugin.md)
+- [Todos los resultados en una sola ejecución](10-3-all-results.md)
+- [Las pruebas, solas en GitHub](11-1-tests-on-github.md)
+- [¿Se le puede creer a la herramienta?](11-2-can-we-trust-the-tool.md)
+- [Cabrales: la misma herramienta en un lugar nuevo](11-3-cabrales.md)
+- [Cuánto depende la cifra del error del mapa](11-4-position-error.md)

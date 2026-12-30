@@ -1,7 +1,5 @@
 ---
 title: "La herramienta se convierte en complemento"
-site:
-  hide_footer_links: true
 ---
 
 ## Dónde lo dejamos

@@ -74,3 +74,8 @@ The book is being written now: new lessons appear as the project moves forward. 
 - [Urgency: the class of a house and the line sections](09-1-urgency-sections.md)
 - [A grid of zones: not one individual house](10-1-grid-zones.md)
 - [The tool becomes a plugin](10-2-plugin.md)
+- [All the results in one run](10-3-all-results.md)
+- [The tests run by themselves on GitHub](11-1-tests-on-github.md)
+- [Can the tool be trusted](11-2-can-we-trust-the-tool.md)
+- [Cabrales: the same tool in a new place](11-3-cabrales.md)
+- [How far the number depends on the error of the map](11-4-position-error.md)

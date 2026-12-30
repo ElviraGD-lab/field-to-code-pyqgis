@@ -69,6 +69,11 @@ project:
         - file: es/09-1-urgency-sections.md
         - file: es/10-1-grid-zones.md
         - file: es/10-2-plugin.md
+        - file: es/10-3-all-results.md
+        - file: es/11-1-tests-on-github.md
+        - file: es/11-2-can-we-trust-the-tool.md
+        - file: es/11-3-cabrales.md
+        - file: es/11-4-position-error.md
     - title: English
       children:
         - file: en/index.md
@@ -127,6 +132,11 @@ project:
         - file: en/09-1-urgency-sections.md
         - file: en/10-1-grid-zones.md
         - file: en/10-2-plugin.md
+        - file: en/10-3-all-results.md
+        - file: en/11-1-tests-on-github.md
+        - file: en/11-2-can-we-trust-the-tool.md
+        - file: en/11-3-cabrales.md
+        - file: en/11-4-position-error.md
     - title: Русский
       children:
         - file: ru/index.md
