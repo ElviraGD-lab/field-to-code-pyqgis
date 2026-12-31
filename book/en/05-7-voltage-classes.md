@@ -972,4 +972,4 @@ power_counts
 3. OpenStreetMap Wiki, "Key:line": `line=busbar`, `line=bay`. <https://wiki.openstreetmap.org/wiki/Key:line> (accessed 17.12.2026).
 4. OpenStreetMap Wiki, "Key:voltage": volts, several values separated by semicolons, the largest first. <https://wiki.openstreetmap.org/wiki/Key:voltage> (accessed 14.12.2026).
 5. LineReach study, registration on OSF (the record is dated 7 December 2026): analysis plan, sections 8.3, 10 and 11; registration log `docs/OSF-LOG.md` in the LineReach repository, entry of 16 December 2026 on excluding `line=busbar` and `line=bay`. <https://doi.org/10.17605/OSF.IO/2CF6X> ; <https://github.com/ElviraGD-lab/linereach/blob/main/docs/OSF-LOG.md>
-6. The code answers were obtained by us on 17.12.2026 in QGIS 4.4.0 (macOS) on the layers of the lines file: BTN release of 26.06.2026 and the OpenStreetMap extract with data up to 13.12.2026. The cells added later were run in the same place on 27.12.2026.
+6. The code answers were obtained by us on 17.12.2026 and 27.12.2026 in QGIS 4.4.0 (macOS) on the layers of the lines file: BTN release of 26.06.2026 and the OpenStreetMap extract with data up to 13.12.2026.

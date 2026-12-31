@@ -972,4 +972,4 @@ power_counts
 3. OpenStreetMap Wiki, «Key:line»: `line=busbar`, `line=bay`. <https://wiki.openstreetmap.org/wiki/Key:line> (открыто 17.12.2026).
 4. OpenStreetMap Wiki, «Key:voltage»: вольты, несколько значений через точку с запятой, наибольшее первым. <https://wiki.openstreetmap.org/wiki/Key:voltage> (открыто 14.12.2026).
 5. LineReach study, регистрация на OSF (запись датирована 7 декабря 2026 года): план анализа, разделы 8.3, 10 и 11; журнал регистрации `docs/OSF-LOG.md` в репозитории LineReach, запись от 16 декабря 2026 года об исключении `line=busbar` и `line=bay`. <https://doi.org/10.17605/OSF.IO/2CF6X> ; <https://github.com/ElviraGD-lab/linereach/blob/main/docs/OSF-LOG.md>
-6. Ответы кода получены у нас 17.12.2026 в QGIS 4.4.0 (macOS) на слоях файла линий: BTN выпуска 26.06.2026 и выгрузка OpenStreetMap с данными до 13.12.2026. Ячейки, добавленные позже, выполнены там же 27.12.2026.
+6. Ответы кода получены у нас 17.12.2026 и 27.12.2026 в QGIS 4.4.0 (macOS) на слоях файла линий: BTN выпуска 26.06.2026 и выгрузка OpenStreetMap с данными до 13.12.2026.

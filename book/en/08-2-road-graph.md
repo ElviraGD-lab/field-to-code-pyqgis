@@ -840,4 +840,4 @@ The lower limit belongs to the band: 25.0 m is the start of the third. `core.ban
 3. OpenStreetMap Wiki, Key:oneway: the values `yes`, `-1`, `no`, `reversible`; section "Implied oneway restriction": `junction=roundabout` and `highway=motorway` imply `oneway=yes`, and the tag is optional on them; read on 27.12.2026. <https://wiki.openstreetmap.org/wiki/Key:oneway>
 4. Frana P. L., Misa T. J. An interview with Edsger W. Dijkstra. Communications of the ACM, 2010, vol. 53, no. 8, pp. 41–47. <https://doi.org/10.1145/1787234.1787249>
 5. QGIS, source code of the network analysis library, branch `release-4_4`, file `src/analysis/network/qgsgraphbuilderinterface.h`: the parameter `ellipsoidID`, the ellipsoid for edge measurement, is `"WGS84"` by default; read on 27.12.2026. <https://github.com/qgis/QGIS/blob/release-4_4/src/analysis/network/qgsgraphbuilderinterface.h>
-6. The answers were obtained by us on 26.12.2026: the console and the script in QGIS 4.4.0 (macOS). The cells added later were run in the same place on 27.12.2026.
+6. The answers were obtained by us on 26.12.2026 and 27.12.2026: the console and the script in QGIS 4.4.0 (macOS).

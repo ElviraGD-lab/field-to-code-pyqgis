@@ -865,5 +865,5 @@ in_zone_km > in_boundary_km, round(in_zone_km - in_boundary_km, 1)
 2. Centro de Descargas del CNIG, BTN: темы, форматы, лицензия. <https://centrodedescargas.cnig.es/CentroDescargas/btn> (открыто 14.12.2026).
 3. LineReach study, регистрация на OSF (запись датирована 7 декабря 2026 года), план анализа, раздел 10 «Prior knowledge of the data». <https://doi.org/10.17605/OSF.IO/2CF6X>
 4. QGIS User Guide 4.4, Processing algorithms: Reproject layer, Clip, Extract by location. <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectorgeneral.html> ; <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectoroverlay.html> ; <https://docs.qgis.org/4.4/en/docs/user_manual/processing_algs/qgis/vectorselection.html> (открыто 14.12.2026).
-5. Ответы кода получены у нас 14.12.2026 в QGIS 4.4.0 (Python 3.12.11, macOS) на файле BTN выпуска 26.06.2026, скачанном в тот же день. Ячейки, добавленные позже, выполнены там же 27.12.2026.
+5. Ответы кода получены у нас 14.12.2026 в QGIS 4.4.0 (Python 3.12.11, macOS) на файле BTN выпуска 26.06.2026, скачанном в тот же день. Часть ответов получена там же 27.12.2026.
 6. QGIS Python API 4.4, класс `QgsDistanceArea` (`measureLength`). <https://qgis.org/pyqgis/4.4/core/QgsDistanceArea.html> (открыто 27.12.2026).

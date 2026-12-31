@@ -840,4 +840,4 @@ project.addMapLayer(route_layer).name()
 3. OpenStreetMap Wiki, Key:oneway: значения `yes`, `-1`, `no`, `reversible`; раздел «Implied oneway restriction»: `junction=roundabout` и `highway=motorway` подразумевают `oneway=yes`, и тег на них необязателен; открыто 27.12.2026. <https://wiki.openstreetmap.org/wiki/Key:oneway>
 4. Frana P. L., Misa T. J. An interview with Edsger W. Dijkstra. Communications of the ACM, 2010, vol. 53, no. 8, pp. 41–47. <https://doi.org/10.1145/1787234.1787249>
 5. QGIS, исходный код библиотеки сетевого анализа, ветка `release-4_4`, файл `src/analysis/network/qgsgraphbuilderinterface.h`: параметр `ellipsoidID` — эллипсоид для измерения рёбер, по умолчанию `"WGS84"`; открыто 27.12.2026. <https://github.com/qgis/QGIS/blob/release-4_4/src/analysis/network/qgsgraphbuilderinterface.h>
-6. Ответы получены у нас 26.12.2026: консоль и скрипт — QGIS 4.4.0 (macOS). Ячейки, добавленные позже, выполнены там же 27.12.2026.
+6. Ответы получены у нас 26.12.2026 и 27.12.2026: консоль и скрипт — QGIS 4.4.0 (macOS).

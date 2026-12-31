@@ -217,6 +217,6 @@ Qgis.versionInt()
 2. QGIS, Road Map: план выпусков. <https://qgis.org/resources/roadmap/> (открыто 01.12.2026).
 3. QGIS Python API, класс `QgsUserProfileManager`. <https://qgis.org/pyqgis/4.4/core/QgsUserProfileManager.html> (открыто 05.12.2026).
 4. QGIS, исходный код, ветка `release-4_4`: плагины на Python лежат в папке `python/plugins`, плагины на C++ — в папке `src/plugins` (среди них `geometry_checker` и `topology`). <https://github.com/qgis/QGIS/tree/release-4_4> (открыто 27.12.2026).
-5. Ответы консоли (`'4.4.0-Auckland'`, `'3.12.11 …'`, путь к профилю, `40400`) получены у нас 02.12.2026 в окне QGIS 4.4.0 (Python Console); macOS, процессор Intel. Ячейки, добавленные позже, выполнены там же 27.12.2026.
+5. Ответы консоли (`'4.4.0-Auckland'`, `'3.12.11 …'`, путь к профилю, `40400`) получены у нас 02.12.2026 и 27.12.2026 в окне QGIS 4.4.0 (Python Console); macOS, процессор Intel.
 6. QGIS, исходный код консоли Python, ветка `release-4_4`, `python/console/console_sci.py`, список `_init_statements`: при открытии консоль подключает `sys`, `os`, `Path`, `re`, `math` и основные части QGIS. <https://github.com/qgis/QGIS/blob/release-4_4/python/console/console_sci.py> (открыто 09.12.2026).
 7. Python, «What's New In Python 3.12», раздел «Improved Error Messages»: сообщение `NameError: name 'sys' is not defined. Did you forget to import 'sys'?`. <https://docs.python.org/3.12/whatsnew/3.12.html> (открыто 27.12.2026).

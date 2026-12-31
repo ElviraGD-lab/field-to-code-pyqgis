@@ -1116,5 +1116,5 @@ QgsProject.instance().mapLayersByName("lines_btn")[0].featureCount()
 4. OpenStreetMap, Copyright and License: подпись «© OpenStreetMap contributors», лицензия ODbL. <https://www.openstreetmap.org/copyright>
 5. C. Brewer, M. Harrower, ColorBrewer 2.0: качественная схема Paired. <https://colorbrewer2.org/> (открыто 22.12.2026).
 6. Creative Commons, Attribution 4.0 International, юридический текст, раздел 3(a): условия указания авторства. <https://creativecommons.org/licenses/by/4.0/legalcode>
-7. Ответы кода получены у нас 22.12.2026 в QGIS 4.4.0 (macOS) на слое точек (кадастр, выпуск 21.08.2026; линии BTN, выпуск 26.06.2026; линии OpenStreetMap, данные до 13.12.2026; линии IDEAS 1:5000). Ячейки, добавленные позже, выполнены там же 27.12.2026.
+7. Ответы кода получены у нас 22.12.2026 и 27.12.2026 в QGIS 4.4.0 (macOS) на слое точек (кадастр, выпуск 21.08.2026; линии BTN, выпуск 26.06.2026; линии OpenStreetMap, данные до 13.12.2026; линии IDEAS 1:5000).
 8. QGIS, исходный код, ветка `release-4_4`, `src/core/layout/qgslayoutitempage.cpp`: класс `QgsLayoutItemPageGrid`, наследник `QGraphicsRectItem`, рисует сетку страницы и только в окне макета. <https://github.com/qgis/QGIS/blob/release-4_4/src/core/layout/qgslayoutitempage.cpp> (открыто 27.12.2026).

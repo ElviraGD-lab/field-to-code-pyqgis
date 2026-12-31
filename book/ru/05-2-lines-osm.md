@@ -984,4 +984,4 @@ print(f"{22.1 / 231.0 * 100:.1f} %")
 5. QGIS Python API 4.4, класс `QgsHstoreUtils`. <https://qgis.org/pyqgis/4.4/core/QgsHstoreUtils.html> (открыто 14.12.2026).
 6. Python, модуль `hashlib`. <https://docs.python.org/3/library/hashlib.html> (открыто 14.12.2026).
 7. LineReach study, регистрация на OSF (запись датирована 7 декабря 2026 года), план анализа, раздел 10 «Prior knowledge of the data». <https://doi.org/10.17605/OSF.IO/2CF6X>
-8. Ответы кода получены у нас 14.12.2026 в QGIS 4.4.0 (Python 3.12.11, macOS) на выгрузке с данными до 13.12.2026, 21:20:59 UTC. © OpenStreetMap contributors. Ячейки, добавленные позже, выполнены там же 27.12.2026.
+8. Ответы кода получены у нас 14.12.2026 и 27.12.2026 в QGIS 4.4.0 (Python 3.12.11, macOS) на выгрузке с данными до 13.12.2026, 21:20:59 UTC. © OpenStreetMap contributors.

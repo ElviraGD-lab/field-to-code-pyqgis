@@ -984,4 +984,4 @@ Casi una décima parte de la longitud. De esas líneas sabemos dónde están, pe
 5. QGIS Python API 4.4, clase `QgsHstoreUtils`. <https://qgis.org/pyqgis/4.4/core/QgsHstoreUtils.html> (consultado el 14.12.2026).
 6. Python, módulo `hashlib`. <https://docs.python.org/3/library/hashlib.html> (consultado el 14.12.2026).
 7. LineReach study, registro en OSF (lleva fecha de 7 de diciembre de 2026), plan de análisis, apartado 10 «Prior knowledge of the data». <https://doi.org/10.17605/OSF.IO/2CF6X>
-8. Las respuestas del código las obtuvimos el 14.12.2026 en QGIS 4.4.0 (Python 3.12.11, macOS) con el extracto con datos hasta el 13.12.2026, 21:20:59 UTC. © OpenStreetMap contributors. Las celdas añadidas después se ejecutaron allí mismo el 27.12.2026.
+8. Las respuestas del código las obtuvimos el 14.12.2026 y el 27.12.2026 en QGIS 4.4.0 (Python 3.12.11, macOS) con el extracto con datos hasta el 13.12.2026, 21:20:59 UTC. © OpenStreetMap contributors.

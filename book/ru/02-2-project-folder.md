@@ -257,7 +257,7 @@ print(Qgis.version())
 
 ## Источники
 
-1. Ответы кода и сообщения об ошибках получены у нас 02.12.2026 в QGIS 4.4.0 (Python из QGIS, macOS, процессор Intel): пустые ответы несохранённого проекта; после сохранения — путь к файлу, рабочая папка, `EPSG:25830`, `ETRS89 / UTM zone 30N`; относительные пути по умолчанию; содержимое архива `.qgz`; тексты двух ошибок `AttributeError`. Ячейки, добавленные позже, выполнены там же 27.12.2026.
+1. Ответы кода и сообщения об ошибках получены у нас 02.12.2026 и 27.12.2026 в QGIS 4.4.0 (Python из QGIS, macOS, процессор Intel): пустые ответы несохранённого проекта; после сохранения — путь к файлу, рабочая папка, `EPSG:25830`, `ETRS89 / UTM zone 30N`; относительные пути по умолчанию; содержимое архива `.qgz`; тексты двух ошибок `AttributeError`.
 2. QGIS Python API, класс `QgsProject`. <https://qgis.org/pyqgis/4.4/core/QgsProject.html> (открыто 27.12.2026).
 3. Реестр EPSG: EPSG:25830, ETRS89 / UTM zone 30N. <https://epsg.org/crs_25830/ETRS89-UTM-zone-30N.html> (открыто 27.12.2026).
 4. QGIS User Guide, «QGIS File Formats»: файл QGZ — архив zip с файлами QGS и QGD; QGD — база SQLite со вспомогательными данными проекта. <https://docs.qgis.org/4.4/en/docs/user_manual/appendices/qgis_file_formats.html> (открыто 27.12.2026).

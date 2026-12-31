@@ -1116,5 +1116,5 @@ QgsProject.instance().mapLayersByName("lines_btn")[0].featureCount()
 4. OpenStreetMap, Copyright and License: the attribution "© OpenStreetMap contributors", the ODbL licence. <https://www.openstreetmap.org/copyright>
 5. C. Brewer, M. Harrower, ColorBrewer 2.0: qualitative scheme Paired. <https://colorbrewer2.org/> (accessed 22.12.2026).
 6. Creative Commons, Attribution 4.0 International, legal code, section 3(a): attribution conditions. <https://creativecommons.org/licenses/by/4.0/legalcode>
-7. The code answers were obtained by us on 22.12.2026 in QGIS 4.4.0 (macOS) on the points layer (cadastre, release of 21.08.2026; BTN lines, release of 26.06.2026; OpenStreetMap lines, data up to 13.12.2026; IDEAS 1:5000 lines). The cells added later were run in the same place on 27.12.2026.
+7. The code answers were obtained by us on 22.12.2026 and 27.12.2026 in QGIS 4.4.0 (macOS) on the points layer (cadastre, release of 21.08.2026; BTN lines, release of 26.06.2026; OpenStreetMap lines, data up to 13.12.2026; IDEAS 1:5000 lines).
 8. QGIS, source code, branch `release-4_4`, `src/core/layout/qgslayoutitempage.cpp`: the class `QgsLayoutItemPageGrid`, derived from `QGraphicsRectItem`, draws the page grid, and only in the layout window. <https://github.com/qgis/QGIS/blob/release-4_4/src/core/layout/qgslayoutitempage.cpp> (accessed 27.12.2026).
