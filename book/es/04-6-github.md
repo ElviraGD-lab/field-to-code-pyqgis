@@ -94,9 +94,9 @@ Esa dirección la anotamos en la configuración de git. Lo que va entre comillas
 git config --global user.email "name@users.noreply.github.com"
 ```
 
-La dirección nueva entrará en los commits siguientes. En los dos que ya están hechos quedará la anterior: un commit no se puede corregir sin cambiar su número. Así que el objetivo no se cumple del todo: después del envío, esos dos commits llevarán a GitHub la dirección anterior. Mientras el repositorio sea privado, solo los vemos nosotros; conviene recordarlo antes de hacerlo público.
+La dirección nueva entrará en los commits siguientes. En los dos que ya están hechos quedará la anterior: un commit no se puede corregir sin cambiar su número. Si la anterior era la dirección de muestra `name@example.com`, no revela nada: esos dos commits simplemente no quedarán vinculados a nuestra cuenta. Si en cambio era una dirección personal, después del envío estará en GitHub. Mientras el repositorio sea privado, esos commits solo los vemos nosotros; conviene recordarlo antes de hacerlo público.
 
-En la misma página **Emails** hay un ajuste vecino, **Block command line pushes that expose my email**. Cuando está activado, GitHub mira en cada envío el último commit y no acepta el envío si lleva la dirección que hemos ocultado en la cuenta [9]. Nuestro último commit está hecho con la dirección anterior, así que durante el primer envío este ajuste tiene que estar desactivado: si está activado, lo desactivamos. Se puede activar más adelante, cuando el último commit lleve ya la dirección de servicio.
+En la misma página **Emails** hay un ajuste vecino, **Block command line pushes that expose my email**. Cuando está activado, GitHub mira en cada envío el último commit y no acepta el envío si lleva la dirección que hemos ocultado en la cuenta [9]. A la dirección de muestra `name@example.com` este ajuste no le afecta: no es nuestra. Pero si el último commit está hecho con una dirección personal que hemos ocultado, lo desactivamos durante el primer envío. Se puede activar más adelante, cuando el último commit lleve ya la dirección de servicio.
 
 ## Pieza 2. Un repositorio vacío en GitHub
 

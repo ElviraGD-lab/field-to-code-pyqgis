@@ -94,9 +94,9 @@ We write this address into the git settings. What stands in the quotes below is 
 git config --global user.email "name@users.noreply.github.com"
 ```
 
-The new address will go into the next commits. The two commits already made keep the old one: a commit cannot be corrected without changing its number. So the aim is only partly reached: after the push, these two commits will carry the old address to GitHub. While the repository is private, only we can see them; this is worth remembering before it is made public.
+The new address will go into the next commits. The two commits already made keep the old one: a commit cannot be corrected without changing its number. If the old one was the sample address `name@example.com`, it reveals nothing: these two commits will simply not be linked to our account. If it was a personal address, after the push it will be on GitHub. While the repository is private, only we can see these commits; this is worth remembering before it is made public.
 
-The same **Emails** page has a neighbouring setting, **Block command line pushes that expose my email**. When it is on, GitHub looks at the most recent commit on every push and refuses the push if that commit carries the address we have hidden in the account [9]. Our most recent commit was made with the old address, so for the first push this setting has to be off: if it is on, we turn it off. It can be turned on later, once the most recent commit carries the service address.
+The same **Emails** page has a neighbouring setting, **Block command line pushes that expose my email**. When it is on, GitHub looks at the most recent commit on every push and refuses the push if that commit carries the address we have hidden in the account [9]. This setting does not affect the sample address `name@example.com`: it is not ours. But if the most recent commit was made with a personal address that we have hidden, we turn the setting off for the first push. It can be turned on later, once the most recent commit carries the service address.
 
 ## Building block 2. An empty repository on GitHub
 
