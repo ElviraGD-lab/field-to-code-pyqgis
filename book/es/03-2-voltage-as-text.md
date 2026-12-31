@@ -173,7 +173,7 @@ voltage_tag.split(";")
 ['30000', '12000']
 ```
 
-Primero va el nombre del valor, luego un punto, luego el nombre de la acción y los paréntesis. Una acción así se llama **método**. Un método es una función como las demás (recibe argumentos, devuelve un solo valor), solo que pertenece a un tipo de valores concreto. En QGIS esto ya nos resulta familiar: al hacer clic con el botón derecho sobre una capa aparecen acciones que solo tienen las capas: exportar, propiedades, tabla de atributos. El texto también tiene su propio juego de acciones, y `split` es una de ellas. El punto se lee como «de este valor, ejecuta esta acción».
+Primero va el nombre del valor, luego un punto, luego el nombre de la acción y los paréntesis. Una acción así se llama **método**. Un método es una función como las demás (recibe argumentos, devuelve un solo valor), solo que pertenece a un tipo de valores concreto. En QGIS esto ya nos resulta familiar: al hacer clic con el botón derecho sobre una capa aparecen acciones que solo tienen las capas: **Export**, **Properties…**, **Open Attribute Table**. El texto también tiene su propio juego de acciones, y `split` es una de ellas. El punto se lee como «de este valor, ejecuta esta acción».
 
 Entre paréntesis va el argumento `";"`: el texto del separador por el que cortar. La ayuda confirma qué hace el método:
 
@@ -290,7 +290,7 @@ voltage_kv
 
 El orden de los movimientos lo marcan los paréntesis: primero se ejecuta lo de dentro y después lo de fuera. Igual que en la fórmula de la norma, donde la suma dentro de `max` se calculaba antes que la propia función.
 
-¿Por qué dividimos entre 1000 y no nos quedamos con la parte entera? La tensión no siempre es múltiplo de mil voltios: según la regla de escritura de la etiqueta, una línea de 13,2 kV se escribe `"13200"`. La división `/` en Python siempre da un número decimal, así que la parte decimal no se pierde:
+¿Por qué el resultado es decimal, `30.0`, y no el entero `30`? La tensión no siempre es múltiplo de mil voltios: según la regla de escritura de la etiqueta, una línea de 13,2 kV se escribe `"13200"`. La división `/` en Python siempre da un número decimal, así que la parte decimal no se pierde:
 
 ```python
 int("13200") / 1000
@@ -329,6 +329,16 @@ La letra `f` significa formatted, «con formato». Python recorre el texto y sus
 Añadimos lo nuevo a `linereach_core.py`, cada línea en su paso.
 
 **Tomamos los datos.** La etiqueta de la línea es texto entre comillas. Al lado, un comentario: de dónde sale y qué línea es. En la cabecera del archivo añadimos en qué unidades va la tensión en OSM y de quién son los datos: la licencia de OpenStreetMap exige la atribución.
+
+Sustituimos la segunda línea de la cabecera y añadimos la quinta:
+
+```python
+# All distances are in metres; voltages in OpenStreetMap are in volts.
+```
+
+```python
+# Voltage tag: OpenStreetMap, key 'voltage' (© OpenStreetMap contributors, ODbL).
+```
 
 ```python
 voltage_tag = "30000;12000"  # OSM way 1071447457, Lena: two circuits on one line

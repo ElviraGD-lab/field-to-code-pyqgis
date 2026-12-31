@@ -173,7 +173,7 @@ voltage_tag.split(";")
 ['30000', '12000']
 ```
 
-First the name of the value, then a dot, then the name of the action and brackets. Such an action is called a **method**. A method is the same as a function (it takes arguments and returns one value), only it belongs to a particular type of value. In QGIS this is familiar: if we right-click a layer, actions appear that only layers have – export, properties, the attribute table. Text also has its own set of actions, and `split` is one of them. The dot reads as "on this value, do this action".
+First the name of the value, then a dot, then the name of the action and brackets. Such an action is called a **method**. A method is the same as a function (it takes arguments and returns one value), only it belongs to a particular type of value. In QGIS this is familiar: if we right-click a layer, actions appear that only layers have: **Export**, **Properties…**, **Open Attribute Table**. Text also has its own set of actions, and `split` is one of them. The dot reads as "on this value, do this action".
 
 In the brackets is the argument `";"` – the text of the separator at which to cut. The help confirms what the method does:
 
@@ -290,7 +290,7 @@ voltage_kv
 
 The order of the moves is set by the brackets: first what is inside is carried out, then what is outside. Just as in the regulation's formula, where the sum inside `max` was calculated before the function itself.
 
-Why divide by 1000 instead of taking the whole part? A voltage is not always a multiple of a thousand volts: by the tagging rule a 13.2 kV line is written as `"13200"`. Division `/` in Python always gives a fractional number, so the decimal part is not lost:
+Why is the answer fractional, `30.0`, and not the whole number `30`? A voltage is not always a multiple of a thousand volts: by the tagging rule a 13.2 kV line is written as `"13200"`. Division `/` in Python always gives a fractional number, so the decimal part is not lost:
 
 ```python
 int("13200") / 1000
@@ -329,6 +329,16 @@ The letter `f` stands for formatted. Python goes through the text and replaces e
 We add the new code to `linereach_core.py`, each line in its own step.
 
 **Take the data.** The tag of the line is text in quotation marks. Next to it, a comment: where it comes from and what line it is. In the header of the file we add which units the voltage is in in OSM and whose data these are: the OpenStreetMap licence requires attribution.
+
+We replace the second line of the header and add the fifth:
+
+```python
+# All distances are in metres; voltages in OpenStreetMap are in volts.
+```
+
+```python
+# Voltage tag: OpenStreetMap, key 'voltage' (© OpenStreetMap contributors, ODbL).
+```
 
 ```python
 voltage_tag = "30000;12000"  # OSM way 1071447457, Lena: two circuits on one line
