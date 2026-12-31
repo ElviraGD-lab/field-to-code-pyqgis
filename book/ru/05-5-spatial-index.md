@@ -238,7 +238,7 @@ time.perf_counter()
 ```
 Traceback (most recent call last):
   File "<input>", line 1, in <module>
-NameError: name 'time' is not defined. Did you forget to import 'time'
+NameError: name 'time' is not defined. Did you forget to import 'time'?
 ```
 
 Подключаем:
@@ -691,7 +691,7 @@ R-дерево есть и в нашем файле линий. Стандарт
 
 ## Возможные ошибки
 
-**`NameError: name 'time' is not defined. Did you forget to import 'time'`.** Модуль времени не подключён. Выполняем `import time` и повторяем строку. После перезапуска QGIS подключать заново.
+**`NameError: name 'time' is not defined. Did you forget to import 'time'?`.** Модуль времени не подключён. Выполняем `import time` и повторяем строку. После перезапуска QGIS подключать заново.
 
 **`KeyError: 'No geometry with feature id 3 exists in the index.'`** в строке с `index.geometry(...)`. Индекс построен без `flags=QgsSpatialIndex.Flag.FlagStoreFeatureGeometries`, и геометрий в нём нет. Так ответит индекс `boxes_only`:
 

@@ -238,7 +238,7 @@ time.perf_counter()
 ```
 Traceback (most recent call last):
   File "<input>", line 1, in <module>
-NameError: name 'time' is not defined. Did you forget to import 'time'
+NameError: name 'time' is not defined. Did you forget to import 'time'?
 ```
 
 We bring it in:
@@ -691,7 +691,7 @@ There is an R-tree in our lines file too. The GeoPackage standard describes the 
 
 ## If something goes wrong
 
-**`NameError: name 'time' is not defined. Did you forget to import 'time'`.** The time module has not been brought in. We run `import time` and repeat the line. After a restart of QGIS it has to be brought in again.
+**`NameError: name 'time' is not defined. Did you forget to import 'time'?`.** The time module has not been brought in. We run `import time` and repeat the line. After a restart of QGIS it has to be brought in again.
 
 **`KeyError: 'No geometry with feature id 3 exists in the index.'`** on the line with `index.geometry(...)`. The index was built without `flags=QgsSpatialIndex.Flag.FlagStoreFeatureGeometries`, and has no geometries. This is how the index `boxes_only` answers:
 
