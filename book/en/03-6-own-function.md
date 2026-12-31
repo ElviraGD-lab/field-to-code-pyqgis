@@ -389,7 +389,7 @@ We note the loop. The function prints nothing itself and simply answers `None` f
 
 The loop now has fewer lines, and that is worth saying too. The counter `near_count = near_count + 1` is gone: the nearby buildings are counted by the short form, the list comprehension with `sum`. Before, it served as a check on the counter and was called `near_count_short`; now its answer is `near_count` itself. And the two messages, "is negative" and "fits no band", have merged into one: for the function both are the same answer, `None`, so the loop prints one common message, "fits no band: check the measurement and the band boundaries".
 
-**Check the result.** We print the same as before, and one new line, the comparison with the answers worked out by hand:
+**Check the result.** The printing becomes shorter. The three margins are now on one line. We remove four lines that were only needed for the explanations: the difference between the margins and its rounding, the list of parts of the tag and the second count of nearby buildings. The names `voltage_parts` and `near_count_short` are no longer in the file, and a line with them would give an error. We add one new line, the comparison with the answers worked out by hand:
 
 ```python
 print(f"bands as worked out by hand: {bands == expected_bands}")

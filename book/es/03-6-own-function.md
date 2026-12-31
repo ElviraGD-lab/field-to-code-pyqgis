@@ -389,7 +389,7 @@ Fijémonos en el bucle. La función no imprime nada por su cuenta, y para una di
 
 En el bucle hay ahora menos líneas, y también conviene decirlo. El contador `near_count = near_count + 1` ya no está: los edificios cercanos los cuenta la forma corta, la lista por comprensión con `sum`. Antes servía para comprobar el contador y se llamaba `near_count_short`; ahora su respuesta es el propio `near_count`. Y los dos mensajes, «is negative» y «fits no band», se han fundido en uno: para la función es la misma respuesta, `None`, así que el bucle imprime un mensaje común, «fits no band: check the measurement and the band boundaries».
 
-**Comprobamos el resultado.** Imprimimos lo mismo que antes y una línea nueva, la comparación con las respuestas a mano:
+**Comprobamos el resultado.** La impresión queda más corta. Los tres márgenes van ahora en una sola línea. Quitamos cuatro líneas que solo servían para las explicaciones: la diferencia de márgenes y su redondeo, la lista de partes de la etiqueta y el segundo recuento de edificios cercanos. Los nombres `voltage_parts` y `near_count_short` ya no existen en el archivo, y una línea con ellos daría un error. Añadimos una línea nueva, la comparación con las respuestas a mano:
 
 ```python
 print(f"bands as worked out by hand: {bands == expected_bands}")
