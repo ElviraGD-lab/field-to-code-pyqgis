@@ -978,7 +978,7 @@ None
 
 ## Источники
 
-1. Ответы кода и сообщения об ошибках получены у нас 10.12.2026 в QGIS 4.4.0 (Python 3.12.11, macOS). Адреса объектов (`0x...`) и пути у каждого свои. Ячейки, добавленные позже, выполнены 27.12.2026 в Python 3.13: это чистый Python, и их ответы от версии не зависят.
+1. Ответы кода и сообщения об ошибках получены у нас 10.12.2026 в QGIS 4.4.0 (Python 3.12.11, macOS). Адреса объектов (`0x...`) и пути у каждого свои.
 2. Python Software Foundation, «The Python Tutorial», 9. Classes, 9.3 A First Look at Classes: синтаксис класса, `__init__`, атрибуты, методы, `self` как соглашение. <https://docs.python.org/3/tutorial/classes.html>
 3. Python Software Foundation, «dataclasses — Data Classes»: декоратор `@dataclass`, созданные методы `__init__`, показ и сравнение; аннотации типов не проверяются. <https://docs.python.org/3/library/dataclasses.html>
 4. Python Software Foundation, «code — Interpreter base classes»: `InteractiveInterpreter`, пространство имён с `__name__ = '__console__'`. <https://docs.python.org/3/library/code.html>

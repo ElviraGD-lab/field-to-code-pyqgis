@@ -978,7 +978,7 @@ La clase `footway` (senda peatonal) no está en el diccionario de velocidades, `
 
 ## Notas y fuentes
 
-1. Las respuestas del código y los mensajes de error los obtuvimos el 10.12.2026 en QGIS 4.4.0 (Python 3.12.11, macOS). Las direcciones de los objetos (`0x...`) y las rutas son distintas en cada caso. Las celdas añadidas después se ejecutaron el 27.12.2026 en Python 3.13: son Python puro y sus respuestas no dependen de la versión.
+1. Las respuestas del código y los mensajes de error los obtuvimos el 10.12.2026 en QGIS 4.4.0 (Python 3.12.11, macOS). Las direcciones de los objetos (`0x...`) y las rutas son distintas en cada caso.
 2. Python Software Foundation, «The Python Tutorial», 9. Classes, 9.3 A First Look at Classes: la sintaxis de una clase, `__init__`, los atributos, los métodos, `self` como convención. <https://docs.python.org/3/tutorial/classes.html>
 3. Python Software Foundation, «dataclasses — Data Classes»: el decorador `@dataclass`, los métodos que crea, `__init__`, la representación y la comparación; las anotaciones de tipo no se comprueban. <https://docs.python.org/3/library/dataclasses.html>
 4. Python Software Foundation, «code — Interpreter base classes»: `InteractiveInterpreter`, el espacio de nombres con `__name__ = '__console__'`. <https://docs.python.org/3/library/code.html>
