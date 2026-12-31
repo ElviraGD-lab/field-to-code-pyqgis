@@ -45,7 +45,7 @@ road_speeds_kmh   (key  ->  value)
 "track"           ->  30
 ```
 
-Это и есть словарь: пары «**ключ** → **значение**». По ключу находим значение. Список из прошлых шагов отвечает на вопрос «что стоит под номером 3?», словарь — на вопрос «что стоит напротив слова `tertiary`?».
+Это и есть словарь: пары «**ключ** → **значение**». По ключу находим значение. Список из прошлого урока отвечает на вопрос «что стоит под номером 3?», словарь — на вопрос «что стоит напротив слова `tertiary`?».
 
 Второй справочник мы заполним сами. Это тетрадь, где против каждого интервала ставят палочку за каждый дом:
 
@@ -285,9 +285,9 @@ band_counts
 
 ## Кирпичик 4. Пройти по словарю: `items` и `values`
 
-Следующий цикл, как всякий цикл в консоли, набираем со сдвигом во второй строке и заканчиваем нажатием **Enter** на пустой строке.
-
 По словарю, как по списку, можно пройти циклом. Метод `items` отдаёт пары «ключ, значение» [4]:
+
+Следующий цикл, как всякий цикл в консоли, набираем со сдвигом во второй строке и заканчиваем нажатием **Enter** на пустой строке.
 
 ```python
 for band, count in band_counts.items():
@@ -462,7 +462,13 @@ road_class = "tertiary"   # OSM 'highway' value of one road segment
 segment_km = 2.4          # length of the segment
 ```
 
-В шапку файла допишем, откуда скорости и в каком допущении они описаны.
+В конец шапки файла допишем три строки: откуда скорости и в каком допущении они описаны:
+
+```python
+# Road speeds: LineReach settings, config/road_speeds.csv: legal limits for
+# lorries, Reglamento General de Circulacion, articles 48 and 50
+# (assumption A7). Road classes are OpenStreetMap 'highway' values.
+```
 
 **Считаем.** Сначала счётчик по интервалам. Он идёт после цикла, где заполнился список `bands`:
 
@@ -916,7 +922,7 @@ int(voltage_tag.split(";")[0]) / 1000
 ## Источники
 
 1. LineReach, файл интервалов `config/distance_bands.csv`; для сверки: <https://github.com/ElviraGD-lab/linereach/blob/main/config/distance_bands.csv>
-2. LineReach, файл скоростей `config/road_speeds.csv`: предельные скорости для грузовиков, источник каждого значения в столбце `source`; для сверки: <https://github.com/ElviraGD-lab/linereach/blob/main/config/road_speeds.csv>
+2. LineReach, файл скоростей `config/road_speeds.csv`: предельные скорости для грузовиков, источник каждого значения в столбце `source`; для сверки: <https://github.com/ElviraGD-lab/linereach/blob/main/config/road_speeds.csv> В репозитории файл новее: в нём уже 17 строк, класс `pedestrian` мы допишем позже, когда дойдём до пешеходных улиц.
 3. Python Software Foundation, «The Python Tutorial», 5.5 Dictionaries. <https://docs.python.org/3/tutorial/datastructures.html#dictionaries>
 4. Python Software Foundation, «Built-in Types», Mapping Types — dict (`get`, `items`, `values`). <https://docs.python.org/3/library/stdtypes.html> ; «The Python Tutorial», 5.6 Looping Techniques. <https://docs.python.org/3/tutorial/datastructures.html#looping-techniques>
 5. OpenStreetMap Wiki, Key:highway (значения `primary`, `tertiary`, `track`, `path`), открыто 06.12.2026. <https://wiki.openstreetmap.org/wiki/Key:highway>

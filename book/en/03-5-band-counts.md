@@ -45,7 +45,7 @@ road_speeds_kmh   (key  ->  value)
 "track"           ->  30
 ```
 
-That is a dictionary: pairs of **key** → **value**. By the key we find the value. The list from the earlier steps answers the question "what stands at number 3?", the dictionary the question "what stands next to the word `tertiary`?".
+That is a dictionary: pairs of **key** → **value**. By the key we find the value. The list from the last lesson answers the question "what stands at number 3?", the dictionary the question "what stands next to the word `tertiary`?".
 
 The second look-up sheet we fill in ourselves. It is a notebook where a tally mark is put against each band for each building:
 
@@ -285,9 +285,9 @@ We note the order: band 3 stands first in the dictionary, because it was met fir
 
 ## Building block 4. Going through a dictionary: `items` and `values`
 
-The next loop, like any loop in the console, is typed with a shift in the second line and finished by pressing **Enter** on an empty line.
-
 A dictionary, like a list, can be gone through with a loop. The method `items` gives the pairs "key, value" [4]:
+
+The next loop, like any loop in the console, is typed with a shift in the second line and finished by pressing **Enter** on an empty line.
 
 ```python
 for band, count in band_counts.items():
@@ -462,7 +462,13 @@ road_class = "tertiary"   # OSM 'highway' value of one road segment
 segment_km = 2.4          # length of the segment
 ```
 
-In the header of the file we add where the speeds come from and in which assumption they are described.
+At the end of the header of the file we add three lines: where the speeds come from and in which assumption they are described:
+
+```python
+# Road speeds: LineReach settings, config/road_speeds.csv: legal limits for
+# lorries, Reglamento General de Circulacion, articles 48 and 50
+# (assumption A7). Road classes are OpenStreetMap 'highway' values.
+```
 
 **Calculate.** First the counter by band. It comes after the loop in which the list `bands` was filled:
 
@@ -916,7 +922,7 @@ There is no semicolon, so `split` returns a list of one piece, `[0]` takes it, `
 ## Notes and sources
 
 1. LineReach, bands file `config/distance_bands.csv`; to compare: <https://github.com/ElviraGD-lab/linereach/blob/main/config/distance_bands.csv>
-2. LineReach, speeds file `config/road_speeds.csv`: speed limits for lorries, the source of each value in the column `source`; to compare: <https://github.com/ElviraGD-lab/linereach/blob/main/config/road_speeds.csv>
+2. LineReach, speeds file `config/road_speeds.csv`: speed limits for lorries, the source of each value in the column `source`; to compare: <https://github.com/ElviraGD-lab/linereach/blob/main/config/road_speeds.csv> In the repository the file is newer: it already has 17 lines; we will add the class `pedestrian` later, when we come to pedestrian streets.
 3. Python Software Foundation, "The Python Tutorial", 5.5 Dictionaries. <https://docs.python.org/3/tutorial/datastructures.html#dictionaries>
 4. Python Software Foundation, "Built-in Types", Mapping Types — dict (`get`, `items`, `values`). <https://docs.python.org/3/library/stdtypes.html> ; "The Python Tutorial", 5.6 Looping Techniques. <https://docs.python.org/3/tutorial/datastructures.html#looping-techniques>
 5. OpenStreetMap Wiki, Key:highway (the values `primary`, `tertiary`, `track`, `path`), accessed 06.12.2026. <https://wiki.openstreetmap.org/wiki/Key:highway>

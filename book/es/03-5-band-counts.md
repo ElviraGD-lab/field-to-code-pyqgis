@@ -285,9 +285,9 @@ Fijémonos en el orden: el intervalo 3 va primero en el diccionario porque apare
 
 ## Pieza 4. Recorrer un diccionario: `items` y `values`
 
-El bucle siguiente, como cualquier bucle en la consola, lo tecleamos con sangría en la segunda línea y lo terminamos pulsando **Enter** en una línea vacía.
-
 Un diccionario, como una lista, se puede recorrer con un bucle. El método `items` da los pares «clave, valor» [4]:
+
+El bucle siguiente, como cualquier bucle en la consola, lo tecleamos con sangría en la segunda línea y lo terminamos pulsando **Enter** en una línea vacía.
 
 ```python
 for band, count in band_counts.items():
@@ -462,7 +462,13 @@ road_class = "tertiary"   # OSM 'highway' value of one road segment
 segment_km = 2.4          # length of the segment
 ```
 
-En la cabecera del archivo añadimos de dónde salen las velocidades y en qué supuesto están descritas.
+Al final de la cabecera del archivo añadimos tres líneas: de dónde salen las velocidades y en qué supuesto están descritas:
+
+```python
+# Road speeds: LineReach settings, config/road_speeds.csv: legal limits for
+# lorries, Reglamento General de Circulacion, articles 48 and 50
+# (assumption A7). Road classes are OpenStreetMap 'highway' values.
+```
 
 **Calculamos.** Primero, el contador por intervalos. Va después del bucle donde se ha rellenado la lista `bands`:
 
@@ -916,7 +922,7 @@ No hay punto y coma, `split` devuelve una lista de un solo trozo, `[0]` lo toma,
 ## Notas y fuentes
 
 1. LineReach, archivo de intervalos `config/distance_bands.csv`; para comprobar: <https://github.com/ElviraGD-lab/linereach/blob/main/config/distance_bands.csv>
-2. LineReach, archivo de velocidades `config/road_speeds.csv`: límites de velocidad para camiones, con la fuente de cada valor en la columna `source`; para comprobar: <https://github.com/ElviraGD-lab/linereach/blob/main/config/road_speeds.csv>
+2. LineReach, archivo de velocidades `config/road_speeds.csv`: límites de velocidad para camiones, con la fuente de cada valor en la columna `source`; para comprobar: <https://github.com/ElviraGD-lab/linereach/blob/main/config/road_speeds.csv> En el repositorio el archivo es más reciente: ya tiene 17 líneas; la clase `pedestrian` la añadiremos más adelante, cuando lleguemos a las calles peatonales.
 3. Python Software Foundation, «The Python Tutorial», 5.5 Dictionaries. <https://docs.python.org/3/tutorial/datastructures.html#dictionaries>
 4. Python Software Foundation, «Built-in Types», Mapping Types — dict (`get`, `items`, `values`). <https://docs.python.org/3/library/stdtypes.html> ; «The Python Tutorial», 5.6 Looping Techniques. <https://docs.python.org/3/tutorial/datastructures.html#looping-techniques>
 5. OpenStreetMap Wiki, Key:highway (valores `primary`, `tertiary`, `track`, `path`), consultado el 06.12.2026. <https://wiki.openstreetmap.org/wiki/Key:highway>
