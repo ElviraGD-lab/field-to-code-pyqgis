@@ -332,6 +332,13 @@ Sobre la consola: teclear una bifurcación en la consola es incómodo. Después 
 
 Añadimos lo nuevo a `linereach_core.py`, cada parte en su paso. En la cabecera del archivo anotamos de dónde salen los intervalos y cuál es su regla.
 
+Al final de la cabecera añadimos dos líneas:
+
+```python
+# Distance bands: LineReach settings, config/distance_bands.csv;
+# a band includes its lower boundary and excludes its upper one.
+```
+
 **Tomamos los datos.** Cinco intervalos, nueve nombres: los cuatro primeros tienen límite inferior y superior; el quinto, solo inferior, porque no tiene superior. Los límites los escribimos como números decimales, igual que todas las distancias de nuestro archivo. La última línea es la distancia del edificio a la línea. De momento la escribimos a mano; más adelante llegará de la geometría.
 
 ```python
@@ -528,6 +535,8 @@ Una respuesta correcta no demuestra todavía nada. Los errores de un código as�
 | `100.0` | 5 | `distance 100.0 m -> band 5` |
 | `250.0` | 5: no hay límite superior | `distance 250.0 m -> band 5` |
 | `-3.0` | no hay intervalo | `distance -3.0 m is negative: check the measurement` y `distance -3.0 m -> band None` |
+
+El aviso para `-3.0` aparece en la primera línea de la respuesta, encima de los márgenes: la bifurcación se ejecuta antes que el paso «Comprobamos el resultado».
 
 Las ocho coinciden. Ocho ejecuciones a mano cansan, y eso también es una lección: pronto enseñaremos a Python a recorrer él mismo una lista de distancias.
 

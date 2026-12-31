@@ -332,6 +332,13 @@ About the console: typing an if statement in the console is awkward. After a lin
 
 We add the new code to `linereach_core.py`, each part in its own step. In the header of the file we add where the bands come from and what their rule is.
 
+At the end of the header we add two lines:
+
+```python
+# Distance bands: LineReach settings, config/distance_bands.csv;
+# a band includes its lower boundary and excludes its upper one.
+```
+
 **Take the data.** Five bands, nine names: the first four have a lower and an upper boundary, the fifth only a lower one, because it has no upper one. We write the boundaries as fractional numbers, like all distances in our file. The last line is the distance from the building to the line. For now we write it in by hand; later it will come from the geometry.
 
 ```python
@@ -528,6 +535,8 @@ One correct answer proves nothing yet. Errors in code like this live at the boun
 | `100.0` | 5 | `distance 100.0 m -> band 5` |
 | `250.0` | 5 – there is no upper boundary | `distance 250.0 m -> band 5` |
 | `-3.0` | no band | `distance -3.0 m is negative: check the measurement` and `distance -3.0 m -> band None` |
+
+The warning for `-3.0` is the first line of the answer, above the margins: the fork runs before the step "Check the result".
 
 All eight agree. Eight runs by hand are tedious, and that is a lesson too: soon we will teach Python to go through a list of distances by itself.
 
