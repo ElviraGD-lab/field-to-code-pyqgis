@@ -28,7 +28,7 @@ LineReach answers the question: which residential buildings stand close to overh
 
 Now the result has to be handed to people. Those who will act, the fire service, 112, the distribution company, the municipality, need a map they can open, print and put on the table. In QGIS such a map is assembled on a sheet called a **print layout**: the sheet holds the map, the legend, the scale, the source attributions, and the whole sheet is saved as a PDF [1, 2].
 
-We assemble the print layout in two steps. Today, the sheet itself, the map on it and the PDF. The next step is the legend, the scale bar and the source attributions of the data. Until that step our PDF is a draft for ourselves, and we do not hand it out: the licences of the cadastre, BTN, OpenStreetMap and IDEAS require the source attribution to stand next to the data, and today's sheet does not have it yet. After the print layout comes the check of the distances on the orthophoto, and then version 0.1 will be ready.
+We assemble the print layout in two steps. Today, the sheet itself, the map on it and the PDF. The next step is the legend, the scale bar and the source attributions of the data. Until that step our PDF is a draft for ourselves, and we do not hand it out: the terms of use of the cadastre, BTN, OpenStreetMap and IDEAS data require the source attribution to stand next to the data, and today's sheet does not have it yet. After the print layout comes the check of the distances on the orthophoto, and then version 0.1 will be ready.
 
 For the LineReach study it matters that the sheet is assembled by a script, not by hand in the QGIS window. Such a map can be built again on any day, on new data or for another municipality, and it comes out the same: anyone who repeats the calculation gets the same sheet.
 
@@ -666,7 +666,7 @@ The proportions differ: the map item is more elongated than the municipality. QG
 3. Why can our PDF not be given to anyone yet?
 
 :::{dropdown} Answer
-The sheet has no source attributions for the data, and the licences of the cadastre, BTN, OpenStreetMap and IDEAS require the attribution to stand next to the data. There is also no legend or scale bar, without which the map cannot be read: it is not clear what the colour of a point means, or what distance on the ground falls on a centimetre.
+The sheet has no source attributions for the data, and the terms of use of the cadastre, BTN, OpenStreetMap and IDEAS data require the attribution to stand next to the data. There is also no legend or scale bar, without which the map cannot be read: it is not clear what the colour of a point means, or what distance on the ground falls on a centimetre.
 :::
 
 ## Three exercises

@@ -28,7 +28,7 @@ LineReach responde a la pregunta: qué casas están cerca de las líneas eléctr
 
 Ahora hay que entregar el resultado a la gente. Quienes van a actuar, los bomberos, el 112, la distribuidora y el municipio, necesitan un mapa que se pueda abrir, imprimir y poner encima de la mesa. En QGIS, un mapa así se monta en una hoja que se llama **diseño de impresión** (print layout): en la hoja van el mapa, la leyenda, la escala y las atribuciones de las fuentes, y la hoja entera se guarda en PDF [1, 2].
 
-Montamos el diseño de impresión en dos pasos. Hoy, la propia hoja, el mapa en ella y el PDF. El paso siguiente, la leyenda, la barra de escala y las atribuciones de las fuentes de los datos. Hasta ese paso, nuestro PDF es un borrador para nosotros mismos, y no lo entregamos fuera: las licencias del catastro, la BTN, OpenStreetMap e IDEAS exigen que la atribución de la fuente esté junto a los datos, y en la hoja de hoy todavía no está. Después del diseño de impresión quedará la comprobación de las distancias en la ortofoto, y la versión 0.1 estará lista.
+Montamos el diseño de impresión en dos pasos. Hoy, la propia hoja, el mapa en ella y el PDF. El paso siguiente, la leyenda, la barra de escala y las atribuciones de las fuentes de los datos. Hasta ese paso, nuestro PDF es un borrador para nosotros mismos, y no lo entregamos fuera: las condiciones de uso de los datos del catastro, la BTN, OpenStreetMap e IDEAS exigen que la atribución de la fuente esté junto a los datos, y en la hoja de hoy todavía no está. Después del diseño de impresión quedará la comprobación de las distancias en la ortofoto, y la versión 0.1 estará lista.
 
 Para el LineReach study importa que la hoja se monte con un script, y no a mano en la ventana de QGIS. Un mapa así se puede volver a construir cualquier día, con datos nuevos o para otro municipio, y saldrá igual: cualquiera que repita el cálculo obtendrá la misma hoja.
 
@@ -666,7 +666,7 @@ Las proporciones son distintas: el mapa del diseño es más alargado que el muni
 3. ¿Por qué nuestro PDF todavía no se puede entregar a nadie?
 
 :::{dropdown} Respuesta
-En la hoja no están las atribuciones de las fuentes de los datos, y las licencias del catastro, la BTN, OpenStreetMap e IDEAS exigen que la atribución esté junto a los datos. Tampoco están la leyenda y la barra de escala, sin las cuales el mapa no se puede leer: no se entiende qué significa el color de un punto ni qué distancia de terreno corresponde a un centímetro.
+En la hoja no están las atribuciones de las fuentes de los datos, y las condiciones de uso de los datos del catastro, la BTN, OpenStreetMap e IDEAS exigen que la atribución esté junto a los datos. Tampoco están la leyenda y la barra de escala, sin las cuales el mapa no se puede leer: no se entiende qué significa el color de un punto ni qué distancia de terreno corresponde a un centímetro.
 :::
 
 ## Tres ejercicios
