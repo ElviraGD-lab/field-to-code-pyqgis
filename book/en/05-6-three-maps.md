@@ -67,7 +67,7 @@ And the length of each map in kilometres, rounded to tenths (`round(number, 1)`)
 [221.8, 231.0, 252.5]
 ```
 
-All three are in EPSG:25830, in metres. IDEAS has three times as many lines as OpenStreetMap, but its length is only 21 km greater: its lines are shorter on average.
+All three are in EPSG:25830, in metres. IDEAS has three times as many lines as OpenStreetMap, but its length is only 21.5 km greater: its lines are shorter on average.
 
 ## What we want to know
 

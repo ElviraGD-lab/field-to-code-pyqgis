@@ -67,7 +67,7 @@ Y la longitud de cada mapa en kilómetros, redondeada a décimas (`round(número
 [221.8, 231.0, 252.5]
 ```
 
-Las tres están en EPSG:25830, en metros. IDEAS tiene el triple de líneas que OpenStreetMap, pero su longitud es solo 21 km mayor: sus líneas son, de media, más cortas.
+Las tres están en EPSG:25830, en metros. IDEAS tiene el triple de líneas que OpenStreetMap, pero su longitud es solo 21,5 km mayor: sus líneas son, de media, más cortas.
 
 ## Qué queremos saber
 
