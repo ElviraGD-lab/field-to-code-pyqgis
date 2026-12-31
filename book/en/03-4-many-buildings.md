@@ -375,7 +375,7 @@ We rebuild `linereach_core.py`. The single distance becomes a list, and the if s
 distances_m = [4.2, 10.0, 24.9, 25.0, 99.99, 100.0, 250.0]  # test distances at the band boundaries
 ```
 
-**Check the input.** Before, we checked one number. Now we print how many distances came in and within what limits. If a different number came in than we expected, or the smallest distance is negative, it shows at once:
+**Check the input.** Before, we checked one number. Now we print how many distances came in and within what limits: we replace the line `distance_ok = distance_m >= 0` with a new one. If a different number came in than we expected, or the smallest distance is negative, it shows at once:
 
 ```python
 # Check the input
@@ -472,7 +472,7 @@ Now we take two buildings through the whole loop, line by line. We take the thir
 
 Each pass does the same thing; only the distance and the answers change. After the seventh building, `bands` holds seven bands, and `near_count` holds 3.
 
-**Check the result.** We replace the line with a single band with three lines:
+**Check the result.** The line with a single band has moved into the loop; in its place we write three:
 
 ```python
 print(bands)

@@ -375,7 +375,7 @@ Reorganizamos `linereach_core.py`. La distancia única se convierte en una lista
 distances_m = [4.2, 10.0, 24.9, 25.0, 99.99, 100.0, 250.0]  # test distances at the band boundaries
 ```
 
-**Comprobamos la entrada.** Antes comprobábamos un número. Ahora mostramos cuántas distancias han llegado y entre qué valores están. Si no han llegado las que esperábamos, o la distancia menor es negativa, se ve enseguida:
+**Comprobamos la entrada.** Antes comprobábamos un número. Ahora mostramos cuántas distancias han llegado y entre qué valores están: la línea `distance_ok = distance_m >= 0` la sustituimos por una nueva. Si no han llegado las que esperábamos, o la distancia menor es negativa, se ve enseguida:
 
 ```python
 # Check the input
@@ -472,7 +472,7 @@ Llevamos ahora dos edificios por todo el bucle, línea a línea. Tomamos el terc
 
 Cada pasada hace lo mismo; solo cambian la distancia y las respuestas. Después del séptimo edificio, en `bands` hay siete intervalos, y en `near_count`, 3.
 
-**Comprobamos el resultado.** La línea con un solo intervalo la sustituimos por tres:
+**Comprobamos el resultado.** La línea con un solo intervalo ha pasado al bucle; en su lugar escribimos tres:
 
 ```python
 print(bands)
