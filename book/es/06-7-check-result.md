@@ -351,7 +351,7 @@ wilson(confirmed_tool, 100)
 (0.646, 0.816)
 ```
 
-La comparación principal: la proporción verdadera de confirmados está, lo más probable, entre el 60 % y el 78 %. La segunda, entre el 65 % y el 82 %. Para comparar, cómo sería el intervalo si se hubieran confirmado justo 90:
+La comparación principal: la proporción verdadera de confirmados está, lo más probable, entre el 60 % y el 78 %. La segunda, entre el 65 % y el 82 %. «Verdadera» significa aquí la proporción con la misma selección, 20 edificios de cada intervalo, y no la proporción entre todos los edificios del municipio; volveremos a ello en el apartado «Sus datos». Para comparar, cómo sería el intervalo si se hubieran confirmado justo 90:
 
 ```python
 wilson(90, 100)

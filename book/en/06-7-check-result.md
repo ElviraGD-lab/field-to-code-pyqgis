@@ -351,7 +351,7 @@ wilson(confirmed_tool, 100)
 (0.646, 0.816)
 ```
 
-The main comparison: the true share of confirmed buildings most probably lies between 60% and 78%. The second: between 65% and 82%. For comparison, the interval if exactly 90 had been confirmed:
+The main comparison: the true share of confirmed buildings most probably lies between 60% and 78%. The second: between 65% and 82%. "True" here means the share under the same draw, 20 buildings from each band, and not the share among all the buildings of the municipality; we come back to this in the section "Your data". For comparison, the interval if exactly 90 had been confirmed:
 
 ```python
 wilson(90, 100)
