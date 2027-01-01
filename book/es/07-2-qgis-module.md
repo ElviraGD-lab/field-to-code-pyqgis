@@ -353,7 +353,7 @@ Dentro hay tres reglas:
 
 Dentro hay dos líneas:
 
-1. `index.nearestNeighbor(geometry, 1)`: el índice devuelve el número de la línea más cercana. El índice compara los rectángulos que envuelven las geometrías, no las geometrías mismas, así que en caso de empate puede devolver varios números; el `1` es cuántas líneas más cercanas pedimos.
+1. `index.nearestNeighbor(geometry, 1)`: el índice devuelve el número de la línea más cercana. El índice guarda las propias líneas, así que compara distancias reales; si varias líneas están a la misma distancia, devuelve los números de todas ellas; el `1` es cuántas líneas más cercanas pedimos.
 2. `min([(distancia, número) for line_id in ids])`: para cada número, la distancia real `index.geometry(line_id).distance(geometry)` y el propio número; `min` elige, entre las parejas, la de la distancia más pequeña. La función devuelve esa pareja: `tuple[float, int]`, dos valores, un número decimal y un entero.
 
 La distancia entre geometrías, `distance`, se mide en las unidades del sistema de coordenadas. En EPSG:25830 son metros, por eso importa que los edificios y las líneas estén en un mismo sistema métrico: así lo dice la descripción de la función.
