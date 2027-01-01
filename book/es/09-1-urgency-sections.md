@@ -1614,7 +1614,7 @@ Diez minutos, el límite de nuestro primer intervalo de tiempo, no es una cifra 
 
 **`ValueError: urgency_matrix.csv: the columns must be ['band', 'from_min', 'to_min', 'urgency_class', 'source'], found [...]`**: en la primera línea del archivo de urgencia hay una errata o un espacio de más después de una coma.
 
-**`ValueError: urgency_matrix.csv, line 5: the time band starts at 30.0 min, expected 20.0`**: falta una línea o los límites están confundidos: cada intervalo de tiempo tiene que empezar donde terminó el anterior.
+**`ValueError: urgency_matrix.csv, line 4: the time band starts at 30.0 min, expected 20.0`**: falta una línea o los límites están confundidos: cada intervalo de tiempo tiene que empezar donde terminó el anterior.
 
 **`ValueError: urgency_matrix.csv, band 4: the last time band must have no upper boundary`**: en la última línea de un intervalo de distancia está relleno `to_min`. Déjelo vacío: dos comas seguidas.
 

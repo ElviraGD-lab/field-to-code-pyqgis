@@ -1614,7 +1614,7 @@ Ten minutes, the limit of our first time band, is not a random number for firefi
 
 **`ValueError: urgency_matrix.csv: the columns must be ['band', 'from_min', 'to_min', 'urgency_class', 'source'], found [...]`**: the first line of the urgency file has a typo or an extra space after a comma.
 
-**`ValueError: urgency_matrix.csv, line 5: the time band starts at 30.0 min, expected 20.0`**: a line is missing or the limits are mixed up: every time band must start where the previous one ended.
+**`ValueError: urgency_matrix.csv, line 4: the time band starts at 30.0 min, expected 20.0`**: a line is missing or the limits are mixed up: every time band must start where the previous one ended.
 
 **`ValueError: urgency_matrix.csv, band 4: the last time band must have no upper boundary`**: the last line of a distance band has `to_min` filled in. We leave it empty: two commas in a row.
 

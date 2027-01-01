@@ -1614,7 +1614,7 @@ git push
 
 **`ValueError: urgency_matrix.csv: the columns must be ['band', 'from_min', 'to_min', 'urgency_class', 'source'], found [...]`** — в первой строке файла срочности опечатка или лишний пробел после запятой.
 
-**`ValueError: urgency_matrix.csv, line 5: the time band starts at 30.0 min, expected 20.0`** — пропущена строка или перепутаны границы: каждый интервал времени должен начинаться там, где кончился предыдущий.
+**`ValueError: urgency_matrix.csv, line 4: the time band starts at 30.0 min, expected 20.0`** — пропущена строка или перепутаны границы: каждый интервал времени должен начинаться там, где кончился предыдущий.
 
 **`ValueError: urgency_matrix.csv, band 4: the last time band must have no upper boundary`** — у последней строки интервала расстояния заполнена `to_min`. Оставьте её пустой: две запятые подряд.
 
